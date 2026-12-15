@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Dashboard Retail KPI Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f5; --panel:#ffffff; --panel2:#e3f0ee; --ink:#06201d; --muted:#4d6b67;
+  --line:#cfe2de; --teal:#0d9488; --teal-bright:#14b8a6; --blue:#0284c7; --green:#65a30d;
+  --amber:#d97706; --violet:#6366f1; --hero:#04211e; --hero-ink:#ecfdf9; --hero-muted:#9fd8cf;
+  --shadow:0 18px 45px rgba(4,47,43,.10); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#03110f; --panel:#07201d; --panel2:#0a2b27; --ink:#ecfdf9; --muted:#9fc4bd;
+    --line:#16403a; --teal:#2dd4bf; --teal-bright:#5eead4; --blue:#38bdf8; --green:#a3e635;
+    --amber:#fbbf24; --violet:#a5b4fc; --hero:#020a09; --shadow:0 18px 45px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{min-height:40px;font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px 56px}
+
+/* HERO */
+.hero{background:radial-gradient(900px 420px at 85% -10%,rgba(45,212,191,.35),transparent 60%),
+  radial-gradient(700px 380px at -10% 110%,rgba(56,189,248,.28),transparent 60%),var(--hero);
+  color:var(--hero-ink);border-radius:0 0 32px 32px;padding:34px 0 30px;margin-bottom:22px}
+.hero .wrap{padding-bottom:0}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(94,234,212,.45);
+  color:#99f6e4;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.badge.solid{background:#2dd4bf;color:#04211e;border-color:#2dd4bf}
+h1{margin:0;font-size:clamp(2.1rem,6vw,4rem);line-height:.98;font-weight:900;letter-spacing:-.02em}
+h1 .accent{color:#2dd4bf}
+.hero p.lead{color:var(--hero-muted);font-size:clamp(1rem,2.4vw,1.18rem);max-width:680px;line-height:1.55;margin:14px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:end}
+.hero-total{text-align:right}
+.hero-total .num{font-family:"JetBrains Mono",monospace;font-size:clamp(2rem,5.4vw,3.4rem);font-weight:700;color:#fff;line-height:1}
+.hero-total .lab{color:var(--hero-muted);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.hero-total .sub{color:#99f6e4;font-weight:700;margin-top:6px}
+
+/* FILTERS */
+.filters{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);padding:12px 0;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.filters-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;
+  padding:8px 16px;font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:all .15s}
+.chip .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#04211e}}
+.seg{display:flex;background:var(--panel2);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.filter-note{color:var(--muted);font-size:.88rem;margin-top:10px}
+.filter-note strong{color:var(--ink)}
+
+/* KPI CARDS */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.kpi .lab{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{font-family:"JetBrains Mono",monospace;font-size:clamp(1.55rem,3.4vw,2.15rem);font-weight:700;margin:8px 0 4px;line-height:1}
+.kpi .val small{font-size:.55em;color:var(--muted)}
+.kpi .ctx{color:var(--muted);font-size:.9rem;line-height:1.4}
+.kpi .ctx b{color:var(--teal)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.strip .item{background:var(--panel2);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.strip .lab{color:var(--muted);font-weight:700;font-size:.9rem}
+.strip .val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.15rem;white-space:nowrap}
+
+/* PANELS */
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:14px}
+.grid2b{display:grid;grid-template-columns:1fr 1.55fr;gap:14px;margin-bottom:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);min-width:0}
+.panel h2{margin:0;font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
+.panel .desc{color:var(--muted);margin:6px 0 16px;line-height:1.5;font-size:.95rem}
+.panel-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:4px;border-radius:2px;display:inline-block}
+.chart-box{position:relative}
+svg.chart{width:100%;height:auto;display:block}
+.tooltip{position:absolute;pointer-events:none;background:var(--hero);color:#ecfdf9;border-radius:12px;
+  padding:10px 12px;font-size:.85rem;line-height:1.45;opacity:0;transition:opacity .12s;z-index:5;
+  transform:translate(-50%,-110%);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tooltip b{font-family:"JetBrains Mono",monospace}
+.axis{font-family:"JetBrains Mono",monospace;font-size:11px;fill:var(--muted)}
+
+/* SECTION BARS */
+.bars{display:grid;gap:16px}
+.bar-row{display:grid;grid-template-columns:104px 1fr auto;gap:12px;align-items:center}
+.bar-row .name{font-weight:800;display:flex;align-items:center;gap:8px}
+.bar-row .dot{width:11px;height:11px;border-radius:50%;flex:none}
+.track{height:26px;background:var(--panel2);border-radius:8px;overflow:hidden}
+.fill{height:100%;border-radius:8px;transition:width .6s cubic-bezier(.22,1,.36,1);min-width:3px}
+.bar-row .amt{text-align:right;font-family:"JetBrains Mono",monospace;font-weight:700;white-space:nowrap}
+.bar-row .amt small{display:block;color:var(--muted);font-family:Archivo,sans-serif;font-weight:600;font-size:.78rem}
+
+/* WEEKDAY */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:230px;margin-top:8px}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px;min-width:0}
+.day .col{width:100%;max-width:56px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--blue),var(--teal));
+  transition:height .6s cubic-bezier(.22,1,.36,1);min-height:6px;position:relative}
+.day.peak .col{background:linear-gradient(180deg,#5eead4,#0d9488)}
+.day .dval{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;color:var(--muted);text-align:center}
+.day.peak .dval{color:var(--teal)}
+.day .dlab{font-weight:800;font-size:.88rem}
+.day.peak .dlab{color:var(--teal)}
+
+/* TABLE */
+.tbl{display:grid;gap:0}
+.tbl-head,.tbl-row{display:grid;grid-template-columns:1.25fr .9fr .9fr .9fr .8fr;gap:10px;align-items:center;padding:12px 6px}
+.tbl-head{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line)}
+.tbl-row{border-bottom:1px solid var(--line)}
+.tbl-row:last-child{border-bottom:0}
+.tbl-row .sec{font-weight:800;display:flex;align-items:center;gap:9px}
+.tbl-row .dot{width:11px;height:11px;border-radius:50%;flex:none}
+.tbl-row .sec small{display:block;color:var(--muted);font-weight:600}
+.metric{font-family:"JetBrains Mono",monospace;font-weight:700}
+.metric .mini{height:5px;background:var(--panel2);border-radius:3px;margin-top:6px;overflow:hidden}
+.metric .mini i{display:block;height:100%;border-radius:3px;transition:width .6s}
+.best{color:var(--teal)}
+.tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.05em;background:var(--panel2);
+  color:var(--teal);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;font-family:Archivo,sans-serif}
+
+/* INSIGHTS */
+.insights{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px}
+.insight{border-radius:var(--radius);padding:22px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+.insight .k{font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:8px}
+.insight h3{margin:0 0 8px;font-size:1.18rem;line-height:1.25}
+.insight p{margin:0;color:var(--muted);line-height:1.6}
+.insight p b{color:var(--ink)}
+.insight .action{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-weight:700;line-height:1.5}
+.insight .action span{color:var(--teal)}
+.insight.warn{background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 13%,var(--panel)),var(--panel))}
+.insight.good{background:linear-gradient(160deg,color-mix(in srgb,var(--teal) 14%,var(--panel)),var(--panel))}
+
+/* SIMULATOR */
+.sim{background:radial-gradient(700px 300px at 90% -20%,rgba(45,212,191,.32),transparent 60%),var(--hero);
+  color:var(--hero-ink);border-radius:var(--radius);padding:26px;margin-bottom:14px;box-shadow:var(--shadow)}
+.sim h2{margin:0;font-size:1.35rem;font-weight:800}
+.sim .desc{color:var(--hero-muted);line-height:1.55;margin:8px 0 20px;max-width:720px}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:start}
+.sim label{display:block;font-weight:800;font-size:.9rem;margin-bottom:10px}
+.sim label output{font-family:"JetBrains Mono",monospace;color:#5eead4;float:right}
+.sim select{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(94,234,212,.4);
+  background:#0a2b27;color:#ecfdf9;font:inherit;font-weight:700;padding:0 12px}
+.sim input[type=range]{width:100%;accent-color:#2dd4bf;height:36px;margin:0}
+.sim .hint{color:var(--hero-muted);font-size:.85rem;line-height:1.45}
+.sim-result{background:rgba(45,212,191,.12);border:1px solid rgba(94,234,212,.4);border-radius:16px;padding:18px;text-align:center}
+.sim-result .lab{font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#99f6e4}
+.sim-result .big{font-family:"JetBrains Mono",monospace;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;color:#fff;margin:8px 0 4px}
+.sim-result .sub{color:var(--hero-muted);font-size:.9rem;line-height:1.5}
+
+/* FOOTER */
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.method .m{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.method h3{margin:0 0 8px;font-size:1rem}
+.method p{margin:0;color:var(--muted);line-height:1.6;font-size:.94rem}
+.method code{font-family:"JetBrains Mono",monospace;background:var(--panel2);border-radius:6px;padding:1px 6px;font-size:.86em;color:var(--ink)}
+.section-title{margin:30px 0 6px;font-size:1.5rem;font-weight:900;letter-spacing:-.01em}
+.section-sub{color:var(--muted);margin:0 0 16px;line-height:1.55;max-width:760px}
+
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2,.grid2b{grid-template-columns:1fr}
+  .sim-grid{grid-template-columns:1fr}
+  .method{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-total{text-align:left}
+}
+@media (max-width:620px){
+  .wrap{padding:0 14px 48px}
+  .kpi{padding:16px 14px}
+  .kpi .val{font-size:1.32rem;white-space:nowrap}
+  .strip{grid-template-columns:1fr}
+  .insights{grid-template-columns:1fr}
+  .panel{padding:18px 16px}
+  .bar-row{grid-template-columns:104px 1fr auto;gap:9px}
+  .bar-row .name{font-size:.9rem}
+  .tbl-head{display:none}
+  .tbl-row{grid-template-columns:1fr 1fr 1fr;row-gap:12px;padding:16px 2px}
+  .tbl-row .sec{grid-column:1/-1}
+  .tbl-row .metric::before{content:attr(data-lab);display:block;font-family:Archivo,sans-serif;
+    font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .week{height:200px;gap:5px}
+  .day .dval{font-size:.62rem}
+  .filters{top:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="badge solid">RETAIL KPI LAB</span>
+      <span class="badge">Datos sintéticos de aprendizaje</span>
+      <span class="badge">1 sep – 29 nov 2026 · 90 días</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>La tienda,<br>leída en <span class="accent">números.</span></h1>
+        <p class="lead">Análisis comercial de cinco secciones —tráfico, conversión, ticket medio y UPT— para decidir dónde reforzar equipo, dónde convertir mejor y qué palanca mueve más ventas.</p>
+      </div>
+      <div class="hero-total">
+        <div class="num" id="heroSales">—</div>
+        <div class="lab">Ventas totales · periodo completo</div>
+        <div class="sub" id="heroSub">—</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="filters" aria-label="Filtros del dashboard">
+    <div class="filters-row">
+      <div class="chips" id="sectionChips" role="group" aria-label="Filtrar por sección"></div>
+      <div class="seg" id="periodSeg" role="group" aria-label="Periodo">
+        <button type="button" data-days="30" aria-pressed="false">30 días</button>
+        <button type="button" data-days="60" aria-pressed="false">60 días</button>
+        <button type="button" data-days="90" aria-pressed="true">90 días</button>
+      </div>
+    </div>
+    <p class="filter-note" id="filterNote"></p>
+  </nav>
+
+  <section class="kpis" aria-label="Indicadores principales">
+    <article class="kpi"><div class="lab">Ventas</div><div class="val" id="kSales">—</div><div class="ctx" id="kSalesCtx"></div></article>
+    <article class="kpi"><div class="lab">Conversión</div><div class="val" id="kConv">—</div><div class="ctx" id="kConvCtx"></div></article>
+    <article class="kpi"><div class="lab">Ticket medio</div><div class="val" id="kTicket">—</div><div class="ctx" id="kTicketCtx"></div></article>
+    <article class="kpi"><div class="lab">UPT · unidades/ticket</div><div class="val" id="kUpt">—</div><div class="ctx" id="kUptCtx"></div></article>
+  </section>
+
+  <section class="strip" aria-label="Volumen">
+    <div class="item"><span class="lab">Tráfico (visitas)</span><span class="val" id="sTraffic">—</span></div>
+    <div class="item"><span class="lab">Transacciones</span><span class="val" id="sTrans">—</span></div>
+    <div class="item"><span class="lab">Unidades vendidas</span><span class="val" id="sUnits">—</span></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Tendencia de ventas diarias</h2>
+          <p class="desc">Cada punto es un día. La línea gruesa es la media móvil de 7 días: limpia el ruido del fin de semana y deja ver el ritmo real.</p>
+        </div>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--blue)"></i>Ventas del día</span>
+          <span><i class="sw" style="background:var(--teal)"></i>Media 7 días</span>
+        </div>
+      </div>
+      <div class="chart-box" id="trendBox">
+        <svg class="chart" id="trend" viewBox="0 0 900 330" role="img" aria-label="Gráfico de tendencia de ventas diarias"></svg>
+        <div class="tooltip" id="trendTip"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Ventas por sección</h2>
+      <p class="desc">Peso de cada sección en el periodo seleccionado. Mujer y Hombre concentran el 60&nbsp;% del negocio.</p>
+      <div class="bars" id="sectionBars"></div>
+    </section>
+  </div>
+
+  <div class="grid2b">
+    <section class="panel">
+      <h2>El pulso de la semana</h2>
+      <p class="desc">Ventas medias por día de la semana. El sábado vende un <b>73&nbsp;% más</b> que el lunes: ahí se gana o se pierde la semana.</p>
+      <div class="week" id="weekChart"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Conversión vs. ticket medio</h2>
+          <p class="desc">Cada burbuja es una sección; su tamaño, las ventas. Arriba a la derecha sería el ideal: convertir mucho y con ticket alto. Nadie está ahí todavía.</p>
+        </div>
+      </div>
+      <div class="chart-box">
+        <svg class="chart" id="scatter" viewBox="0 0 900 360" role="img" aria-label="Gráfico de dispersión conversión frente a ticket medio por sección"></svg>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Comparativa por sección</h2>
+    <p class="desc">Las tres palancas comerciales, sección a sección. La barra bajo cada cifra compara contra la mejor sección en esa métrica.</p>
+    <div class="tbl" id="compTable"></div>
+  </section>
+
+  <h2 class="section-title">Lectura comercial</h2>
+  <p class="section-sub">Lo que estos números le dicen a un jefe de sección, con la acción que se deriva de cada señal. Análisis sobre el periodo completo de 90 días.</p>
+
+  <section class="insights">
+    <article class="insight warn">
+      <div class="k" style="color:var(--amber)">Oportunidad · Hogar</div>
+      <h3>Ticket de oro, conversión de barro</h3>
+      <p>Hogar tiene el ticket más alto de la tienda (<b>52,42&nbsp;€</b>) pero convierte solo el <b>18,7&nbsp;%</b> del tráfico, frente al 24,8&nbsp;% medio. Quien compra, compra bien; el problema es cuántos se van sin comprar.</p>
+      <p class="action"><span>Acción →</span> presencia de equipo en horas punta, producto héroe visible desde pasillo y prueba/experiencia en tienda. Cada punto de conversión en Hogar vale ≈ 9.250&nbsp;€ por trimestre.</p>
+    </article>
+    <article class="insight good">
+      <div class="k" style="color:var(--teal)">Fortaleza · Belleza</div>
+      <h3>La máquina de convertir</h3>
+      <p>Belleza convierte el <b>30,5&nbsp;%</b> y mete <b>2,29 unidades</b> por ticket, lo mejor de la tienda, aunque con ticket bajo (<b>27,19&nbsp;€</b>). Es el territorio natural del cross-selling y los packs.</p>
+      <p class="action"><span>Acción →</span> rutinas completas y packs con precio ancla para subir ticket sin tocar la conversión. Proteger su staffing: es quien mejor aprovecha el tráfico.</p>
+    </article>
+    <article class="insight good">
+      <div class="k" style="color:var(--blue)">Ritmo · Fin de semana</div>
+      <h3>El sábado manda</h3>
+      <p>El sábado promedia <b>18.386&nbsp;€</b> y el fin de semana concentra el <b>34,5&nbsp;%</b> de las ventas del trimestre. La conversión apenas cambia entre días: lo que cambia es el tráfico (2.075 visitas el sábado vs. 1.179 el lunes).</p>
+      <p class="action"><span>Acción →</span> cuadrante cargado viernes–domingo y tareas operativas (reposición, inventarios) desplazadas a lunes–martes, cuando el coste de oportunidad es menor.</p>
+    </article>
+    <article class="insight">
+      <div class="k" style="color:var(--violet)">Equilibrio · Mujer y Hombre</div>
+      <h3>Volumen contra eficiencia</h3>
+      <p>Mujer lidera en ventas (<b>382.692&nbsp;€</b>, 31,9&nbsp;%) a base de tráfico, pero convierte por debajo de la media (<b>23,9&nbsp;%</b>). Hombre vende menos con mucho menos tráfico gracias a su conversión (<b>26,9&nbsp;%</b>) y ticket (<b>44,20&nbsp;€</b>).</p>
+      <p class="action"><span>Acción →</span> en Mujer, foco en conversión (probadores, tallas disponibles, atención en punta); en Hombre, foco en atraer tráfico, porque su máquina de vender ya funciona.</p>
+    </article>
+  </section>
+
+  <section class="sim" aria-label="Simulador comercial">
+    <h2>Simulador: ¿y si mejoramos una palanca?</h2>
+    <p class="desc">Elige una sección y mueve las palancas. El cálculo usa su tráfico del periodo completo en el dataset sintético (90 días) y estima las ventas adicionales si la conversión o el ticket mejoran, manteniendo lo demás constante.</p>
+    <div class="sim-grid">
+      <div>
+        <label for="simSection">Sección</label>
+        <select id="simSection"></select>
+        <p class="hint" id="simBase" style="margin-top:12px"></p>
+      </div>
+      <div>
+        <label for="simConv">Conversión <output id="simConvOut">+0,0 pp</output></label>
+        <input type="range" id="simConv" min="0" max="8" step="0.5" value="0">
+        <label for="simTicket" style="margin-top:14px">Ticket medio <output id="simTicketOut">+0 %</output></label>
+        <input type="range" id="simTicket" min="0" max="25" step="1" value="0">
+      </div>
+      <div class="sim-result">
+        <div class="lab">Ventas adicionales / trimestre</div>
+        <div class="big" id="simResult">+0 €</div>
+        <div class="sub" id="simResultSub">Mueve una palanca para ver el impacto.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="method" aria-label="Metodología">
+    <div class="m">
+      <h3>De dónde salen los datos</h3>
+      <p>Dataset <b>sintético</b> generado en Python para el proyecto <code>retail-kpi-lab</code>: 450 filas, 90 días × 5 secciones, con patrones realistas de tráfico semanal y estacionalidad. Ningún dato real de tienda.</p>
+    </div>
+    <div class="m">
+      <h3>Cómo se calcula cada KPI</h3>
+      <p>Conversión = <code>transacciones / tráfico</code> · Ticket medio = <code>ventas / transacciones</code> · UPT = <code>unidades / transacciones</code>. Los agregados se recalculan desde los totales, nunca promediando porcentajes.</p>
+    </div>
+    <div class="m">
+      <h3>Para qué sirve</h3>
+      <p>Práctica de análisis comercial con datos: el mismo razonamiento —palancas, comparativas, simulación de escenarios— que se aplica en tienda para decidir staffing, foco por sección y objetivos.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* Datos sintéticos: [fecha, sección(índice), tráfico, transacciones, unidades, ventas €] */
+var SECTIONS = [
+  {name:"Mujer",      color:"#14b8a6"},
+  {name:"Hombre",     color:"#38bdf8"},
+  {name:"Belleza",    color:"#84cc16"},
+  {name:"Hogar",      color:"#f59e0b"},
+  {name:"Accesorios", color:"#818cf8"}
+];
+var RAW = [["2026-09-01",0,371,76,136,2758.04],["2026-09-01",1,273,77,120,3653.65],["2026-09-01",2,215,57,131,1452.36],["2026-09-01",3,131,22,33,1178.32],["2026-09-01",4,163,36,51,802.8],["2026-09-02",0,421,107,189,3936.53],["2026-09-02",1,313,80,124,3233.6],["2026-09-02",2,264,84,202,2407.44],["2026-09-02",3,167,36,54,1826.64],["2026-09-02",4,212,48,77,1080.96],["2026-09-03",0,445,92,167,3305.56],["2026-09-03",1,262,65,105,2631.85],["2026-09-03",2,270,80,173,2104.0],["2026-09-03",3,167,35,53,1873.9],["2026-09-03",4,189,44,68,861.96],["2026-09-04",0,568,142,279,5457.06],["2026-09-04",1,390,114,175,4744.68],["2026-09-04",2,289,83,207,2111.52],["2026-09-04",3,236,42,61,2252.04],["2026-09-04",4,278,60,91,1200.6],["2026-09-05",0,620,138,282,5332.32],["2026-09-05",1,421,104,176,5031.52],["2026-09-05",2,330,88,207,2190.32],["2026-09-05",3,283,52,75,2467.92],["2026-09-05",4,349,77,132,1769.46],["2026-09-06",0,376,96,183,3780.48],["2026-09-06",1,292,82,137,3327.56],["2026-09-06",2,269,94,205,2728.82],["2026-09-06",3,189,32,51,1801.28],["2026-09-06",4,207,47,70,1008.62],["2026-09-07",0,371,90,171,3610.8],["2026-09-07",1,209,53,98,2107.81],["2026-09-07",2,237,80,168,2076.8],["2026-09-07",3,164,35,52,1669.15],["2026-09-07",4,149,35,51,774.2],["2026-09-08",0,354,86,175,3114.06],["2026-09-08",1,249,61,108,2705.35],["2026-09-08",2,201,58,137,1720.86],["2026-09-08",3,150,28,39,1345.68],["2026-09-08",4,169,38,57,755.06],["2026-09-09",0,336,83,170,2983.02],["2026-09-09",1,305,71,124,2959.99],["2026-09-09",2,218,60,139,1761.0],["2026-09-09",3,164,33,46,1821.6],["2026-09-09",4,169,36,57,744.48],["2026-09-10",0,448,113,197,4709.84],["2026-09-10",1,291,74,119,3491.32],["2026-09-10",2,235,71,156,1887.18],["2026-09-10",3,166,35,56,1799.35],["2026-09-10",4,213,40,68,924.0],["2026-09-11",0,565,152,269,6178.8],["2026-09-11",1,352,86,133,3709.18],["2026-09-11",2,295,104,252,2675.92],["2026-09-11",3,209,38,62,2156.88],["2026-09-11",4,251,58,88,1133.9],["2026-09-12",0,694,170,338,6514.4],["2026-09-12",1,377,104,189,4579.12],["2026-09-12",2,338,119,257,2942.87],["2026-09-12",3,268,53,73,2610.25],["2026-09-12",4,340,69,113,1476.6],["2026-09-13",0,430,105,217,4007.85],["2026-09-13",1,287,82,136,3419.4],["2026-09-13",2,287,83,200,2158.83],["2026-09-13",3,164,30,49,1715.4],["2026-09-13",4,192,38,66,760.38],["2026-09-14",0,383,102,180,3775.02],["2026-09-14",1,270,77,143,3463.46],["2026-09-14",2,223,58,128,1665.18],["2026-09-14",3,154,33,45,1590.6],["2026-09-14",4,151,33,53,661.32],["2026-09-15",0,380,83,150,3238.66],["2026-09-15",1,254,76,118,3575.8],["2026-09-15",2,215,62,150,1507.84],["2026-09-15",3,159,28,42,1526.28],["2026-09-15",4,174,32,55,615.04],["2026-09-16",0,433,105,202,4256.7],["2026-09-16",1,246,58,106,2453.98],["2026-09-16",2,260,89,193,2594.35],["2026-09-16",3,153,25,40,1372.75],["2026-09-16",4,187,42,73,821.1],["2026-09-17",0,465,127,259,5125.72],["2026-09-17",1,257,74,136,3146.48],["2026-09-17",2,283,97,212,2781.96],["2026-09-17",3,195,32,51,1787.84],["2026-09-17",4,192,46,70,958.18],["2026-09-18",0,539,118,210,4056.84],["2026-09-18",1,335,100,162,4811.0],["2026-09-18",2,319,95,220,2812.0],["2026-09-18",3,240,40,56,2275.6],["2026-09-18",4,282,57,90,1103.52],["2026-09-19",0,650,147,279,5705.07],["2026-09-19",1,420,116,205,4853.44],["2026-09-19",2,320,111,266,3020.31],["2026-09-19",3,279,55,75,2782.45],["2026-09-19",4,319,66,112,1334.52],["2026-09-20",0,470,106,198,3874.3],["2026-09-20",1,305,77,128,3135.44],["2026-09-20",2,309,100,235,2918.0],["2026-09-20",3,177,34,48,1591.2],["2026-09-20",4,215,48,76,1039.2],["2026-09-21",0,338,74,151,2797.2],["2026-09-21",1,267,64,109,2582.4],["2026-09-21",2,221,65,157,1866.8],["2026-09-21",3,155,27,36,1319.49],["2026-09-21",4,159,34,49,763.98],["2026-09-22",0,347,86,169,3068.48],["2026-09-22",1,254,63,96,2858.31],["2026-09-22",2,237,79,179,1965.52],["2026-09-22",3,138,29,39,1513.51],["2026-09-22",4,165,40,68,832.8],["2026-09-23",0,405,111,229,4299.03],["2026-09-23",1,308,85,144,3904.05],["2026-09-23",2,262,82,197,2389.48],["2026-09-23",3,164,28,43,1382.36],["2026-09-23",4,208,46,70,990.38],["2026-09-24",0,366,82,150,2974.14],["2026-09-24",1,303,72,127,2998.08],["2026-09-24",2,276,74,171,1961.0],["2026-09-24",3,175,30,48,1535.1],["2026-09-24",4,215,50,84,1125.0],["2026-09-25",0,477,97,194,3576.39],["2026-09-25",1,391,119,211,5151.51],["2026-09-25",2,311,99,214,2523.51],["2026-09-25",3,208,33,51,1659.9],["2026-09-25",4,240,47,69,980.42],["2026-09-26",0,631,129,247,4797.51],["2026-09-26",1,373,105,177,4282.95],["2026-09-26",2,326,97,215,2467.68],["2026-09-26",3,281,51,81,2785.62],["2026-09-26",4,281,54,86,1024.92],["2026-09-27",0,507,116,233,4540.24],["2026-09-27",1,329,95,152,4556.2],["2026-09-27",2,233,64,152,1598.72],["2026-09-27",3,192,33,52,1784.31],["2026-09-27",4,198,44,65,969.76],["2026-09-28",0,377,103,177,3607.06],["2026-09-28",1,232,65,107,3121.95],["2026-09-28",2,226,61,143,1709.83],["2026-09-28",3,129,26,39,1446.64],["2026-09-28",4,152,38,58,843.22],["2026-09-29",0,349,80,147,3044.0],["2026-09-29",1,281,83,154,3363.99],["2026-09-29",2,229,77,174,2165.24],["2026-09-29",3,163,35,55,1736.35],["2026-09-29",4,180,39,65,808.47],["2026-09-30",0,359,95,165,3848.45],["2026-09-30",1,307,76,132,3320.44],["2026-09-30",2,230,61,131,1762.9],["2026-09-30",3,151,31,49,1560.54],["2026-09-30",4,204,41,71,776.54],["2026-10-01",0,367,93,186,3525.63],["2026-10-01",1,317,89,160,3908.88],["2026-10-01",2,228,64,141,1794.56],["2026-10-01",3,184,34,50,1778.88],["2026-10-01",4,225,46,70,1005.1],["2026-10-02",0,458,97,170,3459.02],["2026-10-02",1,357,103,164,4246.69],["2026-10-02",2,305,100,231,2957.0],["2026-10-02",3,198,33,46,1611.06],["2026-10-02",4,223,41,62,866.74],["2026-10-03",0,695,169,297,6675.5],["2026-10-03",1,483,130,224,6146.4],["2026-10-03",2,373,113,236,2858.9],["2026-10-03",3,295,55,80,3044.25],["2026-10-03",4,265,60,89,1147.8],["2026-10-04",0,449,101,177,4216.75],["2026-10-04",1,339,94,151,4376.64],["2026-10-04",2,274,83,205,2215.27],["2026-10-04",3,216,38,58,2023.88],["2026-10-04",4,236,58,87,1146.66],["2026-10-05",0,360,77,133,2735.04],["2026-10-05",1,209,55,89,2465.65],["2026-10-05",2,196,64,145,1798.4],["2026-10-05",3,155,33,50,1814.67],["2026-10-05",4,180,44,70,910.36],["2026-10-06",0,372,100,174,4048.0],["2026-10-06",1,229,58,99,2679.02],["2026-10-06",2,206,56,133,1569.12],["2026-10-06",3,173,32,43,1662.08],["2026-10-06",4,153,32,48,648.0],["2026-10-07",0,339,92,177,3730.6],["2026-10-07",1,313,97,157,4415.44],["2026-10-07",2,206,68,161,1825.12],["2026-10-07",3,186,31,47,1639.59],["2026-10-07",4,192,37,57,753.32],["2026-10-08",0,441,117,230,4295.07],["2026-10-08",1,280,85,146,3974.6],["2026-10-08",2,256,74,186,1927.7],["2026-10-08",3,174,33,51,1883.64],["2026-10-08",4,212,45,70,886.05],["2026-10-09",0,533,132,236,5277.36],["2026-10-09",1,359,109,192,4737.14],["2026-10-09",2,271,95,207,2621.05],["2026-10-09",3,190,36,49,1891.44],["2026-10-09",4,284,70,103,1458.8],["2026-10-10",0,669,160,304,6344.0],["2026-10-10",1,405,120,193,5787.6],["2026-10-10",2,382,114,262,3337.92],["2026-10-10",3,290,61,96,3029.87],["2026-10-10",4,296,73,124,1535.19],["2026-10-11",0,412,92,192,3556.72],["2026-10-11",1,314,75,123,3325.5],["2026-10-11",2,277,86,190,2301.36],["2026-10-11",3,171,34,48,1793.5],["2026-10-11",4,238,45,75,991.35],["2026-10-12",0,376,87,175,3413.88],["2026-10-12",1,281,75,127,2994.75],["2026-10-12",2,218,75,170,2176.5],["2026-10-12",3,148,27,39,1466.37],["2026-10-12",4,180,35,61,730.45],["2026-10-13",0,339,86,174,3366.04],["2026-10-13",1,281,84,137,3606.96],["2026-10-13",2,235,78,163,2262.78],["2026-10-13",3,133,26,42,1465.88],["2026-10-13",4,191,41,67,791.71],["2026-10-14",0,429,101,207,3986.47],["2026-10-14",1,238,69,114,2910.42],["2026-10-14",2,213,66,160,1805.76],["2026-10-14",3,149,24,36,1340.64],["2026-10-14",4,178,44,69,858.0],["2026-10-15",0,389,86,173,2947.22],["2026-10-15",1,336,95,159,3894.05],["2026-10-15",2,247,78,177,2164.5],["2026-10-15",3,166,34,49,1661.58],["2026-10-15",4,208,42,68,894.6],["2026-10-16",0,711,160,313,6660.8],["2026-10-16",1,412,113,201,5157.32],["2026-10-16",2,331,105,261,2832.9],["2026-10-16",3,248,51,74,2708.61],["2026-10-16",4,322,73,121,1587.75],["2026-10-17",0,797,210,430,8183.7],["2026-10-17",1,567,144,249,6261.12],["2026-10-17",2,504,137,330,3546.93],["2026-10-17",3,294,49,80,2568.09],["2026-10-17",4,384,94,142,2104.66],["2026-10-18",0,604,144,286,5807.52],["2026-10-18",1,374,89,140,4278.23],["2026-10-18",2,389,133,335,3751.93],["2026-10-18",3,269,55,87,2783.0],["2026-10-18",4,235,52,86,1082.12],["2026-10-19",0,452,111,229,4489.95],["2026-10-19",1,271,67,122,2667.94],["2026-10-19",2,271,94,197,2397.0],["2026-10-19",3,202,43,63,2147.42],["2026-10-19",4,191,47,75,948.46],["2026-10-20",0,392,105,197,3699.15],["2026-10-20",1,335,97,161,4648.24],["2026-10-20",2,296,82,173,2176.28],["2026-10-20",3,190,35,47,1984.5],["2026-10-20",4,214,46,78,1052.94],["2026-10-21",0,424,107,222,4102.38],["2026-10-21",1,330,86,135,3549.22],["2026-10-21",2,330,100,237,2788.0],["2026-10-21",3,213,34,48,1869.32],["2026-10-21",4,214,47,78,901.93],["2026-10-22",0,478,104,190,4244.24],["2026-10-22",1,335,101,183,4001.62],["2026-10-22",2,290,79,169,2026.35],["2026-10-22",3,235,38,60,1784.1],["2026-10-22",4,241,50,73,981.5],["2026-10-23",0,664,160,302,6379.2],["2026-10-23",1,479,129,219,5232.24],["2026-10-23",2,434,116,286,3309.48],["2026-10-23",3,267,50,68,2841.5],["2026-10-23",4,307,65,104,1415.7],["2026-10-24",0,854,178,345,6196.18],["2026-10-24",1,472,118,202,5330.06],["2026-10-24",2,446,158,360,4292.86],["2026-10-24",3,336,56,90,3029.6],["2026-10-24",4,397,94,141,2061.42],["2026-10-25",0,543,119,223,4376.82],["2026-10-25",1,383,90,158,3902.4],["2026-10-25",2,328,91,191,2664.48],["2026-10-25",3,259,43,67,2055.4],["2026-10-25",4,301,67,108,1431.12],["2026-10-26",0,408,86,168,3172.54],["2026-10-26",1,330,98,182,4503.1],["2026-10-26",2,274,81,175,2221.02],["2026-10-26",3,193,33,52,1581.69],["2026-10-26",4,206,48,81,1022.88],["2026-10-27",0,492,134,259,5416.28],["2026-10-27",1,332,76,137,3631.28],["2026-10-27",2,256,71,156,1994.39],["2026-10-27",3,182,29,44,1619.65],["2026-10-27",4,216,42,60,905.52],["2026-10-28",0,518,113,207,4225.07],["2026-10-28",1,331,95,163,4411.8],["2026-10-28",2,261,70,164,1760.5],["2026-10-28",3,217,38,57,2039.84],["2026-10-28",4,237,48,71,1059.36],["2026-10-29",0,513,115,217,4526.4],["2026-10-29",1,393,91,157,3920.28],["2026-10-29",2,276,80,170,2035.2],["2026-10-29",3,208,37,58,1734.56],["2026-10-29",4,236,50,80,1093.0],["2026-10-30",0,545,142,289,4934.5],["2026-10-30",1,305,70,127,3339.7],["2026-10-30",2,313,99,223,2784.87],["2026-10-30",3,187,30,47,1505.4],["2026-10-30",4,256,61,89,1388.36],["2026-10-31",0,671,148,282,5724.64],["2026-10-31",1,421,107,175,4557.13],["2026-10-31",2,339,105,241,2616.6],["2026-10-31",3,292,52,83,2826.72],["2026-10-31",4,333,67,100,1307.84],["2026-11-01",0,454,117,208,4584.06],["2026-11-01",1,340,91,162,4207.84],["2026-11-01",2,268,93,219,2543.55],["2026-11-01",3,196,41,57,2186.12],["2026-11-01",4,191,41,62,826.97],["2026-11-02",0,298,71,133,2595.76],["2026-11-02",1,213,63,114,2537.64],["2026-11-02",2,235,75,170,2028.0],["2026-11-02",3,150,30,44,1683.6],["2026-11-02",4,188,43,68,870.75],["2026-11-03",0,319,66,135,2309.34],["2026-11-03",1,243,69,109,3038.76],["2026-11-03",2,204,62,143,1653.54],["2026-11-03",3,137,25,36,1243.5],["2026-11-03",4,169,38,62,843.98],["2026-11-04",0,336,70,127,2755.2],["2026-11-04",1,294,83,151,3949.14],["2026-11-04",2,227,72,160,1804.32],["2026-11-04",3,188,37,56,1882.56],["2026-11-04",4,218,45,76,921.6],["2026-11-05",0,459,115,228,4657.5],["2026-11-05",1,316,85,141,3849.65],["2026-11-05",2,249,74,160,1869.98],["2026-11-05",3,204,38,52,1868.08],["2026-11-05",4,183,44,74,850.08],["2026-11-06",0,545,145,266,5001.05],["2026-11-06",1,382,91,144,3905.72],["2026-11-06",2,337,112,240,3211.04],["2026-11-06",3,208,38,53,2045.54],["2026-11-06",4,243,50,79,1102.0],["2026-11-07",0,615,139,262,5608.65],["2026-11-07",1,478,123,228,5895.39],["2026-11-07",2,372,107,247,2820.52],["2026-11-07",3,297,61,84,3362.93],["2026-11-07",4,281,64,103,1444.48],["2026-11-08",0,388,102,185,4148.34],["2026-11-08",1,339,85,134,4043.45],["2026-11-08",2,267,93,212,2371.5],["2026-11-08",3,180,29,43,1373.15],["2026-11-08",4,203,51,73,1043.97],["2026-11-09",0,388,102,205,3992.28],["2026-11-09",1,219,55,97,2579.5],["2026-11-09",2,190,62,128,1656.64],["2026-11-09",3,128,22,33,1220.56],["2026-11-09",4,183,40,61,774.8],["2026-11-10",0,335,69,138,2579.91],["2026-11-10",1,251,59,102,2806.63],["2026-11-10",2,188,58,124,1485.38],["2026-11-10",3,149,29,42,1429.7],["2026-11-10",4,187,36,52,827.64],["2026-11-11",0,389,93,178,3879.03],["2026-11-11",1,266,71,132,3208.49],["2026-11-11",2,221,58,129,1656.48],["2026-11-11",3,177,34,53,1863.88],["2026-11-11",4,183,34,57,720.46],["2026-11-12",0,379,98,193,3697.54],["2026-11-12",1,311,91,162,3654.56],["2026-11-12",2,256,74,159,1815.96],["2026-11-12",3,155,33,54,1721.28],["2026-11-12",4,212,43,64,948.58],["2026-11-13",0,474,123,226,5015.94],["2026-11-13",1,314,81,144,3841.83],["2026-11-13",2,343,102,234,3015.12],["2026-11-13",3,212,45,71,2349.0],["2026-11-13",4,264,50,85,1071.5],["2026-11-14",0,617,140,274,4873.4],["2026-11-14",1,409,113,198,4898.55],["2026-11-14",2,360,96,214,2784.0],["2026-11-14",3,300,53,86,3020.47],["2026-11-14",4,265,60,102,1225.8],["2026-11-15",0,464,126,244,4446.54],["2026-11-15",1,341,79,141,3175.01],["2026-11-15",2,262,78,183,2134.08],["2026-11-15",3,199,42,66,2128.14],["2026-11-15",4,225,49,80,1007.93],["2026-11-16",0,318,67,127,2665.93],["2026-11-16",1,237,65,105,2723.5],["2026-11-16",2,209,74,184,1912.16],["2026-11-16",3,147,24,35,1336.08],["2026-11-16",4,192,41,68,790.07],["2026-11-17",0,394,89,153,3278.76],["2026-11-17",1,258,77,136,3625.93],["2026-11-17",2,249,80,184,2287.2],["2026-11-17",3,135,23,36,1109.52],["2026-11-17",4,153,34,57,695.3],["2026-11-18",0,392,97,177,3381.42],["2026-11-18",1,317,91,162,4024.93],["2026-11-18",2,262,70,165,2068.5],["2026-11-18",3,163,32,51,1612.16],["2026-11-18",4,209,47,82,924.02],["2026-11-19",0,411,110,193,3808.2],["2026-11-19",1,268,65,115,2758.6],["2026-11-19",2,247,86,211,2505.18],["2026-11-19",3,166,32,44,1680.96],["2026-11-19",4,197,43,64,903.43],["2026-11-20",0,561,120,237,4705.2],["2026-11-20",1,365,108,195,4812.48],["2026-11-20",2,263,70,163,1943.2],["2026-11-20",3,222,45,69,2300.85],["2026-11-20",4,247,56,98,1126.72],["2026-11-21",0,605,158,287,6226.78],["2026-11-21",1,379,88,148,3825.36],["2026-11-21",2,343,109,261,2832.91],["2026-11-21",3,279,58,80,3302.52],["2026-11-21",4,292,65,103,1315.6],["2026-11-22",0,410,90,163,3144.6],["2026-11-22",1,304,84,152,3509.52],["2026-11-22",2,245,72,159,1974.24],["2026-11-22",3,203,38,57,1981.7],["2026-11-22",4,207,39,62,891.93],["2026-11-23",0,392,86,148,3171.68],["2026-11-23",1,245,73,123,3311.28],["2026-11-23",2,215,73,181,1943.99],["2026-11-23",3,157,32,47,1619.52],["2026-11-23",4,175,34,49,721.48],["2026-11-24",0,357,92,192,3342.36],["2026-11-24",1,268,64,106,3083.52],["2026-11-24",2,240,70,169,2055.9],["2026-11-24",3,139,26,35,1352.0],["2026-11-24",4,159,33,52,689.37],["2026-11-25",0,398,95,184,3485.55],["2026-11-25",1,248,76,123,3504.36],["2026-11-25",2,227,77,184,2092.09],["2026-11-25",3,155,32,49,1620.16],["2026-11-25",4,221,49,81,1090.25],["2026-11-26",0,443,91,189,3440.71],["2026-11-26",1,325,95,169,4244.6],["2026-11-26",2,266,74,174,2049.8],["2026-11-26",3,198,33,44,1778.04],["2026-11-26",4,238,46,70,873.08],["2026-11-27",0,443,112,224,4179.84],["2026-11-27",1,398,119,184,5483.52],["2026-11-27",2,273,77,182,2006.62],["2026-11-27",3,214,38,61,1846.8],["2026-11-27",4,236,49,81,1084.86],["2026-11-28",0,635,161,286,6253.24],["2026-11-28",1,401,110,204,4573.8],["2026-11-28",2,354,102,243,2592.84],["2026-11-28",3,246,44,69,2486.44],["2026-11-28",4,283,55,85,1195.7],["2026-11-29",0,504,132,266,5472.72],["2026-11-29",1,295,74,122,3395.12],["2026-11-29",2,268,77,166,2070.53],["2026-11-29",3,191,41,56,2215.64],["2026-11-29",4,228,51,84,1015.92]];
+var ALL_DATES = [];
+RAW.forEach(function(r){ if(ALL_DATES.indexOf(r[0])<0) ALL_DATES.push(r[0]); });
+ALL_DATES.sort();
+
+var state = { section:-1, days:90 };
+var nf = new Intl.NumberFormat("es-ES");
+var eur = function(v){ return nf.format(Math.round(v)) + " €"; };
+var eurK = function(v){ return v>=1000 ? (v/1000).toLocaleString("es-ES",{maximumFractionDigits:1}) + " k€" : eur(v); };
+var pct = function(v,d){ return (v*100).toLocaleString("es-ES",{minimumFractionDigits:d||1,maximumFractionDigits:d||1}) + " %"; };
+var dec = function(v,d){ return v.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d}); };
+
+function filtered(){
+  var dates = ALL_DATES.slice(-state.days);
+  return RAW.filter(function(r){
+    return dates.indexOf(r[0])>=0 && (state.section<0 || r[1]===state.section);
+  });
+}
+function agg(rows){
+  var a={traffic:0,trans:0,units:0,sales:0};
+  rows.forEach(function(r){a.traffic+=r[2];a.trans+=r[3];a.units+=r[4];a.sales+=r[5];});
+  a.conv=a.traffic?a.trans/a.traffic:0;
+  a.ticket=a.trans?a.sales/a.trans:0;
+  a.upt=a.trans?a.units/a.trans:0;
+  return a;
+}
+function fmtDate(iso){
+  var m=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var p=iso.split("-"); return (+p[2])+" "+m[+p[1]-1];
+}
+function el(id){return document.getElementById(id);}
+
+/* ---------- Hero (periodo completo, fijo) ---------- */
+(function(){
+  var a=agg(RAW);
+  el("heroSales").textContent=eur(a.sales);
+  el("heroSub").textContent=eur(a.sales/90)+" al día · conversión "+pct(a.conv)+" · ticket "+dec(a.ticket,2)+" €";
+})();
+
+/* ---------- Filtros ---------- */
+(function buildFilters(){
+  var box=el("sectionChips");
+  var mk=function(idx,label,color){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.dataset.idx=idx;
+    b.setAttribute("aria-pressed", idx===state.section?"true":"false");
+    b.innerHTML=(color?'<span class="dot" style="background:'+color+'"></span>':"")+label;
+    b.addEventListener("click",function(){ state.section=idx; syncFilters(); render(); });
+    box.appendChild(b);
+  };
+  mk(-1,"Toda la tienda",null);
+  SECTIONS.forEach(function(s,i){ mk(i,s.name,s.color); });
+  el("periodSeg").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){ state.days=+b.dataset.days; syncFilters(); render(); });
+  });
+})();
+function syncFilters(){
+  el("sectionChips").querySelectorAll(".chip").forEach(function(c){
+    c.setAttribute("aria-pressed", +c.dataset.idx===state.section?"true":"false");
+  });
+  el("periodSeg").querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed", +b.dataset.days===state.days?"true":"false");
+  });
+}
+
+/* ---------- Render principal ---------- */
+function render(){
+  var rows=filtered(), a=agg(rows);
+  var dates=ALL_DATES.slice(-state.days);
+  var secName=state.section<0?"Toda la tienda":SECTIONS[state.section].name;
+  el("filterNote").innerHTML="Mostrando <strong>"+secName+"</strong> · últimos <strong>"+state.days+" días</strong> ("+fmtDate(dates[0])+" – "+fmtDate(dates[dates.length-1])+" 2026)";
+
+  el("kSales").innerHTML=eur(a.sales);
+  el("kSalesCtx").innerHTML="<b>"+eur(a.sales/state.days)+"</b> de media al día";
+  el("kConv").innerHTML=pct(a.conv);
+  el("kConvCtx").innerHTML="<b>"+nf.format(a.trans)+"</b> compras de "+nf.format(a.traffic)+" visitas";
+  el("kTicket").innerHTML=dec(a.ticket,2)+' <small>€</small>';
+  el("kTicketCtx").innerHTML="ingreso medio por transacción";
+  el("kUpt").innerHTML=dec(a.upt,2);
+  el("kUptCtx").innerHTML="<b>"+nf.format(a.units)+"</b> unidades en el periodo";
+  el("sTraffic").textContent=nf.format(a.traffic);
+  el("sTrans").textContent=nf.format(a.trans);
+  el("sUnits").textContent=nf.format(a.units);
+
+  renderTrend(rows,dates);
+  renderSectionBars(dates);
+  renderWeek(rows,dates);
+  renderScatter(dates);
+  renderTable(dates);
+}
+
+/* ---------- Tendencia ---------- */
+function renderTrend(rows,dates){
+  var byDate={};
+  dates.forEach(function(d){byDate[d]=0;});
+  rows.forEach(function(r){byDate[r[0]]+=r[5];});
+  var vals=dates.map(function(d){return byDate[d];});
+  var ma=vals.map(function(_,i){
+    var s=vals.slice(Math.max(0,i-6),i+1);
+    return s.reduce(function(x,y){return x+y;},0)/s.length;
+  });
+  var W=900,H=330,pl=64,pr=16,pt=18,pb=38;
+  var max=Math.max.apply(null,vals)*1.12;
+  var X=function(i){return pl+(W-pl-pr)*(vals.length===1?0.5:i/(vals.length-1));};
+  var Y=function(v){return pt+(H-pt-pb)*(1-v/max);};
+  var line=function(arr){return arr.map(function(v,i){return (i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);}).join(" ");};
+  var area=line(ma)+" L"+X(vals.length-1).toFixed(1)+","+(H-pb)+" L"+X(0).toFixed(1)+","+(H-pb)+" Z";
+  var grid="";
+  for(var g=0;g<=4;g++){
+    var gv=max*g/4, gy=Y(gv);
+    grid+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)" stroke-width="1"/>'
+         +'<text class="axis" x="'+(pl-8)+'" y="'+(gy+4)+'" text-anchor="end">'+eurK(gv)+'</text>';
+  }
+  var ticks="";
+  var step=Math.max(1,Math.round(vals.length/6));
+  for(var i=0;i<vals.length;i+=step){
+    ticks+='<text class="axis" x="'+X(i)+'" y="'+(H-pb+22)+'" text-anchor="middle">'+fmtDate(dates[i])+'</text>';
+  }
+  var peakI=vals.indexOf(Math.max.apply(null,vals));
+  el("trend").innerHTML=
+    '<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">'
+    +'<stop offset="0" stop-color="#14b8a6" stop-opacity=".38"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></linearGradient></defs>'
+    +grid
+    +'<path d="'+area+'" fill="url(#tg)"/>'
+    +'<path d="'+line(vals)+'" fill="none" stroke="var(--blue)" stroke-width="1.6" opacity=".75"/>'
+    +'<path d="'+line(ma)+'" fill="none" stroke="var(--teal)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>'
+    +'<circle cx="'+X(peakI)+'" cy="'+Y(vals[peakI])+'" r="5" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/>'
+    +'<text class="axis" x="'+X(peakI)+'" y="'+(Y(vals[peakI])-12)+'" text-anchor="middle" font-weight="700" fill="var(--teal)">pico '+eurK(vals[peakI])+' · '+fmtDate(dates[peakI])+'</text>'
+    +'<circle id="trendDot" r="6" fill="var(--blue)" stroke="var(--panel)" stroke-width="2" opacity="0"/>'
+    +ticks;
+
+  var svg=el("trend"), tip=el("trendTip"), dot=el("trendDot"), box=el("trendBox");
+  function show(clientX){
+    var rect=svg.getBoundingClientRect();
+    var rel=(clientX-rect.left)/rect.width;
+    var i=Math.round((rel*W-pl)/(W-pl-pr)*(vals.length-1));
+    i=Math.max(0,Math.min(vals.length-1,i));
+    dot.setAttribute("cx",X(i)); dot.setAttribute("cy",Y(vals[i])); dot.setAttribute("opacity","1");
+    tip.innerHTML=fmtDate(dates[i])+" 2026<br><b>"+eur(vals[i])+"</b> · media 7d "+eur(ma[i]);
+    tip.style.left=(X(i)/W*100)+"%";
+    tip.style.top=(Y(vals[i])/H*100)+"%";
+    tip.style.opacity="1";
+  }
+  svg.onmousemove=function(e){show(e.clientX);};
+  svg.ontouchstart=function(e){show(e.touches[0].clientX);};
+  svg.ontouchmove=function(e){show(e.touches[0].clientX);};
+  svg.onmouseleave=function(){tip.style.opacity="0";dot.setAttribute("opacity","0");};
+}
+
+/* ---------- Barras por sección ---------- */
+function sectionAgg(dates){
+  return SECTIONS.map(function(s,i){
+    var rows=RAW.filter(function(r){return r[1]===i && dates.indexOf(r[0])>=0;});
+    var a=agg(rows); a.name=s.name; a.color=s.color; a.idx=i; return a;
+  });
+}
+function renderSectionBars(dates){
+  var secs=sectionAgg(dates);
+  var total=secs.reduce(function(x,s){return x+s.sales;},0);
+  var max=Math.max.apply(null,secs.map(function(s){return s.sales;}));
+  var sorted=secs.slice().sort(function(a,b){return b.sales-a.sales;});
+  el("sectionBars").innerHTML=sorted.map(function(s){
+    var dim=(state.section>=0 && state.section!==s.idx)?' style="opacity:.35"':"";
+    return '<div class="bar-row"'+dim+'><span class="name"><span class="dot" style="background:'+s.color+'"></span>'+s.name+'</span>'
+      +'<div class="track"><div class="fill" style="width:'+(s.sales/max*100).toFixed(1)+'%;background:'+s.color+'"></div></div>'
+      +'<span class="amt">'+eur(s.sales)+'<small>'+pct(s.sales/total)+' del total</small></span></div>';
+  }).join("");
+}
+
+/* ---------- Día de semana ---------- */
+function renderWeek(rows,dates){
+  var names=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+  var sums=[0,0,0,0,0,0,0], counts=[0,0,0,0,0,0,0];
+  dates.forEach(function(d){
+    var dow=(new Date(d+"T12:00:00").getDay()+6)%7; counts[dow]++;
+  });
+  rows.forEach(function(r){
+    var dow=(new Date(r[0]+"T12:00:00").getDay()+6)%7; sums[dow]+=r[5];
+  });
+  var avgs=sums.map(function(s,i){return counts[i]?s/counts[i]:0;});
+  var max=Math.max.apply(null,avgs);
+  el("weekChart").innerHTML=avgs.map(function(v,i){
+    return '<div class="day'+(v===max?" peak":"")+'"><span class="dval">'+eurK(v)+'</span>'
+      +'<div class="col" style="height:'+(v/max*72).toFixed(1)+'%"></div>'
+      +'<span class="dlab">'+names[i]+'</span></div>';
+  }).join("");
+}
+
+/* ---------- Scatter ---------- */
+function renderScatter(dates){
+  var secs=sectionAgg(dates);
+  var W=900,H=360,pl=70,pr=30,pt=26,pb=48;
+  var xMin=0.15,xMax=0.34,yMin=15,yMax=58;
+  var X=function(v){return pl+(W-pl-pr)*(v-xMin)/(xMax-xMin);};
+  var Y=function(v){return pt+(H-pt-pb)*(1-(v-yMin)/(yMax-yMin));};
+  var maxSales=Math.max.apply(null,secs.map(function(s){return s.sales;}));
+  var out="";
+  for(var gx=0.16;gx<=0.335;gx+=0.04){
+    out+='<line x1="'+X(gx)+'" x2="'+X(gx)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--line)"/>'
+        +'<text class="axis" x="'+X(gx)+'" y="'+(H-pb+22)+'" text-anchor="middle">'+pct(gx,0)+'</text>';
+  }
+  for(var gy=20;gy<=55;gy+=10){
+    out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(gy)+'" y2="'+Y(gy)+'" stroke="var(--line)"/>'
+        +'<text class="axis" x="'+(pl-8)+'" y="'+(Y(gy)+4)+'" text-anchor="end">'+gy+' €</text>';
+  }
+  out+='<text class="axis" x="'+((pl+W-pr)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-weight="700">CONVERSIÓN →</text>';
+  secs.forEach(function(s){
+    var r=16+30*Math.sqrt(s.sales/maxSales);
+    var dim=(state.section>=0 && state.section!==s.idx)?' opacity=".25"':"";
+    out+='<g'+dim+'><circle cx="'+X(s.conv)+'" cy="'+Y(s.ticket)+'" r="'+r.toFixed(0)+'" fill="'+s.color+'" fill-opacity=".32" stroke="'+s.color+'" stroke-width="2.5"/>'
+      +'<text x="'+X(s.conv)+'" y="'+(Y(s.ticket)-4)+'" text-anchor="middle" font-weight="800" font-size="16" fill="var(--ink)">'+s.name+'</text>'
+      +'<text class="axis" x="'+X(s.conv)+'" y="'+(Y(s.ticket)+15)+'" text-anchor="middle">'+pct(s.conv)+' · '+dec(s.ticket,0)+' €</text></g>';
+  });
+  el("scatter").innerHTML=out;
+}
+
+/* ---------- Tabla comparativa ---------- */
+function renderTable(dates){
+  var secs=sectionAgg(dates);
+  var maxConv=Math.max.apply(null,secs.map(function(s){return s.conv;}));
+  var maxTicket=Math.max.apply(null,secs.map(function(s){return s.ticket;}));
+  var maxUpt=Math.max.apply(null,secs.map(function(s){return s.upt;}));
+  var cell=function(lab,val,ratio,color,isBest){
+    return '<div class="metric" data-lab="'+lab+'"><span class="'+(isBest?"best":"")+'">'+val+(isBest?'<span class="tag">TOP</span>':"")+'</span>'
+      +'<div class="mini"><i style="width:'+(ratio*100).toFixed(0)+'%;background:'+color+'"></i></div></div>';
+  };
+  var head='<div class="tbl-head"><span>Sección</span><span>Conversión</span><span>Ticket medio</span><span>UPT</span><span>Ventas</span></div>';
+  var body=secs.map(function(s){
+    var dim=(state.section>=0 && state.section!==s.idx)?' style="opacity:.4"':"";
+    return '<div class="tbl-row"'+dim+'>'
+      +'<span class="sec"><span class="dot" style="background:'+s.color+'"></span><span>'+s.name+'<small>'+nf.format(s.traffic)+' visitas</small></span></span>'
+      +cell("Conversión",pct(s.conv),s.conv/maxConv,s.color,s.conv===maxConv)
+      +cell("Ticket medio",dec(s.ticket,2)+" €",s.ticket/maxTicket,s.color,s.ticket===maxTicket)
+      +cell("UPT",dec(s.upt,2),s.upt/maxUpt,s.color,s.upt===maxUpt)
+      +'<div class="metric" data-lab="Ventas">'+eur(s.sales)+'</div></div>';
+  }).join("");
+  el("compTable").innerHTML=head+body;
+}
+
+/* ---------- Simulador ---------- */
+(function initSim(){
+  var sel=el("simSection");
+  SECTIONS.forEach(function(s,i){
+    var o=document.createElement("option"); o.value=i; o.textContent=s.name; sel.appendChild(o);
+  });
+  sel.value="3"; /* Hogar: la oportunidad estrella */
+  function update(){
+    var idx=+sel.value;
+    var base=agg(RAW.filter(function(r){return r[1]===idx;}));
+    var dConv=+el("simConv").value, dTicket=+el("simTicket").value;
+    el("simConvOut").textContent="+"+dec(dConv,1)+" pp";
+    el("simTicketOut").textContent="+"+dTicket+" %";
+    el("simBase").innerHTML="Base trimestral de <b>"+SECTIONS[idx].name+"</b>: "+nf.format(base.traffic)+" visitas · conversión "+pct(base.conv)+" · ticket "+dec(base.ticket,2)+" € · ventas "+eur(base.sales)+".";
+    var newTrans=base.traffic*(base.conv+dConv/100);
+    var newSales=newTrans*base.ticket*(1+dTicket/100);
+    var extra=newSales-base.sales;
+    el("simResult").textContent="+"+eur(extra);
+    el("simResultSub").innerHTML=extra>0
+      ? "≈ <b>"+eur(extra/3)+"</b> al mes · nuevo total trimestral <b>"+eur(newSales)+"</b> ("+pct(extra/base.sales)+" más)"
+      : "Mueve una palanca para ver el impacto.";
+  }
+  sel.addEventListener("change",update);
+  el("simConv").addEventListener("input",update);
+  el("simTicket").addEventListener("input",update);
+  update();
+})();
+
+render();
+</script>
+</body>
+</html>

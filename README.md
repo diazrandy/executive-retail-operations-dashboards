@@ -1,28 +1,36 @@
 # retail-kpi-lab
 
 Laboratorio personal de Randy Díaz para aprender Python y análisis de datos aplicado a retail.
+*Personal lab by Randy Díaz to learn Python and data analysis applied to retail.*
 
-## Qué es
+## Dashboard
+Abre [`dashboard.html`](dashboard.html) en el navegador: KPIs, filtros por sección y periodo, tendencia, pulso semanal, comparativas e insights comerciales.
+*Open [`dashboard.html`](dashboard.html) in your browser: KPIs, section/period filters, trend, weekly pulse, comparisons and commercial insights.*
+
+## Qué es / What it is
 Un proyecto de aprendizaje, honesto y publicable: generar datos sintéticos de una tienda (tráfico, conversión, ticket medio, UPT, ventas por sección y día) y analizarlos con Python para practicar las preguntas que un jefe de sección se hace cada mañana.
 
-## Qué NO es
-- No usa datos reales de ninguna empresa.
-- No contiene código de proyectos de 42 Madrid.
-- No pretende ser experiencia laboral en datos: es formación en curso, alineada con 42 Madrid (Common Core, Rank 01 completado) y Python.
+*A honest, publishable learning project: generating synthetic store data (traffic, conversion, average ticket, UPT, sales by section and weekday) and analyzing it with Python to practice the questions a department manager asks every morning.*
 
-## Preguntas que explora
+## Qué NO es / What it is NOT
+- No usa datos reales de ninguna empresa. / *No real company data.*
+- No contiene código de proyectos de 42 Madrid. / *No 42 Madrid project code.*
+- No pretende ser experiencia laboral en datos: es formación en curso, alineada con 42 Madrid (Common Core, Rank 01 completado) y Python. / *Not data work experience: training in progress, aligned with 42 Madrid (Common Core, Rank 01 done) and Python.*
+
+## Preguntas que explora / Questions it explores
 1. ¿Cómo se mueven tráfico, conversión, ticket medio y UPT por día de semana?
 2. ¿Qué secciones empujan la venta y cuáles necesitan refuerzo de equipo?
 3. ¿Cómo se vería una previsión simple de stock/ventas para la semana siguiente?
 4. ¿Cómo planificar turnos según demanda esperada por franja?
 
-## Estructura
+## Estructura / Structure
+- `dashboard.html` — dashboard visual interactivo (datos sintéticos incrustados).
 - `src/generate_data.py` — genera datos sintéticos reproducibles (semilla fija) en `data/`.
 - `src/analyze.py` — calcula KPIs diarios y semanales e imprime un resumen.
 - `data/` — CSV generados (sintéticos).
 - `notebooks/` — exploración futura con pandas/matplotlib cuando avance en Python.
 
-## Uso
+## Uso / Usage
 ```bash
 python3 src/generate_data.py
 python3 src/analyze.py
@@ -30,8 +38,9 @@ python3 src/analyze.py
 
 ## Roadmap
 - [x] Datos sintéticos + KPIs básicos en Python puro
+- [x] Dashboard visual interactivo
+- [x] Publicado en GitHub con README bilingüe
 - [ ] Versión con pandas: medias móviles, comparativa semana a semana
 - [ ] Gráficos con matplotlib
 - [ ] Previsión simple (media móvil / regresión lineal desde cero)
 - [ ] Planificador de turnos por demanda
-- [ ] Publicar en GitHub con README en inglés
