@@ -459,6 +459,45 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
   .day .dval{font-size:.62rem}
   .filters{top:0}
 }
+
+/* GOALS MONTH/YEAR */
+.goals{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:14px}
+.goals-controls{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:12px 0;padding:12px 16px;background:var(--panel2);border-radius:16px}
+.goals .layer>summary{background:var(--panel2)}
+.cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-head div{text-align:center;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:2px 0}
+.cal-cell{border:1px solid var(--line);border-radius:12px;padding:8px 9px;min-height:74px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cal-cell .d{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.95rem}
+.cal-cell .amt{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.86rem;white-space:nowrap}
+.cal-cell .pct{font-size:.76rem;font-weight:800;color:var(--muted)}
+.cal-cell.ok{background:color-mix(in srgb,var(--green) 16%,var(--panel))}
+.cal-cell.risk{background:color-mix(in srgb,var(--amber) 18%,var(--panel))}
+.cal-cell.bad{background:color-mix(in srgb,var(--red) 14%,var(--panel))}
+.cal-cell.future{background:var(--panel2);color:var(--muted)}
+.cal-cell.future .amt{color:var(--ink)}
+.cal-cell.today{border:2px solid var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 30%,transparent)}
+.cal-cell.closed{opacity:.55}
+.cal-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.85rem;color:var(--muted);font-weight:600}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.cal-sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid var(--line)}
+.year-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;height:230px;margin-top:10px}
+.ybar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.ybar .track2{width:100%;max-width:52px;background:var(--panel2);border-radius:9px 9px 4px 4px;position:relative;overflow:hidden}
+.ybar .fill2{position:absolute;left:0;right:0;bottom:0;background:var(--blue);border-radius:9px 9px 4px 4px}
+.ybar.key .fill2{background:var(--teal)}
+.ybar .yval{font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:700;color:var(--muted);text-align:center;white-space:nowrap}
+.ybar .ylab{font-weight:800;font-size:.82rem}
+.ybar.key .ylab{color:var(--teal)}
+@media (max-width:900px){.goals-controls{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .goals{padding:14px 12px}
+  .cal-grid,.cal-head{gap:4px}
+  .cal-cell{padding:6px 3px;min-height:62px;border-radius:9px}
+  .cal-cell .d{font-size:.82rem}.cal-cell .amt{font-size:.57rem;letter-spacing:-.02em}.cal-cell .pct{font-size:.6rem}
+  .goals .hkpi .val{font-size:1.02rem;white-space:nowrap}
+  .year-bars{grid-template-columns:repeat(6,1fr);height:auto;row-gap:16px}
+  .ybar{height:150px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
@@ -588,6 +627,75 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
 
     <div class="htbl" id="hourlyTable" data-i18n-aria="ariaHourlyTable" aria-label="Detalle hora a hora"></div>
     <p class="hourly-note" data-i18n="hourlyNote"><b>La regla de oro:</b> si vamos por detrás, no se espera al cierre: se actúa en la siguiente hora con mucha gente, que es cuando se puede recuperar. Y si ahora hay poca gente, ese rato vale oro para preparar la tienda (reponer, ordenar, descansar por turnos) y llegar al pico con todo listo.</p></div></details>
+  </section>
+
+
+  <section class="goals" id="metas" data-i18n-aria="ariaGoals" aria-label="Metas del mes y del año">
+    <div class="panel-head">
+      <div>
+        <h2 style="margin:0;font-size:1.35rem;font-weight:800" data-i18n="goalsH2">¿Llegamos a la meta del mes?</h2>
+        <p class="desc" style="color:var(--muted);margin:6px 0 0;line-height:1.5;font-size:.95rem" data-i18n="goalsDesc">Diciembre 2026: meta = LY + 3&nbsp;%, repartida por peso de cada día (un sábado vale más que un lunes). Cada día cerrado recalcula lo que queda.</p>
+      </div>
+      <span class="tag" style="font-size:.74rem;padding:5px 11px" data-i18n="tagSynthetic">DATOS INVENTADOS · PARA PRACTICAR</span>
+    </div>
+
+    <div class="goals-controls">
+      <div class="hctl">
+        <label for="goalDay"><span data-i18n="goalCtlDay">1 · ¿Qué día es hoy?</span> <output id="goalDayOut">15 dic</output></label>
+        <input type="range" id="goalDay" min="1" max="31" step="1" value="15">
+        <p class="hint" style="margin:0" data-i18n="goalDayHint">El acumulado incluye hasta ayer; hoy y el resto ya llevan la meta recalculada.</p>
+      </div>
+      <div class="hctl">
+        <label data-i18n="goalCtlScen">2 · ¿Cómo viene diciembre?</label>
+        <div class="hchips" id="goalScenChips" role="group" data-i18n-aria="ariaGoalScen" aria-label="Escenario de cumplimiento del mes"></div>
+        <p class="hint" style="margin:9px 0 0" data-i18n="goalScenHint">Cumplimiento acumulado frente a lo que tocaba a hoy.</p>
+      </div>
+    </div>
+
+    <div class="semaphore" id="goalSemaphore" role="status"></div>
+
+    <div class="hkpis">
+      <article class="hkpi"><div class="lab" data-i18n="gkMetaLab">Meta de diciembre · LY + 3 %</div><div class="val" id="gMeta">—</div><div class="ctx" id="gMetaCtx"></div></article>
+      <article class="hkpi"><div class="lab" id="gCumLab">Acumulado vs. lo que tocaba</div><div class="val" id="gCum">—</div><div class="ctx" id="gCumCtx"></div></article>
+      <article class="hkpi"><div class="lab" data-i18n="gkLeftLab">Queda por vender</div><div class="val" id="gLeft">—</div><div class="ctx" id="gLeftCtx"></div></article>
+      <article class="hkpi"><div class="lab" data-i18n="gkProjLab">Proyección de cierre</div><div class="val" id="gProj">—</div><div class="ctx" id="gProjCtx"></div></article>
+    </div>
+
+    <div class="cum-panel">
+      <div class="panel-head">
+        <div>
+          <h3 data-i18n="goalChartH3">Acumulado del mes vs. plan</h3>
+          <p class="desc" data-i18n="goalChartDesc">Día a día: por encima del plan vas bien; por debajo, el resto del mes tiene que vender más.</p>
+        </div>
+        <div class="legend">
+          <span data-i18n="goalLegendReal"><i class="sw" style="background:var(--teal);height:5px"></i>Acumulado real</span>
+          <span data-i18n="goalLegendPlan"><i class="sw-dash"></i>Acumulado que tocaba (plan)</span>
+          <span data-i18n="goalLegendToday"><i class="sw-cut"></i>Hoy</span>
+          <span data-i18n="goalLegendProj"><i class="sw-proj"></i>Si seguimos así</span>
+        </div>
+      </div>
+      <div class="chart-box" id="goalBox">
+        <svg class="chart" id="goalChart" viewBox="0 0 900 340" role="img" data-i18n-aria="ariaGoalChart" aria-label="Gráfico acumulado del mes: real frente a plan, con marcador en hoy y proyección de cierre"></svg>
+        <div class="tooltip" id="goalTip"></div>
+      </div>
+    </div>
+
+    <details class="layer"><summary><span data-i18n="layerCal">Calendario del mes</span><span class="sub" data-i18n="layerCalSub">cada día: vendido o meta ajustada</span><span class="chev">›</span></summary><div class="layer-body">
+      <div class="cal-head" id="calHead"></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend" id="calLegend"></div>
+    </div></details>
+
+    <details class="layer"><summary><span data-i18n="layerYear">Vista año</span><span class="sub" data-i18n="layerYearSub">meta anual, acumulado y ritmo necesario</span><span class="chev">›</span></summary><div class="layer-body">
+      <div class="hkpis">
+        <article class="hkpi"><div class="lab" data-i18n="ykMetaLab">Meta del año · LY + 3 %</div><div class="val" id="yMeta">—</div><div class="ctx" id="yMetaCtx"></div></article>
+        <article class="hkpi"><div class="lab" data-i18n="ykCumLab">Acumulado del año</div><div class="val" id="yCum">—</div><div class="ctx" id="yCumCtx"></div></article>
+        <article class="hkpi"><div class="lab" data-i18n="ykLeftLab">Queda del año</div><div class="val" id="yLeft">—</div><div class="ctx" id="yLeftCtx"></div></article>
+        <article class="hkpi"><div class="lab" data-i18n="ykPaceLab">Ritmo necesario, resto del año</div><div class="val" id="yPace">—</div><div class="ctx" id="yPaceCtx"></div></article>
+      </div>
+      <div class="year-bars" id="yearBars"></div>
+      <p class="meaning" id="yearNote"></p>
+    </div></details>
   </section>
 
   <h2 class="section-title" id="resumen" data-i18n="resumenTitle">El trimestre en 4 números</h2>
@@ -904,6 +1012,30 @@ var I18N_EN = {
   layerInsights:"What the numbers tell us", layerInsightsSub:"4 readings, each with its action",
   layerSim:"Simulator: what if we improve one thing?", layerSimSub:"conversion or ticket",
   layerMethod:"Data and method", layerMethodSub:"synthetic, how it's calculated",
+  goalsH2:"Will we hit this month's target?",
+  goalsDesc:"December 2026: target = LY + 3%, split by each day's weight (a Saturday is worth more than a Monday). Every closed day recalculates what's left.",
+  goalCtlDay:"1 · What day is it today?",
+  goalDayHint:"The cumulative includes up to yesterday; today and the rest already carry the recalculated target.",
+  goalCtlScen:"2 · How is December going?",
+  goalScenHint:"Cumulative attainment against what was due by today.",
+  gkMetaLab:"December target · LY + 3%",
+  gkLeftLab:"Still to sell",
+  gkProjLab:"Projected month-end",
+  goalChartH3:"Month cumulative vs. plan",
+  goalChartDesc:"Day by day: above the plan you're on track; below it, the rest of the month has to sell more.",
+  goalLegendReal:"<i class=\"sw\" style=\"background:var(--teal);height:5px\"></i>Actual cumulative",
+  goalLegendPlan:"<i class=\"sw-dash\"></i>What was due (plan)",
+  goalLegendToday:"<i class=\"sw-cut\"></i>Today",
+  goalLegendProj:"<i class=\"sw-proj\"></i>If we carry on like this",
+  layerCal:"Month calendar", layerCalSub:"each day: sold, or adjusted target",
+  layerYear:"Year view", layerYearSub:"annual target, cumulative and pace needed",
+  ykMetaLab:"Year target · LY + 3%",
+  ykCumLab:"Year cumulative",
+  ykLeftLab:"Still to sell this year",
+  ykPaceLab:"Pace needed, rest of the year",
+  ariaGoals:"Month and year targets",
+  ariaGoalScen:"Month attainment scenario",
+  ariaGoalChart:"Month cumulative chart: actual against plan, with a marker on today and month-end projection",
   ariaNav:"Go to a part of the dashboard",
   ariaGuide:"How to read this dashboard in 30 seconds",
   ariaHourly:"Hourly trading tracker",
@@ -946,10 +1078,13 @@ function setLang(lang){
   el("scenChips").querySelectorAll(".hchip").forEach(function(c, i){
     c.textContent = lang === "es" ? SCENARIOS[i].label : SCENARIOS[i].labelEn;
   });
+  el("goalScenChips").querySelectorAll(".hchip").forEach(function(c, i){
+    c.textContent = lang === "es" ? GOAL_SCENARIOS[i].label : GOAL_SCENARIOS[i].labelEn;
+  });
   var sel = el("simSection");
   for(var i = 0; i < sel.options.length; i++){ sel.options[i].textContent = secLabel(SECTIONS[i]); }
   /* Re-pintar con los mismos filtros y cálculos */
-  renderHero(); render(); renderHourly();
+  renderHero(); render(); renderHourly(); renderGoals();
   el("simConv").dispatchEvent(new Event("input"));
 }
 document.querySelectorAll(".lang-toggle:not(.theme-toggle) button").forEach(function(b){
@@ -1950,6 +2085,279 @@ function renderHourlyTable(m){
     });
   });
   renderHourly();
+})();
+
+
+/* ---------- Metas mes/año (sintético, coherente con DAY_TYPES) ----------
+   Diciembre 2026: LY de cada día = media LY de su día de semana en el dataset
+   × estacionalidad de diciembre (1,18), con sábados pre-Navidad reforzados,
+   24 y 31 cortos y 25 cerrado. Meta del día = LY + 3 % (peso por día).
+   El acumulado incluye hasta ayer; hoy en adelante lleva meta recalculada:
+   lo que queda repartido según el peso de cada día restante. */
+var GOAL_SCENARIOS=[
+  {id:"detras", label:"Por detrás · 96 %", labelEn:"Behind · 96%", rate:0.96},
+  {id:"ritmo",  label:"En ritmo · 100 %", labelEn:"On pace · 100%", rate:1.00},
+  {id:"delante",label:"Por delante · 104 %", labelEn:"Ahead · 104%", rate:1.04}
+];
+var gState={today:15, scen:0};
+var DEC_DAYS=(function(){
+  /* 1 dic 2026 = martes; índice en DAY_TYPES: lun0..dom6 */
+  var out=[];
+  for(var d=1;d<=31;d++){
+    var wd=(1+(d-1))%7; /* 1=mar */
+    var f=1.18, special=null;
+    if(d===5||d===6||d===7||d===8){f*=1.08; special="puente";}
+    if(d===12||d===19){f*=1.22; special="preNavidad";}
+    if(d===24){f*=0.55; special="corto";}
+    if(d===25){f=0; special="cerrado";}
+    if(d===31){f*=0.60; special="corto";}
+    var ly=DAY_TYPES[wd].ly*f;
+    /* variación diaria determinista ±7 % para el mapa de calor */
+    var seed=Math.sin(d*12.9898)*43758.5453;
+    var variation=((seed-Math.floor(seed))-0.5)*0.14;
+    out.push({d:d, wd:wd, ly:ly, meta:ly*1.03, special:special, variation:variation});
+  }
+  return out;
+})();
+/* Año: estacionalidad mensual sobre el día medio del dataset; diciembre
+   sale del modelo de días para que mes y año cuadren. Ene–Nov: cumplimiento
+   sintético ya cerrado. */
+var YEAR_MONTHS=[
+  {es:"Ene",en:"Jan",days:31,f:0.92,rate:0.97,key:"rebajas"},
+  {es:"Feb",en:"Feb",days:28,f:0.80,rate:0.98,key:null},
+  {es:"Mar",en:"Mar",days:31,f:0.95,rate:1.01,key:null},
+  {es:"Abr",en:"Apr",days:30,f:0.98,rate:0.99,key:null},
+  {es:"May",en:"May",days:31,f:1.02,rate:1.02,key:null},
+  {es:"Jun",en:"Jun",days:30,f:1.06,rate:1.00,key:null},
+  {es:"Jul",en:"Jul",days:31,f:1.10,rate:1.03,key:"rebajas"},
+  {es:"Ago",en:"Aug",days:31,f:0.86,rate:0.96,key:null},
+  {es:"Sep",en:"Sep",days:30,f:0.99,rate:1.01,key:null},
+  {es:"Oct",en:"Oct",days:31,f:1.05,rate:1.02,key:null},
+  {es:"Nov",en:"Nov",days:30,f:1.12,rate:1.04,key:"blackfriday"},
+  {es:"Dic",en:"Dec",days:31,f:null,rate:null,key:"navidad"}
+];
+function eurM(v){
+  if(Math.abs(v)<1000000) return eurK(v);
+  var m=(v/1000000).toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2});
+  return LANG==="es"?m+" M€":"€"+m+"m";
+}
+function goalsModel(){
+  var scen=GOAL_SCENARIOS[gState.scen], today=gState.today;
+  var monthLY=0, monthMeta=0;
+  DEC_DAYS.forEach(function(x){monthLY+=x.ly; monthMeta+=x.meta;});
+  var past=DEC_DAYS.filter(function(x){return x.d<today;});
+  var rest=DEC_DAYS.filter(function(x){return x.d>=today;});
+  var planCum=past.reduce(function(a,x){return a+x.meta;},0);
+  /* reales pasados: variación diaria escalada para que el acumulado
+     cumpla exactamente el escenario elegido */
+  var rawPast=past.map(function(x){return x.meta*(1+x.variation);});
+  var rawSum=rawPast.reduce(function(a,v){return a+v;},0);
+  var scale=(planCum&&rawSum)?(planCum*scen.rate)/rawSum:1;
+  var realByDay={};
+  past.forEach(function(x,i){realByDay[x.d]=rawPast[i]*scale;});
+  var realCum=planCum*scen.rate;
+  var rate=planCum?realCum/planCum:scen.rate;
+  var restPlan=rest.reduce(function(a,x){return a+x.meta;},0);
+  var needed=monthMeta-realCum;
+  var uplift=restPlan?needed/restPlan:1;
+  var adjByDay={};
+  rest.forEach(function(x){adjByDay[x.d]=x.meta*uplift;});
+  var openRest=rest.filter(function(x){return x.meta>0;}).length;
+  var projection=realCum+restPlan*rate;
+  var lever=rest.filter(function(x){return x.meta>0;})
+    .sort(function(a,b){return b.meta-a.meta;})[0]||null;
+  /* año */
+  var avgDay=DAY_TYPES.reduce(function(a,x){return a+x.ly;},0)/7;
+  var months=YEAR_MONTHS.map(function(mo,i){
+    var meta=(i===11)?monthMeta:avgDay*mo.days*mo.f*1.03;
+    var real=(i===11)?realCum:meta*mo.rate;
+    return {es:mo.es,en:mo.en,key:mo.key,meta:meta,real:real};
+  });
+  var yearMeta=months.reduce(function(a,m){return a+m.meta;},0);
+  var yearCum=months.reduce(function(a,m){return a+m.real;},0);
+  var yearPlanCum=months.slice(0,11).reduce(function(a,m){return a+m.meta;},0)+planCum;
+  return {scen:scen,today:today,monthLY:monthLY,monthMeta:monthMeta,
+    planCum:planCum,realCum:realCum,rate:rate,diff:realCum-planCum,
+    restPlan:restPlan,needed:needed,uplift:uplift,openRest:openRest,
+    pace:openRest?needed/openRest:0, pacePlan:openRest?restPlan/openRest:0,
+    todayAdj:adjByDay[today]||0, todayMeta:DEC_DAYS[today-1].meta,
+    projection:projection,projDiff:projection-monthMeta,
+    realByDay:realByDay,adjByDay:adjByDay,lever:lever,
+    months:months,yearMeta:yearMeta,yearCum:yearCum,
+    yearLeft:yearMeta-yearCum,yearPlanCum:yearPlanCum,
+    yearPace:openRest?(yearMeta-yearCum)/openRest:0};
+}
+function renderGoals(){
+  var m=goalsModel();
+  var dayName=function(wd){return LANG==="es"?DAY_TYPES[wd].name:DAY_TYPES[wd].nameEn;};
+  el("goalDayOut").textContent=m.today+L(" dic"," Dec")+" · "+dayName(DEC_DAYS[m.today-1].wd);
+  el("gCumLab").textContent=L("Acumulado hasta ayer (día ","Cumulative to yesterday (day ")+(m.today-1)+")";
+
+  /* Semáforo + acción */
+  var sem=el("goalSemaphore"), cls, title, body;
+  var leverTxt=m.lever?L(" La palanca es el <b>"," The lever is <b>")+dayName(m.lever.wd)+" "+m.lever.d+L(" dic</b>: meta ajustada <b>"," Dec</b>: adjusted target <b>")+eur(m.adjByDay[m.lever.d])+"</b>.":"";
+  if(m.today===1){
+    cls="risk"; title=L("Diciembre por empezar","December about to start");
+    body=L("Meta del mes: <b>","Month target: <b>")+eur(m.monthMeta)+L("</b>. Hoy, día 1, tocan <b>","</b>. Today, day 1, the target is <b>")+eur(m.todayAdj)+L("</b>. Mueve el día para ver cómo se recalcula el resto.","</b>. Move the day to see how the rest recalculates.");
+  }else if(m.rate>=1.01){
+    cls="ok"; title=L("Vamos por delante: colchón de ","We're ahead: a cushion of ")+eur(m.diff);
+    body=L("Acumulado <b>","Cumulative <b>")+eur(m.realCum)+L("</b> frente a <b>","</b> against <b>")+eur(m.planCum)+L("</b> que tocaba (cumplimiento <b>","</b> due (attainment <b>")+pct(m.rate,0)+L("</b>). El resto del mes puede vender <b>","</b>). The rest of the month can sell <b>")+pct(Math.abs(m.uplift-1))+L(" menos</b> que el plan y aun así cerrar en meta. Hoy tocan <b>"," less</b> than plan and still close on target. Today's target: <b>")+eur(m.todayAdj)+"</b>."+leverTxt;
+  }else if(m.rate>=0.98){
+    cls="risk"; title=L("En ritmo, sin margen: ","On pace, no margin: ")+signedEur(m.diff);
+    body=L("Cumplimiento acumulado <b>","Cumulative attainment <b>")+pct(m.rate,0)+L("</b>. Quedan <b>","</b>. Still to sell: <b>")+eur(m.needed)+L("</b> en ","</b> over ")+m.openRest+L(" días abiertos: <b>"," open days: <b>")+eur(m.pace)+L("/día</b> (","/day</b> (")+signedPct(m.uplift-1)+L(" vs. plan). Hoy tocan <b>"," vs. plan). Today's target: <b>")+eur(m.todayAdj)+"</b>."+leverTxt;
+  }else{
+    cls="bad"; title=L("Por detrás: hay que recuperar ","Behind: we need to recover ")+eur(-m.diff);
+    body=L("Acumulado <b>","Cumulative <b>")+eur(m.realCum)+L("</b> frente a <b>","</b> against <b>")+eur(m.planCum)+L("</b> que tocaba (cumplimiento <b>","</b> due (attainment <b>")+pct(m.rate,0)+L("</b>). Cada día que queda debe vender <b>","</b>). Every remaining day must sell <b>")+signedPct(m.uplift-1)+L("</b> frente al plan: <b>","</b> against plan: <b>")+eur(m.pace)+L("/día abierto</b>. Hoy, meta recalculada: <b>","/open day</b>. Today, recalculated target: <b>")+eur(m.todayAdj)+"</b>."+leverTxt;
+  }
+  sem.className="semaphore "+cls;
+  sem.innerHTML='<span class="lamp" style="background:currentColor"></span><div><h3>'+title+'</h3><p>'+body+'</p></div>';
+
+  /* KPI mes */
+  el("gMeta").textContent=eur(m.monthMeta);
+  el("gMetaCtx").innerHTML=L("LY diciembre: <b>","December LY: <b>")+eur(m.monthLY)+L("</b> · 25 dic cerrado.","</b> · 25 Dec closed.");
+  el("gCum").textContent=m.today===1?"—":eur(m.realCum);
+  el("gCumCtx").innerHTML=m.today===1
+    ? L("Aún sin días cerrados.","No closed days yet.")
+    : L("Tocaba <b>","Due by now: <b>")+eur(m.planCum)+"</b> · <b class=\""+(m.diff<0?"neg":"")+"\">"+signedEur(m.diff)+"</b> ("+pct(m.rate,0)+L(" de cumplimiento)"," attainment)");
+  el("gLeft").textContent=eur(m.needed);
+  el("gLeftCtx").innerHTML=L("En <b>","Over <b>")+m.openRest+L(" días abiertos</b> · ritmo <b>"," open days</b> · pace <b>")+eur(m.pace)+L("/día</b> (","/day</b> (")+signedPct(m.uplift-1)+L(" vs. plan). Hoy: <b>"," vs. plan). Today: <b>")+eur(m.todayAdj)+"</b>.";
+  el("gProj").textContent=eur(m.projection);
+  el("gProjCtx").innerHTML=L("Al ritmo actual (","At the current pace (")+pct(m.rate,0)+L("): <b class=\"","): <b class=\"")+(m.projDiff<0?"neg":"")+"\">"+signedEur(m.projDiff)+L("</b> frente a la meta.","</b> against target.");
+
+  renderGoalChart(m);
+  renderCalendar(m);
+  renderYear(m);
+}
+function renderGoalChart(m){
+  var W=900,H=340,pl=76,pr=96,pt=36,pb=40;
+  var planPts=[{d:0,v:0}], realPts=[{d:0,v:0}], cumP=0, cumR=0;
+  DEC_DAYS.forEach(function(x){
+    cumP+=x.meta; planPts.push({d:x.d,v:cumP});
+    if(x.d<m.today){cumR+=m.realByDay[x.d]; realPts.push({d:x.d,v:cumR});}
+  });
+  var projPts=[realPts[realPts.length-1],{d:31,v:m.projection}];
+  var scale=niceScale(Math.max(m.monthMeta,m.projection)*1.04,5), max=scale.max;
+  var X=function(d){return pl+(W-pl-pr)*(d/31);};
+  var Y=function(v){return pt+(H-pt-pb)*(1-v/max);};
+  var path=function(pts){return pts.map(function(p,i){return (i?"L":"M")+X(p.d).toFixed(1)+","+Y(p.v).toFixed(1);}).join(" ");};
+  var gap="";
+  if(realPts.length>1){
+    var planToYesterday=planPts.slice(0,realPts.length);
+    gap='<path d="'+path(realPts)+" "+planToYesterday.slice().reverse().map(function(p){return "L"+X(p.d).toFixed(1)+","+Y(p.v).toFixed(1);}).join(" ")+' Z" fill="'+(m.diff>=0?"var(--green)":"var(--red)")+'" opacity=".16"/>';
+  }
+  var ticks="";
+  [1,5,10,15,20,25,31].forEach(function(d){
+    ticks+='<text class="axis" x="'+X(d)+'" y="'+(H-pb+24)+'" text-anchor="middle">'+d+L(" dic"," Dec")+'</text>';
+  });
+  var lastReal=realPts[realPts.length-1];
+  el("goalChart").innerHTML=
+    '<text class="axis-title" x="'+pl+'" y="'+(pt-14)+'">'+L("€ ACUMULADO","€ CUMULATIVE")+'</text>'
+    +gridLines(pl,W-pr,Y,scale,eurK)
+    +gap
+    +'<path d="'+path(planPts)+'" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-dasharray="9 6" stroke-linejoin="round" stroke-linecap="round"/>'
+    +'<path d="'+path(projPts)+'" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>'
+    +(realPts.length>1?'<path d="'+path(realPts)+'" fill="none" stroke="var(--teal)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>':"")
+    +'<line x1="'+X(m.today-0.5)+'" x2="'+X(m.today-0.5)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--amber)" stroke-width="2.5"/>'
+    +'<text x="'+X(m.today-0.5)+'" y="'+(pt-8)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13" font-weight="900" fill="var(--amber)" stroke="var(--panel)" stroke-width="5" style="paint-order:stroke">'+L("HOY ","TODAY ")+m.today+L(" DIC"," DEC")+'</text>'
+    +'<circle cx="'+X(lastReal.d)+'" cy="'+Y(lastReal.v)+'" r="6" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/>'
+    +'<circle cx="'+X(31)+'" cy="'+Y(m.monthMeta)+'" r="5" fill="var(--blue)" stroke="var(--panel)" stroke-width="2"/>'
+    +'<text x="'+(X(31)+9)+'" y="'+(Y(m.monthMeta)+4)+'" font-family="Archivo,sans-serif" font-size="13.5" font-weight="800" fill="var(--blue)">'+L("meta ","target ")+eurK(m.monthMeta)+'</text>'
+    +'<circle cx="'+X(31)+'" cy="'+Y(m.projection)+'" r="5" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/>'
+    +'<text x="'+(X(31)+9)+'" y="'+(Y(m.projection)+4)+'" font-family="Archivo,sans-serif" font-size="13.5" font-weight="800" fill="var(--teal)">'+eurK(m.projection)+'</text>'
+    +'<line id="goalCross" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>'
+    +ticks;
+  var svg=el("goalChart"), tip=el("goalTip"), cross=el("goalCross");
+  function show(clientX){
+    var rect=svg.getBoundingClientRect();
+    var rel=(clientX-rect.left)/rect.width;
+    var d=Math.round((rel*W-pl)/(W-pl-pr)*31);
+    d=Math.max(1,Math.min(31,d));
+    var x=DEC_DAYS[d-1];
+    cross.setAttribute("x1",X(d)); cross.setAttribute("x2",X(d)); cross.setAttribute("opacity",".7");
+    var html='<div class="tt-t">'+(LANG==="es"?DAY_TYPES[x.wd].name:DAY_TYPES[x.wd].nameEn)+" "+d+L(" dic"," Dec")+"</div>";
+    if(x.special==="cerrado"){
+      html+=ttRow(L("Tienda","Store"),L("Cerrado","Closed"));
+    }else if(d<m.today){
+      html+=ttRow(L("Vendido","Sold"),eur(m.realByDay[d]))
+           +ttRow(L("Meta del día","Day target"),eur(x.meta))
+           +ttRow(L("Cumplimiento","Attainment"),pct(x.meta?m.realByDay[d]/x.meta:0,0));
+    }else{
+      html+=ttRow(d===m.today?L("Meta de hoy (ajustada)","Today's target (adjusted)"):L("Meta ajustada","Adjusted target"),eur(m.adjByDay[d]))
+           +ttRow(L("Plan original","Original plan"),eur(x.meta));
+    }
+    html+=ttRow(L("Acumulado que tocaba","Cumulative due"),eur(planPts[d].v));
+    if(d<m.today) html+=ttRow(L("Acumulado real","Actual cumulative"),eur(realPts[d].v));
+    showTip(tip,X(d)/W*100,32,html);
+  }
+  svg.onmousemove=function(e){show(e.clientX);};
+  svg.ontouchstart=function(e){show(e.touches[0].clientX);};
+  svg.ontouchmove=function(e){show(e.touches[0].clientX);};
+  svg.onmouseleave=function(){hideTip(tip);cross.setAttribute("opacity","0");};
+}
+function renderCalendar(m){
+  el("calHead").innerHTML=DAY_TYPES.map(function(d){
+    return "<div>"+(LANG==="es"?d.short:d.shortEn)+"</div>";
+  }).join("");
+  var cells='<div></div>'; /* 1 dic = martes */
+  DEC_DAYS.forEach(function(x){
+    var cls="cal-cell", amt, sub;
+    if(x.special==="cerrado"){
+      cls+=" closed"; amt="—"; sub=L("cerrado","closed");
+    }else if(x.d<m.today){
+      var r=m.realByDay[x.d], att=x.meta?r/x.meta:0;
+      cls+=att>=1?" ok":(att>=0.95?" risk":" bad");
+      amt=eurK(r); sub=pct(att,0);
+    }else{
+      cls+=" future"+(x.d===m.today?" today":"");
+      amt=eurK(m.adjByDay[x.d]);
+      sub=x.d===m.today?L("HOY · meta","TODAY · target"):L("meta aj.","adj. target");
+    }
+    cells+='<div class="'+cls+'"><span class="d">'+x.d+'</span><span class="amt">'+amt+'</span><span class="pct">'+sub+'</span></div>';
+  });
+  el("calGrid").innerHTML=cells;
+  el("calLegend").innerHTML=
+    '<span><i class="cal-sw" style="background:color-mix(in srgb,var(--green) 16%,var(--panel))"></i>'+L("Día cerrado ≥ 100 %","Closed day ≥ 100%")+'</span>'
+    +'<span><i class="cal-sw" style="background:color-mix(in srgb,var(--amber) 18%,var(--panel))"></i>95–99 %</span>'
+    +'<span><i class="cal-sw" style="background:color-mix(in srgb,var(--red) 14%,var(--panel))"></i>&lt; 95 %</span>'
+    +'<span><i class="cal-sw" style="background:var(--panel2)"></i>'+L("Futuro: meta ya recalculada","Future: target already recalculated")+'</span>';
+}
+function renderYear(m){
+  el("yMeta").textContent=eurM(m.yearMeta);
+  el("yMetaCtx").innerHTML=L("Suma de metas mensuales LY + 3 %.","Sum of monthly LY + 3% targets.");
+  el("yCum").textContent=eurM(m.yearCum);
+  el("yCumCtx").innerHTML=L("Ene–nov cerrados + diciembre hasta ayer · <b class=\"","Jan–Nov closed + December to yesterday · <b class=\"")+((m.yearCum-m.yearPlanCum)<0?"neg":"")+"\">"+signedEur(m.yearCum-m.yearPlanCum)+L("</b> vs. lo que tocaba.","</b> vs. what was due.");
+  el("yLeft").textContent=eur(m.yearLeft);
+  el("yLeftCtx").innerHTML=L("Todo en diciembre: quedan <b>","All in December: <b>")+m.openRest+L(" días abiertos</b>."," open days</b> left.");
+  el("yPace").innerHTML=eur(m.yearPace)+L("<small>/día</small>","<small>/day</small>");
+  el("yPaceCtx").innerHTML=L("Para cerrar el año en meta (diciembre solo pediría ","To close the year on target (December alone would ask ")+eur(m.pace)+L("/día).","/day).");
+  var maxMeta=Math.max.apply(null,m.months.map(function(x){return x.meta;}));
+  el("yearBars").innerHTML=m.months.map(function(mo){
+    var h=Math.round(150*mo.meta/maxMeta);
+    var fillH=mo.meta?Math.round(h*Math.min(1,mo.real/mo.meta)):0;
+    return '<div class="ybar'+(mo.key?" key":"")+'" title="'+(LANG==="es"?mo.es:mo.en)+": "+eur(mo.real)+" / "+eur(mo.meta)+'">'
+      +'<span class="yval">'+eurK(mo.meta)+'</span>'
+      +'<div class="track2" style="height:'+h+'px"><div class="fill2" style="height:'+fillH+'px"></div></div>'
+      +'<span class="ylab">'+(LANG==="es"?mo.es:mo.en)+'</span></div>';
+  }).join("");
+  el("yearNote").innerHTML=L("<b>Meses clave:</b> diciembre manda (Navidad), seguido de noviembre (Black Friday) y julio (rebajas); enero también suma con rebajas. La barra clara es la meta del mes y el relleno, lo acumulado: en diciembre solo va hasta ayer, por eso se ve tan baja.",
+    "<b>Key months:</b> December rules (Christmas), followed by November (Black Friday) and July (sales); January also adds up with sales. The pale bar is the month target and the fill is what's accumulated: December only runs to yesterday, which is why it looks so low.");
+}
+(function initGoals(){
+  var box=el("goalScenChips");
+  GOAL_SCENARIOS.forEach(function(sc,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="hchip";
+    b.textContent=LANG==="es"?sc.label:sc.labelEn;
+    b.setAttribute("aria-pressed",gState.scen===i?"true":"false");
+    b.addEventListener("click",function(){
+      gState.scen=i;
+      box.querySelectorAll(".hchip").forEach(function(c,j){c.setAttribute("aria-pressed",j===i?"true":"false");});
+      renderGoals();
+    });
+    box.appendChild(b);
+  });
+  el("goalDay").addEventListener("input",function(){gState.today=+this.value;renderGoals();});
+  renderGoals();
 })();
 
 /* ---------- Simulador ---------- */
