@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,16 +11,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef6f5; --panel:#ffffff; --panel2:#e3f0ee; --ink:#06201d; --muted:#4d6b67;
-  --line:#cfe2de; --teal:#0d9488; --teal-bright:#14b8a6; --blue:#0284c7; --green:#65a30d;
-  --amber:#d97706; --violet:#6366f1; --hero:#04211e; --hero-ink:#ecfdf9; --hero-muted:#9fd8cf;
-  --shadow:0 18px 45px rgba(4,47,43,.10); --radius:20px;
+  --bg:#f4f6f6; --panel:#ffffff; --panel2:#edf1f1; --ink:#17201e; --muted:#5c6b68;
+  --line:#dde5e3; --teal:#12776c; --teal-bright:#1a8a7d; --blue:#5f7186; --green:#557d3a;
+  --amber:#a86a1c; --red:#b3382e; --violet:#6f7285; --hero:#173330; --hero-ink:#eef4f2; --hero-muted:#a9c2bc;
+  --shadow:0 10px 30px rgba(23,32,30,.07); --radius:20px;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#03110f; --panel:#07201d; --panel2:#0a2b27; --ink:#ecfdf9; --muted:#9fc4bd;
-    --line:#16403a; --teal:#2dd4bf; --teal-bright:#5eead4; --blue:#38bdf8; --green:#a3e635;
-    --amber:#fbbf24; --violet:#a5b4fc; --hero:#020a09; --shadow:0 18px 45px rgba(0,0,0,.35);
+    --bg:#1c2120; --panel:#242a29; --panel2:#2b3231; --ink:#e8edeb; --muted:#a3b0ac;
+    --line:#39413f; --teal:#3aa99a; --teal-bright:#57b3a2; --blue:#93a5b8; --green:#8fae62;
+    --amber:#d19a3f; --red:#c65f52; --violet:#a3a6b5; --hero:#1a2221; --hero-muted:#9db3ad;
+    --shadow:0 10px 30px rgba(0,0,0,.28);
   }
 }
 *{box-sizing:border-box}
@@ -31,25 +32,25 @@ button{min-height:40px;font:inherit;cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px 56px}
 
 /* HERO */
-.hero{background:radial-gradient(900px 420px at 85% -10%,rgba(45,212,191,.35),transparent 60%),
-  radial-gradient(700px 380px at -10% 110%,rgba(56,189,248,.28),transparent 60%),var(--hero);
-  color:var(--hero-ink);border-radius:0 0 32px 32px;padding:34px 0 30px;margin-bottom:22px}
+.hero{padding-top:0;background:radial-gradient(900px 420px at 85% -10%,rgba(58,169,154,.16),transparent 60%),
+  radial-gradient(700px 380px at -10% 110%,rgba(100,116,139,.14),transparent 60%),var(--hero);
+  color:var(--hero-ink);border-radius:0 0 32px 32px;padding:20px 0 18px;margin-bottom:14px}
 .hero .wrap{padding-bottom:0}
 .eyebrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(94,234,212,.45);
-  color:#99f6e4;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
-.badge.solid{background:#2dd4bf;color:#04211e;border-color:#2dd4bf}
-.lang-toggle{margin-left:auto;display:flex;background:rgba(4,33,30,.55);border:1px solid rgba(94,234,212,.45);border-radius:999px;padding:3px;gap:2px}
-.lang-toggle button{border:0;background:transparent;color:#99f6e4;border-radius:999px;padding:5px 14px;font-weight:800;font-size:.85rem;min-height:34px;letter-spacing:.05em}
-.lang-toggle button[aria-pressed="true"]{background:#2dd4bf;color:#04211e}
-h1{margin:0;font-size:clamp(2.1rem,6vw,4rem);line-height:.98;font-weight:900;letter-spacing:-.02em}
-h1 .accent{color:#2dd4bf}
-.hero p.lead{color:var(--hero-muted);font-size:clamp(1rem,2.4vw,1.18rem);max-width:680px;line-height:1.55;margin:14px 0 0}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(169,206,198,.38);
+  color:#a9cec6;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.badge.solid{background:#3aa99a;color:#04211e;border-color:#3aa99a}
+.lang-toggle{margin-left:auto;display:flex;background:rgba(4,33,30,.55);border:1px solid rgba(169,206,198,.38);border-radius:999px;padding:3px;gap:2px}
+.lang-toggle button{border:0;background:transparent;color:#a9cec6;border-radius:999px;padding:5px 14px;font-weight:800;font-size:.85rem;min-height:34px;letter-spacing:.05em}
+.lang-toggle button[aria-pressed="true"]{background:#3aa99a;color:#04211e}
+h1{margin:0;font-size:clamp(1.7rem,4vw,2.6rem);line-height:.98;font-weight:900;letter-spacing:-.02em}
+h1 .accent{color:#3aa99a}
+.hero p.lead{color:var(--hero-muted);font-size:1rem;max-width:560px;line-height:1.45;margin:8px 0 0}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:end}
 .hero-total{text-align:right}
 .hero-total .num{font-family:"JetBrains Mono",monospace;font-size:clamp(2rem,5.4vw,3.4rem);font-weight:700;color:#fff;line-height:1}
 .hero-total .lab{color:var(--hero-muted);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
-.hero-total .sub{color:#99f6e4;font-weight:700;margin-top:6px}
+.hero-total .sub{color:#a9cec6;font-weight:700;margin-top:6px}
 
 /* FILTERS */
 .filters{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
@@ -93,11 +94,31 @@ h1 .accent{color:#2dd4bf}
 .sw{width:22px;height:4px;border-radius:2px;display:inline-block}
 .chart-box{position:relative}
 svg.chart{width:100%;height:auto;display:block}
-.tooltip{position:absolute;pointer-events:none;background:var(--hero);color:#ecfdf9;border-radius:12px;
+.tooltip{position:absolute;pointer-events:none;background:var(--hero);color:#e8edeb;border-radius:12px;
   padding:10px 12px;font-size:.85rem;line-height:1.45;opacity:0;transition:opacity .12s;z-index:5;
   transform:translate(-50%,-110%);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .tooltip b{font-family:"JetBrains Mono",monospace}
-.axis{font-family:"JetBrains Mono",monospace;font-size:11px;fill:var(--muted)}
+.axis{font-family:"JetBrains Mono",monospace;font-size:12.5px;fill:var(--muted)}
+.axis-title{font-family:Archivo,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.07em;fill:var(--muted)}
+svg.chart{cursor:crosshair}
+svg.chart text{user-select:none}
+#weekChart svg.chart{cursor:default}
+.tooltip{min-width:182px;white-space:normal;border:1px solid rgba(169,206,198,.38);text-align:left}
+.tooltip.below{transform:translate(-50%,16px)}
+.tooltip .tt-t{font-weight:900;margin-bottom:5px}
+.tt-row{display:flex;justify-content:space-between;gap:20px}
+.tt-row span{color:#a9c2bc}
+.track{background-image:linear-gradient(to right,transparent calc(100% - 1px),var(--line) calc(100% - 1px));background-size:25% 100%}
+.bar-row:hover .fill{filter:brightness(1.08)}
+.bar-scale{margin-top:-8px}
+.bar-scale .scale{display:flex;justify-content:space-between;color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600}
+.bubble{cursor:pointer}
+.bubble circle{transition:stroke-width .15s}
+.bubble:hover circle{stroke-width:4.5}
+.week-bar rect{transition:opacity .15s}
+.week-bar:hover rect{opacity:.8}
+.sw-proj{width:22px;height:0;border-top:4px dotted var(--teal);display:inline-block}
+.sw-below{width:22px;height:10px;border-radius:3px;background:var(--red);display:inline-block}
 
 /* SECTION BARS */
 .bars{display:grid;gap:16px}
@@ -114,7 +135,7 @@ svg.chart{width:100%;height:auto;display:block}
 .day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px;min-width:0}
 .day .col{width:100%;max-width:56px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--blue),var(--teal));
   transition:height .6s cubic-bezier(.22,1,.36,1);min-height:6px;position:relative}
-.day.peak .col{background:linear-gradient(180deg,#5eead4,#0d9488)}
+.day.peak .col{background:linear-gradient(180deg,var(--teal-bright),var(--teal))}
 .day .dval{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;color:var(--muted);text-align:center}
 .day.peak .dval{color:var(--teal)}
 .day .dlab{font-weight:800;font-size:.88rem}
@@ -155,6 +176,8 @@ svg.chart{width:100%;height:auto;display:block}
 .hctl label output{font-family:"JetBrains Mono",monospace;color:var(--teal);font-size:1rem;float:right;letter-spacing:0}
 .hchips{display:flex;flex-wrap:wrap;gap:7px}
 .hchip{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:700;font-size:.88rem;min-height:38px}
+#dayChips{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#dayChips .hchip{padding:7px 1px;font-size:.84rem;min-width:0}
 .hchip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 @media (prefers-color-scheme:dark){.hchip[aria-pressed="true"]{color:#04211e}}
 .hctl input[type=range]{width:100%;accent-color:var(--teal);height:38px;margin:0}
@@ -166,7 +189,7 @@ svg.chart{width:100%;height:auto;display:block}
 .semaphore p b{color:var(--ink)}
 .semaphore.ok{background:linear-gradient(120deg,color-mix(in srgb,var(--teal) 16%,var(--panel)),var(--panel));color:var(--teal)}
 .semaphore.risk{background:linear-gradient(120deg,color-mix(in srgb,var(--amber) 18%,var(--panel)),var(--panel));color:var(--amber)}
-.semaphore.bad{background:linear-gradient(120deg,color-mix(in srgb,#e11d48 14%,var(--panel)),var(--panel));color:#e11d48}
+.semaphore.bad{background:linear-gradient(120deg,color-mix(in srgb,var(--red) 14%,var(--panel)),var(--panel));color:var(--red)}
 .semaphore h3,.semaphore p{color:var(--ink)}
 .semaphore p{color:var(--muted)}
 .hkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
@@ -175,7 +198,118 @@ svg.chart{width:100%;height:auto;display:block}
 .hkpi .val{font-family:"JetBrains Mono",monospace;font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:700;margin:7px 0 4px;line-height:1.05}
 .hkpi .ctx{color:var(--muted);font-size:.87rem;line-height:1.45}
 .hkpi .ctx b{color:var(--teal)}
-.hkpi .ctx b.neg{color:#e11d48}
+.hkpi .ctx b.neg{color:var(--red)}
+/* CUMULATIVE CHART (protagonist) */
+.hero{padding:14px 0 12px;margin-bottom:10px}
+.eyebrow{margin-bottom:8px}
+h1{font-size:clamp(1.5rem,3vw,2.05rem)}
+.hero p.lead{font-size:.92rem;margin-top:5px}
+.hero-total .num{font-size:clamp(1.7rem,4vw,2.5rem)}
+.hourly{padding:18px 22px}
+.hourly-controls{margin:12px 0;padding:12px 16px}
+.cum-panel{background:var(--panel2);border-radius:18px;padding:16px 20px 6px;margin-bottom:14px}
+.cum-panel .chart-box{max-width:980px;margin:0 auto}
+.cum-panel h3{margin:0;font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:900;letter-spacing:-.01em}
+.cum-panel .desc{color:var(--muted);margin:4px 0 10px;line-height:1.4;font-size:.93rem}
+.cum-callout{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;background:var(--hero);color:var(--hero-ink);
+  border-radius:14px;padding:10px 18px;margin-bottom:8px}
+.cum-here{display:flex;flex-direction:column;line-height:1.1}
+.cum-here .lab{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d9a94f}
+.cum-here .time{font-family:"JetBrains Mono",monospace;font-size:1.55rem;font-weight:700;color:#fff}
+.cum-stat{display:flex;flex-direction:column;line-height:1.15}
+.cum-stat .lab{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-muted)}
+.cum-stat .val{font-family:"JetBrains Mono",monospace;font-size:clamp(1.25rem,3vw,1.65rem);font-weight:700;color:#fff;white-space:nowrap}
+.cum-stat .val small{font-size:.62em;color:var(--hero-muted)}
+.cum-stat .val.ok{color:#6fb8ab}
+.cum-stat .val.bad{color:#e0a49c}
+.cum-verdict{margin-left:auto;font-weight:900;font-size:1.02rem;border-radius:999px;padding:9px 16px;white-space:nowrap}
+.cum-verdict.ok{background:#4f7a3d;color:#fff}
+.cum-verdict.bad{background:var(--red);color:#fff}
+.cum-verdict.risk{background:#bf8433;color:#231300}
+.sw-dash{width:22px;height:0;border-top:4px dashed var(--blue);display:inline-block}
+.sw-cut{width:4px;height:18px;border-radius:2px;background:var(--amber);display:inline-block}
+@media (max-width:620px){
+  .hero p.lead{display:none}
+  .hourly{padding:16px 14px}
+  .hourly-controls{gap:12px;padding:12px}
+  .hctl .hint{display:none}
+  #dayHint{display:block}
+  .cum-panel .desc{display:none}
+  .cum-panel{padding:14px 12px 6px}
+  .cum-callout{gap:10px 18px;padding:14px 16px}
+  .cum-verdict{margin-left:0}
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#1c2120; --panel:#242a29; --panel2:#2b3231; --ink:#e8edeb; --muted:#a3b0ac;
+  --line:#39413f; --teal:#3aa99a; --teal-bright:#57b3a2; --blue:#93a5b8; --green:#8fae62;
+  --amber:#d19a3f; --red:#c65f52; --violet:#a3a6b5; --hero:#1a2221; --hero-muted:#9db3ad;
+  --shadow:0 10px 30px rgba(0,0,0,.28)}
+:root[data-theme="light"]{color-scheme:light;
+  --bg:#f4f6f6; --panel:#ffffff; --panel2:#edf1f1; --ink:#17201e; --muted:#5c6b68;
+  --line:#dde5e3; --teal:#12776c; --teal-bright:#1a8a7d; --blue:#5f7186; --green:#557d3a;
+  --amber:#a86a1c; --red:#b3382e; --violet:#6f7285; --hero:#173330; --hero-muted:#a9c2bc;
+  --shadow:0 10px 30px rgba(23,32,30,.07)}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root[data-theme="dark"] .hchip[aria-pressed="true"],
+:root[data-theme="dark"] .anchor-nav a:first-child,
+:root[data-theme="dark"] .guide .n{color:#04211e}
+:root[data-theme="light"] .chip[aria-pressed="true"],
+:root[data-theme="light"] .hchip[aria-pressed="true"],
+:root[data-theme="light"] .anchor-nav a:first-child,
+:root[data-theme="light"] .guide .n{color:#fff}
+.theme-toggle{margin-left:auto}
+.lang-toggle{margin-left:8px}
+.hero p.lead,.hero-total .sub{display:none}
+.hero-grid{align-items:center}
+.hctl .hint{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cum-panel .panel-head{flex-wrap:nowrap}
+.cum-panel .legend{justify-content:flex-end;max-width:430px}
+.cum-panel .chart-box{max-width:860px}
+@media (max-width:620px){
+  .badge:not(.solid){display:none}
+  .lang-toggle button{padding:5px 10px;font-size:.8rem}
+  h1{font-size:1.45rem}
+  .hero-total .num{font-size:1.6rem}
+  .hero-total .lab{font-size:.72rem;margin-top:4px}
+  .hourly .tag{display:none}
+  #dayHint{display:none}
+  .hourly-controls{gap:10px}
+  .hctl label{margin-bottom:6px}
+  #scenChips{display:grid;grid-template-columns:repeat(3,1fr)}
+  #scenChips .hchip{padding:7px 4px;font-size:.82rem}
+  .cum-panel .panel-head{flex-wrap:wrap}
+  .cum-panel .legend{justify-content:flex-start;font-size:.78rem;gap:8px 12px}
+  .cum-callout{gap:8px 16px}
+  .cum-stat .val{font-size:1.15rem}
+  .cum-verdict{font-size:.9rem;padding:7px 12px}
+}
+@media (max-width:620px){
+  .eyebrow{flex-wrap:nowrap;gap:6px}
+  .badge{font-size:.68rem;padding:5px 8px;white-space:nowrap}
+  .lang-toggle{padding:2px}
+  .lang-toggle button{padding:4px 7px;font-size:.74rem;min-height:30px}
+  .hero{padding:10px 0}
+  .hero-grid{grid-template-columns:1.15fr .85fr;gap:12px}
+  h1{font-size:1.18rem}
+  .hero-total{text-align:right}
+  .hero-total .num{font-size:1.05rem}
+  .hero-total .lab{font-size:.58rem}
+  .hourly{padding:14px 12px}
+  .hourly h2{font-size:1.12rem!important}
+  .hourly>.panel-head .desc{display:none}
+  .hourly-controls{margin:10px 0;padding:10px;gap:8px}
+  .hctl label{font-size:.7rem;margin-bottom:5px}
+  .hctl .hint{display:none}
+  .hchip{min-height:34px;padding:5px 10px;font-size:.84rem}
+  #dayChips .hchip{font-size:.8rem}
+  .hctl input[type=range]{height:28px}
+  .cum-panel{padding:12px 10px 4px}
+  .cum-panel h3{font-size:1.12rem}
+  .cum-panel .legend{font-size:.72rem;gap:5px 10px}
+  .cum-callout{padding:10px 12px;gap:7px 14px}
+  .cum-here .time{font-size:1.25rem}
+  .cum-stat .val{font-size:1.05rem}
+}
 .hourly-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
 .metric-seg{display:flex;background:var(--panel2);border-radius:999px;padding:4px;gap:2px}
 .metric-seg button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.87rem;min-height:36px}
@@ -205,24 +339,24 @@ svg.chart{width:100%;height:auto;display:block}
 .htbl-row .num{font-family:"JetBrains Mono",monospace;font-weight:600}
 .htbl-row.future{color:var(--muted)}
 .htbl-row .diff-ok{color:var(--teal);font-weight:800}
-.htbl-row .diff-bad{color:#e11d48;font-weight:800}
+.htbl-row .diff-bad{color:var(--red);font-weight:800}
 .htbl-row .signal{font-weight:700;font-size:.86rem}
 .hourly-note{color:var(--muted);font-size:.88rem;line-height:1.55;margin:14px 0 0}
 
 /* SIMULATOR */
-.sim{background:radial-gradient(700px 300px at 90% -20%,rgba(45,212,191,.32),transparent 60%),var(--hero);
+.sim{background:radial-gradient(700px 300px at 90% -20%,rgba(58,169,154,.14),transparent 60%),var(--hero);
   color:var(--hero-ink);border-radius:var(--radius);padding:26px;margin-bottom:14px;box-shadow:var(--shadow)}
 .sim h2{margin:0;font-size:1.35rem;font-weight:800}
 .sim .desc{color:var(--hero-muted);line-height:1.55;margin:8px 0 20px;max-width:720px}
 .sim-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:start}
 .sim label{display:block;font-weight:800;font-size:.9rem;margin-bottom:10px}
-.sim label output{font-family:"JetBrains Mono",monospace;color:#5eead4;float:right}
-.sim select{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(94,234,212,.4);
-  background:#0a2b27;color:#ecfdf9;font:inherit;font-weight:700;padding:0 12px}
-.sim input[type=range]{width:100%;accent-color:#2dd4bf;height:36px;margin:0}
+.sim label output{font-family:"JetBrains Mono",monospace;color:#6fb8ab;float:right}
+.sim select{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(169,206,198,.34);
+  background:#232d2b;color:#e8edeb;font:inherit;font-weight:700;padding:0 12px}
+.sim input[type=range]{width:100%;accent-color:#3aa99a;height:36px;margin:0}
 .sim .hint{color:var(--hero-muted);font-size:.85rem;line-height:1.45}
-.sim-result{background:rgba(45,212,191,.12);border:1px solid rgba(94,234,212,.4);border-radius:16px;padding:18px;text-align:center}
-.sim-result .lab{font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#99f6e4}
+.sim-result{background:rgba(58,169,154,.10);border:1px solid rgba(169,206,198,.34);border-radius:16px;padding:18px;text-align:center}
+.sim-result .lab{font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#a9cec6}
 .sim-result .big{font-family:"JetBrains Mono",monospace;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;color:#fff;margin:8px 0 4px}
 .sim-result .sub{color:var(--hero-muted);font-size:.9rem;line-height:1.5}
 
@@ -232,7 +366,7 @@ svg.chart{width:100%;height:auto;display:block}
 .method h3{margin:0 0 8px;font-size:1rem}
 .method p{margin:0;color:var(--muted);line-height:1.6;font-size:.94rem}
 .method code{font-family:"JetBrains Mono",monospace;background:var(--panel2);border-radius:6px;padding:1px 6px;font-size:.86em;color:var(--ink)}
-.section-title{margin:30px 0 6px;font-size:1.5rem;font-weight:900;letter-spacing:-.01em}
+.section-title{margin:22px 0 4px;font-size:1.3rem;font-weight:900;letter-spacing:-.01em}
 .section-sub{color:var(--muted);margin:0 0 16px;line-height:1.55;max-width:760px}
 
 
@@ -253,7 +387,7 @@ svg.chart{width:100%;height:auto;display:block}
 .meaning{margin-top:14px;background:var(--panel2);border-radius:12px;padding:12px 15px;line-height:1.55;font-size:.94rem;color:var(--muted)}
 .meaning b{color:var(--teal)}
 .kpi .plain{font-weight:800;font-size:1.02rem;line-height:1.3;margin-bottom:2px}
-.hourly{border:2px solid var(--teal)}
+.hourly{border:1px solid var(--line)}
 .semaphore{padding:20px}
 .semaphore .lamp{width:26px;height:26px}
 .semaphore h3{font-size:1.45rem}
@@ -272,6 +406,18 @@ svg.chart{width:100%;height:auto;display:block}
 .tramo .why b{color:var(--teal)}
 .tramo .staff{font-size:.92rem;line-height:1.5}
 .big-note{font-size:1rem}
+
+/* EXECUTIVE LAYERS */
+.layer{margin:12px 0}
+.layer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;font-weight:800;font-size:1.05rem;min-height:56px}
+.layer>summary::-webkit-details-marker{display:none}
+.layer>summary .chev{margin-left:auto;color:var(--teal);font-size:1.3rem;transition:transform .2s;flex:none}
+.layer[open]>summary .chev{transform:rotate(90deg)}
+.layer>summary .sub{color:var(--muted);font-weight:600;font-size:.88rem}
+.layer .layer-body{padding-top:14px}
+.hourly .layer>summary{background:var(--panel2)}
+.kpi .val{font-size:clamp(1.9rem,4vw,2.6rem)}
+.hkpi .val{font-size:clamp(1.5rem,3vw,2rem)}
 @media (max-width:900px){.guide,.glossary{grid-template-columns:1fr}.tramos{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.tramos{grid-template-columns:1fr}.semaphore{align-items:flex-start}.anchor-nav a{flex:1 1 42%;text-align:center;border-radius:14px;padding:9px 10px;font-size:.88rem;line-height:1.25}}
 
@@ -324,6 +470,10 @@ svg.chart{width:100%;height:auto;display:block}
       <span class="badge solid">RETAIL KPI LAB</span>
       <span class="badge" data-i18n="badgeSynthetic">Datos inventados para practicar (sintéticos)</span>
       <span class="badge" data-i18n="badgeDates">1 sep – 29 nov 2026 · 90 días</span>
+      <div class="lang-toggle theme-toggle" role="group" aria-label="Tema / Theme">
+        <button type="button" data-theme-btn="light" aria-pressed="false" data-i18n="themeLight">Claro</button>
+        <button type="button" data-theme-btn="dark" aria-pressed="true" data-i18n="themeDark">Oscuro</button>
+      </div>
       <div class="lang-toggle" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="es" aria-pressed="true">ES</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -332,7 +482,7 @@ svg.chart{width:100%;height:auto;display:block}
     <div class="hero-grid">
       <div>
         <h1 data-i18n="heroTitle">¿Cómo va la tienda<br>y <span class="accent">qué hacemos ahora?</span></h1>
-        <p class="lead" data-i18n="heroLead">Sin palabras raras. Primero miramos el día hora a hora y qué toca hacer en cada tramo. Después, el resumen del trimestre en números fáciles: cuánta gente entra, cuántos compran y cuánto gasta cada compra.</p>
+        <p class="lead" data-i18n="heroLead">Meta de hoy: vender un 3 % más que el mismo día del año pasado (LY). Semáforo, números y qué hacer ahora.</p>
       </div>
       <div class="hero-total">
         <div class="num" id="heroSales">—</div>
@@ -345,27 +495,11 @@ svg.chart{width:100%;height:auto;display:block}
 
 <div class="wrap">
 
-  <nav class="anchor-nav" data-i18n-aria="ariaNav" aria-label="Ir a una parte del dashboard">
-    <a href="#hora" data-i18n="nav1">1 · Qué hacer hora a hora</a>
-    <a href="#resumen" data-i18n="nav2">2 · El trimestre en fácil</a>
-    <a href="#graficos" data-i18n="nav3">3 · Gráficos explicados</a>
-    <a href="#simulador" data-i18n="nav4">4 · ¿Y si mejoramos algo?</a>
-  </nav>
-
-  <section class="guide" data-i18n-aria="ariaGuide" aria-label="Cómo leer este dashboard en 30 segundos">
-    <div class="step"><span class="n">1</span><div><b data-i18n="guide1T">Mira el semáforo</b><span data-i18n="guide1">Verde: vamos bien. Ámbar: ojo. Rojo: hay que actuar ahora.</span></div></div>
-    <div class="step"><span class="n">2</span><div><b data-i18n="guide2T">Lee «Qué toca hacer ahora»</b><span data-i18n="guide2">Te dice qué hacer, quién lo hace y cuándo. Sin vueltas.</span></div></div>
-    <div class="step"><span class="n">3</span><div><b data-i18n="guide3T">Busca tu tramo</b><span data-i18n="guide3">Apertura, mañana, mediodía, tarde, hora pico o cierre: tu tarjeta te espera.</span></div></div>
-  </section>
-
-  <h2 class="section-title" id="hora" data-i18n="hourTitle">Lo más importante: qué hacer hora a hora</h2>
-  <p class="section-sub big-note" data-i18n="hourSub">La <b>meta de hoy</b> es sencilla: vender un <b>3&nbsp;% más que el mismo día del año pasado</b> (eso es «LY»: <i>last year</i>, el año pasado). Cada hora comparamos lo que llevamos vendido con lo que deberíamos llevar a esa hora. Si vamos por detrás, aquí te decimos <b>qué hacer, quién y cuándo</b> para recuperar. Todo con datos inventados para practicar.</p>
-
   <section class="hourly" data-i18n-aria="ariaHourly" aria-label="Seguimiento comercial por hora">
     <div class="panel-head">
       <div>
         <h2 style="margin:0;font-size:1.35rem;font-weight:800" data-i18n="hourlyH2">¿Llegamos hoy a la meta?</h2>
-        <p class="desc" style="color:var(--muted);margin:6px 0 0;line-height:1.5;font-size:.95rem" data-i18n="hourlyDesc">Juega con los tres botones: elige el día, cómo viene la jornada y qué hora es. El semáforo y las acciones cambian al instante, como pasaría en tienda.</p>
+        <p class="desc" style="color:var(--muted);margin:6px 0 0;line-height:1.5;font-size:.95rem" data-i18n="hourlyDesc">Elige día, cómo viene y la hora. Todo se recalcula al instante.</p>
       </div>
       <span class="tag" style="font-size:.74rem;padding:5px 11px" data-i18n="tagSynthetic">DATOS INVENTADOS · PARA PRACTICAR</span>
     </div>
@@ -373,18 +507,38 @@ svg.chart{width:100%;height:auto;display:block}
     <div class="hourly-controls">
       <div class="hctl">
         <label data-i18n="ctlDay">1 · ¿Qué día es hoy?</label>
-        <div class="hchips" id="dayChips" role="group" data-i18n-aria="ariaDay" aria-label="Tipo de día"></div>
+        <div class="hchips" id="dayChips" role="group" data-i18n-aria="ariaDay" aria-label="Día de la semana"></div>
         <p class="hint" id="dayHint" style="margin:9px 0 0"></p>
       </div>
       <div class="hctl">
         <label data-i18n="ctlScen">2 · ¿Cómo viene el día?</label>
         <div class="hchips" id="scenChips" role="group" data-i18n-aria="ariaScen" aria-label="Escenario de desempeño"></div>
-        <p class="hint" style="margin:9px 0 0" data-i18n="scenHint">Compara hoy con el mismo día del año pasado: si entra menos gente, también suele comprar menos gente.</p>
+        <p class="hint" style="margin:9px 0 0" data-i18n="scenHint">Hoy frente al mismo día del año pasado.</p>
       </div>
       <div class="hctl">
         <label for="cutHour"><span data-i18n="ctlCut">3 · ¿Qué hora es ahora?</span> <output id="cutOut">18:00</output></label>
         <input type="range" id="cutHour" min="11" max="22" step="1" value="18">
-        <p class="hint" style="margin:0" data-i18n="cutHint">Mueve la hora y mira el semáforo: una mañana floja se puede recuperar en la hora pico de la tarde… si actuamos a tiempo.</p>
+        <p class="hint" style="margin:0" data-i18n="cutHint">Una mañana floja se recupera en el pico… si actuamos a tiempo.</p>
+      </div>
+    </div>
+
+    <div class="cum-panel">
+      <div class="panel-head">
+        <div>
+          <h3 data-i18n="cumH3">Lo vendido vs. lo que había que vender</h3>
+          <p class="desc" data-i18n="cumDesc">Acumulado hora a hora: <b>por encima</b> de la meta vas bien; <b>por debajo</b>, hay que actuar. El sombreado es la diferencia.</p>
+        </div>
+        <div class="legend">
+          <span data-i18n="cumLegendSold"><i class="sw" style="background:var(--teal);height:5px"></i>Lo vendido acumulado</span>
+          <span data-i18n="cumLegendTarget"><i class="sw-dash"></i>Lo que había que vender (meta LY+3&nbsp;%)</span>
+          <span data-i18n="cumLegendCut"><i class="sw-cut"></i>La hora que elegiste</span>
+          <span data-i18n="cumLegendProj"><i class="sw-proj"></i>Si seguimos así (proyección)</span>
+        </div>
+      </div>
+      <div class="cum-callout" id="cumCallout" role="status"></div>
+      <div class="chart-box" id="cumBox">
+        <svg class="chart" id="cumChart" viewBox="0 0 900 360" role="img" data-i18n-aria="ariaCumChart" aria-label="Gráfico acumulado: lo vendido frente a lo que había que vender, hora a hora, con marcador en la hora elegida"></svg>
+        <div class="tooltip" id="cumTip"></div>
       </div>
     </div>
 
@@ -402,7 +556,7 @@ svg.chart{width:100%;height:auto;display:block}
         <div class="panel-head" style="margin-bottom:8px">
           <div>
             <h3 style="margin:0;font-size:1.05rem" data-i18n="chartH3">El día hora a hora · de 10:00 a 22:00</h3>
-            <p style="color:var(--muted);margin:4px 0 0;font-size:.9rem;line-height:1.45" data-i18n="chartDesc">Barra clara: lo que había que vender esa hora. Barra de color: lo que vendimos de verdad (solo hasta la hora elegida). Verde = bien; rojo = por debajo.</p>
+            <p style="color:var(--muted);margin:4px 0 0;font-size:.9rem;line-height:1.45" data-i18n="chartDesc">Barra clara: meta de la hora. De color: lo vendido. Verde = bien, rojo = por debajo.</p>
           </div>
           <div class="metric-seg" id="metricSeg" role="group" data-i18n-aria="ariaMetric" aria-label="Métrica de la curva horaria">
             <button type="button" data-metric="sales" aria-pressed="true" data-i18n="metricSales">Dinero vendido</button>
@@ -410,32 +564,34 @@ svg.chart{width:100%;height:auto;display:block}
             <button type="button" data-metric="conv" aria-pressed="false" data-i18n="metricConv">Cuántos compran</button>
           </div>
         </div>
-        <div class="chart-box">
+        <div class="chart-box" id="hourlyBox">
           <svg class="chart" id="hourlyChart" viewBox="0 0 900 370" role="img" data-i18n-aria="ariaHourlyChart" aria-label="Curva por hora del día comercial frente a la meta"></svg>
+          <div class="tooltip" id="hourlyTip"></div>
         </div>
         <div class="legend" style="margin-top:6px">
           <span data-i18n="legendSold"><i class="sw" style="background:var(--teal)"></i>Lo vendido (hasta la hora elegida)</span>
           <span data-i18n="legendTarget"><i class="sw" style="background:var(--line)"></i>Lo que había que vender esa hora</span>
+          <span data-i18n="legendBelow"><i class="sw-below"></i>Por debajo de la meta</span>
           <span data-i18n="legendCut"><i class="sw" style="background:var(--amber)"></i>La hora que elegiste</span>
         </div>
-        <p class="meaning" data-i18n="meaningHourly"><b>Qué significa esto:</b> la tienda no vende igual todo el día. La hora pico (18:00–20:00) vale más que toda la mañana junta: ahí es donde se gana o se pierde el día, y ahí tiene que estar el equipo.</p>
       </div>
       <div class="now-actions">
-        <h3 style="font-size:1.25rem" data-i18n="nowH3">Qué toca hacer ahora</h3><p style="color:var(--muted);margin:0 0 4px;line-height:1.5" data-i18n="nowP">En cada tarjeta: <b style="color:var(--ink)">qué</b> hacer, <b style="color:var(--ink)">quién</b> lo hace y <b style="color:var(--ink)">cuándo</b>.</p>
+        <h3 style="font-size:1.25rem" data-i18n="nowH3">Qué toca hacer ahora</h3>
         <div id="nowActions" style="display:grid;gap:10px"></div>
       </div>
     </div>
+    <details class="layer"><summary><span data-i18n="layerTramos">Detalle por tramo y hora a hora</span><span class="sub" data-i18n="layerTramosSub">tarjetas de turno + tabla</span><span class="chev">›</span></summary><div class="layer-body">
 
     <h3 style="margin:24px 0 4px;font-size:1.05rem" data-i18n="tramosH3">Tu turno, tramo a tramo</h3>
-    <p style="color:var(--muted);margin:0;line-height:1.5;font-size:.93rem" data-i18n="tramosP">Seis tarjetas grandes, una por tramo. Busca la tuya: dice qué pasa a esa hora, qué hacer, quién lo hace y por qué. La tarjeta marcada «Estás aquí» sigue la hora que elegiste arriba.</p>
+    <p style="color:var(--muted);margin:0;line-height:1.5;font-size:.93rem" data-i18n="tramosP">Busca tu tramo: qué hacer, quién y por qué.</p>
     <div class="tramos" id="tramos"></div>
 
     <div class="htbl" id="hourlyTable" data-i18n-aria="ariaHourlyTable" aria-label="Detalle hora a hora"></div>
-    <p class="hourly-note" data-i18n="hourlyNote"><b>La regla de oro:</b> si vamos por detrás, no se espera al cierre: se actúa en la siguiente hora con mucha gente, que es cuando se puede recuperar. Y si ahora hay poca gente, ese rato vale oro para preparar la tienda (reponer, ordenar, descansar por turnos) y llegar al pico con todo listo.</p>
+    <p class="hourly-note" data-i18n="hourlyNote"><b>La regla de oro:</b> si vamos por detrás, no se espera al cierre: se actúa en la siguiente hora con mucha gente, que es cuando se puede recuperar. Y si ahora hay poca gente, ese rato vale oro para preparar la tienda (reponer, ordenar, descansar por turnos) y llegar al pico con todo listo.</p></div></details>
   </section>
 
-  <h2 class="section-title" id="resumen" data-i18n="resumenTitle">Después: el trimestre en fácil</h2>
-  <p class="section-sub" data-i18n="resumenSub">Con el día bajo control, este es el resumen de los últimos 90 días. Elige una sección o un periodo y todo se recalcula.</p>
+  <h2 class="section-title" id="resumen" data-i18n="resumenTitle">El trimestre en 4 números</h2>
+  <p class="section-sub" data-i18n="resumenSub">Elige sección y periodo; todo se recalcula.</p>
   <nav class="filters" data-i18n-aria="ariaFilters" aria-label="Filtros del dashboard">
     <div class="filters-row">
       <div class="chips" id="sectionChips" role="group" data-i18n-aria="ariaSections" aria-label="Filtrar por sección"></div>
@@ -460,6 +616,7 @@ svg.chart{width:100%;height:auto;display:block}
     <div class="item"><span class="lab" data-i18n="stripTrans">Compras hechas</span><span class="val" id="sTrans">—</span></div>
     <div class="item"><span class="lab" data-i18n="stripUnits">Prendas/productos vendidos</span><span class="val" id="sUnits">—</span></div>
   </section>
+  <details class="layer"><summary><span data-i18n="layerGlossary">Glosario en fácil</span><span class="sub" data-i18n="layerGlossarySub">conversión, ticket, UPT, LY…</span><span class="chev">›</span></summary><div class="layer-body">
 
   <section class="glossary" data-i18n-aria="ariaGlossary" aria-label="Palabras de tienda, explicadas en fácil">
     <div data-i18n="gloss1"><b>Conversión</b> = de cada 100 personas que entran, cuántas compran.</div>
@@ -468,9 +625,8 @@ svg.chart{width:100%;height:auto;display:block}
     <div data-i18n="gloss4"><b>Tráfico</b> = cuánta gente entra en la tienda.</div>
     <div data-i18n="gloss5"><b>LY</b> = el mismo día del año pasado (<i>last year</i>).</div>
     <div data-i18n="gloss6"><b>Meta</b> = lo que hay que vender hoy: LY + 3&nbsp;%.</div>
-  </section>
-  <h2 class="section-title" id="graficos" style="margin-top:6px" data-i18n="chartsTitle">Gráficos explicados, uno a uno</h2>
-  <p class="section-sub" data-i18n="chartsSub">Cada gráfico lleva debajo una frase de «qué significa esto». Si solo lees esas frases, ya entiendes la tienda.</p>
+  </section></div></details>
+  <details class="layer" id="graficos"><summary><span data-i18n="layerCharts">Gráficos y comparativa por sección</span><span class="sub" data-i18n="layerChartsSub">tendencia, días, secciones</span><span class="chev">›</span></summary><div class="layer-body">
   <div class="grid2">
     <section class="panel">
       <div class="panel-head">
@@ -502,7 +658,7 @@ svg.chart{width:100%;height:auto;display:block}
     <section class="panel">
       <h2 data-i18n="weekH2">¿Qué días vende más la tienda?</h2>
       <p class="desc" data-i18n="weekDesc">Lo que se vende, de media, cada día de la semana. El sábado vende un <b>73&nbsp;% más</b> que el lunes.</p>
-      <div class="week" id="weekChart"></div>
+      <div class="chart-box" id="weekChart"></div>
       <p class="meaning" data-i18n="meaningWeek"><b>Qué significa esto:</b> el fin de semana manda. Ahí va el equipo completo; las tareas pesadas (reponer, inventariar) se hacen lunes y martes, cuando entra menos gente.</p>
     </section>
 
@@ -513,9 +669,11 @@ svg.chart{width:100%;height:auto;display:block}
           <p class="desc" data-i18n="scatterDesc">Cada burbuja es una sección (más grande = vende más). A la derecha: compra más gente. Arriba: cada compra gasta más. Lo ideal sería arriba a la derecha… y nadie está ahí todavía.</p>
         </div>
       </div>
-      <div class="chart-box">
+      <div class="chart-box" id="scatterBox">
         <svg class="chart" id="scatter" viewBox="0 0 900 360" role="img" data-i18n-aria="ariaScatter" aria-label="Gráfico de dispersión conversión frente a ticket medio por sección"></svg>
+        <div class="tooltip" id="scatterTip"></div>
       </div>
+      <div class="legend" style="margin-top:6px"><span data-i18n="scatterLegend">Tamaño de la burbuja = ventas · líneas punteadas = media de la tienda</span></div>
       <p class="meaning" data-i18n="meaningScatter"><b>Qué significa esto:</b> Belleza convence a casi todo el que entra, pero gasta poco. Hogar es al revés: gasta mucho, pero compra poca gente. Cada una necesita una ayuda distinta.</p>
     </section>
   </div>
@@ -526,9 +684,8 @@ svg.chart{width:100%;height:auto;display:block}
     <div class="tbl" id="compTable"></div>
     <p class="meaning" data-i18n="meaningTable"><b>Qué significa esto:</b> no hay una sección buena en todo. La gracia está en copiar lo que cada una hace bien: la forma de vender de Belleza, el gasto de Hogar.</p>
   </section>
-
-  <h2 class="section-title" data-i18n="insightsTitle">Qué nos cuentan los números (y qué hacer)</h2>
-  <p class="section-sub" data-i18n="insightsSub">Cuatro historias cortas de los 90 días, cada una con su acción. Esto es lo que contaría un jefe de sección en la reunión de la mañana.</p>
+  </div></details>
+  <details class="layer"><summary><span data-i18n="layerInsights">Qué nos cuentan los números</span><span class="sub" data-i18n="layerInsightsSub">4 lecturas con su acción</span><span class="chev">›</span></summary><div class="layer-body">
 
   <section class="insights">
     <article class="insight warn">
@@ -556,6 +713,8 @@ svg.chart{width:100%;height:auto;display:block}
       <p class="action" data-i18n="ins4a"><span>Qué hacer →</span> en Mujer, foco en conversión (probadores, tallas disponibles, atención en punta); en Hombre, foco en atraer tráfico, porque su máquina de vender ya funciona.</p>
     </article>
   </section>
+  </div></details>
+  <details class="layer" id="simuladorWrap"><summary><span data-i18n="layerSim">Simulador: ¿y si mejoramos una cosa?</span><span class="sub" data-i18n="layerSimSub">conversión o ticket</span><span class="chev">›</span></summary><div class="layer-body">
 
   <section class="sim" id="simulador" data-i18n-aria="ariaSim" aria-label="Simulador comercial">
     <h2 data-i18n="simH2">¿Y si mejoramos una sola cosa?</h2>
@@ -579,6 +738,8 @@ svg.chart{width:100%;height:auto;display:block}
       </div>
     </div>
   </section>
+  </div></details>
+  <details class="layer"><summary><span data-i18n="layerMethod">Datos y método</span><span class="sub" data-i18n="layerMethodSub">sintéticos, cómo se calcula</span><span class="chev">›</span></summary><div class="layer-body">
 
   <section class="method" data-i18n-aria="ariaMethod" aria-label="Metodología">
     <div class="m">
@@ -595,16 +756,17 @@ svg.chart{width:100%;height:auto;display:block}
     </div>
   </section>
 
+</div></details>
 </div>
 
 <script>
 /* Datos sintéticos: [fecha, sección(índice), tráfico, transacciones, unidades, ventas €] */
 var SECTIONS = [
-  {name:"Mujer",      nameEn:"Women",       color:"#14b8a6"},
-  {name:"Hombre",     nameEn:"Men",         color:"#38bdf8"},
-  {name:"Belleza",    nameEn:"Beauty",      color:"#84cc16"},
-  {name:"Hogar",      nameEn:"Home",        color:"#f59e0b"},
-  {name:"Accesorios", nameEn:"Accessories", color:"#818cf8"}
+  {name:"Mujer",      nameEn:"Women",       color:"#1a7f76"},
+  {name:"Hombre",     nameEn:"Men",         color:"#5b7a99"},
+  {name:"Belleza",    nameEn:"Beauty",      color:"#7a9a52"},
+  {name:"Hogar",      nameEn:"Home",        color:"#b98a44"},
+  {name:"Accesorios", nameEn:"Accessories", color:"#7d7a9e"}
 ];
 var RAW = [["2026-09-01",0,371,76,136,2758.04],["2026-09-01",1,273,77,120,3653.65],["2026-09-01",2,215,57,131,1452.36],["2026-09-01",3,131,22,33,1178.32],["2026-09-01",4,163,36,51,802.8],["2026-09-02",0,421,107,189,3936.53],["2026-09-02",1,313,80,124,3233.6],["2026-09-02",2,264,84,202,2407.44],["2026-09-02",3,167,36,54,1826.64],["2026-09-02",4,212,48,77,1080.96],["2026-09-03",0,445,92,167,3305.56],["2026-09-03",1,262,65,105,2631.85],["2026-09-03",2,270,80,173,2104.0],["2026-09-03",3,167,35,53,1873.9],["2026-09-03",4,189,44,68,861.96],["2026-09-04",0,568,142,279,5457.06],["2026-09-04",1,390,114,175,4744.68],["2026-09-04",2,289,83,207,2111.52],["2026-09-04",3,236,42,61,2252.04],["2026-09-04",4,278,60,91,1200.6],["2026-09-05",0,620,138,282,5332.32],["2026-09-05",1,421,104,176,5031.52],["2026-09-05",2,330,88,207,2190.32],["2026-09-05",3,283,52,75,2467.92],["2026-09-05",4,349,77,132,1769.46],["2026-09-06",0,376,96,183,3780.48],["2026-09-06",1,292,82,137,3327.56],["2026-09-06",2,269,94,205,2728.82],["2026-09-06",3,189,32,51,1801.28],["2026-09-06",4,207,47,70,1008.62],["2026-09-07",0,371,90,171,3610.8],["2026-09-07",1,209,53,98,2107.81],["2026-09-07",2,237,80,168,2076.8],["2026-09-07",3,164,35,52,1669.15],["2026-09-07",4,149,35,51,774.2],["2026-09-08",0,354,86,175,3114.06],["2026-09-08",1,249,61,108,2705.35],["2026-09-08",2,201,58,137,1720.86],["2026-09-08",3,150,28,39,1345.68],["2026-09-08",4,169,38,57,755.06],["2026-09-09",0,336,83,170,2983.02],["2026-09-09",1,305,71,124,2959.99],["2026-09-09",2,218,60,139,1761.0],["2026-09-09",3,164,33,46,1821.6],["2026-09-09",4,169,36,57,744.48],["2026-09-10",0,448,113,197,4709.84],["2026-09-10",1,291,74,119,3491.32],["2026-09-10",2,235,71,156,1887.18],["2026-09-10",3,166,35,56,1799.35],["2026-09-10",4,213,40,68,924.0],["2026-09-11",0,565,152,269,6178.8],["2026-09-11",1,352,86,133,3709.18],["2026-09-11",2,295,104,252,2675.92],["2026-09-11",3,209,38,62,2156.88],["2026-09-11",4,251,58,88,1133.9],["2026-09-12",0,694,170,338,6514.4],["2026-09-12",1,377,104,189,4579.12],["2026-09-12",2,338,119,257,2942.87],["2026-09-12",3,268,53,73,2610.25],["2026-09-12",4,340,69,113,1476.6],["2026-09-13",0,430,105,217,4007.85],["2026-09-13",1,287,82,136,3419.4],["2026-09-13",2,287,83,200,2158.83],["2026-09-13",3,164,30,49,1715.4],["2026-09-13",4,192,38,66,760.38],["2026-09-14",0,383,102,180,3775.02],["2026-09-14",1,270,77,143,3463.46],["2026-09-14",2,223,58,128,1665.18],["2026-09-14",3,154,33,45,1590.6],["2026-09-14",4,151,33,53,661.32],["2026-09-15",0,380,83,150,3238.66],["2026-09-15",1,254,76,118,3575.8],["2026-09-15",2,215,62,150,1507.84],["2026-09-15",3,159,28,42,1526.28],["2026-09-15",4,174,32,55,615.04],["2026-09-16",0,433,105,202,4256.7],["2026-09-16",1,246,58,106,2453.98],["2026-09-16",2,260,89,193,2594.35],["2026-09-16",3,153,25,40,1372.75],["2026-09-16",4,187,42,73,821.1],["2026-09-17",0,465,127,259,5125.72],["2026-09-17",1,257,74,136,3146.48],["2026-09-17",2,283,97,212,2781.96],["2026-09-17",3,195,32,51,1787.84],["2026-09-17",4,192,46,70,958.18],["2026-09-18",0,539,118,210,4056.84],["2026-09-18",1,335,100,162,4811.0],["2026-09-18",2,319,95,220,2812.0],["2026-09-18",3,240,40,56,2275.6],["2026-09-18",4,282,57,90,1103.52],["2026-09-19",0,650,147,279,5705.07],["2026-09-19",1,420,116,205,4853.44],["2026-09-19",2,320,111,266,3020.31],["2026-09-19",3,279,55,75,2782.45],["2026-09-19",4,319,66,112,1334.52],["2026-09-20",0,470,106,198,3874.3],["2026-09-20",1,305,77,128,3135.44],["2026-09-20",2,309,100,235,2918.0],["2026-09-20",3,177,34,48,1591.2],["2026-09-20",4,215,48,76,1039.2],["2026-09-21",0,338,74,151,2797.2],["2026-09-21",1,267,64,109,2582.4],["2026-09-21",2,221,65,157,1866.8],["2026-09-21",3,155,27,36,1319.49],["2026-09-21",4,159,34,49,763.98],["2026-09-22",0,347,86,169,3068.48],["2026-09-22",1,254,63,96,2858.31],["2026-09-22",2,237,79,179,1965.52],["2026-09-22",3,138,29,39,1513.51],["2026-09-22",4,165,40,68,832.8],["2026-09-23",0,405,111,229,4299.03],["2026-09-23",1,308,85,144,3904.05],["2026-09-23",2,262,82,197,2389.48],["2026-09-23",3,164,28,43,1382.36],["2026-09-23",4,208,46,70,990.38],["2026-09-24",0,366,82,150,2974.14],["2026-09-24",1,303,72,127,2998.08],["2026-09-24",2,276,74,171,1961.0],["2026-09-24",3,175,30,48,1535.1],["2026-09-24",4,215,50,84,1125.0],["2026-09-25",0,477,97,194,3576.39],["2026-09-25",1,391,119,211,5151.51],["2026-09-25",2,311,99,214,2523.51],["2026-09-25",3,208,33,51,1659.9],["2026-09-25",4,240,47,69,980.42],["2026-09-26",0,631,129,247,4797.51],["2026-09-26",1,373,105,177,4282.95],["2026-09-26",2,326,97,215,2467.68],["2026-09-26",3,281,51,81,2785.62],["2026-09-26",4,281,54,86,1024.92],["2026-09-27",0,507,116,233,4540.24],["2026-09-27",1,329,95,152,4556.2],["2026-09-27",2,233,64,152,1598.72],["2026-09-27",3,192,33,52,1784.31],["2026-09-27",4,198,44,65,969.76],["2026-09-28",0,377,103,177,3607.06],["2026-09-28",1,232,65,107,3121.95],["2026-09-28",2,226,61,143,1709.83],["2026-09-28",3,129,26,39,1446.64],["2026-09-28",4,152,38,58,843.22],["2026-09-29",0,349,80,147,3044.0],["2026-09-29",1,281,83,154,3363.99],["2026-09-29",2,229,77,174,2165.24],["2026-09-29",3,163,35,55,1736.35],["2026-09-29",4,180,39,65,808.47],["2026-09-30",0,359,95,165,3848.45],["2026-09-30",1,307,76,132,3320.44],["2026-09-30",2,230,61,131,1762.9],["2026-09-30",3,151,31,49,1560.54],["2026-09-30",4,204,41,71,776.54],["2026-10-01",0,367,93,186,3525.63],["2026-10-01",1,317,89,160,3908.88],["2026-10-01",2,228,64,141,1794.56],["2026-10-01",3,184,34,50,1778.88],["2026-10-01",4,225,46,70,1005.1],["2026-10-02",0,458,97,170,3459.02],["2026-10-02",1,357,103,164,4246.69],["2026-10-02",2,305,100,231,2957.0],["2026-10-02",3,198,33,46,1611.06],["2026-10-02",4,223,41,62,866.74],["2026-10-03",0,695,169,297,6675.5],["2026-10-03",1,483,130,224,6146.4],["2026-10-03",2,373,113,236,2858.9],["2026-10-03",3,295,55,80,3044.25],["2026-10-03",4,265,60,89,1147.8],["2026-10-04",0,449,101,177,4216.75],["2026-10-04",1,339,94,151,4376.64],["2026-10-04",2,274,83,205,2215.27],["2026-10-04",3,216,38,58,2023.88],["2026-10-04",4,236,58,87,1146.66],["2026-10-05",0,360,77,133,2735.04],["2026-10-05",1,209,55,89,2465.65],["2026-10-05",2,196,64,145,1798.4],["2026-10-05",3,155,33,50,1814.67],["2026-10-05",4,180,44,70,910.36],["2026-10-06",0,372,100,174,4048.0],["2026-10-06",1,229,58,99,2679.02],["2026-10-06",2,206,56,133,1569.12],["2026-10-06",3,173,32,43,1662.08],["2026-10-06",4,153,32,48,648.0],["2026-10-07",0,339,92,177,3730.6],["2026-10-07",1,313,97,157,4415.44],["2026-10-07",2,206,68,161,1825.12],["2026-10-07",3,186,31,47,1639.59],["2026-10-07",4,192,37,57,753.32],["2026-10-08",0,441,117,230,4295.07],["2026-10-08",1,280,85,146,3974.6],["2026-10-08",2,256,74,186,1927.7],["2026-10-08",3,174,33,51,1883.64],["2026-10-08",4,212,45,70,886.05],["2026-10-09",0,533,132,236,5277.36],["2026-10-09",1,359,109,192,4737.14],["2026-10-09",2,271,95,207,2621.05],["2026-10-09",3,190,36,49,1891.44],["2026-10-09",4,284,70,103,1458.8],["2026-10-10",0,669,160,304,6344.0],["2026-10-10",1,405,120,193,5787.6],["2026-10-10",2,382,114,262,3337.92],["2026-10-10",3,290,61,96,3029.87],["2026-10-10",4,296,73,124,1535.19],["2026-10-11",0,412,92,192,3556.72],["2026-10-11",1,314,75,123,3325.5],["2026-10-11",2,277,86,190,2301.36],["2026-10-11",3,171,34,48,1793.5],["2026-10-11",4,238,45,75,991.35],["2026-10-12",0,376,87,175,3413.88],["2026-10-12",1,281,75,127,2994.75],["2026-10-12",2,218,75,170,2176.5],["2026-10-12",3,148,27,39,1466.37],["2026-10-12",4,180,35,61,730.45],["2026-10-13",0,339,86,174,3366.04],["2026-10-13",1,281,84,137,3606.96],["2026-10-13",2,235,78,163,2262.78],["2026-10-13",3,133,26,42,1465.88],["2026-10-13",4,191,41,67,791.71],["2026-10-14",0,429,101,207,3986.47],["2026-10-14",1,238,69,114,2910.42],["2026-10-14",2,213,66,160,1805.76],["2026-10-14",3,149,24,36,1340.64],["2026-10-14",4,178,44,69,858.0],["2026-10-15",0,389,86,173,2947.22],["2026-10-15",1,336,95,159,3894.05],["2026-10-15",2,247,78,177,2164.5],["2026-10-15",3,166,34,49,1661.58],["2026-10-15",4,208,42,68,894.6],["2026-10-16",0,711,160,313,6660.8],["2026-10-16",1,412,113,201,5157.32],["2026-10-16",2,331,105,261,2832.9],["2026-10-16",3,248,51,74,2708.61],["2026-10-16",4,322,73,121,1587.75],["2026-10-17",0,797,210,430,8183.7],["2026-10-17",1,567,144,249,6261.12],["2026-10-17",2,504,137,330,3546.93],["2026-10-17",3,294,49,80,2568.09],["2026-10-17",4,384,94,142,2104.66],["2026-10-18",0,604,144,286,5807.52],["2026-10-18",1,374,89,140,4278.23],["2026-10-18",2,389,133,335,3751.93],["2026-10-18",3,269,55,87,2783.0],["2026-10-18",4,235,52,86,1082.12],["2026-10-19",0,452,111,229,4489.95],["2026-10-19",1,271,67,122,2667.94],["2026-10-19",2,271,94,197,2397.0],["2026-10-19",3,202,43,63,2147.42],["2026-10-19",4,191,47,75,948.46],["2026-10-20",0,392,105,197,3699.15],["2026-10-20",1,335,97,161,4648.24],["2026-10-20",2,296,82,173,2176.28],["2026-10-20",3,190,35,47,1984.5],["2026-10-20",4,214,46,78,1052.94],["2026-10-21",0,424,107,222,4102.38],["2026-10-21",1,330,86,135,3549.22],["2026-10-21",2,330,100,237,2788.0],["2026-10-21",3,213,34,48,1869.32],["2026-10-21",4,214,47,78,901.93],["2026-10-22",0,478,104,190,4244.24],["2026-10-22",1,335,101,183,4001.62],["2026-10-22",2,290,79,169,2026.35],["2026-10-22",3,235,38,60,1784.1],["2026-10-22",4,241,50,73,981.5],["2026-10-23",0,664,160,302,6379.2],["2026-10-23",1,479,129,219,5232.24],["2026-10-23",2,434,116,286,3309.48],["2026-10-23",3,267,50,68,2841.5],["2026-10-23",4,307,65,104,1415.7],["2026-10-24",0,854,178,345,6196.18],["2026-10-24",1,472,118,202,5330.06],["2026-10-24",2,446,158,360,4292.86],["2026-10-24",3,336,56,90,3029.6],["2026-10-24",4,397,94,141,2061.42],["2026-10-25",0,543,119,223,4376.82],["2026-10-25",1,383,90,158,3902.4],["2026-10-25",2,328,91,191,2664.48],["2026-10-25",3,259,43,67,2055.4],["2026-10-25",4,301,67,108,1431.12],["2026-10-26",0,408,86,168,3172.54],["2026-10-26",1,330,98,182,4503.1],["2026-10-26",2,274,81,175,2221.02],["2026-10-26",3,193,33,52,1581.69],["2026-10-26",4,206,48,81,1022.88],["2026-10-27",0,492,134,259,5416.28],["2026-10-27",1,332,76,137,3631.28],["2026-10-27",2,256,71,156,1994.39],["2026-10-27",3,182,29,44,1619.65],["2026-10-27",4,216,42,60,905.52],["2026-10-28",0,518,113,207,4225.07],["2026-10-28",1,331,95,163,4411.8],["2026-10-28",2,261,70,164,1760.5],["2026-10-28",3,217,38,57,2039.84],["2026-10-28",4,237,48,71,1059.36],["2026-10-29",0,513,115,217,4526.4],["2026-10-29",1,393,91,157,3920.28],["2026-10-29",2,276,80,170,2035.2],["2026-10-29",3,208,37,58,1734.56],["2026-10-29",4,236,50,80,1093.0],["2026-10-30",0,545,142,289,4934.5],["2026-10-30",1,305,70,127,3339.7],["2026-10-30",2,313,99,223,2784.87],["2026-10-30",3,187,30,47,1505.4],["2026-10-30",4,256,61,89,1388.36],["2026-10-31",0,671,148,282,5724.64],["2026-10-31",1,421,107,175,4557.13],["2026-10-31",2,339,105,241,2616.6],["2026-10-31",3,292,52,83,2826.72],["2026-10-31",4,333,67,100,1307.84],["2026-11-01",0,454,117,208,4584.06],["2026-11-01",1,340,91,162,4207.84],["2026-11-01",2,268,93,219,2543.55],["2026-11-01",3,196,41,57,2186.12],["2026-11-01",4,191,41,62,826.97],["2026-11-02",0,298,71,133,2595.76],["2026-11-02",1,213,63,114,2537.64],["2026-11-02",2,235,75,170,2028.0],["2026-11-02",3,150,30,44,1683.6],["2026-11-02",4,188,43,68,870.75],["2026-11-03",0,319,66,135,2309.34],["2026-11-03",1,243,69,109,3038.76],["2026-11-03",2,204,62,143,1653.54],["2026-11-03",3,137,25,36,1243.5],["2026-11-03",4,169,38,62,843.98],["2026-11-04",0,336,70,127,2755.2],["2026-11-04",1,294,83,151,3949.14],["2026-11-04",2,227,72,160,1804.32],["2026-11-04",3,188,37,56,1882.56],["2026-11-04",4,218,45,76,921.6],["2026-11-05",0,459,115,228,4657.5],["2026-11-05",1,316,85,141,3849.65],["2026-11-05",2,249,74,160,1869.98],["2026-11-05",3,204,38,52,1868.08],["2026-11-05",4,183,44,74,850.08],["2026-11-06",0,545,145,266,5001.05],["2026-11-06",1,382,91,144,3905.72],["2026-11-06",2,337,112,240,3211.04],["2026-11-06",3,208,38,53,2045.54],["2026-11-06",4,243,50,79,1102.0],["2026-11-07",0,615,139,262,5608.65],["2026-11-07",1,478,123,228,5895.39],["2026-11-07",2,372,107,247,2820.52],["2026-11-07",3,297,61,84,3362.93],["2026-11-07",4,281,64,103,1444.48],["2026-11-08",0,388,102,185,4148.34],["2026-11-08",1,339,85,134,4043.45],["2026-11-08",2,267,93,212,2371.5],["2026-11-08",3,180,29,43,1373.15],["2026-11-08",4,203,51,73,1043.97],["2026-11-09",0,388,102,205,3992.28],["2026-11-09",1,219,55,97,2579.5],["2026-11-09",2,190,62,128,1656.64],["2026-11-09",3,128,22,33,1220.56],["2026-11-09",4,183,40,61,774.8],["2026-11-10",0,335,69,138,2579.91],["2026-11-10",1,251,59,102,2806.63],["2026-11-10",2,188,58,124,1485.38],["2026-11-10",3,149,29,42,1429.7],["2026-11-10",4,187,36,52,827.64],["2026-11-11",0,389,93,178,3879.03],["2026-11-11",1,266,71,132,3208.49],["2026-11-11",2,221,58,129,1656.48],["2026-11-11",3,177,34,53,1863.88],["2026-11-11",4,183,34,57,720.46],["2026-11-12",0,379,98,193,3697.54],["2026-11-12",1,311,91,162,3654.56],["2026-11-12",2,256,74,159,1815.96],["2026-11-12",3,155,33,54,1721.28],["2026-11-12",4,212,43,64,948.58],["2026-11-13",0,474,123,226,5015.94],["2026-11-13",1,314,81,144,3841.83],["2026-11-13",2,343,102,234,3015.12],["2026-11-13",3,212,45,71,2349.0],["2026-11-13",4,264,50,85,1071.5],["2026-11-14",0,617,140,274,4873.4],["2026-11-14",1,409,113,198,4898.55],["2026-11-14",2,360,96,214,2784.0],["2026-11-14",3,300,53,86,3020.47],["2026-11-14",4,265,60,102,1225.8],["2026-11-15",0,464,126,244,4446.54],["2026-11-15",1,341,79,141,3175.01],["2026-11-15",2,262,78,183,2134.08],["2026-11-15",3,199,42,66,2128.14],["2026-11-15",4,225,49,80,1007.93],["2026-11-16",0,318,67,127,2665.93],["2026-11-16",1,237,65,105,2723.5],["2026-11-16",2,209,74,184,1912.16],["2026-11-16",3,147,24,35,1336.08],["2026-11-16",4,192,41,68,790.07],["2026-11-17",0,394,89,153,3278.76],["2026-11-17",1,258,77,136,3625.93],["2026-11-17",2,249,80,184,2287.2],["2026-11-17",3,135,23,36,1109.52],["2026-11-17",4,153,34,57,695.3],["2026-11-18",0,392,97,177,3381.42],["2026-11-18",1,317,91,162,4024.93],["2026-11-18",2,262,70,165,2068.5],["2026-11-18",3,163,32,51,1612.16],["2026-11-18",4,209,47,82,924.02],["2026-11-19",0,411,110,193,3808.2],["2026-11-19",1,268,65,115,2758.6],["2026-11-19",2,247,86,211,2505.18],["2026-11-19",3,166,32,44,1680.96],["2026-11-19",4,197,43,64,903.43],["2026-11-20",0,561,120,237,4705.2],["2026-11-20",1,365,108,195,4812.48],["2026-11-20",2,263,70,163,1943.2],["2026-11-20",3,222,45,69,2300.85],["2026-11-20",4,247,56,98,1126.72],["2026-11-21",0,605,158,287,6226.78],["2026-11-21",1,379,88,148,3825.36],["2026-11-21",2,343,109,261,2832.91],["2026-11-21",3,279,58,80,3302.52],["2026-11-21",4,292,65,103,1315.6],["2026-11-22",0,410,90,163,3144.6],["2026-11-22",1,304,84,152,3509.52],["2026-11-22",2,245,72,159,1974.24],["2026-11-22",3,203,38,57,1981.7],["2026-11-22",4,207,39,62,891.93],["2026-11-23",0,392,86,148,3171.68],["2026-11-23",1,245,73,123,3311.28],["2026-11-23",2,215,73,181,1943.99],["2026-11-23",3,157,32,47,1619.52],["2026-11-23",4,175,34,49,721.48],["2026-11-24",0,357,92,192,3342.36],["2026-11-24",1,268,64,106,3083.52],["2026-11-24",2,240,70,169,2055.9],["2026-11-24",3,139,26,35,1352.0],["2026-11-24",4,159,33,52,689.37],["2026-11-25",0,398,95,184,3485.55],["2026-11-25",1,248,76,123,3504.36],["2026-11-25",2,227,77,184,2092.09],["2026-11-25",3,155,32,49,1620.16],["2026-11-25",4,221,49,81,1090.25],["2026-11-26",0,443,91,189,3440.71],["2026-11-26",1,325,95,169,4244.6],["2026-11-26",2,266,74,174,2049.8],["2026-11-26",3,198,33,44,1778.04],["2026-11-26",4,238,46,70,873.08],["2026-11-27",0,443,112,224,4179.84],["2026-11-27",1,398,119,184,5483.52],["2026-11-27",2,273,77,182,2006.62],["2026-11-27",3,214,38,61,1846.8],["2026-11-27",4,236,49,81,1084.86],["2026-11-28",0,635,161,286,6253.24],["2026-11-28",1,401,110,204,4573.8],["2026-11-28",2,354,102,243,2592.84],["2026-11-28",3,246,44,69,2486.44],["2026-11-28",4,283,55,85,1195.7],["2026-11-29",0,504,132,266,5472.72],["2026-11-29",1,295,74,122,3395.12],["2026-11-29",2,268,77,166,2070.53],["2026-11-29",3,191,41,56,2215.64],["2026-11-29",4,228,51,84,1015.92]];
 var ALL_DATES = [];
@@ -633,10 +795,11 @@ function secLabel(s){ return LANG === "es" ? s.name : s.nameEn; }
 
 /* Traducción al inglés de los textos fijos (el español vive en el HTML) */
 var I18N_EN = {
+  themeLight:"Light", themeDark:"Dark",
   badgeSynthetic:"Made-up data for practice (synthetic)",
   badgeDates:"1 Sep – 29 Nov 2026 · 90 days",
   heroTitle:"How is the store doing<br>and <span class=\"accent\">what do we do now?</span>",
-  heroLead:"No jargon. First, the day hour by hour and what to do in each part of it. Then the quarter in plain numbers: how many people come in, how many buy, and how much each purchase spends.",
+  heroLead:"Today's target: sell 3% more than the same day last year (LY). Traffic light, numbers and what to do now.",
   heroLab:"Everything sold in 90 days",
   nav1:"1 · What to do hour by hour", nav2:"2 · The quarter, made simple",
   nav3:"3 · Charts explained", nav4:"4 · What if we improve one thing?",
@@ -646,29 +809,38 @@ var I18N_EN = {
   hourTitle:"Most important: what to do, hour by hour",
   hourSub:"Today's <b>target</b> is simple: sell <b>3% more than the same day last year</b> (that's “LY”: <i>last year</i>). Every hour we compare what we've sold so far with what we should have sold by now. If we're behind, this tells you <b>what to do, who does it and when</b> to catch up. All with made-up data for practice.",
   hourlyH2:"Will we hit today's target?",
-  hourlyDesc:"Play with the three controls: pick the day, how trading is going and what time it is. The traffic light and the actions change instantly, just like on the shop floor.",
+  hourlyDesc:"Pick the day, how trading is going and the time. Everything recalculates instantly.",
   tagSynthetic:"MADE-UP DATA · FOR PRACTICE",
   ctlDay:"1 · What day is it today?", ctlScen:"2 · How is the day going?",
-  scenHint:"Compares today with the same day last year: if fewer people come in, usually fewer buy too.",
+  scenHint:"Today vs. the same day last year.",
   ctlCut:"3 · What time is it now?",
-  cutHint:"Move the time and watch the traffic light: a weak morning can be recovered in the afternoon peak… if we act in time.",
+  cutHint:"A weak morning can be recovered at peak… if we act in time.",
   hkpiMetaLab:"Today's target · what we need to sell",
   hkpiPaceLab:"We need to sell, for each hour left",
   hkpiProjLab:"If we carry on like this, we'll close at",
+  cumH3:"Sold vs. what we should have sold",
+  cumDesc:"Cumulative, hour by hour: <b>above</b> the target line you're on track; <b>below</b> it, act now. The shading is the gap.",
+  cumLegendSold:"<i class=\"sw\" style=\"background:var(--teal);height:5px\"></i>Sold so far (cumulative)",
+  cumLegendTarget:"<i class=\"sw-dash\"></i>What we should have sold (target LY+3%)",
+  cumLegendCut:"<i class=\"sw-cut\"></i>The time you picked",
+  cumLegendProj:"<i class=\"sw-proj\"></i>If we carry on like this (projection)",
+  ariaCumChart:"Cumulative chart: sold against what should have been sold, hour by hour, with a marker at the chosen time",
   chartH3:"The day hour by hour · 10:00 to 22:00",
-  chartDesc:"Pale bar: what should have been sold that hour. Coloured bar: what we actually sold (only up to the time you picked). Green = good; red = below target.",
+  chartDesc:"Pale bar: hourly target. Coloured: what we sold. Green = good, red = below.",
   metricSales:"Money sold", metricTraffic:"People coming in", metricConv:"How many buy",
   legendSold:"<i class=\"sw\" style=\"background:var(--teal)\"></i>What we sold (up to the chosen time)",
   legendTarget:"<i class=\"sw\" style=\"background:var(--line)\"></i>What should have been sold that hour",
+  legendBelow:"<i class=\"sw-below\"></i>Below target",
   legendCut:"<i class=\"sw\" style=\"background:var(--amber)\"></i>The time you picked",
+  scatterLegend:"Bubble size = sales · dashed lines = store average",
   meaningHourly:"<b>What this means:</b> the store doesn't sell evenly all day. Peak hour (18:00–20:00) is worth more than the whole morning put together: that's where the day is won or lost, and that's where the team needs to be.",
   nowH3:"What to do now",
   nowP:"On each card: <b style=\"color:var(--ink)\">what</b> to do, <b style=\"color:var(--ink)\">who</b> does it and <b style=\"color:var(--ink)\">when</b>.",
   tramosH3:"Your shift, part by part",
-  tramosP:"Six big cards, one for each part of the day. Find yours: it says what happens at that time, what to do, who does it and why. The card marked “You are here” follows the time you picked above.",
+  tramosP:"Find your part of the day: what to do, who and why.",
   hourlyNote:"<b>The golden rule:</b> if we're behind, don't wait until closing: act in the next busy hour, when there's still time to recover. And if it's quiet now, that time is gold for getting the store ready (replenish, tidy, stagger breaks) so you hit the peak fully prepared.",
-  resumenTitle:"Next: the quarter, made simple",
-  resumenSub:"With the day under control, here's the last 90 days at a glance. Pick a department or a period and everything recalculates.",
+  resumenTitle:"The quarter in 4 numbers",
+  resumenSub:"Pick a department and period; everything recalculates.",
   period30:"30 days", period60:"60 days", period90:"90 days",
   kpiSalesPlain:"How much have we sold?", kpiSalesLab:"Sales",
   kpiConvPlain:"How many of those who come in actually buy?", kpiConvLab:"Conversion",
@@ -726,10 +898,16 @@ var I18N_EN = {
   method2p:"Conversion = <code>purchases ÷ people coming in</code> · Ticket = <code>sales ÷ purchases</code> · UPT = <code>items ÷ purchases</code>. Always from the totals, never by averaging percentages.",
   method3h:"What's all this for?",
   method3p:"Practising how to read a store with data: deciding where to put the team, which department to help and what to do at each hour of the day. The same as in a real store, with no fear of getting it wrong.",
+  layerTramos:"Detail by part of day and hour by hour", layerTramosSub:"shift cards + table",
+  layerGlossary:"Plain-English glossary", layerGlossarySub:"conversion, ticket, UPT, LY…",
+  layerCharts:"Charts and department comparison", layerChartsSub:"trend, weekdays, departments",
+  layerInsights:"What the numbers tell us", layerInsightsSub:"4 readings, each with its action",
+  layerSim:"Simulator: what if we improve one thing?", layerSimSub:"conversion or ticket",
+  layerMethod:"Data and method", layerMethodSub:"synthetic, how it's calculated",
   ariaNav:"Go to a part of the dashboard",
   ariaGuide:"How to read this dashboard in 30 seconds",
   ariaHourly:"Hourly trading tracker",
-  ariaDay:"Type of day", ariaScen:"Trading scenario",
+  ariaDay:"Day of the week", ariaScen:"Trading scenario",
   ariaMetric:"Hourly chart metric",
   ariaHourlyChart:"Hourly curve of the trading day against target",
   ariaHourlyTable:"Hour-by-hour detail",
@@ -748,7 +926,7 @@ function setLang(lang){
   LANG = lang;
   document.documentElement.lang = lang;
   nf = new Intl.NumberFormat(loc());
-  document.querySelectorAll(".lang-toggle button").forEach(function(b){
+  document.querySelectorAll(".lang-toggle:not(.theme-toggle) button").forEach(function(b){
     b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
   });
   document.querySelectorAll("[data-i18n]").forEach(function(elm){
@@ -763,7 +941,7 @@ function setLang(lang){
     else{ c.innerHTML = '<span class="dot" style="background:' + SECTIONS[i-1].color + '"></span>' + secLabel(SECTIONS[i-1]); }
   });
   el("dayChips").querySelectorAll(".hchip").forEach(function(c, i){
-    c.textContent = lang === "es" ? DAY_TYPES[i].label : DAY_TYPES[i].labelEn;
+    c.textContent = lang === "es" ? DAY_TYPES[i].short : DAY_TYPES[i].shortEn;
   });
   el("scenChips").querySelectorAll(".hchip").forEach(function(c, i){
     c.textContent = lang === "es" ? SCENARIOS[i].label : SCENARIOS[i].labelEn;
@@ -774,8 +952,17 @@ function setLang(lang){
   renderHero(); render(); renderHourly();
   el("simConv").dispatchEvent(new Event("input"));
 }
-document.querySelectorAll(".lang-toggle button").forEach(function(b){
+document.querySelectorAll(".lang-toggle:not(.theme-toggle) button").forEach(function(b){
   b.addEventListener("click", function(){ setLang(b.dataset.lang); });
+});
+/* Tema claro/oscuro: solo cambia la paleta, no toca día, hora, escenario ni idioma */
+document.querySelectorAll("[data-theme-btn]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.documentElement.dataset.theme = b.dataset.themeBtn;
+    document.querySelectorAll("[data-theme-btn]").forEach(function(x){
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+  });
 });
 
 function filtered(){
@@ -797,6 +984,32 @@ function fmtDate(iso){
   var p=iso.split("-"); return (+p[2])+" "+m[+p[1]-1];
 }
 function el(id){return document.getElementById(id);}
+/* Escala redonda para ejes: máximo y paso "bonitos" (1/2/2,5/5/10) */
+function niceScale(maxVal,ticks){
+  ticks=ticks||4;
+  var raw=maxVal/ticks, mag=Math.pow(10,Math.floor(Math.log10(raw))), norm=raw/mag;
+  var step=(norm<=1?1:norm<=2?2:norm<=2.5?2.5:norm<=5?5:10)*mag;
+  return {max:Math.ceil(maxVal/step-1e-9)*step, step:step};
+}
+function gridLines(x1,x2,Y,scale,fmt){
+  var out="";
+  for(var gv=0;gv<=scale.max+1e-9;gv+=scale.step){
+    var gy=Y(gv);
+    out+='<line x1="'+x1+'" x2="'+x2+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)" stroke-opacity=".6"/>'
+        +'<text class="axis" x="'+(x1-9)+'" y="'+(gy+4)+'" text-anchor="end">'+fmt(gv)+'</text>';
+  }
+  out+='<line x1="'+x1+'" x2="'+x2+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--muted)" stroke-opacity=".5" stroke-width="1.2"/>';
+  return out;
+}
+function ttRow(lab,val){return '<div class="tt-row"><span>'+lab+'</span><b>'+val+'</b></div>';}
+function showTip(tip,xPct,yPct,html){
+  tip.innerHTML=html;
+  tip.style.left=Math.max(15,Math.min(85,xPct))+"%";
+  tip.style.top=yPct+"%";
+  if(yPct<30){tip.classList.add("below");}else{tip.classList.remove("below");}
+  tip.style.opacity="1";
+}
+function hideTip(tip){tip.style.opacity="0";}
 
 /* ---------- Hero (periodo completo, fijo) ---------- */
 function renderHero(){
@@ -868,52 +1081,57 @@ function renderTrend(rows,dates){
     var s=vals.slice(Math.max(0,i-6),i+1);
     return s.reduce(function(x,y){return x+y;},0)/s.length;
   });
-  var W=900,H=330,pl=64,pr=16,pt=18,pb=38;
-  var max=Math.max.apply(null,vals)*1.12;
+  var W=900,H=330,pl=72,pr=18,pt=34,pb=40;
+  var scale=niceScale(Math.max.apply(null,vals)*1.06,5), max=scale.max;
   var X=function(i){return pl+(W-pl-pr)*(vals.length===1?0.5:i/(vals.length-1));};
   var Y=function(v){return pt+(H-pt-pb)*(1-v/max);};
   var line=function(arr){return arr.map(function(v,i){return (i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);}).join(" ");};
   var area=line(ma)+" L"+X(vals.length-1).toFixed(1)+","+(H-pb)+" L"+X(0).toFixed(1)+","+(H-pb)+" Z";
-  var grid="";
-  for(var g=0;g<=4;g++){
-    var gv=max*g/4, gy=Y(gv);
-    grid+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)" stroke-width="1"/>'
-         +'<text class="axis" x="'+(pl-8)+'" y="'+(gy+4)+'" text-anchor="end">'+eurK(gv)+'</text>';
-  }
   var ticks="";
   var step=Math.max(1,Math.round(vals.length/6));
   for(var i=0;i<vals.length;i+=step){
-    ticks+='<text class="axis" x="'+X(i)+'" y="'+(H-pb+22)+'" text-anchor="middle">'+fmtDate(dates[i])+'</text>';
+    ticks+='<text class="axis" x="'+X(i)+'" y="'+(H-pb+24)+'" text-anchor="middle">'+fmtDate(dates[i])+'</text>';
   }
   var peakI=vals.indexOf(Math.max.apply(null,vals));
+  var peakAnchor=peakI<vals.length*0.18?"start":(peakI>vals.length*0.82?"end":"middle");
+  var lastI=vals.length-1;
   el("trend").innerHTML=
     '<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">'
-    +'<stop offset="0" stop-color="#14b8a6" stop-opacity=".38"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></linearGradient></defs>'
-    +grid
+    +'<stop offset="0" stop-color="#1a7f76" stop-opacity=".30"/><stop offset="1" stop-color="#1a7f76" stop-opacity="0"/></linearGradient></defs>'
+    +'<text class="axis-title" x="'+pl+'" y="'+(pt-14)+'">'+L("€ / DÍA","€ / DAY")+'</text>'
+    +gridLines(pl,W-pr,Y,scale,eurK)
     +'<path d="'+area+'" fill="url(#tg)"/>'
-    +'<path d="'+line(vals)+'" fill="none" stroke="var(--blue)" stroke-width="1.6" opacity=".75"/>'
-    +'<path d="'+line(ma)+'" fill="none" stroke="var(--teal)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>'
-    +'<circle cx="'+X(peakI)+'" cy="'+Y(vals[peakI])+'" r="5" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/>'
-    +'<text class="axis" x="'+X(peakI)+'" y="'+(Y(vals[peakI])-12)+'" text-anchor="middle" font-weight="700" fill="var(--teal)">'+L("pico ","peak ")+eurK(vals[peakI])+' · '+fmtDate(dates[peakI])+'</text>'
+    +'<path d="'+line(vals)+'" fill="none" stroke="var(--blue)" stroke-width="1.8" opacity=".65" stroke-linejoin="round"/>'
+    +'<path d="'+line(ma)+'" fill="none" stroke="var(--teal)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>'
+    +'<circle cx="'+X(peakI)+'" cy="'+Y(vals[peakI])+'" r="5.5" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/>'
+    +'<text x="'+X(peakI)+'" y="'+(Y(vals[peakI])-13)+'" text-anchor="'+peakAnchor+'" font-family="Archivo,sans-serif" font-size="14" font-weight="800" fill="var(--teal)" stroke="var(--panel)" stroke-width="5" style="paint-order:stroke">'+L("pico ","peak ")+eurK(vals[peakI])+' · '+fmtDate(dates[peakI])+'</text>'
+    +(lastI!==peakI?'<circle cx="'+X(lastI)+'" cy="'+Y(ma[lastI])+'" r="5" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/>'
+      +'<text x="'+(X(lastI)-6)+'" y="'+(Y(ma[lastI])-12)+'" text-anchor="end" font-family="Archivo,sans-serif" font-size="14" font-weight="800" fill="var(--teal)" stroke="var(--panel)" stroke-width="5" style="paint-order:stroke">'+L("media 7d ","7-day avg ")+eurK(ma[lastI])+'</text>':"")
+    +'<line id="trendCross" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>'
     +'<circle id="trendDot" r="6" fill="var(--blue)" stroke="var(--panel)" stroke-width="2" opacity="0"/>'
+    +'<circle id="trendDotMa" r="5" fill="var(--teal)" stroke="var(--panel)" stroke-width="2" opacity="0"/>'
     +ticks;
 
-  var svg=el("trend"), tip=el("trendTip"), dot=el("trendDot"), box=el("trendBox");
+  var svg=el("trend"), tip=el("trendTip"), dot=el("trendDot"), dotMa=el("trendDotMa"), cross=el("trendCross");
   function show(clientX){
     var rect=svg.getBoundingClientRect();
     var rel=(clientX-rect.left)/rect.width;
     var i=Math.round((rel*W-pl)/(W-pl-pr)*(vals.length-1));
     i=Math.max(0,Math.min(vals.length-1,i));
+    cross.setAttribute("x1",X(i)); cross.setAttribute("x2",X(i)); cross.setAttribute("opacity",".7");
     dot.setAttribute("cx",X(i)); dot.setAttribute("cy",Y(vals[i])); dot.setAttribute("opacity","1");
-    tip.innerHTML=fmtDate(dates[i])+" 2026<br><b>"+eur(vals[i])+"</b>"+L(" · media 7d "," · 7-day avg ")+eur(ma[i]);
-    tip.style.left=(X(i)/W*100)+"%";
-    tip.style.top=(Y(vals[i])/H*100)+"%";
-    tip.style.opacity="1";
+    dotMa.setAttribute("cx",X(i)); dotMa.setAttribute("cy",Y(ma[i])); dotMa.setAttribute("opacity","1");
+    var d=vals[i]-ma[i];
+    showTip(tip,X(i)/W*100,Math.min(Y(vals[i]),Y(ma[i]))/H*100,
+      '<div class="tt-t">'+fmtDate(dates[i])+' 2026</div>'
+      +ttRow(L("Vendido ese día","Sold that day"),eur(vals[i]))
+      +ttRow(L("Media de 7 días","7-day average"),eur(ma[i]))
+      +ttRow(L("Diferencia","Difference"),signedEur(d)+' ('+signedPct(ma[i]?d/ma[i]:0)+')'));
   }
   svg.onmousemove=function(e){show(e.clientX);};
   svg.ontouchstart=function(e){show(e.touches[0].clientX);};
   svg.ontouchmove=function(e){show(e.touches[0].clientX);};
-  svg.onmouseleave=function(){tip.style.opacity="0";dot.setAttribute("opacity","0");};
+  svg.onmouseleave=function(){hideTip(tip);dot.setAttribute("opacity","0");dotMa.setAttribute("opacity","0");cross.setAttribute("opacity","0");};
 }
 
 /* ---------- Barras por sección ---------- */
@@ -930,15 +1148,20 @@ function renderSectionBars(dates){
   var sorted=secs.slice().sort(function(a,b){return b.sales-a.sales;});
   el("sectionBars").innerHTML=sorted.map(function(s){
     var dim=(state.section>=0 && state.section!==s.idx)?' style="opacity:.35"':"";
-    return '<div class="bar-row"'+dim+'><span class="name"><span class="dot" style="background:'+s.color+'"></span>'+s.name+'</span>'
+    var title=s.name+": "+eur(s.sales)+" ("+pct(s.sales/total)+L(" del total"," of total")+") · "
+      +L("conversión ","conversion ")+pct(s.conv)+" · "+L("ticket ","ticket ")+eur2(s.ticket);
+    return '<div class="bar-row"'+dim+' title="'+title+'"><span class="name"><span class="dot" style="background:'+s.color+'"></span>'+s.name+'</span>'
       +'<div class="track"><div class="fill" style="width:'+(s.sales/max*100).toFixed(1)+'%;background:'+s.color+'"></div></div>'
       +'<span class="amt">'+eur(s.sales)+'<small>'+pct(s.sales/total)+L(' del total',' of total')+'</small></span></div>';
-  }).join("");
+  }).join("")
+  +'<div class="bar-row bar-scale" aria-hidden="true"><span></span><div class="scale"><span>0</span><span>'+eurK(max/2)+'</span><span>'+eurK(max)+'</span></div><span></span></div>';
 }
 
 /* ---------- Día de semana ---------- */
 function renderWeek(rows,dates){
   var names=LANG==="es"?["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"]:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var full=LANG==="es"?["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"]
+                      :["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
   var sums=[0,0,0,0,0,0,0], counts=[0,0,0,0,0,0,0];
   dates.forEach(function(d){
     var dow=(new Date(d+"T12:00:00").getDay()+6)%7; counts[dow]++;
@@ -948,39 +1171,88 @@ function renderWeek(rows,dates){
   });
   var avgs=sums.map(function(s,i){return counts[i]?s/counts[i]:0;});
   var max=Math.max.apply(null,avgs);
-  el("weekChart").innerHTML=avgs.map(function(v,i){
-    return '<div class="day'+(v===max?" peak":"")+'"><span class="dval">'+eurK(v)+'</span>'
-      +'<div class="col" style="height:'+(v/max*72).toFixed(1)+'%"></div>'
-      +'<span class="dlab">'+names[i]+'</span></div>';
-  }).join("");
+  var avg=avgs.reduce(function(x,v){return x+v;},0)/7;
+  var W=640,H=340,pl=62,pr=14,pt=36,pb=44;
+  var scale=niceScale(max*1.05,5);
+  var slot=(W-pl-pr)/7, bw=Math.min(52,slot*0.66);
+  var X=function(i){return pl+slot*i+slot/2;};
+  var Y=function(v){return pt+(H-pt-pb)*(1-v/scale.max);};
+  var out='<text class="axis-title" x="'+pl+'" y="'+(pt-14)+'">'+L("€ / DÍA · MEDIA","€ / DAY · AVERAGE")+'</text>'
+    +gridLines(pl,W-pr,Y,scale,eurK);
+  avgs.forEach(function(v,i){
+    var peak=v===max, weekend=i>=5;
+    var fill=peak?"var(--teal)":"var(--blue)";
+    var op=peak?"1":(weekend?".85":".5");
+    var title=full[i]+": "+eur(v)+L(" de media al día"," on average per day")+" ("+signedPct(avg?v/avg-1:0,0)+L(" vs. media de la semana"," vs. weekly average")+")";
+    out+='<g class="week-bar"><title>'+title+'</title>'
+      +'<rect x="'+(X(i)-bw/2)+'" y="'+Y(v)+'" width="'+bw+'" height="'+(H-pb-Y(v))+'" rx="7" fill="'+fill+'" opacity="'+op+'"/></g>'
+      +'<text x="'+X(i)+'" y="'+(Y(v)-9)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13.5" font-weight="700" fill="'+(peak?"var(--teal)":"var(--muted)")+'">'+eurK(v)+'</text>'
+      +'<text x="'+X(i)+'" y="'+(H-pb+26)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-size="15" font-weight="800" fill="'+(peak?"var(--teal)":"var(--ink)")+'">'+names[i]+'</text>';
+  });
+  out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(avg)+'" y2="'+Y(avg)+'" stroke="var(--amber)" stroke-width="2" stroke-dasharray="7 5"/>'
+    +'<text x="'+(W-pr)+'" y="'+(Y(avg)-8)+'" text-anchor="end" font-family="Archivo,sans-serif" font-size="13" font-weight="800" fill="var(--amber)" stroke="var(--panel)" stroke-width="5" style="paint-order:stroke">'
+    +L("media ","average ")+eurK(avg)+'</text>';
+  el("weekChart").innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'
+    +L("Ventas medias por día de la semana, en euros","Average sales by day of the week, in euros")+'">'+out+'</svg>';
 }
 
 /* ---------- Scatter ---------- */
 function renderScatter(dates){
   var secs=sectionAgg(dates);
-  var W=900,H=360,pl=70,pr=30,pt=26,pb=48;
+  var W=900,H=360,pl=72,pr=34,pt=48,pb=54;
   var xMin=0.15,xMax=0.34,yMin=15,yMax=58;
   var X=function(v){return pl+(W-pl-pr)*(v-xMin)/(xMax-xMin);};
   var Y=function(v){return pt+(H-pt-pb)*(1-(v-yMin)/(yMax-yMin));};
   var maxSales=Math.max.apply(null,secs.map(function(s){return s.sales;}));
-  var out="";
+  var totSales=secs.reduce(function(x,s){return x+s.sales;},0);
+  var totTraffic=secs.reduce(function(x,s){return x+s.traffic;},0);
+  var totTrans=secs.reduce(function(x,s){return x+s.trans;},0);
+  var avgConv=totTraffic?totTrans/totTraffic:0, avgTicket=totTrans?totSales/totTrans:0;
+  var out='<text class="axis-title" x="'+pl+'" y="'+(pt-16)+'">'+L("€ POR COMPRA ↑","€ PER PURCHASE ↑")+'</text>'
+    +'<text class="axis-title" x="'+(W-pr)+'" y="'+(pt-16)+'" text-anchor="end">'+L("IDEAL ↗","IDEAL ↗")+'</text>';
   for(var gx=0.16;gx<=0.335;gx+=0.04){
-    out+='<line x1="'+X(gx)+'" x2="'+X(gx)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--line)"/>'
-        +'<text class="axis" x="'+X(gx)+'" y="'+(H-pb+22)+'" text-anchor="middle">'+pct(gx,0)+'</text>';
+    out+='<line x1="'+X(gx)+'" x2="'+X(gx)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--line)" stroke-opacity=".6"/>'
+        +'<text class="axis" x="'+X(gx)+'" y="'+(H-pb+24)+'" text-anchor="middle">'+pct(gx,0)+'</text>';
   }
   for(var gy=20;gy<=55;gy+=10){
-    out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(gy)+'" y2="'+Y(gy)+'" stroke="var(--line)"/>'
-        +'<text class="axis" x="'+(pl-8)+'" y="'+(Y(gy)+4)+'" text-anchor="end">'+gy+' €</text>';
+    out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(gy)+'" y2="'+Y(gy)+'" stroke="var(--line)" stroke-opacity=".6"/>'
+        +'<text class="axis" x="'+(pl-9)+'" y="'+(Y(gy)+4)+'" text-anchor="end">'+gy+' €</text>';
   }
-  out+='<text class="axis" x="'+((pl+W-pr)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-weight="700">'+L("DE CADA 100 QUE ENTRAN, COMPRAN →","OUT OF EVERY 100 WHO COME IN, THESE BUY →")+'</text>';
-  secs.forEach(function(s){
-    var r=16+30*Math.sqrt(s.sales/maxSales);
+  out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--muted)" stroke-opacity=".5" stroke-width="1.2"/>'
+    +'<text class="axis-title" x="'+((pl+W-pr)/2)+'" y="'+(H-6)+'" text-anchor="middle">'
+    +L("CONVERSIÓN · DE CADA 100 QUE ENTRAN, COMPRAN →","CONVERSION · OUT OF EVERY 100 WHO COME IN, THESE BUY →")+'</text>';
+  /* Medias de la tienda: cuadrantes de lectura */
+  out+='<line x1="'+X(avgConv)+'" x2="'+X(avgConv)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="7 5" opacity=".75"/>'
+    +'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(avgTicket)+'" y2="'+Y(avgTicket)+'" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="7 5" opacity=".75"/>'
+    +'<text x="'+(X(avgConv)+7)+'" y="'+(pt+14)+'" font-family="Archivo,sans-serif" font-size="12.5" font-weight="700" fill="var(--muted)" stroke="var(--panel)" stroke-width="4" style="paint-order:stroke">'
+    +L("conversión media ","avg conversion ")+pct(avgConv)+'</text>'
+    +'<text x="'+(W-pr)+'" y="'+(Y(avgTicket)-8)+'" text-anchor="end" font-family="Archivo,sans-serif" font-size="12.5" font-weight="700" fill="var(--muted)" stroke="var(--panel)" stroke-width="4" style="paint-order:stroke">'
+    +L("ticket medio ","avg ticket ")+eur(avgTicket)+'</text>';
+  secs.forEach(function(s,i){
+    var r=18+26*Math.sqrt(s.sales/maxSales);
+    var cx=X(s.conv), cy=Y(s.ticket);
     var dim=(state.section>=0 && state.section!==s.idx)?' opacity=".25"':"";
-    out+='<g'+dim+'><circle cx="'+X(s.conv)+'" cy="'+Y(s.ticket)+'" r="'+r.toFixed(0)+'" fill="'+s.color+'" fill-opacity=".32" stroke="'+s.color+'" stroke-width="2.5"/>'
-      +'<text x="'+X(s.conv)+'" y="'+(Y(s.ticket)-4)+'" text-anchor="middle" font-weight="800" font-size="16" fill="var(--ink)">'+s.name+'</text>'
-      +'<text class="axis" x="'+X(s.conv)+'" y="'+(Y(s.ticket)+15)+'" text-anchor="middle">'+pct(s.conv)+' · '+eur(s.ticket)+'</text></g>';
+    var lx=Math.max(pl+52,Math.min(W-pr-52,cx));
+    out+='<g class="bubble" data-i="'+i+'"'+dim+'>'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r.toFixed(0)+'" fill="'+s.color+'" fill-opacity=".30" stroke="'+s.color+'" stroke-width="2.5"/>'
+      +'<text x="'+lx+'" y="'+Math.max(pt-6,cy-r-9)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15.5" fill="var(--ink)" stroke="var(--panel)" stroke-width="5" style="paint-order:stroke">'+s.name+'</text>'
+      +'<text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" font-weight="700" fill="var(--ink)" stroke="var(--panel)" stroke-width="4" style="paint-order:stroke">'+pct(s.conv,0)+' · '+eur(s.ticket)+'</text></g>';
   });
   el("scatter").innerHTML=out;
+  var tip=el("scatterTip");
+  el("scatter").querySelectorAll(".bubble").forEach(function(g){
+    var s=secs[+g.dataset.i];
+    function show(){
+      showTip(tip,X(s.conv)/W*100,Y(s.ticket)/H*100,
+        '<div class="tt-t">'+s.name+'</div>'
+        +ttRow(L("Conversión","Conversion"),pct(s.conv))
+        +ttRow(L("Ticket medio","Average ticket"),eur2(s.ticket))
+        +ttRow(L("Ventas","Sales"),eur(s.sales)+' ('+pct(s.sales/totSales)+')'));
+    }
+    g.addEventListener("mousemove",show);
+    g.addEventListener("touchstart",show);
+    g.addEventListener("mouseleave",function(){hideTip(tip);});
+  });
 }
 
 /* ---------- Tabla comparativa ---------- */
@@ -1008,22 +1280,142 @@ function renderTable(dates){
 
 /* ---------- Seguimiento por hora (sintético) ---------- */
 var HOURS=[10,11,12,13,14,15,16,17,18,19,20,21];
-/* Perfil del día comercial: peso del tráfico, conversión y ticket por hora.
-   Calibrado para reproducir los totales del dataset: conversión ≈24,8 %, ticket ≈36 €. */
-var H_TRAFFIC=[.045,.075,.105,.095,.070,.055,.060,.085,.115,.130,.100,.065];
-var H_CONV=[.270,.260,.235,.225,.230,.240,.235,.240,.250,.255,.260,.270];
-var H_TICKET=[34,35,36,37,36,35,35,36,37,38,37,36];
+/* Perfil horario propio de cada día de la semana (10:00–22:00).
+   ly y traffic = media diaria de ese día en el dataset sintético de 90 días
+   (Lun 10.604 €/1.179 pers. … Sáb 18.386 €/2.075 pers.), redondeados.
+   trafficProfile: peso de cada hora · convProfile: de cada 100, cuántos compran
+   · ticketProfile: gasto por compra. Meta del día = LY + 3 %. */
 var DAY_TYPES=[
-  {id:"lunes", label:"Lunes tranquilo", labelEn:"Quiet Monday", ly:10450, traffic:1180,
-   hint:"El año pasado ese lunes se vendieron 10.450 € y entraron 1.180 personas. Día para tareas pesadas y preparar la tienda.",
-   hintEn:"Last year that Monday sold €10,450 with 1,180 people coming in. A day for heavy jobs and getting the store ready."},
-  {id:"medio", label:"Jueves normal", labelEn:"Normal Thursday", ly:13600, traffic:1520,
-   hint:"El año pasado ese jueves se vendieron 13.600 € y entraron 1.520 personas. Un día normal entre semana.",
-   hintEn:"Last year that Thursday sold €13,600 with 1,520 people coming in. A normal weekday."},
-  {id:"sabado",label:"Sábado fuerte", labelEn:"Busy Saturday", ly:18250, traffic:2075,
-   hint:"El año pasado ese sábado se vendieron 18.250 € y entraron 2.075 personas. Aquí se gana la semana.",
-   hintEn:"Last year that Saturday sold €18,250 with 2,075 people coming in. This is where the week is won."}
+  {id:"lunes", name:"lunes", nameEn:"Monday", short:"Lun", shortEn:"Mon", ly:10600, traffic:1180,
+   peakRanges:[[18,20]],
+   character:"Día tranquilo tras el finde: devoluciones y cambios por la mañana y pico corto de 18:00 a 20:00. Las tareas pesadas, antes de las 17:00.",
+   characterEn:"Quiet day after the weekend: returns and exchanges in the morning and a short 18:00–20:00 peak. Heavy jobs before 17:00.",
+   trafficProfile:[.040,.065,.090,.090,.070,.055,.060,.080,.120,.135,.110,.085],
+   convProfile:[.285,.270,.240,.225,.230,.245,.240,.240,.245,.250,.255,.260],
+   ticketProfile:[36,36,35,35,35,34,34,35,36,36,35,34],
+   focusTramos:[0,3],
+   focus:"Hoy, lunes: mañana de devoluciones y cambios — caja ágil y producto devuelto de vuelta a planta al momento. La tarde tranquila es para reponer e inventariar.",
+   focusEn:"Today, Monday: a returns-and-exchanges morning — fast till and returned stock back on the floor straight away. The quiet afternoon is for replenishment and stock counts."},
+  {id:"martes", name:"martes", nameEn:"Tuesday", short:"Mar", shortEn:"Tue", ly:10800, traffic:1195,
+   peakRanges:[[18,20]],
+   character:"Ritmo de oficina: el mediodía compra rápido y bien; la tarde se gana de 18:00 a 20:00.",
+   characterEn:"Office rhythm: lunchtime buys fast and well; the afternoon is won from 18:00 to 20:00.",
+   trafficProfile:[.045,.070,.100,.095,.070,.055,.060,.085,.115,.130,.105,.070],
+   convProfile:[.270,.265,.250,.240,.235,.240,.235,.240,.250,.255,.260,.265],
+   ticketProfile:[34,35,37,37,36,35,35,36,37,37,36,35],
+   focusTramos:[2],
+   focus:"Hoy, martes: quien entra a mediodía tiene prisa — tallas a mano, probador sin cola y caja rápida. No le hagas perder su pausa.",
+   focusEn:"Today, Tuesday: lunchtime shoppers are in a hurry — sizes to hand, no fitting-room queue and a fast till. Don't waste their break."},
+  {id:"miercoles", name:"miércoles", nameEn:"Wednesday", short:"Mié", shortEn:"Wed", ly:11900, traffic:1310,
+   peakRanges:[[17,20]],
+   character:"Mitad de semana: la tarde empieza a empujar y el pico 17:00–20:00 ya manda.",
+   characterEn:"Midweek: the afternoon starts to push and the 17:00–20:00 peak already rules.",
+   trafficProfile:[.045,.070,.100,.095,.070,.055,.065,.090,.115,.130,.100,.065],
+   convProfile:[.270,.260,.235,.225,.230,.240,.235,.240,.250,.255,.260,.270],
+   ticketProfile:[34,35,36,37,36,35,35,36,37,38,37,36],
+   focusTramos:[4],
+   focus:"Hoy, miércoles: a las 17:00 la tienda cambia de ritmo. Descansos cerrados antes y equipo completo en planta hasta las 20:00.",
+   focusEn:"Today, Wednesday: at 17:00 the store changes pace. Breaks finished before then and the full team on the floor until 20:00."},
+  {id:"jueves", name:"jueves", nameEn:"Thursday", short:"Jue", shortEn:"Thu", ly:12300, traffic:1395,
+   peakRanges:[[17,20]],
+   character:"Pre-finde: tarde-noche fuerte, con gente que adelanta la compra del sábado.",
+   characterEn:"Pre-weekend: a strong evening, with people bringing their Saturday shopping forward.",
+   trafficProfile:[.045,.070,.105,.095,.070,.055,.065,.090,.120,.130,.095,.060],
+   convProfile:[.270,.260,.240,.230,.235,.240,.240,.250,.260,.265,.265,.270],
+   ticketProfile:[34,35,36,36,36,35,36,37,38,38,37,36],
+   focusTramos:[4],
+   focus:"Hoy, jueves: probadores y caja reforzados desde las 17:00. Quien compra hoy no quiere volver el sábado: a por la compra completa.",
+   focusEn:"Today, Thursday: fitting rooms and tills reinforced from 17:00. Today's shopper doesn't want to come back on Saturday: sell the complete purchase."},
+  {id:"viernes", name:"viernes", nameEn:"Friday", short:"Vie", shortEn:"Fri", ly:15500, traffic:1715,
+   peakRanges:[[17,21]],
+   character:"Tarde fuerte: el día se gana de 17:00 a 21:00. No soltar equipo a las 20:00.",
+   characterEn:"Strong afternoon: the day is won from 17:00 to 21:00. Don't release the team at 20:00.",
+   trafficProfile:[.040,.060,.090,.090,.075,.060,.070,.095,.120,.130,.110,.060],
+   convProfile:[.255,.250,.235,.230,.235,.240,.245,.255,.260,.265,.270,.270],
+   ticketProfile:[33,34,35,36,36,36,37,38,39,39,38,36],
+   focusTramos:[4,5],
+   focus:"Hoy, viernes: el pico dura hasta las 21:00 y cada compra gasta más (plan de finde). Equipo completo hasta las 21:00; el cierre de verdad es la última hora.",
+   focusEn:"Today, Friday: peak runs until 21:00 and each purchase spends more (weekend plans). Full team until 21:00; the real closing push is the last hour."},
+  {id:"sabado", name:"sábado", nameEn:"Saturday", short:"Sáb", shortEn:"Sat", ly:18350, traffic:2075,
+   peakRanges:[[12,14],[17,20]],
+   character:"Doble pico: 12:00–14:00 y 17:00–20:00. Valle corto a media tarde y noche floja. Aquí se gana la semana.",
+   characterEn:"Double peak: 12:00–14:00 and 17:00–20:00. A short mid-afternoon valley and a quiet night. This is where the week is won.",
+   trafficProfile:[.050,.080,.110,.115,.100,.085,.080,.090,.110,.100,.055,.025],
+   convProfile:[.270,.260,.240,.225,.225,.230,.235,.245,.255,.260,.265,.270],
+   ticketProfile:[35,36,38,38,38,37,37,37,38,38,36,34],
+   focusTramos:[2,4],
+   focus:"Hoy, sábado: dos picos, dos equipos completos. Descansos antes de las 12:00 o en el valle de 15:00–17:00, nunca en pico.",
+   focusEn:"Today, Saturday: two peaks, two full teams. Breaks before 12:00 or in the 15:00–17:00 valley, never at peak."},
+  {id:"domingo", name:"domingo", nameEn:"Sunday", short:"Dom", shortEn:"Sun", ly:13450, traffic:1495,
+   peakRanges:[[12,17]],
+   character:"Pico familiar de 12:00 a 17:00 y noche floja: equipo completo a mediodía, cierre ligero.",
+   characterEn:"Family peak from 12:00 to 17:00 and a quiet night: full team at midday, light closing team.",
+   trafficProfile:[.035,.065,.105,.120,.115,.105,.095,.100,.100,.080,.050,.030],
+   convProfile:[.260,.255,.240,.230,.230,.235,.240,.245,.250,.255,.265,.270],
+   ticketProfile:[34,36,38,38,37,37,36,36,35,34,33,32],
+   focusTramos:[2,3],
+   focus:"Hoy, domingo: la familia compra a mediodía y con calma — conjuntos completos y segunda prenda. A partir de las 19:00 la tienda se vacía: equipo ligero y a preparar el lunes.",
+   focusEn:"Today, Sunday: families shop at midday and unhurried — complete outfits and the second item. From 19:00 the store empties: light team and get Monday ready."}
 ];
+/* Textos de tramo que cambian según el día (el resto usa la tarjeta base) */
+var TRAMO_OVERRIDES={
+  viernes:{5:{name:"Sigue el pico",nameEn:"Peak goes on",
+    desc:"El viernes a las 20:00 la tienda sigue llena: el pico dura hasta las 21:00 y solo la última hora baja.",
+    descEn:"On Friday at 20:00 the store is still full: peak runs to 21:00 and only the last hour drops.",
+    action:"Nada de desmontar ni soltar equipo a las 20:00. Caja y probadores reforzados hasta las 21:00.",
+    actionEn:"No dismantling and no releasing the team at 20:00. Tills and fitting rooms reinforced until 21:00.",
+    who:"Todo el equipo hasta las 21:00",whoEn:"Whole team until 21:00"}},
+  sabado:{
+    2:{name:"Primer pico",nameEn:"First peak",
+      desc:"Primer pico del sábado: familias de compras. Entra muchísima gente y compra menos de cada 100: el trabajo es convertir.",
+      descEn:"Saturday's first peak: families shopping. Huge footfall, fewer buyers per 100: the job is converting.",
+      action:"Todo el equipo en planta, probadores sin cola y tallas repuestas al momento. Cero tareas internas.",
+      actionEn:"Whole team on the floor, no fitting-room queue and sizes replenished instantly. Zero back-of-house jobs.",
+      who:"Todo el equipo + responsable en planta",whoEn:"Whole team + manager on the floor"},
+    3:{name:"Valle corto",nameEn:"Short valley",
+      desc:"Baja un poco el ritmo, pero sigue entrando más gente que un lunes en pico. Es el único respiro del día.",
+      descEn:"The pace dips a little, but more people still come in than on a Monday peak. It's the day's only breather.",
+      action:"Descansos escalonados y reposición rápida de tallas para el segundo pico. Sin desarmar la planta.",
+      actionEn:"Staggered breaks and fast size replenishment for the second peak. Without stripping the floor.",
+      who:"Descansos por turnos + reposición",whoEn:"Staggered breaks + replenishment"},
+    4:{name:"Segundo pico",nameEn:"Second peak",
+      desc:"Segundo pico del sábado, de 17:00 a 20:00: es el tramo que más vende de toda la semana.",
+      descEn:"Saturday's second peak, 17:00 to 20:00: the highest-selling part of the whole week.",
+      action:"Equipo completo otra vez en planta, probadores y caja reforzados. Los descansos ya están hechos.",
+      actionEn:"Full team back on the floor, fitting rooms and tills reinforced. Breaks are already done.",
+      who:"Todo el equipo + responsable en planta",whoEn:"Whole team + manager on the floor"},
+    5:{name:"Noche floja",nameEn:"Quiet night",
+      desc:"El sábado por la noche la gente está a cenar, no de compras: entra muy poca gente tras las 20:00.",
+      descEn:"On Saturday night people are out to dinner, not shopping: very few come in after 20:00.",
+      action:"Equipo ligero de cierre, caja sin cola y tienda lista para el domingo. No quemar horas aquí.",
+      actionEn:"Light closing team, no till queue and the store ready for Sunday. Don't burn hours here.",
+      who:"Equipo ligero de cierre",whoEn:"Light closing team"}},
+  domingo:{
+    2:{name:"Pico familiar",nameEn:"Family peak",
+      desc:"El pico del domingo es a mediodía: familias que compran con calma y gastan más por compra.",
+      descEn:"Sunday's peak is at midday: families shopping unhurried and spending more per purchase.",
+      action:"Equipo completo a mediodía, conjuntos completos y segunda prenda. Probadores amplios para familias.",
+      actionEn:"Full team at midday, complete outfits and the second item. Roomy fitting rooms for families.",
+      who:"Todo el equipo en planta",whoEn:"Whole team on the floor"},
+    3:{name:"Sigue el pico",nameEn:"Peak goes on",
+      desc:"El domingo no hay hora valle: de 15:00 a 17:00 la tienda sigue llena. Los descansos, antes de las 12:00.",
+      descEn:"Sunday has no valley hour: from 15:00 to 17:00 the store stays full. Breaks happen before 12:00.",
+      action:"Nada de descansos masivos ni reposición pesada: a vender, que el pico familiar sigue.",
+      actionEn:"No mass breaks or heavy replenishment: keep selling, the family peak is still on.",
+      who:"Todo el equipo en planta",whoEn:"Whole team on the floor"},
+    4:{name:"Bajada de tarde",nameEn:"Afternoon wind-down",
+      desc:"Desde las 17:00 el domingo se va apagando: cada hora entra menos gente que la anterior.",
+      descEn:"From 17:00 Sunday winds down: each hour brings fewer people than the one before.",
+      action:"Mantener equipo hasta las 19:00 y luego ir soltando. Reponer para el lunes en la última hora.",
+      actionEn:"Keep the team until 19:00, then start releasing. Replenish for Monday in the last hour.",
+      who:"Equipo en planta → cierre ligero",whoEn:"Floor team → light closing"},
+    5:{name:"Cierre ligero",nameEn:"Light closing",
+      desc:"Domingo por la noche entra muy poca gente. La meta ya se ganó (o se perdió) a mediodía.",
+      descEn:"Very few people come in on Sunday night. The target was already won (or lost) at midday.",
+      action:"Equipo mínimo, tienda perfecta para el lunes y a casa a la hora.",
+      actionEn:"Minimum team, store perfect for Monday and home on time.",
+      who:"Equipo ligero de cierre",whoEn:"Light closing team"}}
+};
 var SCENARIOS=[
   {id:"flojo", label:"Viene flojo", labelEn:"Coming in soft", factors:[.98,.97,.95,.94,.96,.98,.97,.95,.94,.95,.97,.99]},
   {id:"ritmo", label:"Va en ritmo", labelEn:"On pace", factors:[1.04,1.03,1.02,1.01,1.03,1.04,1.02,1.03,1.04,1.03,1.04,1.05]},
@@ -1079,25 +1471,37 @@ var TRAMOS=[
    why:"La última hora no se regala: es de las que mejor convierten de todo el día.",
    whyEn:"The last hour isn't given away: it's one of the best-converting hours of the day."}
 ];
-var hState={day:1, scen:0, cut:18, metric:"sales"};
+var hState={day:3, scen:0, cut:18, metric:"sales"}; /* jueves por defecto */
 
+function isPeakHour(day,hour){
+  return day.peakRanges.some(function(r){return hour>=r[0]&&hour<r[1];});
+}
+function isQuietHour(day,row){
+  if(isPeakHour(day,row.hour))return false;
+  if(row.share<=0.065)return true;
+  if(day.id==="sabado"&&row.hour>=15&&row.hour<17)return true; /* valle relativo */
+  if((day.id==="sabado"||day.id==="domingo")&&row.hour>=20)return true;
+  return false;
+}
 function hourlyModel(){
   var day=DAY_TYPES[hState.day], scen=SCENARIOS[hState.scen];
-  var raw=HOURS.map(function(h,i){return H_TRAFFIC[i]*H_CONV[i]*H_TICKET[i];});
+  var wSum=day.trafficProfile.reduce(function(x,y){return x+y;},0);
+  var raw=HOURS.map(function(h,i){return (day.trafficProfile[i]/wSum)*day.convProfile[i]*day.ticketProfile[i];});
   var rawSum=raw.reduce(function(x,y){return x+y;},0);
   var ticketScale=day.ly/(day.traffic*rawSum);
   var rows=HOURS.map(function(h,i){
     var lySales=day.ly*raw[i]/rawSum;
-    var lyTraffic=day.traffic*H_TRAFFIC[i];
-    var ticket=H_TICKET[i]*ticketScale;
+    var share=day.trafficProfile[i]/wSum;
+    var lyTraffic=day.traffic*share;
+    var ticket=day.ticketProfile[i]*ticketScale;
     var f=scen.factors[i];
     var trafficFactor=1+(f-1)*0.55;
     var realTraffic=lyTraffic*trafficFactor;
-    var realConv=H_CONV[i]*(f/trafficFactor);
+    var realConv=day.convProfile[i]*(f/trafficFactor);
     return {
       hour:h, lySales:lySales, meta:lySales*1.03, real:lySales*f,
       lyTraffic:lyTraffic, realTraffic:realTraffic,
-      lyConv:H_CONV[i], realConv:realConv, ticket:ticket,
+      lyConv:day.convProfile[i], realConv:realConv, ticket:ticket, share:share,
       done:h<hState.cut
     };
   });
@@ -1134,7 +1538,9 @@ function signedPct(v,d){return (v>=0?"+":"−")+pct(Math.abs(v),d===undefined?1:
 
 function renderHourly(){
   var m=hourlyModel();
-  el("dayHint").textContent=LANG==="es"?m.day.hint:m.day.hintEn;
+  el("dayHint").textContent=L("El año pasado ese "+m.day.name+": ","Last year that "+m.day.nameEn+": ")
+    +eur(m.day.ly)+L(" y entraron "," with ")+nf.format(m.day.traffic)+L(" personas. "," people coming in. ")
+    +(LANG==="es"?m.day.character:m.day.characterEn);
   el("cutOut").textContent=hState.cut+":00";
 
   /* Semáforo */
@@ -1173,14 +1579,152 @@ function renderHourly(){
   el("hProj").textContent=eur(m.projection);
   el("hProjCtx").innerHTML=L("Eso sería <b class=\"","That would be <b class=\"")+(m.projPct<0?"neg":"")+"\">"+signedPct(m.projPct)+L(" frente a la meta</b> y "," against target</b> and ")+signedPct(m.projection/m.day.ly-1)+L(" frente al año pasado."," against last year.");
 
+  renderCumChart(m);
   renderHourlyChart(m);
   renderNowActions(m);
   renderTramos(m);
   renderHourlyTable(m);
 }
 
+/* Gráfico protagonista: acumulado vendido vs. acumulado que tocaba (meta LY+3%) */
+function renderCumChart(m){
+  var cut=hState.cut, diff=m.cumDiff;
+  var verdictCls=diff>=0?"ok":(m.cumPct>=-0.02?"risk":"bad");
+  var verdict=diff>=0?L("Vas por encima","You're ahead")
+    :(m.cumPct>=-0.02?L("Vas justo por debajo","Just behind"):L("Vas por debajo: hay que actuar","You're behind: act now"));
+  el("cumCallout").innerHTML=
+    '<div class="cum-here"><span class="lab">'+L("Estás aquí","You are here")+'</span><span class="time">'+cut+':00</span></div>'
+    +'<div class="cum-stat"><span class="lab">'+L("Llevas vendido","You've sold")+'</span><span class="val">'+eur(m.cumReal)+'</span></div>'
+    +'<div class="cum-stat"><span class="lab">'+L("Debías llevar","You should have sold")+'</span><span class="val">'+eur(m.metaCum)+'</span></div>'
+    +'<div class="cum-stat"><span class="lab">'+L("Diferencia","Difference")+'</span><span class="val '+(diff>=0?"ok":"bad")+'">'+signedEur(diff)+' <small>'+signedPct(m.cumPct)+'</small></span></div>'
+    +'<span class="cum-verdict '+verdictCls+'">'+verdict+'</span>';
+
+  var W=900,H=360,pl=76,pr=28,pt=52,pb=46;
+  var scale=niceScale(Math.max(m.metaTotal,m.cumReal,m.projection)*1.03,5), max=scale.max;
+  var X=function(t){return pl+(W-pl-pr)*(t-10)/12;};
+  var Y=function(v){return pt+(H-pt-pb)*(1-v/max);};
+  var target=[{t:10,v:0}], sold=[{t:10,v:0}];
+  m.rows.forEach(function(r){
+    target.push({t:r.hour+1,v:r.cumMeta});
+    if(r.done)sold.push({t:r.hour+1,v:r.cumReal});
+  });
+  var path=function(pts){return pts.map(function(p,i){return (i?"L":"M")+X(p.t).toFixed(1)+" "+Y(p.v).toFixed(1);}).join(" ");};
+  var out="";
+  /* Zona futura: lo que queda por vender */
+  if(cut<22){
+    out+='<rect x="'+X(cut)+'" y="'+pt+'" width="'+(X(22)-X(cut))+'" height="'+(H-pt-pb)+'" fill="var(--muted)" opacity=".07"/>';
+    if(cut<=18)out+='<text class="axis" x="'+((X(cut)+X(22))/2)+'" y="'+(H-pb-14)+'" text-anchor="middle" font-size="13" font-weight="700">'+L("lo que queda por vender","still to sell")+'</text>';
+  }
+  out+='<text class="axis-title" x="'+pl+'" y="'+(pt-12)+'">'+L("€ ACUMULADOS","€ CUMULATIVE")+'</text>'
+    +gridLines(pl,W-pr,Y,scale,eurK);
+  /* Sombreado entre líneas: verde si vendido >= meta, rojo si va por debajo */
+  for(var i=0;i<sold.length-1;i++){
+    var a=sold[i],b=sold[i+1],ta=target[i],tb=target[i+1];
+    var d0=a.v-ta.v, d1=b.v-tb.v;
+    var poly=function(pts,fill){
+      return '<polygon points="'+pts.map(function(p){return X(p.t).toFixed(1)+","+Y(p.v).toFixed(1);}).join(" ")+'" fill="'+fill+'"/>';
+    };
+    if((d0>=0&&d1>=0)||(d0<0&&d1<0)){
+      out+=poly([a,b,tb,ta], d0>=0?"rgba(26,127,118,.24)":"rgba(179,56,46,.20)");
+    }else{
+      var f=d0/(d0-d1), tc=a.t+(b.t-a.t)*f, vc=a.v+(b.v-a.v)*f, cross={t:tc,v:vc};
+      out+=poly([a,cross,ta], d0>=0?"rgba(26,127,118,.24)":"rgba(179,56,46,.20)");
+      out+=poly([cross,b,tb], d1>=0?"rgba(26,127,118,.24)":"rgba(179,56,46,.20)");
+    }
+  }
+  /* Proyección al cierre si seguimos a este ritmo */
+  if(cut<22){
+    out+='<line x1="'+X(cut)+'" y1="'+Y(m.cumReal)+'" x2="'+X(22)+'" y2="'+Y(m.projection)+'" stroke="var(--teal)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" opacity=".65"/>'
+      +'<circle cx="'+X(22)+'" cy="'+Y(m.projection)+'" r="5.5" fill="var(--panel2)" stroke="var(--teal)" stroke-width="2.5"/>';
+    if(cut<=20){
+      var projY=m.projection<m.metaTotal?Y(m.projection)+26:Y(m.projection)-16;
+      projY=Math.min(Math.max(projY,pt+10),H-pb-8);
+      out+='<text x="'+(X(22)-6)+'" y="'+projY+'" text-anchor="end" font-family="Archivo,sans-serif" font-size="14.5" font-weight="800" fill="var(--teal)" stroke="var(--panel2)" stroke-width="5" style="paint-order:stroke">'
+        +L("Si seguimos así: ","If we carry on: ")+eur(m.projection)+'</text>';
+    }
+  }
+  /* Líneas */
+  out+='<path d="'+path(target)+'" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round" stroke-linecap="round"/>';
+  out+='<path d="'+path(sold)+'" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
+  sold.forEach(function(p){
+    if(p.t>10&&p.t<cut)out+='<circle cx="'+X(p.t)+'" cy="'+Y(p.v)+'" r="4" fill="var(--teal)"/>';
+  });
+  /* Marcador vertical de la hora elegida */
+  var cx=X(cut), sy=Y(m.cumReal), ty=Y(m.metaCum);
+  out+='<line x1="'+cx+'" x2="'+cx+'" y1="'+(pt-6)+'" y2="'+(H-pb)+'" stroke="var(--amber)" stroke-width="3.5"/>';
+  var pillW=196, pillX=Math.min(Math.max(cx-pillW/2,pl),W-pr-pillW);
+  out+='<rect x="'+pillX+'" y="6" width="'+pillW+'" height="32" rx="16" fill="var(--amber)"/>'
+      +'<text x="'+(pillX+pillW/2)+'" y="28" text-anchor="middle" font-family="Archivo,sans-serif" font-size="16" font-weight="900" fill="#231300">'
+      +L("ESTÁS AQUÍ · ","YOU ARE HERE · ")+cut+':00</text>';
+  out+='<circle cx="'+cx+'" cy="'+ty+'" r="8" fill="var(--blue)" stroke="var(--panel)" stroke-width="3"/>';
+  out+='<circle cx="'+cx+'" cy="'+sy+'" r="9" fill="var(--teal)" stroke="var(--panel)" stroke-width="3"/>';
+  /* Etiquetas de los dos valores en el corte */
+  var right=cut<=16, lx=right?cx+16:cx-16, anchor=right?"start":"end";
+  var soldY=diff>=0?sy-16:sy+26, targY=diff>=0?ty+26:ty-16;
+  soldY=Math.min(Math.max(soldY,pt+8),H-pb-6); targY=Math.min(Math.max(targY,pt+8),H-pb-6);
+  out+='<text x="'+lx+'" y="'+soldY+'" text-anchor="'+anchor+'" font-family="Archivo,sans-serif" font-size="19" font-weight="900" fill="var(--teal)" stroke="var(--panel2)" stroke-width="6" style="paint-order:stroke">'
+      +L("Llevas ","Sold ")+eur(m.cumReal)+'</text>';
+  out+='<text x="'+lx+'" y="'+targY+'" text-anchor="'+anchor+'" font-family="Archivo,sans-serif" font-size="16" font-weight="800" fill="var(--blue)" stroke="var(--panel2)" stroke-width="6" style="paint-order:stroke">'
+      +L("Debías llevar ","Should be ")+eur(m.metaCum)+'</text>';
+  /* Pastilla de diferencia entre los dos puntos, si hay hueco */
+  if(Math.abs(sy-ty)>44){
+    var diffTxt=signedEur(diff), dw=diffTxt.length*9.5+22;
+    var dx=Math.max(pl+4,Math.min(W-pr-dw-4, cx+(right?-dw-14:14)));
+    var dy=(sy+ty)/2-13;
+    out+='<rect x="'+dx+'" y="'+dy+'" width="'+dw+'" height="26" rx="13" fill="'+(diff>=0?"#4f7a3d":"var(--red)")+'"/>'
+      +'<text x="'+(dx+dw/2)+'" y="'+(dy+18)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13.5" font-weight="700" fill="#fff">'+diffTxt+'</text>';
+  }
+  /* Meta del día al final de la línea punteada */
+  if(cut<21){
+    out+='<circle cx="'+X(22)+'" cy="'+Y(m.metaTotal)+'" r="6" fill="var(--blue)" stroke="var(--panel)" stroke-width="2.5"/>';
+    out+='<text x="'+(X(22)-4)+'" y="'+(Y(m.metaTotal)-14)+'" text-anchor="end" font-family="Archivo,sans-serif" font-size="16" font-weight="900" fill="var(--blue)" stroke="var(--panel2)" stroke-width="6" style="paint-order:stroke">'
+        +L("Meta del día ","Day target ")+eur(m.metaTotal)+'</text>';
+  }
+  for(var t=10;t<=22;t++){
+    if(t%2!==0&&t!==cut)continue;
+    if(cut%2!==0&&Math.abs(t-cut)===1)continue;
+    out+='<text class="axis" x="'+X(t)+'" y="'+(H-pb+27)+'" text-anchor="middle" font-size="13.5"'
+        +(t===cut?' font-weight="900" font-size="15" fill="var(--amber)"':"")+'>'+t+':00</text>';
+  }
+  /* Capa de hover: hora / vendido / debías / diferencia */
+  out+='<g id="cumHover" opacity="0"><line id="cumHoverLine" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--muted)" stroke-dasharray="4 4"/>'
+    +'<circle id="cumHoverT" r="6" fill="var(--blue)" stroke="var(--panel)" stroke-width="2"/>'
+    +'<circle id="cumHoverS" r="6.5" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/></g>';
+  el("cumChart").innerHTML=out;
+
+  var svg=el("cumChart"), tip=el("cumTip"), hover=el("cumHover");
+  var hLine=el("cumHoverLine"), hT=el("cumHoverT"), hS=el("cumHoverS");
+  function show(clientX){
+    var rect=svg.getBoundingClientRect();
+    var rel=(clientX-rect.left)/rect.width;
+    var t=Math.round((rel*W-pl)/(W-pl-pr)*12)+10;
+    t=Math.max(10,Math.min(22,t));
+    var tv=target[t-10].v, sv=t<=cut?sold[t-10].v:null;
+    hover.setAttribute("opacity","1");
+    hLine.setAttribute("x1",X(t)); hLine.setAttribute("x2",X(t));
+    hT.setAttribute("cx",X(t)); hT.setAttribute("cy",Y(tv));
+    if(sv!==null){hS.setAttribute("cx",X(t));hS.setAttribute("cy",Y(sv));hS.setAttribute("opacity","1");}
+    else{hS.setAttribute("opacity","0");}
+    var html='<div class="tt-t">'+t+':00</div>';
+    if(sv!==null){
+      var d=sv-tv;
+      html+=ttRow(L("Llevas vendido","Sold so far"),eur(sv))
+        +ttRow(L("Debías llevar","Should have sold"),eur(tv))
+        +ttRow(L("Diferencia","Difference"),signedEur(d)+(tv?' ('+signedPct(d/tv)+')':""));
+    }else{
+      html+=ttRow(L("Meta acumulada","Cumulative target"),eur(tv))
+        +ttRow(L("Falta para la meta del día","Still needed for the day"),eur(m.metaTotal-tv));
+    }
+    showTip(tip,X(t)/W*100,Math.min(Y(tv),sv!==null?Y(sv):Y(tv))/H*100,html);
+  }
+  svg.onmousemove=function(e){show(e.clientX);};
+  svg.ontouchstart=function(e){show(e.touches[0].clientX);};
+  svg.ontouchmove=function(e){show(e.touches[0].clientX);};
+  svg.onmouseleave=function(){hideTip(tip);hover.setAttribute("opacity","0");};
+}
+
 function renderHourlyChart(m){
-  var W=900,H=370,pl=64,pr=14,pt=26,pb=42;
+  var W=900,H=370,pl=72,pr=16,pt=40,pb=44;
   var metric=hState.metric;
   var val=function(r,kind){
     if(metric==="sales")return kind==="meta"?r.meta:r.real;
@@ -1192,35 +1736,88 @@ function renderHourlyChart(m){
     if(metric==="traffic")return nf.format(Math.round(v));
     return pct(v,0);
   };
-  var max=0;
-  m.rows.forEach(function(r){max=Math.max(max,val(r,"meta"),val(r,"real"));});
-  max*=1.14;
-  var slot=(W-pl-pr)/12, bw=slot*0.62;
+  var fmtFull=function(v){
+    if(metric==="sales")return eur(v);
+    if(metric==="traffic")return nf.format(Math.round(v))+L(" personas"," people");
+    return pct(v);
+  };
+  var unit=metric==="sales"?L("€ / HORA","€ / HOUR")
+    :(metric==="traffic"?L("PERSONAS / HORA","PEOPLE / HOUR"):L("% QUE COMPRA","% WHO BUY"));
+  var maxRaw=0;
+  m.rows.forEach(function(r){maxRaw=Math.max(maxRaw,val(r,"meta"),val(r,"real"));});
+  var scale=niceScale(maxRaw*1.05,5), max=scale.max;
+  var slot=(W-pl-pr)/12, bw=slot*0.64;
   var X=function(i){return pl+slot*i+slot/2;};
   var Y=function(v){return pt+(H-pt-pb)*(1-v/max);};
-  var out="";
-  for(var g=0;g<=4;g++){
-    var gv=max*g/4, gy=Y(gv);
-    out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)"/>'
-        +'<text class="axis" x="'+(pl-8)+'" y="'+(gy+4)+'" text-anchor="end">'+fmt(gv)+'</text>';
-  }
+  var peakI=0;
+  m.rows.forEach(function(r,i){if(r.meta>m.rows[peakI].meta)peakI=i;});
+  var out='<defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">'
+    +'<rect width="7" height="7" fill="var(--panel2)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--muted)" stroke-width="1.4" opacity=".45"/></pattern></defs>'
+    +'<text class="axis-title" x="'+pl+'" y="'+(pt-14)+'">'+unit+'</text>'
+    +gridLines(pl,W-pr,Y,scale,fmt)
+    +'<rect id="hourlyHover" y="'+pt+'" width="'+slot+'" height="'+(H-pt-pb)+'" fill="var(--teal)" opacity="0"/>';
   m.rows.forEach(function(r,i){
     var mv=val(r,"meta"), rv=val(r,"real");
-    out+='<rect x="'+(X(i)-bw/2)+'" y="'+Y(mv)+'" width="'+bw+'" height="'+(H-pb-Y(mv))+'" rx="6" fill="var(--line)" opacity=".65"/>';
     if(r.done){
-      var over=metric==="sales"?(r.real>=r.meta):(rv>=mv);
-      out+='<rect x="'+(X(i)-bw*0.31)+'" y="'+Y(rv)+'" width="'+(bw*0.62)+'" height="'+(H-pb-Y(rv))+'" rx="5" fill="'+(over?"var(--teal)":"#e11d48")+'"/>';
+      out+='<rect x="'+(X(i)-bw/2)+'" y="'+Y(mv)+'" width="'+bw+'" height="'+(H-pb-Y(mv))+'" rx="6" fill="var(--line)" opacity=".7"/>';
+      var over=rv>=mv;
+      out+='<rect x="'+(X(i)-bw*0.32)+'" y="'+Y(rv)+'" width="'+(bw*0.64)+'" height="'+(H-pb-Y(rv))+'" rx="5" fill="'+(over?"var(--teal)":"var(--red)")+'"/>';
+    }else{
+      out+='<rect x="'+(X(i)-bw/2)+'" y="'+Y(mv)+'" width="'+bw+'" height="'+(H-pb-Y(mv))+'" rx="6" fill="url(#hatch)" stroke="var(--line)"/>';
     }
-    out+='<text class="axis" x="'+X(i)+'" y="'+(H-pb+22)+'" text-anchor="middle"'+(r.hour===hState.cut?' font-weight="700" fill="var(--amber)"':"")+'>'+r.hour+':00</text>';
+    if(r.hour%2===0||r.hour===hState.cut){
+      out+='<text class="axis" x="'+X(i)+'" y="'+(H-pb+24)+'" text-anchor="middle" font-size="13"'
+        +(r.hour===hState.cut?' font-weight="900" fill="var(--amber)"':"")+'>'+r.hour+':00</text>';
+    }
   });
+  /* Valor de la última hora vendida */
+  var lastI=hState.cut-11;
+  if(lastI>=0&&lastI<12){
+    var lr=m.rows[lastI], lv=val(lr,"real"), lm=val(lr,"meta");
+    out+='<text x="'+X(lastI)+'" y="'+(Y(Math.max(lv,lm))-9)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="'+(lv>=lm?"var(--teal)":"var(--red)")+'" stroke="var(--panel)" stroke-width="5" style="paint-order:stroke">'+fmt(lv)+'</text>';
+  }
+  /* Anotación de hora pico */
+  var peak=m.rows[peakI];
+  var peakX=Math.max(pl+96,Math.min(W-pr-96,X(peakI)));
+  var peakY=Y(val(peak,"meta"))-(peakI===lastI?30:11);
+  out+='<text x="'+peakX+'" y="'+Math.max(pt-4,peakY)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="800" fill="var(--teal)" stroke="var(--panel)" stroke-width="5" style="paint-order:stroke">'
+    +L("hora pico ","peak hour ")+peak.hour+':00 · '+L("meta ","target ")+fmt(val(peak,"meta"))+'</text>';
+  /* Línea de la hora elegida */
   if(hState.cut<22){
     var cx=pl+slot*(hState.cut-10);
-    out+='<line x1="'+cx+'" x2="'+cx+'" y1="'+(pt-8)+'" y2="'+(H-pb)+'" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="6 5"/>'
-        +'<text class="axis" x="'+(cx+7)+'" y="'+(pt+4)+'" font-weight="700" fill="var(--amber)">'+L("son las ","it's ")+hState.cut+':00</text>';
+    var pillTxt=L("son las ","it's ")+hState.cut+':00', pillW=pillTxt.length*8.4+22;
+    var pillX=Math.max(pl,Math.min(W-pr-pillW,cx-pillW/2));
+    out+='<line x1="'+cx+'" x2="'+cx+'" y1="'+(pt-4)+'" y2="'+(H-pb)+'" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="6 5"/>'
+      +'<rect x="'+pillX+'" y="4" width="'+pillW+'" height="26" rx="13" fill="var(--amber)"/>'
+      +'<text x="'+(pillX+pillW/2)+'" y="22" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="900" fill="#231300">'+pillTxt+'</text>';
   }
-  var peak=m.rows[9];
-  out+='<text class="axis" x="'+X(9)+'" y="'+(Y(val(peak,"meta"))-10)+'" text-anchor="middle" font-weight="700" fill="var(--teal)">'+L("hora pico 19:00 · meta ","peak hour 19:00 · target ")+eurK(peak.meta)+'</text>';
   el("hourlyChart").innerHTML=out;
+
+  var svg=el("hourlyChart"), tip=el("hourlyTip"), hover=el("hourlyHover");
+  function show(clientX){
+    var rect=svg.getBoundingClientRect();
+    var rel=(clientX-rect.left)/rect.width;
+    var i=Math.floor((rel*W-pl)/slot);
+    i=Math.max(0,Math.min(11,i));
+    var r=m.rows[i], mv=val(r,"meta"), rv=val(r,"real");
+    hover.setAttribute("x",pl+slot*i); hover.setAttribute("opacity",".08");
+    var html='<div class="tt-t">'+r.hour+':00–'+(r.hour+1)+':00</div>'
+      +ttRow(L("Había que vender","Should have sold"),fmtFull(mv));
+    if(r.done){
+      var d=rv-mv, dTxt;
+      if(metric==="sales")dTxt=signedEur(d)+' ('+signedPct(mv?d/mv:0)+')';
+      else if(metric==="traffic")dTxt=(d>=0?"+":"−")+nf.format(Math.round(Math.abs(d)))+L(" personas"," people");
+      else dTxt=(d>=0?"+":"−")+dec(Math.abs(d)*100,1)+L(" de cada 100"," per 100");
+      html+=ttRow(L("Vendimos","We sold"),fmtFull(rv))+ttRow(L("Diferencia","Difference"),dTxt);
+    }else{
+      html+=ttRow(L("Estado","Status"),L("aún por venir","still to come"));
+    }
+    showTip(tip,X(i)/W*100,Math.min(Y(mv),r.done?Y(rv):Y(mv))/H*100,html);
+  }
+  svg.onmousemove=function(e){show(e.clientX);};
+  svg.ontouchstart=function(e){show(e.touches[0].clientX);};
+  svg.ontouchmove=function(e){show(e.touches[0].clientX);};
+  svg.onmouseleave=function(){hideTip(tip);hover.setAttribute("opacity","0");};
 }
 
 function renderNowActions(m){
@@ -1238,25 +1835,35 @@ function renderNowActions(m){
       acts.push({when:L("Ahora mismo","Right now"),who:L("Todo el equipo en planta","Whole team on the floor"),text:L("<b>Estamos a ","<b>We're ")+eur(Math.abs(m.cumDiff))+L(" de lo que tocaba.</b> La próxima hora marca el día: todo el mundo vendiendo y cero tareas internas hasta pasar la hora pico."," from where we should be.</b> The next hour sets the day: everyone selling and zero back-of-house jobs until peak hour is over.")});
     }
     if(next){
-      var share=H_TRAFFIC[hState.cut-10];
-      if(next.hour>=20){
+      var share=next.share;
+      var lightClose=(m.day.id==="sabado"||m.day.id==="domingo")&&next.hour>=20;
+      if(lightClose){
+        acts.push({when:L("A las ","At ")+next.hour+L(":00 · cierre ligero",":00 · light closing"),who:L("Equipo ligero de cierre","Light closing team"),text:L("<b>Noche floja de ","<b>Quiet ")+(LANG==="es"?m.day.name:m.day.nameEn)+L(":</b> entrarán solo unas "," night:</b> only about ")+nf.format(Math.round(next.lyTraffic))+L(" personas. Equipo mínimo, tienda lista para mañana y a casa a la hora: la meta de hoy se jugó en el pico."," people will come in. Minimum team, store ready for tomorrow and home on time: today's target was decided at peak.")});
+      }else if(next.hour>=20&&!isPeakHour(m.day,next.hour)){
         acts.push({when:L("A las ","At ")+next.hour+L(":00 · cierre",":00 · closing"),who:L("Equipo de cierre + caja","Closing team + till"),text:L("<b>Cierre fuerte:</b> entra poca gente pero compra mucho (de cada 100, unos ","<b>Strong close:</b> few people come in but they buy a lot (about ")+Math.round(next.lyConv*100)+L("). Última llamada de probadores, caja sin cola y segunda prenda en caja."," of every 100). Last call for fitting rooms, no queue at the till and second item at the till.")});
-      }else if(share>=0.10){
+      }else if(isPeakHour(m.day,next.hour)||share>=0.10){
         acts.push({when:L("A las ","At ")+next.hour+L(":00 · hora pico",":00 · peak hour"),who:L("Todo el equipo + responsable en planta","Whole team + manager on the floor"),text:L("<b>Refuerzo total:</b> entrarán unas ","<b>Full reinforcement:</b> about ")+nf.format(Math.round(next.lyTraffic))+L(" personas y hay que vender "," people will come in and we need to sell ")+eur(next.meta)+L(" en esa hora. Descansos ya hechos y responsable vendiendo en planta, no en la trastienda."," in that hour. Breaks already taken and the manager selling on the floor, not in the stockroom.")});
+      }else if(isQuietHour(m.day,next)){
+        var np=m.day.peakRanges.filter(function(r){return r[1]>next.hour;})[0];
+        var npTxt=np?(np[0]+":00–"+np[1]+":00"):L("el cierre","closing");
+        acts.push({when:L("A las ","At ")+next.hour+L(":00 · hora tranquila",":00 · quiet hour"),who:L("Reposición + descansos por turnos","Replenishment + staggered breaks"),text:L("<b>Hora valle (≈","<b>Valley hour (≈")+nf.format(Math.round(next.lyTraffic))+L(" personas):</b> a reponer, ordenar y descansar ahora. El objetivo de esta hora no es vender: es llegar a "," people):</b> replenish, tidy and take breaks now. This hour's goal isn't selling: it's arriving at ")+npTxt+L(" con todo listo para vender al máximo."," with everything ready to sell at full tilt.")});
       }else if(next.lyConv<=0.235){
         acts.push({when:L("A las ","At ")+next.hour+L(":00 · que compre más gente",":00 · get more people buying"),who:L("Equipo en planta","Floor team"),text:L("<b>Entrará gente (≈","<b>People will come in (≈")+nf.format(Math.round(next.lyTraffic))+L(" personas) pero compra poca: de cada 100, unos "," people) but few buy: about ")+Math.round(next.lyConv*100)+L(".</b> Saludo rápido, tallas a mano y probadores sin cola. Si compra 1 de cada 100 más, son ≈"," of every 100.</b> Quick hello, sizes to hand and no fitting-room queue. If 1 more in every 100 buys, that's ≈")+eur(next.lyTraffic*0.01*next.ticket)+L(" extra en la hora."," extra in the hour.")});
-      }else if(share<=0.06){
-        acts.push({when:L("A las ","At ")+next.hour+L(":00 · hora tranquila",":00 · quiet hour"),who:L("Reposición + descansos por turnos","Replenishment + staggered breaks"),text:L("<b>Hora valle (≈","<b>Valley hour (≈")+nf.format(Math.round(next.lyTraffic))+L(" personas):</b> a reponer, ordenar y descansar ahora. El objetivo de esta hora no es vender: es que a las 18:00–20:00 todo esté listo para vender al máximo."," people):</b> replenish, tidy and take breaks now. This hour's goal isn't selling: it's having everything ready to sell at full tilt from 18:00–20:00.")});
       }else{
         acts.push({when:L("A las ","At ")+next.hour+L(":00 · que cada compra lleve más",":00 · get each purchase taking more"),who:L("Equipo en planta + caja","Floor team + till"),text:L("<b>La gente ya compra bien (de cada 100, unos ","<b>People already buy well (about ")+Math.round(next.lyConv*100)+L("):</b> ahora toca la segunda prenda — conjuntos, packs y sugerencia en probador y caja. Meta de la hora: "," of every 100):</b> now it's about the second item — outfits, bundles and suggestions in the fitting room and at the till. This hour's target: ")+eur(next.meta)+"."});
       }
     }
-    var peakLeft=m.rows.filter(function(r){return !r.done&&r.hour>=17&&r.hour<20;});
-    if(peakLeft.length&&hState.cut<17){
-      var peakMeta=peakLeft.reduce(function(x,r){return x+r.meta;},0);
-      acts.push({when:L("Hoy 17:00–20:00 · la hora pico manda","Today 17:00–20:00 · peak hour rules"),who:L("Todo el equipo","Whole team"),text:L("<b>De 17:00 a 20:00 hay que vender ","<b>From 17:00 to 20:00 we need to sell ")+eur(peakMeta)+"</b> ("+pct(peakMeta/m.metaTotal,0)+L(" de todo el día). Todo lo demás —reponer, ordenar, descansar— tiene que estar hecho antes de las 17:00."," of the whole day). Everything else — replenishing, tidying, breaks — must be done before 17:00.")});
+    var upcoming=m.day.peakRanges.filter(function(r){return r[1]>hState.cut;});
+    if(upcoming.length){
+      var pr=upcoming[0];
+      var peakRows=m.rows.filter(function(r){return r.hour>=pr[0]&&r.hour<pr[1];});
+      var peakMeta=peakRows.reduce(function(x,r){return x+r.meta;},0);
+      var second=upcoming.length>1?L(" Y ojo: hay un segundo pico de "," And watch out: there's a second peak from ")+upcoming[1][0]+":00 "+L("a ","to ")+upcoming[1][1]+":00.":".";
+      acts.push({when:L("Hoy ","Today ")+pr[0]+":00–"+pr[1]+L(":00 · la hora pico manda",":00 · peak hour rules"),who:L("Todo el equipo","Whole team"),text:L("<b>De ","<b>From ")+pr[0]+L(":00 a ",":00 to ")+pr[1]+L(":00 hay que vender ",":00 we need to sell ")+eur(peakMeta)+"</b> ("+pct(peakMeta/m.metaTotal,0)+L(" de todo el día). Todo lo demás —reponer, ordenar, descansar— tiene que estar hecho antes de las "," of the whole day). Everything else — replenishing, tidying, breaks — must be done before ")+pr[0]+":00"+second});
+    }else if(hState.cut<20&&(m.day.id==="sabado"||m.day.id==="domingo")){
+      acts.push({when:L("Hoy 20:00–22:00 · cierre ligero","Today 20:00–22:00 · light closing"),who:L("Equipo ligero de cierre","Light closing team"),text:L("<b>La noche de ","<b>")+(LANG==="es"?m.day.name:m.day.nameEn)+L(" es floja:</b> entre las 20:00 y las 22:00 solo hay que vender "," night is quiet:</b> between 20:00 and 22:00 we only need to sell ")+eur(m.rows[10].meta+m.rows[11].meta)+L(". Equipo mínimo y tienda perfecta para mañana.",". Minimum team and the store perfect for tomorrow.")});
     }else if(hState.cut<20){
-      acts.push({when:L("Hoy 20:00–22:00 · cierre","Today 20:00–22:00 · closing"),who:L("Equipo de cierre","Closing team"),text:L("<b>En las dos últimas horas compra mucha gente</b> (de cada 100, unos 27). No desmontéis la tienda antes de tiempo: equipo hasta las 22:00, que solo la última hora vale ","<b>Lots of people buy in the last two hours</b> (about 27 of every 100). Don't dismantle the store early: team on until 22:00, because the last hour alone is worth ")+eur(m.rows[11].meta)+"."});
+      acts.push({when:L("Hoy 20:00–22:00 · cierre","Today 20:00–22:00 · closing"),who:L("Equipo de cierre","Closing team"),text:L("<b>En las dos últimas horas compra mucha gente</b> (de cada 100, unos ","<b>Lots of people buy in the last two hours</b> (about ")+Math.round(m.rows[11].lyConv*100)+L("). No desmontéis la tienda antes de tiempo: equipo hasta las 22:00, que solo la última hora vale "," of every 100). Don't dismantle the store early: team on until 22:00, because the last hour alone is worth ")+eur(m.rows[11].meta)+"."});
     }
   }
   box.innerHTML=acts.map(function(a){
@@ -1266,7 +1873,14 @@ function renderNowActions(m){
 }
 
 function renderTramos(m){
-  el("tramos").innerHTML=TRAMOS.map(function(t){
+  el("tramos").innerHTML=TRAMOS.map(function(base,ti){
+    var ov=(TRAMO_OVERRIDES[m.day.id]||{})[ti]||{};
+    var t={from:base.from,to:base.to,
+      name:ov.name||base.name,nameEn:ov.nameEn||base.nameEn,
+      desc:ov.desc||base.desc,descEn:ov.descEn||base.descEn,
+      action:ov.action||base.action,actionEn:ov.actionEn||base.actionEn,
+      who:ov.who||base.who,whoEn:ov.whoEn||base.whoEn,
+      why:base.why,whyEn:base.whyEn};
     var rows=m.rows.filter(function(r){return r.hour>=t.from&&r.hour<t.to;});
     var traffic=rows.reduce(function(x,r){return x+r.lyTraffic;},0);
     var meta=rows.reduce(function(x,r){return x+r.meta;},0);
@@ -1280,6 +1894,7 @@ function renderTramos(m){
       +'<p style="margin-top:10px"><b style="color:var(--ink)">'+L("Qué hacer →","What to do →")+'</b> '+(en?t.actionEn:t.action)+'</p>'
       +'<div class="who-row"><span class="who-chip"><i>'+L("Quién","Who")+'</i>'+(en?t.whoEn:t.who)+'</span><span class="who-chip"><i>'+L("Cuándo","When")+'</i>'+t.from+':00–'+t.to+':00</span></div>'
       +'<p class="why"><b>'+L("Por qué:","Why:")+'</b> '+(en?t.whyEn:t.why)+'</p>'
+      +(m.day.focusTramos.indexOf(ti)>=0?'<p class="why"><b>'+(en?m.day.focusEn:m.day.focus)+'</b></p>':"")
       +'<div class="staff">'+staff+L(" personas en planta · meta de este tramo: "," people on the floor · target for this part: ")+eur(meta)+'</div></article>';
   }).join("");
 }
@@ -1294,7 +1909,10 @@ function renderHourlyTable(m){
       signal=r.real>=r.meta?L("Bien: sobre la meta","Good: above target"):L("Ojo: bajo la meta","Careful: below target");
     }else{
       cumCell='<span style="color:var(--muted)">'+L("a esa hora tocaba llevar ","by then we should have sold ")+eur(r.cumMeta)+'</span>';
-      signal=r.hour>=20?L("Cierre: equipo hasta las 22:00","Closing: team on until 22:00"):(H_TRAFFIC[r.hour-10]>=0.10?L("Hora pico: todo el equipo","Peak hour: whole team"):(H_TRAFFIC[r.hour-10]<=0.06?L("Hora tranquila: preparar","Quiet hour: get ready"):(r.lyConv<=0.235?L("Que compre más gente","Get more people buying"):L("Que cada compra lleve más","Get each purchase taking more"))));
+      signal=isPeakHour(m.day,r.hour)?L("Hora pico: todo el equipo","Peak hour: whole team")
+        :(isQuietHour(m.day,r)?L("Hora tranquila: preparar","Quiet hour: get ready")
+        :(r.hour>=20?L("Cierre: equipo hasta las 22:00","Closing: team on until 22:00")
+        :(r.lyConv<=0.235?L("Que compre más gente","Get more people buying"):L("Que cada compra lleve más","Get each purchase taking more"))));
     }
     return '<div class="htbl-row'+(r.done?"":" future")+'">'
       +'<span class="hh">'+r.hour+':00–'+(r.hour+1)+':00</span>'
@@ -1307,11 +1925,11 @@ function renderHourlyTable(m){
 }
 
 (function initHourly(){
-  var mkChips=function(boxId,items,get,set){
+  var mkChips=function(boxId,items,get,set,labelFn){
     var box=el(boxId);
     items.forEach(function(it,i){
       var b=document.createElement("button");
-      b.type="button"; b.className="hchip"; b.textContent=LANG==="es"?it.label:it.labelEn;
+      b.type="button"; b.className="hchip"; b.textContent=labelFn?labelFn(it):(LANG==="es"?it.label:it.labelEn);
       b.setAttribute("aria-pressed",get()===i?"true":"false");
       b.addEventListener("click",function(){
         set(i);
@@ -1321,7 +1939,7 @@ function renderHourlyTable(m){
       box.appendChild(b);
     });
   };
-  mkChips("dayChips",DAY_TYPES,function(){return hState.day;},function(i){hState.day=i;});
+  mkChips("dayChips",DAY_TYPES,function(){return hState.day;},function(i){hState.day=i;},function(d){return LANG==="es"?d.short:d.shortEn;});
   mkChips("scenChips",SCENARIOS,function(){return hState.scen;},function(i){hState.scen=i;});
   el("cutHour").addEventListener("input",function(){hState.cut=+this.value;renderHourly();});
   el("metricSeg").querySelectorAll("button").forEach(function(b){

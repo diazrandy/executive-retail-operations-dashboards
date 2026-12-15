@@ -1,0 +1,2053 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark" id="colorSchemeMeta">
+<link rel="icon" href="data:,">
+<title>Planificador de Turnos por Demanda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#171b1d; --bg2:#1d2225; --card:#20262a; --card2:#22292d;
+  --line:#343e43; --ink:#eef2f1; --muted:#b8c2bf; --faint:#96a39f;
+  --teal:#4cc2b0; --teal2:#1f8a7a; --blue:#9aa8a3; --green:#7fb98e;
+  --amber:#d9a441; --amber2:#c08a2d; --red:#d98a91;
+  --on-accent:#ffffff; --on-accent-soft:#d9f0eb; --on-amber:#2a1f08;
+  --tag-bg:rgba(76,194,176,.10); --accent-border:rgba(76,194,176,.45);
+  --hero-tint:rgba(76,194,176,.13);
+  --ok-bg:rgba(127,185,142,.14); --warn-bg:rgba(217,164,65,.15); --bad-bg:rgba(217,138,145,.14);
+  --row-bg:rgba(255,255,255,.025); --track:rgba(255,255,255,.09);
+  --neutral-tint:rgba(184,194,191,.14); --teal-tint:rgba(76,194,176,.13);
+  --closed-tint:rgba(184,194,191,.07); --closed-border:rgba(184,194,191,.45);
+  --closed-ring:rgba(200,210,205,.6); --risk:#e0a3a9; --cell-ink:#eef2f1;
+  --task-ink:#c3ccc9; --task-fill:#7d8a86;
+  --sw-bar:#2a9d8c; --sw-peak:#45c4b0; --sw-people:#e8eeec; --sw-sales:#9aa8a3;
+  --sw-closed:rgba(184,194,191,.28); --sw-heat:#45c4b0;
+  --card-shadow:none;
+  --radius:16px;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f4f3; --bg2:#ffffff; --card:#ffffff; --card2:#fbfcfc;
+  --line:#dde3e1; --ink:#1a1f1e; --muted:#4c5754; --faint:#66716d;
+  --teal:#0e7c6f; --teal2:#0e7c6f; --blue:#68736f; --green:#3e7d4e;
+  --amber:#8f6214; --amber2:#a8741c; --red:#b04a52;
+  --on-accent:#ffffff; --on-accent-soft:#d9f0eb; --on-amber:#ffffff;
+  --tag-bg:rgba(14,124,111,.08); --accent-border:rgba(14,124,111,.4);
+  --hero-tint:rgba(14,124,111,.09);
+  --ok-bg:rgba(62,125,78,.11); --warn-bg:rgba(143,98,20,.12); --bad-bg:rgba(176,74,82,.10);
+  --row-bg:rgba(26,31,30,.025); --track:rgba(26,31,30,.10);
+  --neutral-tint:rgba(76,87,84,.10); --teal-tint:rgba(14,124,111,.10);
+  --closed-tint:rgba(76,87,84,.06); --closed-border:rgba(76,87,84,.4);
+  --closed-ring:rgba(76,87,84,.6); --risk:#b04a52; --cell-ink:#12312b;
+  --task-ink:#4c5754; --task-fill:#98a39f;
+  --sw-bar:#3d9c8d; --sw-peak:#0e7c6f; --sw-people:#1a1f1e; --sw-sales:#8a9691;
+  --sw-closed:rgba(76,87,84,.22); --sw-heat:#0e7c6f;
+  --card-shadow:0 1px 3px rgba(26,31,30,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg);
+  transition:background-color .25s ease,color .25s ease;
+  color:var(--ink); font-family:Manrope,system-ui,sans-serif; line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+button,input,select{min-height:36px;font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em}
+h1 .hl{color:var(--teal)}
+h2{font-size:clamp(1.25rem,3.4vw,1.6rem);font-weight:700;margin-bottom:6px}
+h3{font-size:1.02rem;font-weight:700}
+p{margin:0}
+.lead{color:var(--muted);max-width:68ch;margin-top:10px;font-size:1.02rem}
+.tag{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;
+  color:var(--teal);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--tag-bg)}
+section{margin-top:38px}
+.sub{color:var(--muted);max-width:72ch;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--card-shadow)}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(158px,1fr));margin-top:20px}
+.kpi .label{color:var(--faint);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.kpi .value{font-family:Sora,sans-serif;font-size:1.75rem;font-weight:800;margin:4px 0 2px}
+.kpi .note{color:var(--muted);font-size:.88rem}
+.kpi.hero{border-color:var(--accent-border);background:linear-gradient(160deg,var(--hero-tint),var(--card))}
+.sem{display:inline-flex;align-items:center;gap:8px;font-weight:800;padding:5px 12px;border-radius:999px;font-size:.88rem}
+.sem::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.sem.ok{color:var(--green);background:var(--ok-bg)}
+.sem.warn{color:var(--amber);background:var(--warn-bg)}
+.sem.bad{color:var(--red);background:var(--bad-bg)}
+.steps{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step .num{font-family:Sora,sans-serif;font-weight:800;font-size:1.5rem;color:var(--teal)}
+.step p{color:var(--muted);font-size:.94rem;margin-top:4px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.day-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:8px 16px;cursor:pointer;font-weight:700;min-height:40px}
+.day-btn small{display:block;font-size:.7rem;color:var(--faint);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.day-btn[aria-pressed="true"]{background:var(--teal2);border-color:var(--teal);color:var(--on-accent)}
+.day-btn[aria-pressed="true"] small{color:var(--on-accent-soft)}
+.rules{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rule label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}
+.rule label output{font-family:Sora,sans-serif;color:var(--teal);font-size:1.1rem;white-space:nowrap}
+.rule .why{color:var(--muted);font-size:.88rem;margin-top:2px}
+.rule input[type=range]{width:100%;accent-color:var(--teal);height:36px;cursor:pointer}
+.rule select{width:100%;margin-top:8px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.two{grid-template-columns:1fr; }
+@media(min-width:900px){.two{grid-template-columns:1.55fr 1fr}}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.toggle button{background:transparent;border:0;color:var(--muted);padding:8px 16px;cursor:pointer;font-weight:700;min-height:40px}
+.toggle button[aria-pressed="true"]{background:var(--teal2);color:var(--on-accent)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.86rem;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.hour-rows{display:grid;gap:6px}
+.hour-row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;
+  padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--row-bg)}
+.hour-row .h{font-family:Sora,sans-serif;font-weight:700}
+.hour-row .meta{color:var(--muted);font-size:.87rem}
+.hour-row .people{font-family:Sora,sans-serif;font-weight:800;font-size:1.15rem;color:var(--teal);text-align:right}
+.hour-row .people small{display:block;font-size:.68rem;color:var(--faint);font-weight:700;text-transform:uppercase}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;vertical-align:2px}
+.pill.pico{color:var(--on-accent);background:var(--teal2)}
+.pill.valle{color:var(--muted);background:var(--neutral-tint)}
+.pill.normal{color:var(--teal);background:var(--teal-tint)}
+.heat{display:grid;gap:4px}
+.heat-row{display:grid;grid-template-columns:44px repeat(15,1fr);gap:4px;align-items:stretch}
+.heat-head{color:var(--faint);font-size:.68rem;font-weight:800;text-align:center;align-self:end;padding-bottom:2px}
+.heat-day{border:0;background:transparent;color:var(--muted);font-weight:800;cursor:pointer;border-radius:8px;padding:0 2px;text-align:left;font-size:.85rem}
+.heat-day[aria-pressed="true"]{color:var(--teal)}
+.cell{border:0;border-radius:8px;min-height:38px;font-family:Sora,sans-serif;font-weight:800;font-size:.92rem;cursor:pointer;color:var(--cell-ink);padding:0}
+.cell.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.shifts{display:grid;gap:8px}
+.shift{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--row-bg)}
+.shift .when{font-family:Sora,sans-serif;font-weight:800;font-size:1.05rem}
+.shift .count{color:var(--teal);font-weight:800}
+.shift .meta{color:var(--muted);font-size:.88rem}
+.actions{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.action .icon{font-size:1.4rem}
+.action p{color:var(--muted);font-size:.93rem;margin-top:5px}
+.action .who{margin-top:10px;font-size:.85rem;color:var(--teal);font-weight:700}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:78px 1fr 92px;gap:10px;align-items:center;font-size:.9rem}
+.bar-track{height:16px;background:var(--track);border-radius:999px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--teal2)}
+.bar-fill.over{background:linear-gradient(90deg,var(--amber),var(--red))}
+.bar-row .val{text-align:right;font-weight:800;font-family:Sora,sans-serif}
+.sections{display:grid;gap:8px}
+.sec-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px}
+.sec-row .meta{color:var(--muted);font-size:.86rem}
+.sec-row .n{font-family:Sora,sans-serif;font-weight:800;font-size:1.3rem;color:var(--teal)}
+.sec-row .n small{font-size:.7rem;color:var(--faint);display:block;text-transform:uppercase;text-align:right}
+.glossary{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.glossary dt{font-weight:800;color:var(--teal)}
+.glossary dd{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.foot{margin-top:40px;color:var(--faint);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+.pill.cerrada{color:var(--muted);background:var(--neutral-tint)}
+.hour-row.closed{border-color:var(--closed-border);background:var(--closed-tint)}
+.task-list{display:grid;gap:8px}
+@media(min-width:900px){.task-list{grid-template-columns:1fr 1fr}}
+.task-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--row-bg)}
+.task-row .meta{color:var(--muted);font-size:.86rem}
+.task-row .hrs{font-family:Sora,sans-serif;font-weight:800;font-size:1.2rem;color:var(--task-ink);text-align:right}
+.task-row .hrs small{display:block;font-size:.66rem;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.task-row.venta .hrs{color:var(--teal)}
+.task-bar{grid-column:1/-1;height:7px;border-radius:999px;background:var(--track);overflow:hidden}
+.task-bar i{display:block;height:100%;background:var(--task-fill);border-radius:999px}
+.task-row.venta .task-bar i{background:var(--teal2)}
+.stack{display:flex;height:34px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:12px 0 8px}
+.stack div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;min-width:0;white-space:nowrap;overflow:hidden}
+.stack .venta{background:var(--teal2);color:var(--on-accent)}
+.stack .tareas{background:var(--task-fill);color:#ffffff}
+.compare{display:grid;gap:8px;margin-top:14px}
+@media(min-width:760px){.compare{grid-template-columns:1fr 1fr 1fr}}
+.cmp{border:1px solid var(--line);border-radius:12px;padding:13px}
+.cmp.real{border-color:var(--accent-border);background:var(--teal-tint)}
+.cmp .label{color:var(--faint);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.cmp .value{font-family:Sora,sans-serif;font-size:1.55rem;font-weight:800;margin:3px 0}
+.cmp .note{color:var(--muted);font-size:.88rem}
+.cell.closed{box-shadow:inset 0 0 0 2px var(--closed-ring)}
+.task-row .detail{grid-column:1/-1;color:var(--muted);font-size:.88rem;display:grid;gap:3px}
+.task-row .detail b{color:var(--ink)}
+.task-row .risk{color:var(--risk)}
+.task-row .example{color:var(--teal);font-weight:700}
+.jefe-row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--row-bg)}
+.jefe-row.closed{border-color:var(--closed-border);background:var(--closed-tint)}
+.jefe-row .h{font-family:Sora,sans-serif;font-weight:700}
+.jefe-row .phase{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--faint)}
+.jefe-row .what{color:var(--muted);font-size:.9rem}
+.jefe-row .what b{color:var(--ink)}
+.jefe-row .warn{color:var(--amber);font-size:.86rem;font-weight:700}
+.jefe-row .people{font-family:Sora,sans-serif;font-weight:800;font-size:1.15rem;color:var(--teal);text-align:right}
+.jefe-row .people small{display:block;font-size:.66rem;color:var(--faint);text-transform:uppercase}
+
+.exec{margin-top:20px;border-color:var(--accent-border)}
+.exec-grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:900px){.exec-grid{grid-template-columns:1.2fr 1fr}}
+.exec-slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.exec-slots{grid-template-columns:repeat(4,1fr)}}
+.exec-slot{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.exec-slot .t{color:var(--faint);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.exec-slot .n{font-family:Sora,sans-serif;font-size:1.6rem;font-weight:800;color:var(--teal)}
+.exec-slot .d{color:var(--muted);font-size:.8rem}
+.exec-actions{margin:0;padding-left:20px;display:grid;gap:7px;color:var(--muted)}
+.exec-actions b{color:var(--ink)}
+.flow{display:grid;gap:10px;align-items:stretch}
+@media(min-width:900px){.flow{grid-template-columns:1fr auto 1fr auto 1fr}}
+.flow-col{display:grid;gap:8px;align-content:start}
+.flow-box{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--row-bg)}
+.flow-box .meta{color:var(--muted);font-size:.87rem}
+.flow-box.core{border-color:var(--accent-border);background:linear-gradient(160deg,var(--hero-tint),var(--card));text-align:center;align-self:center}
+.flow-arrow{display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:1.5rem;font-weight:800}
+.flow-arrow::before{content:"↓"}
+@media(min-width:900px){.flow-arrow::before{content:"→"}}
+svg text{font-family:Manrope,sans-serif}
+@media(max-width:520px){
+  .heat-row{grid-template-columns:30px repeat(15,1fr);gap:3px}
+  .cell{font-size:.8rem;min-height:36px;border-radius:6px}
+  .heat-head{font-size:.58rem}
+  .bar-row{grid-template-columns:64px 1fr 80px}
+  .card{padding:14px}
+}
+.size-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.size-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;
+  padding:10px 18px;cursor:pointer;font-weight:800;min-height:48px;text-align:left}
+.size-btn small{display:block;font-size:.74rem;color:var(--faint);font-weight:700}
+.size-btn[aria-pressed="true"]{background:var(--teal2);border-color:var(--teal);color:var(--on-accent)}
+.size-btn[aria-pressed="true"] small{color:var(--on-accent-soft)}
+.specs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:12px}
+.spec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--row-bg)}
+.spec .label{color:var(--faint);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.spec .value{font-family:Sora,sans-serif;font-weight:800;font-size:1.15rem;color:var(--teal)}
+.spec .note{color:var(--muted);font-size:.8rem}
+.org{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.org .role{color:var(--teal);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.org p{color:var(--muted);font-size:.92rem;margin-top:4px}
+.org .n{font-family:Sora,sans-serif;font-size:1.5rem;font-weight:800}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.lang-wrap{display:inline-flex;align-items:center;gap:10px}
+.lang-label{color:var(--muted);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:9px 18px;cursor:pointer;font-weight:800;min-height:42px;letter-spacing:.03em}
+.lang-toggle button[aria-pressed="true"]{background:var(--teal2);color:var(--on-accent)}
+.lang-toggle button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.top-controls{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:flex-end}
+.theme-wrap{display:inline-flex;align-items:center;gap:10px}
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--ink);padding:9px 16px;cursor:pointer;font-weight:800;min-height:42px;letter-spacing:.02em}
+.theme-toggle:hover{border-color:var(--teal)}
+.theme-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.theme-toggle svg{width:17px;height:17px;flex:none;color:var(--teal)}
+.theme-toggle .icon-moon{display:none}
+:root[data-theme="light"] .theme-toggle .icon-sun{display:none}
+:root[data-theme="light"] .theme-toggle .icon-moon{display:block}
+@media(max-width:640px){.top-controls{justify-content:flex-start}.lang-label{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
+
+/* --- Jerarquía ejecutiva: decisión primero, detalle en capas --- */
+.wrap{max-width:1180px;padding:16px 16px 40px}
+h1{font-size:clamp(1.55rem,4vw,2.15rem)}
+.subtitle{color:var(--muted);margin-top:6px;font-size:1.02rem;font-weight:600}
+.meta-line{color:var(--faint);font-size:.85rem;margin-top:4px}
+section{margin-top:18px}
+.controls{margin-top:16px;padding:14px 16px;display:grid;gap:12px}
+.ctl-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ctl-label{color:var(--faint);font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;min-width:58px}
+.days,.size-row{margin:0}
+.day-btn{padding:6px 14px;min-height:38px}
+.size-btn{padding:7px 14px;min-height:42px}
+.essential{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:820px){.essential{grid-template-columns:1fr 1fr 1.2fr}}
+.mini label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.92rem}
+.mini label output{font-family:Sora,sans-serif;color:var(--teal);white-space:nowrap}
+.mini input[type=range]{width:100%;accent-color:var(--teal);height:32px;cursor:pointer}
+.mini select{width:100%;margin-top:6px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:819px){.mini.wide{grid-column:1/-1}}
+.exec{margin-top:14px;padding:16px 18px}
+.exec-slot .n{font-size:2rem}
+.exec-actions{gap:6px}
+.kpis{grid-template-columns:repeat(2,1fr);margin-top:12px}
+@media(min-width:820px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{padding:13px 15px}
+.kpi .value{font-size:1.5rem}
+.chart-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chart-head .toggle{margin:0}
+.layers{margin-top:22px;display:grid;gap:10px}
+.layer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--card-shadow)}
+.layer summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;padding:15px 18px;
+  font-family:Sora,Manrope,sans-serif;font-weight:700;font-size:1.05rem}
+.layer summary::-webkit-details-marker{display:none}
+.layer summary .hint{font-family:Manrope,sans-serif;font-weight:600;font-size:.85rem;color:var(--faint)}
+.layer summary::after{content:"+";margin-left:auto;font-size:1.35rem;color:var(--teal);font-weight:800;line-height:1}
+.layer[open ] summary::after{content:"\2212"}
+.layer summary:focus-visible{outline:2px solid var(--teal);outline-offset:-2px;border-radius:var(--radius)}
+.layer-body{padding:2px 18px 18px}
+.layer-body .sub{margin-bottom:12px}
+.rules{gap:10px}
+.rule{padding:13px 15px}
+.foot{margin-top:26px}
+.day-btn small{display:inline;margin-left:5px}
+@media(max-width:560px){
+  .layer summary{flex-wrap:wrap;gap:2px 10px;padding:13px 14px}
+  .layer-body{padding:2px 14px 14px}
+  .ctl-label{min-width:50px}
+  .days{flex:1}
+  .size-row{display:grid;grid-template-columns:repeat(3,1fr);flex:1;gap:6px}
+  .size-btn{padding:6px 6px;text-align:center;font-size:.88rem;min-height:52px}
+  .size-btn small{font-size:.66rem}
+  .mini label{font-size:.84rem}
+  .exec-slot .n{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="topbar">
+      <span class="tag">Retail KPI Lab · Proyecto 1</span>
+      <div class="top-controls">
+        <div class="lang-wrap">
+          <span class="lang-label" id="langLabel">Idioma / Language</span>
+          <div class="lang-toggle" role="group" aria-labelledby="langLabel">
+            <button type="button" id="langEs" aria-pressed="true" aria-label="Ver en español">ES</button>
+            <button type="button" id="langEn" aria-pressed="false" aria-label="View in English">EN</button>
+          </div>
+        </div>
+        <div class="theme-wrap">
+          <span class="lang-label" id="themeLabel">Tema / Theme</span>
+          <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Cambiar a visualización clara">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <span id="themeToggleText">Claro</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <h1 style="margin-top:12px">Planificador de turnos <span class="hl">por demanda</span></h1>
+    <p class="subtitle">¿Cuántas personas, dónde y a qué hora? La decisión, en 10 segundos.</p>
+    <p class="meta-line">Abierta 10:00–22:00 · equipo 09:00–23:00 · conversión 24,8 % · ticket 36,23 € · escala 60+ (H&amp;M Costanera Center, IKEA Parque Arauco) · datos sintéticos</p>
+  </header>
+
+  <div class="card controls">
+    <div class="ctl-row">
+      <span class="ctl-label">Día</span>
+      <div class="days" id="dayBtns" role="group" aria-label="Día de la semana"></div>
+    </div>
+    <div class="ctl-row">
+      <span class="ctl-label">Formato</span>
+      <div class="size-row" id="sizeBtns" role="group" aria-label="Tamaño de tienda"></div>
+    </div>
+    <div class="essential">
+      <div class="mini">
+        <label for="demand">Demanda esperada <output id="demandOut"></output></label>
+        <input type="range" id="demand" min="-30" max="60" step="5" value="0">
+      </div>
+      <div class="mini">
+        <label for="boxes">Mercancía: cajas por día <output id="boxesOut"></output></label>
+        <input type="range" id="boxes" min="0" max="420" step="10" value="150">
+      </div>
+      <div class="mini wide">
+        <label for="visual">Cambio visual el día elegido</label>
+        <select id="visual">
+          <option value="none" selected>Sin cambio: solo mantenimiento</option>
+          <option value="light">Cambio ligero en horario valle</option>
+          <option value="big">Cambio grande: equipo visual con tienda cerrada 08:00–10:00 y 22:00–23:00</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card exec" id="execSummary" aria-live="polite"></div>
+
+  <div class="grid kpis" id="kpis" aria-live="polite"></div>
+
+  <section aria-labelledby="curva">
+    <div class="card">
+      <div class="chart-head">
+        <h2 id="curva" style="margin:0">La curva del día</h2>
+        <div class="toggle" role="group" aria-label="Qué muestran las barras">
+          <button type="button" id="tglTraffic" aria-pressed="true">Tráfico</button>
+          <button type="button" id="tglSales" aria-pressed="false">Ventas €</button>
+        </div>
+      </div>
+      <p class="sub" style="margin:8px 0 4px" id="curveSub"></p>
+      <div id="chart"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--sw-bar)"></i> <span id="legendBars">Barras: clientes que entran por hora</span></span>
+        <span><i class="sw" style="background:var(--sw-peak)"></i> Barra teal intensa: hora pico</span>
+        <span><i class="sw" style="background:var(--sw-people);border-radius:50%"></i> Línea principal: personas necesarias en total (venta + tareas)</span>
+        <span><i class="sw" style="background:transparent;border-top:3px dashed var(--sw-sales);height:0;border-radius:0"></i> Línea gris discontinua: solo venta, sin contar tareas</span>
+        <span><i class="sw" style="background:var(--sw-closed)"></i> Fondo gris: tienda cerrada</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="layers">
+
+  <details class="layer">
+    <summary>Turnos y reparto en el pico <span class="hint">quién entra, quién cubre cada sección</span></summary>
+    <div class="layer-body">
+      <p class="sub" id="shiftSub"></p>
+      <div class="grid two">
+        <div class="shifts" id="shifts"></div>
+        <div>
+          <h3>En la hora pico, ¿dónde va cada persona?</h3>
+          <p class="sub" style="margin:6px 0 12px" id="sectionSub"></p>
+          <div class="sections" id="sections"></div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>Detalle de tareas <span class="hint">todo el trabajo invisible, contado</span></summary>
+    <div class="layer-body">
+      <p class="sub" id="taskSub"></p>
+      <h3>Carga de trabajo del día: vender vs. todo lo demás</h3>
+      <div class="stack" id="taskStack" role="img" aria-label="Reparto de horas entre venta y tareas"></div>
+      <p class="sub" style="margin:0" id="taskStackRead"></p>
+      <div class="compare" id="taskCompare"></div>
+      <div class="task-list" id="taskList" style="margin-top:14px"></div>
+      <p class="sub" style="margin-top:12px">Supuestos: 12 prendas/caja · recepción 3,2 min/caja · etiquetado 100/h · reposición 240/h · caja 32 cobros/h · click &amp; collect 5 min · devolución 6 min. Tareas en valles, pausa en el pico.</p>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>Cuadrante y coste de la semana <span class="hint">personas por hora, lunes a domingo</span></summary>
+    <div class="layer-body">
+      <div class="heat" id="heat"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--sw-heat)"></i> Teal intenso: pico, todo el equipo a vender</span>
+        <span><i class="sw" style="background:transparent;box-shadow:inset 0 0 0 2px var(--closed-ring)"></i> Borde gris: tienda cerrada (pre-apertura / post-cierre)</span>
+      </div>
+      <h3 style="margin-top:18px">7 · ¿Cuánto cuesta el equipo frente a lo que vendemos?</h3>
+      <p class="sub" style="margin:6px 0 12px" id="costSub"></p>
+      <div class="bars" id="costBars"></div>
+      <p class="sub" style="margin:14px 0 0" id="costRead"></p>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>Hora a hora <span class="hint">tramo a tramo y el día del jefe</span></summary>
+    <div class="layer-body">
+      <p class="sub" id="curveRead"></p>
+      <h3 style="margin-bottom:12px">Tramo a tramo</h3>
+      <div class="hour-rows" id="hourRows"></div>
+      <h3 style="margin:20px 0 6px">6 · El día de un jefe, hora a hora</h3>
+      <p class="sub" id="jefeSub"></p>
+      <div class="hour-rows" id="jefeRows"></div>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>Reglas avanzadas <span class="hint">mínimos, ritmo, coste y descansos</span></summary>
+    <div class="layer-body">
+      <div class="grid rules">
+        <div class="card rule">
+          <label for="minStaff">Mínimo en tienda <output id="minStaffOut"></output></label>
+          <input type="range" id="minStaff" min="5" max="22" step="1" value="12">
+        </div>
+        <div class="card rule">
+          <label for="perPerson">Clientes por persona / hora <output id="perPersonOut"></output></label>
+          <input type="range" id="perPerson" min="16" max="45" step="1" value="27">
+        </div>
+        <div class="card rule">
+          <label for="costHour">Coste por hora (empresa) <output id="costHourOut"></output></label>
+          <input type="range" id="costHour" min="12" max="28" step="0.5" value="18">
+        </div>
+        <div class="card rule">
+          <label for="maxHours">Máximo de horas por persona y día <output id="maxHoursOut"></output></label>
+          <input type="range" id="maxHours" min="4" max="9" step="1" value="8">
+        </div>
+        <div class="card rule">
+          <label for="target">Objetivo de coste laboral <output id="targetOut"></output></label>
+          <input type="range" id="target" min="7" max="16" step="0.5" value="10">
+        </div>
+        <div class="card rule">
+          <label for="breakMin">Descanso en turnos de 6+ horas</label>
+          <select id="breakMin">
+            <option value="0">Sin descanso</option>
+            <option value="20">20 minutos</option>
+            <option value="30" selected>30 minutos</option>
+            <option value="45">45 minutos</option>
+          </select>
+        </div>
+        <div class="card rule">
+          <label for="tagLevel">Etiquetado y alarmado</label>
+          <select id="tagLevel">
+            <option value="0.25">Bajo: 1 de cada 4 prendas</option>
+            <option value="0.5" selected>Medio: la mitad de las prendas</option>
+            <option value="0.85">Alto: casi todo (nueva colección)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>Formato y equipo <span class="hint">escala 60+: roles y mínimos</span></summary>
+    <div class="layer-body">
+      <h3 id="sizeTitle"></h3>
+      <div class="specs" id="sizeSpecs"></div>
+      <p class="sub" style="margin:12px 0 16px" id="sizeRead"></p>
+      <div class="grid org" id="orgGrid"></div>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>Avisos prácticos <span class="hint">los errores caros, evitados</span></summary>
+    <div class="layer-body">
+      <div class="grid actions" id="actions"></div>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>Sistemas <span class="hint">sin Excel: datos que entran solos</span></summary>
+    <div class="layer-body">
+      <p class="sub">Datos que entran solos (TPV, tráfico, muelle, online, turnos); el plan sale directo al equipo. Sin Excel.</p>
+      <div class="flow">
+        <div class="flow-col">
+          <div class="flow-box"><strong>TPV / caja</strong><div class="meta">Ventas y cobros por hora, ticket y conversión. Dice cuánto se vende y cuándo.</div></div>
+          <div class="flow-box"><strong>Contador de tráfico</strong><div class="meta">Personas que entran por hora. Dice cuánta gente hay que atender, compre o no.</div></div>
+          <div class="flow-box"><strong>ERP / almacén y muelle</strong><div class="meta">Palets que llegan, prendas por etiquetar, stock por sección e inventario cíclico. Dice cuánto trabajo invisible viene.</div></div>
+          <div class="flow-box"><strong>Pedidos online / click &amp; collect</strong><div class="meta">Pedidos a preparar y entregar, con hora límite. Dice cuánto equipo omnicanal hace falta y cuándo.</div></div>
+          <div class="flow-box"><strong>WFM / turnos</strong><div class="meta">Plantilla por sección y planta, contratos, descansos, vacaciones y ausencias. Dice con quién cuentas de verdad.</div></div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-box core"><strong>Planificador</strong><div class="meta">Cruza demanda + tareas + reglas y recalcula al instante: personas por tramo, turnos, coste real y acciones. Sin exportar nada.</div></div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-col">
+          <div class="flow-box"><strong>Cuadrante al equipo</strong><div class="meta">Cada persona ve su turno y su tarea en la app, sin papeles ni mensajes sueltos.</div></div>
+          <div class="flow-box"><strong>Aviso de refuerzo al jefe</strong><div class="meta">«Mañana pico a las 19:00 y llegan 50 cajas: falta 1 persona de 17:00 a 21:00».</div></div>
+          <div class="flow-box"><strong>Briefing de apertura</strong><div class="meta">Meta del día, tareas con dueño y hora, y qué se pausa en el pico. Listo para leer en 2 minutos.</div></div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>Glosario <span class="hint">sin jerga</span></summary>
+    <div class="layer-body">
+      <dl class="glossary">
+        <div><dt>Tráfico</dt><dd>Personas que entran en la tienda en una hora.</dd></div>
+        <div><dt>Conversión (24,8 %)</dt><dd>De cada 100 personas que entran, compran unas 25.</dd></div>
+        <div><dt>Ticket medio (36,23 €)</dt><dd>Lo que gasta de media cada persona que compra.</dd></div>
+        <div><dt>Clientes por persona</dt><dd>Cuánta gente atiende bien cada persona del equipo en una hora. Es tu nivel de servicio.</dd></div>
+        <div><dt>% de coste laboral</dt><dd>De cada 100 € que vendemos, cuántos se van en personal. Si vendemos 1.000 € y el equipo cuesta 110 €, es un 11 %.</dd></div>
+        <div><dt>Hora valle / hora pico</dt><dd>Valle: poca gente, toca reponer y preparar. Pico: mucha gente, todo el mundo a vender y a caja.</dd></div>
+        <div><dt>Trabajo invisible</dt><dd>Todo lo que no es vender pero sin lo cual no se vende: recepción, etiquetado, reposición, visual, apertura y cierre. Si no se planifica, lo paga la conversión.</dd></div>
+        <div><dt>Productividad (€/hora-persona)</dt><dd>Ventas divididas entre horas trabajadas de todo el equipo. Si vendemos 20.000 € con 100 horas, son 200 € por hora-persona. Sube con más venta o mejor planificación, no solo recortando.</dd></div>
+        <div><dt>Inventario cíclico</dt><dd>Contar una sección cada día en rotación para que el stock del sistema sea verdad, sin esperar al inventario general.</dd></div>
+        <div><dt>Rotura de stock</dt><dd>El producto está en almacén pero no en planta, o falta la talla. Para el cliente es lo mismo que no tenerlo: venta perdida.</dd></div>
+      </dl>
+    </div>
+  </details>
+
+  </div>
+
+  <footer class="foot">Retail KPI Lab · Proyecto 1 · Datos sintéticos a escala de tienda grande/flagship (plantilla 62–118). Ningún dato es de una empresa real.</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var OPEN=[10,11,12,13,14,15,16,17,18,19,20,21];
+var HOURS=[8,9,10,11,12,13,14,15,16,17,18,19,20,21,22];
+var SHAPE=[0.55,0.75,0.95,1.00,0.80,0.65,0.75,1.05,1.35,1.45,1.15,0.65];
+var SHAPE_SUM=SHAPE.reduce(function(a,b){return a+b;},0);
+var CONV=0.248, TICKET=36.23, UPT=1.86;
+var DAYS=[
+  {name:"Lunes",short:"Lun",traffic:2000,tipo:"Valle",delivery:1},
+  {name:"Martes",short:"Mar",traffic:2100,tipo:"Valle",delivery:1.1},
+  {name:"Miércoles",short:"Mié",traffic:2300,tipo:"Medio",delivery:1.1},
+  {name:"Jueves",short:"Jue",traffic:2700,tipo:"Medio",delivery:1},
+  {name:"Viernes",short:"Vie",traffic:3300,tipo:"Alto",delivery:0.85},
+  {name:"Sábado",short:"Sáb",traffic:3900,tipo:"Pico",delivery:0.35},
+  {name:"Domingo",short:"Dom",traffic:2500,tipo:"Medio",delivery:0}
+];
+/* Escala de tienda grande a flagship: ninguna opción baja de 60 personas
+   de plantilla. El tráfico base se multiplica por formato; los mínimos,
+   cajas y ritmo de atención que fija cada tamaño son el punto de partida
+   y luego manda el jefe. Datos sintéticos inspirados en la escala de
+   operaciones como H&M Costanera Center e IKEA Parque Arauco. */
+var SIZES={
+  mediana:{label:"Grande",m2:"1.900 m²",factor:1.25,plantilla:62,sections:7,cajas:8,probadores:22,muelle:"1 muelle grande",plantas:"1 planta",
+    minStaff:10,perPerson:26,boxes:120,
+    read:"El suelo del planificador: tienda grande de centro comercial premium o calle principal, con plantilla de 62 personas, 7 secciones con jefe/a de sección, equipo de almacén propio y visual dedicado. El sábado trabajan más de 40 personas y en el pico hay más de 25 en tienda."},
+  grande:{label:"Muy grande",m2:"3.200 m²",factor:1.75,plantilla:84,sections:8,cajas:12,probadores:32,muelle:"2 muelles",plantas:"2 plantas",
+    minStaff:12,perPerson:27,boxes:150,
+    read:"Tienda enorme de centro comercial premium: 2 plantas, 8 secciones grandes con jefes de sección, equipo visual y de almacén dedicados, varias cajas por planta y probadores que en el pico necesitan equipo propio. Plantilla de 84 personas; el sábado trabajan más de 50."},
+  flagship:{label:"Flagship",m2:"5.200 m²",factor:2.6,plantilla:118,sections:9,cajas:16,probadores:48,muelle:"3 muelles",plantas:"3 plantas",
+    minStaff:18,perPerson:30,boxes:260,
+    read:"Flagship a la escala de H&M Costanera Center e IKEA Parque Arauco, donde los equipos llegan a 60 personas y hasta más: plantilla de 118, 3 plantas, 9 secciones grandes, subdirector y jefe de turno por planta, visual team completo, entregas grandes por muelle y click & collect con volumen. En el pico del sábado hay 20–35 personas solo en las secciones, más caja y probadores. Tienda sintética inspirada en esa escala: ningún dato es de una empresa real."}
+};
+var SECTIONS=[
+  {name:"Mujer",share:0.26,note:"la que más vende; responsable de sección en el pico"},
+  {name:"Hombre",share:0.18,note:"ritmo constante todo el día"},
+  {name:"Niño/a",share:0.12,note:"pico de fin de semana y vuelta al cole"},
+  {name:"Belleza",share:0.11,note:"convierte muy bien, necesita consejo"},
+  {name:"Hogar",share:0.10,note:"ticket alto, necesita ayuda para convertir"},
+  {name:"Calzado",share:0.09,note:"tallas y almacén: idas y venidas constantes"},
+  {name:"Accesorios",share:0.06,note:"compra de impulso junto a caja"},
+  {name:"Denim y básicos",share:0.05,note:"volumen y reposición continua de tallas"},
+  {name:"Premium / colaboraciones",share:0.03,note:"poco volumen, mucho cuidado de presentación"}
+];
+var state={day:5, metric:"traffic", size:"grande", lang:"es", theme:"dark"};
+var $=function(id){return document.getElementById(id);};
+var fmt, fmt1;
+function setFormats(){
+  var locale=state.lang==="en"?"en-GB":"es-ES";
+  fmt=new Intl.NumberFormat(locale,{maximumFractionDigits:0});
+  fmt1=new Intl.NumberFormat(locale,{minimumFractionDigits:1,maximumFractionDigits:1});
+}
+setFormats();
+function eur(n){return state.lang==="en"?"€"+fmt.format(Math.round(n)):fmt.format(Math.round(n))+" €";}
+function pct(n){return fmt1.format(n)+(state.lang==="en"?"%":" %");}
+function hh(h){return (h<10?"0":"")+h+":00";}
+function hrs(n){return fmt1.format(n)+" h";}
+
+/* ---- Idioma / Language -------------------------------------------------
+   Patrón reutilizable para la serie: español por defecto; el botón ES/EN
+   traduce toda la interfaz (texto fijo, controles, textos dinámicos que se
+   recalculan y atributos accesibles) sin tocar controles ni cálculos.
+   El motor guarda el texto original en español de cada nodo y lo restaura
+   antes de traducir, así cambiar de idioma nunca acumula traducciones. */
+var I18N_EXACT={
+"Retail KPI Lab · Proyecto 1":"Retail KPI Lab · Project 1",
+"Claro":"Light","Oscuro":"Dark",
+"Cambiar a visualización clara":"Switch to light appearance",
+"Cambiar a visualización oscura":"Switch to dark appearance",
+"Planificador de turnos":"Demand-based shift",
+"por demanda":"planner",
+"La pregunta de cada semana en una tienda de verdad, respondida con la curva del día:":"The weekly question in a real store, answered with the trading curve of the day:",
+"¿cuántas personas necesito, en qué sección, a qué hora, y cuánto me cuesta?":"how many people do I need, in which department, at what time, and what will it cost?",
+"Nada de tienda pequeña: superficie amplia, varias secciones con su responsable, almacén con muelle, varias cajas, probadores con cola en el pico, equipo visual, click & collect, devoluciones e inventario cíclico. Y no solo para vender: también para recibir palets, etiquetar y alarmar, reponer, hacer visual —incluso con la tienda cerrada—, abrir y cerrar las cajas y dejar la tienda lista. Ese trabajo invisible también se planifica y también se paga.":"No small-store thinking here: a large sales floor, several departments each with its own manager, a stockroom with a loading dock, multiple tills, fitting rooms with a queue at peak, a visual team, click & collect, returns and cycle counting. And not just to sell: also to receive pallets, label and security-tag stock, replenish, do visual merchandising —even with the store closed—, open and cash up the tills and leave the store ready. That invisible work gets planned too, and it gets paid too.",
+"Pensado a la escala de las tiendas donde he dirigido equipos de":"Designed at the scale of the stores where I have led teams of",
+"60 personas y hasta más":"60 people and more",
+", como":", such as",
+"e":"and",
+"en Santiago de Chile: plantillas de 62 a 118 personas según el formato, jefes de sección, muelle grande y equipo visual dedicado.":"in Santiago de Chile: headcounts of 62 to 118 people depending on format, department managers, a large loading dock and a dedicated visual team.",
+"Tienda abierta de 10:00 a 22:00, con jornada de equipo de 09:00 a 23:00 (y desde las 08:00 si hay cambio visual grande) · conversión 24,8 % · ticket medio 36,23 € · datos sintéticos inspirados en esa escala —ninguna cifra es de esas empresas—, coherentes con el Dashboard Retail KPI Lab.":"Store open 10:00–22:00, team day 09:00–23:00 (from 08:00 if there is a major visual change) · conversion 24.8% · average basket €36.23 · synthetic data inspired by that scale —no figure comes from those companies—, consistent with the Retail KPI Lab Dashboard.",
+"El equipo: quién manda, quién cubre, quién no puede faltar":"The team: who leads, who covers, who must never be missing",
+"En una tienda grande o flagship, con plantilla de 60 a más de 100 personas, no planificas «personas»: planificas":"In a large store or flagship, with a headcount of 60 to over 100 people, you do not plan “people”: you plan",
+"roles y mínimos por sección":"roles and minimum cover by department",
+"Cada sección tiene su responsable, el jefe de turno flota sin sección fija en el pico para tapar atascos, y los descansos se cubren por bloques sin bajar nunca del mínimo de cada zona. Seguridad/prevención y limpieza son servicios externos: se coordinan, pero no computan en el coste laboral de tienda.":"Every department has its manager, the duty manager floats with no fixed department at peak to clear bottlenecks, and breaks are covered in blocks without ever dropping below each area’s minimum. Security/loss prevention and cleaning are external services: they are coordinated, but they do not count towards store labour cost.",
+"Cómo leerlo en 30 segundos":"How to read it in 30 seconds",
+"Elige el día":"Pick the day",
+"Lunes valle, jueves medio, sábado pico. Cada día trae su tráfico esperado por hora.":"Quiet Monday, midweek Thursday, peak Saturday. Each day brings its expected hourly footfall.",
+"Ajusta reglas y tareas":"Adjust rules and tasks",
+"Mínimo en tienda, clientes por persona, cajas de mercancía, etiquetado y cambio visual. Son tus normas, no las del programa.":"Minimum cover, customers per person, delivery boxes, labelling and visual change. They are your rules, not the software’s.",
+"Lee el cuadrante y actúa":"Read the rota and act",
+"Personas por tramo —también antes de abrir y tras cerrar—, turnos, coste real y qué hacer en cada momento.":"People by time block —including before opening and after closing—, shifts, real cost and what to do at each moment.",
+"1 · Elige el día y tus reglas":"1 · Pick the day and your rules",
+"El sábado entra casi el doble de gente que el lunes: el equipo tiene que seguir esa curva, no ser el mismo todo el día.":"Almost twice as many people come in on Saturday as on Monday: the team has to follow that curve, not stay flat all day.",
+"Mínimo en tienda":"Minimum cover in store",
+"Suelo de tienda abierta: al menos 1 persona por sección, caja central y jefe de turno. Nunca bajamos de aquí, ni en descansos.":"Open-store floor: at least 1 person per department, the cash desk and the duty manager. We never go below this, not even for breaks.",
+"Clientes por persona / hora":"Customers per person / hour",
+"Clientes que entran por persona en planta y caja. En gran superficie hay más autoservicio: menos = más servicio y conversión, más coste.":"Customers entering per person on the shop floor and tills. Large-format stores are more self-service: fewer = more service and conversion, higher cost.",
+"Coste por hora (empresa)":"Cost per hour (employer)",
+"Salario + cotizaciones por hora trabajada. Es la palanca del % de coste laboral.":"Pay + employer contributions per hour worked. This is the lever behind labour cost %.",
+"Máximo de horas por persona y día":"Maximum hours per person per day",
+"Ningún turno propuesto supera este tope.":"No proposed shift goes over this cap.",
+"Demanda esperada":"Expected demand",
+"Rebajas, Navidad, nueva colección o mal tiempo: sube o baja el tráfico de toda la semana. En campaña fuerte, prueba +40/+60 %.":"Sale, Christmas, new collection or bad weather: raise or lower footfall for the whole week. In a major campaign, try +40/+60%.",
+"Objetivo de coste laboral":"Labour cost target",
+"El % de las ventas que quieres dedicar a personal. En gran retail se trabaja en torno al 9–12 %; el semáforo compara contra tu objetivo.":"The % of sales you want to spend on people. Large-format retail typically works around 9–12%; the traffic light compares against your target.",
+"Descanso en turnos de 6+ horas":"Break on shifts of 6+ hours",
+"Se coloca en la hora más tranquila del turno y no computa como hora trabajada.":"It is placed in the quietest hour of the shift and does not count as time worked.",
+"Sin descanso":"No break",
+"20 minutos":"20 minutes","30 minutos":"30 minutes","45 minutos":"45 minutes",
+"Mercancía: cajas por día":"Goods in: boxes per day",
+"Un día laborable típico, en palets por el muelle (unas 18 cajas por palet). El reparto fuerte es entre semana; el sábado llega menos y el domingo, nada.":"A typical weekday, in pallets through the loading dock (about 18 boxes per pallet). The big deliveries land midweek; Saturday brings less and Sunday, none.",
+"Etiquetado y alarmado":"Labelling and security tagging",
+"Qué parte de la mercancía que llega necesita etiqueta, alarma o percha antes de salir a planta.":"How much of the incoming stock needs a label, a security tag or a hanger before it goes to the shop floor.",
+"Bajo: 1 de cada 4 prendas":"Low: 1 in every 4 items",
+"Medio: la mitad de las prendas":"Medium: half of the items",
+"Alto: casi todo (nueva colección)":"High: almost everything (new collection)",
+"Cambio visual el día elegido":"Visual change on the selected day",
+"Nueva colección o campaña: el trabajo grande se hace con la tienda cerrada, antes de abrir y/o tras cerrar, no robando manos al pico.":"New collection or campaign: the big work happens with the store closed, before opening and/or after closing, not by stealing hands from peak.",
+"Sin cambio: solo mantenimiento":"No change: maintenance only",
+"Cambio ligero en horario valle":"Light change in quiet hours",
+"Cambio grande: equipo visual con tienda cerrada 08:00–10:00 y 22:00–23:00":"Major change: visual team with store closed 08:00–10:00 and 22:00–23:00",
+"Tamaño de tienda":"Store size","Día de la semana":"Day of the week","Qué muestran las barras":"What the bars show",
+"2 · El trabajo que no se ve: todas las tareas del día":"2 · The work you don’t see: every task in the day",
+"Carga de trabajo del día: vender vs. todo lo demás":"The day’s workload: selling vs. everything else",
+"Reparto de horas entre venta y tareas":"Split of hours between selling and tasks",
+"Supuestos del modelo, para que puedas discutirlos: 12 prendas por caja · recepción por muelle 3,2 min/caja (descarga de palets, conteo y entrada en sistema) ·":"Model assumptions, so you can challenge them: 12 items per box · goods receiving at the dock 3.2 min/box (unloading pallets, counting and booking in) ·",
+"etiquetado y alarmado 100 prendas/hora en mesas de almacén · reposición 240 prendas/hora según lo vendido · cada caja atiende 32 cobros/hora · click & collect 5 min/pedido · devolución 6 min.":"labelling and security tagging 100 items/hour at stockroom tables · replenishment 240 items/hour based on what has sold · each till handles 32 transactions/hour · click & collect 5 min/order · return 6 min.",
+"Las tareas de horario abierto se colocan en los valles y se pausan en el pico; parte las absorbe el equipo que ya está en tienda en horas tranquilas, y el resto exige personas u horas extra. Tiempos típicos de tienda grande/flagship, para discutir y ajustar con tu realidad.":"Open-hours tasks are placed in the quiet periods and paused at peak; some are absorbed by the team already in store during quiet hours, and the rest needs extra people or hours. Typical large-store/flagship timings, to challenge and adjust to your reality.",
+"3 · La curva del día: clientes, tareas y equipo necesario":"3 · The curve of the day: customers, tasks and team needed",
+"Tráfico":"Footfall","Ventas €":"Sales €",
+"Barras: clientes que entran por hora":"Bars: customers entering per hour",
+"Barras: ventas esperadas por hora (€)":"Bars: expected sales per hour (€)",
+"Barra teal intensa: hora pico":"Deep teal bar: peak hour",
+"Barra pálida: hora valle":"Pale bar: quiet hour",
+"Línea principal: personas necesarias en total (venta + tareas)":"Main line: total people needed (selling + tasks)",
+"Línea gris discontinua: solo venta, sin contar tareas":"Dashed grey line: selling only, tasks not counted",
+"Fondo gris: tienda cerrada":"Grey background: store closed",
+"Tramo a tramo":"Block by block",
+"4 · Cuadrante semanal de un vistazo":"4 · Weekly rota at a glance",
+"Cada casilla es una hora, de 08:00 a 23:00: el número es las":"Each cell is one hour, from 08:00 to 23:00: the number is the",
+"personas necesarias":"people needed",
+"(venta + tareas) y el color, la intensidad. Las casillas con borde ámbar son con la":"(selling + tasks) and the colour shows intensity. Cells with an amber border are with the",
+"tienda cerrada":"store closed",
+": antes de abrir y tras cerrar. Toca un día para ver su detalle.":": before opening and after closing. Tap a day to see its detail.",
+"Valle: reponer y preparar":"Quiet: replenish and prepare",
+"Ritmo normal":"Normal pace",
+"Teal intenso: pico, todo el equipo a vender":"Deep teal: peak, whole team selling",
+"Borde gris: tienda cerrada (pre-apertura / post-cierre)":"Grey border: store closed (pre-opening / post-closing)",
+"5 · Turnos propuestos para el día elegido":"5 · Proposed shifts for the selected day",
+"En la hora pico, ¿dónde va cada persona?":"At peak, where does each person go?",
+"6 · El día de un jefe, hora a hora":"6 · A manager’s day, hour by hour",
+"Cómo usarlo en el briefing: lee la franja siguiente, di quién va a cada tarea por nombre y qué se pausa cuando llegue el pico.":"How to use it in the briefing: read the next block, name who owns each task and say what pauses when peak arrives.",
+"Si una tarea no tiene dueño y hora, no se hace: se la come la venta.":"If a task has no owner and no time, it doesn’t get done: selling eats it.",
+"7 · ¿Cuánto cuesta el equipo frente a lo que vendemos?":"7 · What does the team cost against what we sell?",
+"8 · Avisos prácticos para el jefe de tienda":"8 · Practical alerts for the store manager",
+"Las reglas que evitan los errores caros: recepción en hora pico, caja sin relevo, visual grande robando manos a la venta.":"The rules that prevent the expensive mistakes: goods receiving at peak, a till with no cover, a major visual change stealing hands from selling.",
+"9 · Cómo se conecta con tus sistemas":"9 · How it connects to your systems",
+"La filosofía de este proyecto:":"The philosophy of this project:",
+"utilidad máxima y lectura en segundos, porque hay que actuar":"maximum usefulness and readable in seconds, because you have to act",
+"Nada de descargar datos a Excel para recalcular a mano. En una tienda real, los datos entrarían solos desde los sistemas que ya tienes,":"No downloading data into Excel to recalculate by hand. In a real store, the data would flow in by itself from the systems you already have,",
+"el planificador recalcularía al instante y el plan saldría directo al equipo. Aquí los datos son sintéticos para practicar;":"the planner would recalculate instantly and the plan would go straight to the team. Here the data is synthetic, for practice;",
+"los controles de arriba hacen el papel de esos sistemas.":"the controls above play the role of those systems.",
+"TPV / caja":"POS / tills",
+"Ventas y cobros por hora, ticket y conversión. Dice cuánto se vende y cuándo.":"Sales and transactions by hour, basket and conversion. It says how much sells, and when.",
+"Contador de tráfico":"Footfall counter",
+"Personas que entran por hora. Dice cuánta gente hay que atender, compre o no.":"People entering per hour. It says how many people need serving, whether they buy or not.",
+"ERP / almacén y muelle":"ERP / stockroom and dock",
+"Palets que llegan, prendas por etiquetar, stock por sección e inventario cíclico. Dice cuánto trabajo invisible viene.":"Pallets arriving, items to label, stock by department and cycle counting. It says how much invisible work is coming.",
+"Pedidos online / click & collect":"Online orders / click & collect",
+"Pedidos a preparar y entregar, con hora límite. Dice cuánto equipo omnicanal hace falta y cuándo.":"Orders to pick and hand over, with a deadline. It says how much omnichannel team is needed, and when.",
+"WFM / turnos":"WFM / scheduling",
+"Plantilla por sección y planta, contratos, descansos, vacaciones y ausencias. Dice con quién cuentas de verdad.":"Headcount by department and floor, contracts, breaks, holidays and absences. It says who you really have available.",
+"Planificador":"Planner",
+"Cruza demanda + tareas + reglas y recalcula al instante: personas por tramo, turnos, coste real y acciones. Sin exportar nada.":"It crosses demand + tasks + rules and recalculates instantly: people by block, shifts, real cost and actions. No exporting anything.",
+"Cuadrante al equipo":"Rota to the team",
+"Cada persona ve su turno y su tarea en la app, sin papeles ni mensajes sueltos.":"Everyone sees their shift and their task in the app, with no paper and no loose messages.",
+"Aviso de refuerzo al jefe":"Reinforcement alert to the manager",
+"«Mañana pico a las 19:00 y llegan 50 cajas: falta 1 persona de 17:00 a 21:00».":"“Peak tomorrow at 19:00 and 50 boxes arriving: 1 person short from 17:00 to 21:00.”",
+"Briefing de apertura":"Opening briefing",
+"Meta del día, tareas con dueño y hora, y qué se pausa en el pico. Listo para leer en 2 minutos.":"The day’s target, tasks with an owner and a time, and what pauses at peak. Ready to read in 2 minutes.",
+"El jefe no prepara datos: decide. Si cambia la previsión, llega un camión extra o falta una persona,":"The manager doesn’t prepare data: they decide. If the forecast changes, an extra lorry arrives or someone is missing,",
+"el plan se rehace en segundos y el aviso sale solo. Eso es lo que tiene que hacer una herramienta de tienda.":"the plan rebuilds itself in seconds and the alert goes out on its own. That is what a store tool has to do.",
+"Glosario sin jerga":"Jargon-free glossary",
+"Personas que entran en la tienda en una hora.":"People entering the store in one hour.",
+"Conversión (24,8 %)":"Conversion (24.8%)",
+"De cada 100 personas que entran, compran unas 25.":"Out of every 100 people who come in, about 25 buy.",
+"Ticket medio (36,23 €)":"Average basket (€36.23)",
+"Lo que gasta de media cada persona que compra.":"What each buying customer spends on average.",
+"Clientes por persona":"Customers per person",
+"Cuánta gente atiende bien cada persona del equipo en una hora. Es tu nivel de servicio.":"How many people each team member can serve well in one hour. It is your service level.",
+"% de coste laboral":"Labour cost %",
+"De cada 100 € que vendemos, cuántos se van en personal. Si vendemos 1.000 € y el equipo cuesta 110 €, es un 11 %.":"Out of every €100 we sell, how much goes on people. If we sell €1,000 and the team costs €110, that is 11%.",
+"Hora valle / hora pico":"Quiet hour / peak hour",
+"Valle: poca gente, toca reponer y preparar. Pico: mucha gente, todo el mundo a vender y a caja.":"Quiet: few people, time to replenish and prepare. Peak: lots of people, everyone selling and on tills.",
+"Sobrecobertura":"Over-coverage",
+"Horas en las que hay más equipo del mínimo necesario porque los turnos no se cortan a la carta. No es tiempo perdido: es reposición, visual y probadores.":"Hours where there is more team than the minimum needed because shifts don’t cut to order. It is not wasted time: it is replenishment, visual and fitting rooms.",
+"Horas-persona":"Person-hours",
+"La suma de horas de todo el equipo. 5 personas × 4 horas = 20 horas-persona.":"The sum of the whole team’s hours. 5 people × 4 hours = 20 person-hours.",
+"Trabajo invisible":"Invisible work",
+"Todo lo que no es vender pero sin lo cual no se vende: recepción, etiquetado, reposición, visual, apertura y cierre. Si no se planifica, lo paga la conversión.":"Everything that isn’t selling but without which nothing sells: goods receiving, labelling, replenishment, visual, opening and closing. If it isn’t planned, conversion pays for it.",
+"Arqueo y cierre Z":"Cashing up and Z-read",
+"Contar el dinero de caja y cuadrarlo con el sistema. Apertura: fondo inicial. Cierre Z: total del día que ya no se puede tocar. Lo hace un responsable, con calma y sin cola.":"Counting the till money and reconciling it with the system. Opening: the starting float. Z-read: the day’s total, which can no longer be changed. A manager does it, calmly and with no queue.",
+"Alarmado":"Security tagging",
+"Poner la alarma antirrobo a la prenda. Sin alarmar no sale a planta; si sale sin alarma, se pierde mercancía.":"Putting the anti-theft tag on the item. Without a tag it doesn’t go to the shop floor; if it goes out untagged, stock gets lost.",
+"Productividad (€/hora-persona)":"Productivity (€/person-hour)",
+"Ventas divididas entre horas trabajadas de todo el equipo. Si vendemos 20.000 € con 100 horas, son 200 € por hora-persona. Sube con más venta o mejor planificación, no solo recortando.":"Sales divided by the whole team’s hours worked. If we sell €20,000 with 100 hours, that is €200 per person-hour. It rises with more sales or better planning, not just by cutting.",
+"Jefe/a de sección y de turno":"Department manager and duty manager",
+"El de sección manda en su zona (equipo, stock, visual). El de turno manda en la planta durante el día y flota en el pico para tapar atascos.":"The department manager runs their area (team, stock, visual). The duty manager runs the floor during the day and floats at peak to clear bottlenecks.",
+"Mínimo por sección":"Minimum cover by department",
+"El suelo de personas por zona con la tienda abierta. Los descansos se cubren sin bajar de ahí.":"The floor of people per area while the store is open. Breaks are covered without dropping below it.",
+"Inventario cíclico":"Cycle counting",
+"Contar una sección cada día en rotación para que el stock del sistema sea verdad, sin esperar al inventario general.":"Counting one department each day in rotation so system stock is true, without waiting for the full stocktake.",
+"Pedido online que se prepara en tienda y recoge el cliente. Es venta omnicanal, pero consume horas de picking y entrega que hay que planificar.":"An online order picked in store and collected by the customer. It is omnichannel sales, but it consumes picking and handover hours that have to be planned.",
+"Rotura de stock":"Out-of-stock",
+"El producto está en almacén pero no en planta, o falta la talla. Para el cliente es lo mismo que no tenerlo: venta perdida.":"The product is in the stockroom but not on the shop floor, or the size is missing. For the customer it is the same as not having it: a lost sale.",
+"Proyecto 1 de la serie Retail KPI Lab · Datos sintéticos generados para practicar: la curva sigue el patrón del dashboard":"Project 1 in the Retail KPI Lab series · Synthetic data generated for practice: the curve follows the dashboard pattern",
+"(sábado pico, lunes valle, tarde fuerte), las secciones crecen con el tamaño de tienda (de 7 a 9, cada una con responsable), la plantilla va de 62 a 118 personas y los tiempos por tarea":"(peak Saturday, quiet Monday, strong afternoon), departments grow with store size (7 to 9, each with its manager), headcount runs from 62 to 118 people and task timings",
+"son estimaciones típicas de tienda grande/flagship para discutir y ajustar con tu realidad. Tienda sintética inspirada en la escala de operaciones como H&M Costanera Center e IKEA Parque Arauco, donde los equipos llegan a 60 personas y hasta más: ningún dato es de una tienda ni de una empresa real.":"are typical large-store/flagship estimates to challenge and adjust to your reality. A synthetic store inspired by the scale of operations such as H&M Costanera Center and IKEA Parque Arauco, where teams reach 60 people and more: no data comes from a real store or company.",
+"Lunes":"Monday","Martes":"Tuesday","Miércoles":"Wednesday","Jueves":"Thursday","Viernes":"Friday","Sábado":"Saturday","Domingo":"Sunday",
+"Lun":"Mon","Mar":"Tue","Mié":"Wed","Jue":"Thu","Vie":"Fri","Sáb":"Sat","Dom":"Sun",
+"Valle":"Quiet","Medio":"Medium","Alto":"High","Pico":"Peak",
+"1.900 m²":"1,900 m²","3.200 m²":"3,200 m²","5.200 m²":"5,200 m²",
+"1 planta":"1 floor","2 plantas":"2 floors","3 plantas":"3 floors",
+"1 muelle grande":"1 large loading dock","2 muelles":"2 loading docks","3 muelles":"3 loading docks",
+"El suelo del planificador: tienda grande de centro comercial premium o calle principal, con plantilla de 62 personas, 7 secciones con jefe/a de sección, equipo de almacén propio y visual dedicado. El sábado trabajan más de 40 personas y en el pico hay más de 25 en tienda.":"The planner’s floor: a large store in a premium shopping centre or on a main high street, with a headcount of 62 people, 7 departments with department managers, its own stockroom team and dedicated visual. On Saturday more than 40 people work and at peak there are more than 25 in store.",
+"Tienda enorme de centro comercial premium: 2 plantas, 8 secciones grandes con jefes de sección, equipo visual y de almacén dedicados, varias cajas por planta y probadores que en el pico necesitan equipo propio. Plantilla de 84 personas; el sábado trabajan más de 50.":"A huge store in a premium shopping centre: 2 floors, 8 large departments with department managers, dedicated visual and stockroom teams, several tills per floor and fitting rooms that need their own team at peak. Headcount of 84 people; on Saturday more than 50 work.",
+"Flagship a la escala de H&M Costanera Center e IKEA Parque Arauco, donde los equipos llegan a 60 personas y hasta más: plantilla de 118, 3 plantas, 9 secciones grandes, subdirector y jefe de turno por planta, visual team completo, entregas grandes por muelle y click & collect con volumen. En el pico del sábado hay 20–35 personas solo en las secciones, más caja y probadores. Tienda sintética inspirada en esa escala: ningún dato es de una empresa real.":"A flagship at the scale of H&M Costanera Center and IKEA Parque Arauco, where teams reach 60 people and more: headcount of 118, 3 floors, 9 large departments, a deputy store manager and a duty manager per floor, a full visual team, large deliveries through the dock and click & collect at volume. At Saturday peak there are 20–35 people in the departments alone, plus tills and fitting rooms. A synthetic store inspired by that scale: no data comes from a real company.",
+"Mujer":"Women","Hombre":"Men","Niño/a":"Kids","Belleza":"Beauty","Hogar":"Home","Calzado":"Footwear","Accesorios":"Accessories","Denim y básicos":"Denim & basics","Premium / colaboraciones":"Premium / collaborations",
+"la que más vende; responsable de sección en el pico":"the biggest seller; department manager on the floor at peak",
+"ritmo constante todo el día":"steady pace all day",
+"pico de fin de semana y vuelta al cole":"weekend and back-to-school peak",
+"convierte muy bien, necesita consejo":"converts very well, needs advice",
+"ticket alto, necesita ayuda para convertir":"high basket, needs help to convert",
+"tallas y almacén: idas y venidas constantes":"sizes and stockroom: constant trips back and forth",
+"compra de impulso junto a caja":"impulse buying next to the tills",
+"volumen y reposición continua de tallas":"volume and continuous size replenishment",
+"poco volumen, mucho cuidado de presentación":"low volume, lots of presentation care",
+"Plantas":"Floors","Secciones":"Departments","Plantilla":"Headcount","Cajas":"Tills","Probadores":"Fitting rooms","Almacén":"Stockroom",
+"con caja y probadores por planta":"with tills and fitting rooms on each floor",
+"grandes, cada una con jefe/a de sección":"large, each with a department manager",
+"con contratos de mañana, tarde y fin de semana":"on morning, afternoon and weekend contracts",
+"repartidas por planta + reserva para el pico":"spread across floors + backup for peak",
+"con equipo propio en el pico":"with their own team at peak",
+"recepción por palets":"palletised goods receiving",
+"suelo con tienda abierta":"open-store floor",
+"Día elegido":"Selected day","Ventas esperadas":"Expected sales","Equipo en hora pico":"Team at peak hour",
+"Productividad":"Productivity","Turnos del día":"Shifts for the day","Semana completa":"Full week",
+"Coste laboral real del día":"Real labour cost for the day",
+"Con conversión 24,8 % y ticket 36,23 €":"At 24.8% conversion and a €36.23 basket",
+"Dentro del objetivo":"Within target","Justos: vigilar":"Tight: keep an eye on it","Por encima del objetivo":"Above target",
+"Director/a + subdirector/a":"Store manager + deputy store manager",
+"Dueños del presupuesto de horas y del coste laboral. El subdirector baja el plan a la semana: picos de campaña, vacaciones y cobertura de bajas sin romper mínimos.":"Owners of the hours budget and labour cost. The deputy turns the plan into the week: campaign peaks, holidays and sickness cover without breaking minimums.",
+"1 por turno":"1 per shift","1 por planta y turno":"1 per floor and shift",
+"Jefes/as de turno":"Duty managers",
+"Mandan en el día y flotan sin sección fija en el pico: vigilan cola de caja y probadores de su planta, mueven gente donde se forma el atasco y deciden qué tarea se pausa.":"They run the day and float with no fixed department at peak: they watch the till queue and fitting rooms on their floor, move people to where the bottleneck forms and decide which task pauses.",
+"Jefes/as de sección":"Department managers",
+"Equipo visual":"Visual team",
+"Escaparate, mesas de entrada y cambios de colección/campaña. El cambio grande va con tienda cerrada, en turno extra planificado.":"Window, entrance tables and collection/campaign changes. A major change happens with the store closed, on a planned extra shift.",
+"Equipo de almacén":"Stockroom team",
+"Muelle, recepción por palets, etiquetado/alarmado, inventario cíclico y preparación de click & collect. Su mañana decide si la tarde vende.":"Dock, palletised goods receiving, labelling/security tagging, cycle counting and click & collect picking. Their morning decides whether the afternoon sells.",
+"Caja central":"Cash desk",
+"Varias cajas por planta, responsable de caja, devoluciones en mostrador separado y arqueos por planta. Relevos pactados: ninguna caja queda sola ni se arquea con cola.":"Several tills per floor, a cash-desk lead, returns at a separate counter and cashing up by floor. Agreed cover: no till is left alone and none is cashed up with a queue.",
+"Plantilla total":"Total headcount",
+"Externo":"External","Prevención y limpieza":"Loss prevention and cleaning",
+"Seguridad/prevención y limpieza continua son servicios externos: se coordinan en el briefing y en el cierre, pero no computan en el coste laboral de tienda.":"Security/loss prevention and continuous cleaning are external services: they are coordinated in the briefing and at closing, but they do not count towards store labour cost.",
+"Qué incluye:":"What it includes:","Cuándo:":"When:","Quién:":"Who:","Si no se hace:":"If it isn’t done:",
+"venta":"selling","tarea":"task","horas-persona":"person-hours","personas":"people","persona":"person",
+"Briefing y preparación de apertura":"Opening briefing and preparation",
+"Apertura de cajas":"Opening the tills",
+"Recepción de mercancía":"Goods receiving",
+"Visual merchandising":"Visual merchandising",
+"Reposición en planta":"Shop-floor replenishment",
+"Probadores: cola y devolución a planta":"Fitting rooms: queue and returns to floor",
+"Click & collect y pedidos online en tienda":"Click & collect and online orders in store",
+"Devoluciones y cambios":"Returns and exchanges",
+"Inventario cíclico por secciones":"Cycle counting by department",
+"Formación y reuniones de equipo":"Training and team meetings",
+"Atención al cliente en planta":"Customer service on the shop floor",
+"Caja central: cobro y cola":"Cash desk: payment and queue",
+"Cierre y recuperación de tienda":"Closing and store recovery",
+"Cierre de cajas (arqueos y Z)":"Cashing up the tills (reconciliation and Z-read)",
+"Briefing de apertura con jefes de sección: meta vs. last year, pico esperado, reparto por secciones, descansos y tareas con dueño · luces, música y temperatura · probadores vacíos · perchas y bolsas en cada caja · repaso de escaparate y mesas de entrada.":"Opening briefing with department managers: target vs. last year, expected peak, department allocation, breaks and tasks with owners · lights, music and temperature · fitting rooms empty · hangers and bags at every till · window and entrance tables checked.",
+"Antes de abrir, 09:30–10:00 (en el plan, franja 09:00).":"Before opening, 09:30–10:00 (the 09:00 block in the plan).",
+"Jefe de turno con todo el equipo de mañana; cada jefe de sección baja el mensaje a su zona.":"Duty manager with the whole morning team; each department manager takes the message to their area.",
+"la tienda abre desordenada, los primeros clientes encuentran probadores ocupados y nadie sabe la meta ni su tarea.":"the store opens untidy, the first customers find fitting rooms full of clothes and nobody knows the target or their task.",
+"Ejemplo hoy: equipo de mañana completo 15 min de briefing + preparación por secciones antes de abrir.":"Example today: full morning team, 15 min briefing + department preparation before opening.",
+"Sacar los fondos de la caja fuerte · contar y cuadrar cada caja que se abre · comprobar datáfonos, impresoras, bolsas y alarmas de reserva · dejar cambio en cada caja y una caja de reserva lista para el pico.":"Take the floats out of the safe · count and reconcile every till being opened · check card terminals, printers, bags and spare security tags · leave change in every till and a backup till ready for peak.",
+"Antes de abrir, sin clientes delante.":"Before opening, with no customers in front of you.",
+"Responsable de caja con el jefe de turno; cada fondo, contado por una sola persona.":"Cash-desk lead with the duty manager; each float counted by one person only.",
+"descuadre todo el día, cola en el primer cobro por falta de cambio y discusión imposible de resolver al cierre.":"a discrepancy all day, a queue at the first transaction for lack of change and an argument that is impossible to resolve at closing.",
+"Descargar palets en el muelle · contar cajas por palet y comprobar albarán · escanear y dar entrada en el sistema · abrir y revisar (defectos, tallas, colección) · separar por sección lo que sube a planta de lo que queda en almacén · retirar cartón y film.":"Unload pallets at the dock · count boxes per pallet and check the delivery note · scan and book into the system · open and check (faults, sizes, collection) · split by department what goes to the shop floor from what stays in the stockroom · clear cardboard and film.",
+"Mañana, empezando antes de abrir por el muelle. Nunca en hora pico.":"Morning, starting before opening at the dock. Never at peak hour.",
+"Equipo de almacén dedicado; el jefe de almacén valida el albarán y prioriza qué sube primero.":"Dedicated stockroom team; the stockroom lead validates the delivery note and prioritises what goes up first.",
+"mercancía en el sistema que no está en planta (rotura de stock fantasma), tallas que faltan en el pico y almacén bloqueado.":"stock on the system that isn’t on the shop floor (phantom out-of-stock), sizes missing at peak and a blocked stockroom.",
+"Ejemplo hoy: sin reparto; el equipo de almacén va a reposición, inventario y click & collect.":"Example today: no delivery; the stockroom team goes to replenishment, cycle counting and click & collect.",
+"Poner etiqueta de precio y talla · colocar alarma antirrobo en su sitio (sin dañar la prenda) · percha o doblado según sección · dejarlo listo para salir a planta en carros por sección.":"Apply the price and size label · fit the security tag in the right place (without damaging the item) · hanger or fold by department · leave it ready to go to the shop floor on rails/cages by department.",
+"Horas valle de mañana y primera tarde, tras la recepción. Se pausa en el pico.":"Quiet hours in the morning and early afternoon, after goods receiving. It pauses at peak.",
+"Mesas de etiquetado en almacén, por secciones; quien etiqueta no atiende a la vez.":"Labelling tables in the stockroom, by department; whoever is labelling is not serving at the same time.",
+"prendas sin precio que no se pueden cobrar, prendas sin alarma que se pierden, y carros parados en almacén mientras planta está vacía.":"items with no price that can’t be sold, untagged items that get lost, and cages sitting in the stockroom while the shop floor is empty.",
+"Ejemplo hoy: sin mercancía nueva, no hay etiquetado.":"Example today: no new stock, so no labelling.",
+"Mantenimiento diario: reponer el producto del escaparate y las mesas · tallas y colores en orden · cartelería y precios correctos · maniquíes vestidos y sin arrugas.":"Daily maintenance: replenish window and table product · sizes and colours in order · signage and prices correct · mannequins dressed and crease-free.",
+"Mantenimiento en valle. Cambio grande (nueva colección/campaña): con tienda cerrada.":"Maintenance in quiet hours. Major change (new collection/campaign): with the store closed.",
+"Equipo visual (visual merchandisers); el jefe de sección valida su zona.":"Visual team (visual merchandisers); the department manager signs off their area.",
+"la tienda se ve vacía y desordenada aunque haya stock, y el producto nuevo no se vende porque nadie lo ve.":"the store looks empty and untidy even though there is stock, and new product doesn’t sell because nobody sees it.",
+"Cambio ligero: escaparate o mesas de entrada de una sección. Mover producto, rehacer tallas/colores, cartelería nueva y foto de control para la central al terminar.":"Light change: window or entrance tables for one department. Move product, rebuild sizes/colours, new signage and a control photo for head office at the end.",
+"Hoy, en horas valle de mañana y primera tarde. Se pausa si entra gente.":"Today, in quiet morning and early-afternoon hours. It pauses if customers come in.",
+"Equipo visual con apoyo de la sección; el resto cubre planta sin bajar mínimos.":"Visual team with department support; everyone else covers the shop floor without dropping below minimums.",
+"mesas a medias, pasillos bloqueados con carros y clientes sin atender.":"half-finished tables, aisles blocked with cages and customers left unserved.",
+"Cambio grande de nueva colección/campaña: vaciar y rehacer escaparate, mesas de entrada y secciones completas, cartelería de toda la tienda, maniquíes y retoque final ya con la tienda abierta. En rebajas/Navidad se suma la señalética de precios.":"Major new-collection/campaign change: clear and rebuild the window, entrance tables and whole departments, signage across the store, mannequins and a final touch-up once the store is open. In sale/Christmas, price signage is added.",
+"Hoy con tienda cerrada: 08:00–10:00 antes de abrir y 22:00–23:00 tras cerrar, más 1 h de retoque en valle.":"Today with the store closed: 08:00–10:00 before opening and 22:00–23:00 after closing, plus 1 h of touch-up in a quiet period.",
+"Visual team completo + refuerzo de secciones (turno extra), dirigido por subdirector/jefe de turno; no es «lo hacemos entre cliente y cliente».":"Full visual team + department reinforcement (extra shift), led by the deputy store manager/duty manager; it is not “we’ll do it between customers”.",
+"tienda patas arriba en el pico, conversión por el suelo y el cambio queda a medias dos días.":"the store upside down at peak, conversion on the floor and the change half-finished for two days.",
+"Subir de almacén lo que se ha vendido, por sección · rellenar tallas y colores que faltan · devolver a su sitio lo que sale de probadores · ordenar mesas y lineales tras el paso de clientes · retirar perchas y alarmas sueltas.":"Bring up from the stockroom what has sold, by department · fill missing sizes and colours · return fitting-room items to their place · tidy tables and fixtures after customers · clear loose hangers and security tags.",
+"Todo el día en dosis pequeñas, fuerte en valle y antes del pico. En el pico solo probadores y urgencias.":"All day in small doses, heavy in quiet periods and before peak. At peak, fitting rooms and emergencies only.",
+"Cada sección repone lo suyo; el jefe de sección decide prioridades con el informe de roturas.":"Each department replenishes its own area; the department manager sets priorities from the out-of-stock report.",
+"rotura de stock con la prenda en el almacén, probadores llenos de ropa, mesas desordenadas y venta perdida en el pico.":"out-of-stock with the item sitting in the stockroom, fitting rooms full of clothes, untidy tables and lost sales at peak.",
+"Controlar la cola y el número de prendas por cliente · llevar tallas a los probadores · recoger lo no comprado y devolverlo a su sección (no a una montaña) · vigilar pérdida desconocida sin incomodar.":"Manage the queue and the number of items per customer · take sizes to the fitting rooms · collect what wasn’t bought and return it to its department (not to a mountain) · watch for shrinkage without making customers uncomfortable.",
+"Fuerte en el pico de tarde; en valle lo absorbe cada sección.":"Heavy at the afternoon peak; in quiet periods each department absorbs it.",
+"Equipo de probadores dedicado en pico, coordinado por el jefe de turno.":"Dedicated fitting-room team at peak, coordinated by the duty manager.",
+"cola que abandona, probadores llenos de ropa, prendas que no vuelven a planta y más hurto.":"a queue that walks away, fitting rooms full of clothes, items that never return to the shop floor and more theft.",
+"Preparar pedidos online desde almacén y planta (picking) · etiquetar y guardar por cliente · entregar en el punto de recogida comprobando identidad · gestionar pedidos no recogidos y devoluciones online.":"Pick online orders from the stockroom and shop floor · label and store by customer · hand over at the collection point checking ID · manage uncollected orders and online returns.",
+"En valles y con hora límite de preparación; la entrega se refuerza a la salida del trabajo.":"In quiet periods with a picking deadline; handover is reinforced as people leave work.",
+"Equipo omnicanal/almacén; en el pico solo entregas, nada de picking en pasillos llenos.":"Omnichannel/stockroom team; at peak, handovers only, no picking in crowded aisles.",
+"pedidos que vencen sin preparar, cola en recogida mezclada con caja y stock que el sistema cree en planta pero está en una bolsa.":"orders expiring unpicked, a collection queue mixed into the tills and stock the system thinks is on the shop floor but is sitting in a bag.",
+"Atender devoluciones y cambios sin bloquear la caja de cobro · revisar estado de la prenda · re-etiquetar/alarmar y devolver a planta o a almacén según temporada · resolver incidencias de ticket y pago.":"Handle returns and exchanges without blocking the payment tills · check the item’s condition · re-label/re-tag and return it to the shop floor or stockroom by season · resolve receipt and payment issues.",
+"Todo el día, con mostrador o caja separada en el pico y tras rebajas/Navidad.":"All day, with a separate counter or till at peak and after sale/Christmas.",
+"Caja central con persona dedicada en pico; el jefe de turno resuelve los casos difíciles.":"Cash desk with a dedicated person at peak; the duty manager resolves the difficult cases.",
+"la cola de pagar se para por una devolución y se pierden ventas ya decididas.":"the payment queue stops for a return and sales that were already decided are lost.",
+"Contar por zonas una sección cada día (rotación semanal) · investigar diferencias entre sistema y planta · corregir ubicaciones y tallas fantasma · dejar el stock fiable para reposición y click & collect.":"Count one department by zones each day (weekly rotation) · investigate differences between system and shop floor · correct locations and phantom sizes · leave stock reliable for replenishment and click & collect.",
+"Mañana en valle, antes del pico; nunca con la tienda llena.":"Quiet morning, before peak; never with the store full.",
+"Jefe de sección con 1–2 personas de su zona; el subdirector revisa diferencias.":"Department manager with 1–2 people from their area; the deputy store manager reviews differences.",
+"el sistema promete tallas que no están, se pierde venta en planta y online, y el inventario general se convierte en un drama.":"the system promises sizes that aren’t there, sales are lost in store and online, and the full stocktake becomes a drama.",
+"Formación de producto y de nuevas incorporaciones · reunión semanal de jefes de sección (resultados, roturas, campaña) · feedback individual y planes de desarrollo · simulacros y prevención de riesgos.":"Product training and new-starter training · weekly department managers’ meeting (results, out-of-stocks, campaign) · individual feedback and development plans · drills and health & safety.",
+"En valles entre semana, con cobertura pactada; nunca robando el pico del sábado.":"In midweek quiet periods, with agreed cover; never stealing Saturday peak.",
+"Subdirector/jefes de sección con su equipo, por turnos para no dejar la sección sola.":"Deputy store manager/department managers with their team, in rotation so the department is never left alone.",
+"equipo nuevo sin formar en el pico, jefes sin información y los mismos errores cada semana.":"new team members untrained at peak, managers without information and the same mistakes every week.",
+"Saludar y orientar en cada sección · ayudar con tallas y alternativas · acompañar a probadores · cerrar la venta y sugerir compra complementaria · mantener la sección presentable entre cliente y cliente. El jefe de turno flota sin sección fija para tapar atascos.":"Greet and guide in every department · help with sizes and alternatives · accompany customers to fitting rooms · close the sale and suggest add-on purchases · keep the department presentable between customers. The duty manager floats with no fixed department to clear bottlenecks.",
+"Todo el horario abierto, con todo el equipo en el pico.":"All opening hours, with the whole team at peak.",
+"Equipo de planta por secciones, cada una con su responsable; mínimo 1 persona por sección siempre.":"Shop-floor team by department, each with its manager; minimum 1 person per department at all times.",
+"clientes que no encuentran talla y se van, probadores sin atender y conversión que cae aunque entre mucha gente.":"customers who can’t find their size and leave, unattended fitting rooms and conversion falling even though footfall is high.",
+"Cobrar en efectivo y tarjeta en las cajas abiertas · quitar alarmas y embolsar · ofrecer compra complementaria · vigilar la cola y abrir caja extra antes de que se forme · derivar devoluciones al mostrador separado.":"Take cash and card payments at the open tills · remove security tags and bag · offer add-on purchases · watch the queue and open an extra till before it forms · send returns to the separate counter.",
+"Todo el día; refuerzo en el pico y relevo en descansos, nunca caja sola sin relevo.":"All day; reinforcement at peak and cover for breaks, never a till left alone without cover.",
+"Equipo de caja central; responsable de caja en el pico y relevos pactados en descansos.":"Cash-desk team; cash-desk lead at peak and agreed cover for breaks.",
+"cola que hace abandonar compras ya decididas, errores de cobro por prisa y alarmas que salen puestas.":"a queue that makes people abandon purchases already decided, payment errors from rushing and security tags leaving still attached.",
+"Últimos clientes fuera con amabilidad · recoger probadores y devolver cada prenda a su sección · recuperar mesas, lineales y pasillos por zonas · basura y cartón fuera · luces, música y alarma · ronda de cierre con prevención y tienda lista para mañana.":"Last customers out, politely · clear fitting rooms and return every item to its department · recover tables, fixtures and aisles by zone · rubbish and cardboard out · lights, music and alarm · closing walk with loss prevention and the store ready for tomorrow.",
+"Tras cerrar, 22:00–23:00. Empieza suave en la última hora abierta.":"After closing, 22:00–23:00. It starts gently in the last open hour.",
+"Equipo de cierre por secciones con el jefe de turno; nadie cierra una zona solo.":"Closing team by department with the duty manager; nobody closes an area alone.",
+"tienda sucia al abrir mañana, prendas perdidas en probadores y riesgo de seguridad al salir una persona sola de noche.":"a dirty store at tomorrow’s opening, items lost in fitting rooms and a safety risk when one person leaves alone at night.",
+"Arquear cada caja abierta y cuadrarla con el sistema · revisar tarjetas, devoluciones y descuadres · imprimir el cierre Z · preparar los fondos de mañana · guardar todo en la caja fuerte y registrar incidencias.":"Cash up every open till and reconcile it with the system · check cards, returns and discrepancies · print the Z-read · prepare tomorrow’s floats · put everything in the safe and log incidents.",
+"Tras cerrar, sin cola y sin prisa. Nunca solo con la tienda llena.":"After closing, with no queue and no rush. Never alone with the store full.",
+"Responsable de caja con el jefe de turno; el resto del equipo recupera la tienda.":"Cash-desk lead with the duty manager; the rest of the team recovers the store.",
+"descuadre sin explicación, dinero mal guardado y un problema contable que persigue al jefe toda la semana.":"an unexplained discrepancy, money stored badly and an accounting problem that follows the manager all week.",
+"Antes de abrir · tienda cerrada":"Before opening · store closed",
+"Tienda cerrada":"Store closed","Antes de abrir":"Before opening","Apertura":"Opening",
+"Hora valle":"Quiet hour","Media mañana":"Mid-morning","Mediodía":"Midday",
+"Valle de tarde · preparar el pico":"Afternoon quiet period · prepare for peak",
+"Subida hacia el pico":"Build-up to peak","Hora pico":"Peak hour",
+"Última hora abierta":"Last open hour","Tras cerrar · tienda cerrada":"After closing · store closed",
+"Cambio visual grande.":"Major visual change.",
+"Equipo visual dentro con la tienda cerrada: escaparate y mesas principales sin clientes de por medio.":"Visual team in with the store closed: window and main tables with no customers in the way.",
+"Aviso: esto es un turno extra planificado, no «llegar un poco antes» sin pagarlo.":"Watch out: this is a planned extra shift, not “arriving a bit early” unpaid.",
+"Nadie dentro todavía. Solo se entra a esta hora si hay cambio visual grande o recepción excepcional.":"Nobody in yet. You only come in at this hour for a major visual change or an exceptional delivery.",
+"Briefing de apertura con jefes de sección, apertura de cajas por planta":"Opening briefing with department managers, tills opened by floor",
+"Aviso: no se abre sin fondos contados en cada planta, probadores vacíos, click & collect al día y cada sección con su responsable.":"Watch out: we don’t open without floats counted on every floor, fitting rooms empty, click & collect up to date and every department with its manager.",
+"Aviso: la recepción no roba gente de planta si empieza a entrar público; se pausa y se retoma en el valle.":"Watch out: goods receiving doesn’t steal shop-floor people if customers start coming in; it pauses and resumes in the quiet period.",
+"Momento de":"Time for",
+"Aviso: etiquetado y visual se hacen ahora o no se hacen; en el pico no habrá manos.":"Watch out: labelling and visual happen now or they don’t happen; at peak there will be no hands.",
+"Ritmo medio y":"Steady pace and",
+"descansos por bloques de sección":"breaks in department blocks",
+", con relevo en caja y probadores de cada planta: quien descansa avisa y espera a que llegue su sustituto.":", with cover on tills and fitting rooms on every floor: whoever takes a break gives notice and waits for their replacement.",
+"Aviso: ninguna sección baja de su mínimo por los descansos, y ninguna caja queda sin relevo.":"Watch out: no department drops below its minimum because of breaks, and no till is left without cover.",
+"Última ventana tranquila: terminar":"Last quiet window: finish",
+"Aviso: lo que no quede repuesto a las 17:00 será rotura de stock a las 19:00.":"Watch out: whatever isn’t replenished by 17:00 will be out-of-stock at 19:00.",
+"Se":"Tasks are",
+"pausan las tareas":"paused",
+": carros fuera de pasillos, picking detenido y todo el equipo a planta, probadores y caja. Cada jefe de turno se coloca donde ve su planta entera.":": cages out of the aisles, picking stopped and the whole team on the shop floor, fitting rooms and tills. Each duty manager positions themselves where they can see their whole floor.",
+"Aviso: nada de empezar recepción, etiquetado ni visual a esta hora.":"Watch out: no starting goods receiving, labelling or visual at this hour.",
+"Todo el equipo a vender:":"Whole team selling:",
+"Aviso: nadie en almacén ni de descanso en el pico; cada persona que falta se paga en conversión.":"Watch out: nobody in the stockroom or on a break at peak; every missing person is paid for in conversion.",
+"Cierre suave por plantas: últimos clientes bien atendidos, recoger probadores, primera recuperación de mesas y preparar el cierre. No se empiezan tareas largas ni picking nuevo.":"Gentle closing by floor: last customers well served, fitting rooms cleared, first table recovery and closing prepared. No long tasks or new picking started.",
+"Aviso: el arqueo espera a que la tienda esté vacía; contar dinero con cola es buscar un descuadre.":"Watch out: cashing up waits until the store is empty; counting money with a queue is asking for a discrepancy.",
+"Cierre y recuperación por secciones + arqueos de todas las cajas con cierre Z":"Closing and recovery by department + cashing up every till with the Z-read",
+", ronda con prevención y alarma, sin prisa.":", walk-round with loss prevention and alarm set, no rush.",
+"Hoy además,":"Today also,",
+"visual grande post-cierre":"major post-closing visual change",
+"con el equipo extra.":"with the extra team.",
+"Las 3 acciones del día":"The 3 actions of the day",
+"visual tienda cerrada":"visual, store closed","apertura y recepción":"opening and goods receiving",
+"valle: tareas y reposición":"quiet: tasks and replenishment","pico: todo a vender":"peak: everyone selling",
+"cierre y arqueo":"closing and cashing up",
+"Mañana de muelle:":"Dock morning:","Mañana sin reparto:":"No-delivery morning:",
+"Pico a las":"Peak at","Cambio visual grande hoy:":"Major visual change today:",
+"Cambio visual ligero hoy:":"Light visual change today:","Cierre como debe ser:":"Closing done properly:",
+"aprovecha el valle para reposición fuerte y visual; deja la tienda perfecta antes de la tarde.":"use the quiet period for heavy replenishment and visual; leave the store perfect before the afternoon.",
+"equipo de cierre por secciones de 22:00 a 23:00 para recuperación completa y arqueos con cierre Z, sin prisa y nunca una zona sola.":"closing team by department from 22:00 to 23:00 for full recovery and cashing up with the Z-read, no rush and never an area alone.",
+"equipo extra con tienda cerrada de 08:00 a 10:00 y de 22:00 a 23:00. No se monta entre clientes.":"extra team with the store closed from 08:00 to 10:00 and 22:00 to 23:00. It is not built between customers.",
+"en valles y terminado antes de las 17:00, con mesas perfectas para el pico.":"in quiet periods and finished before 17:00, with tables perfect for peak.",
+"Si solo cuentas la venta":"If you only count selling",
+"Contando todas las tareas":"Counting every task",
+"Lo que cuesta el trabajo invisible":"What the invisible work costs",
+"Venta en planta y caja:":"Selling on the shop floor and tills:",
+"Tareas y servicios (probadores, devoluciones, almacén, visual, apertura y cierre):":"Tasks and services (fitting rooms, returns, stockroom, visual, opening and closing):",
+"pico":"peak","valle":"quiet","normal":"normal","cerrada":"closed","sin equipo necesario":"no team needed",
+"Relevo de descansos por bloques":"Break cover in blocks",
+"Equipo visual con tienda cerrada + apertura":"Visual team with store closed + opening",
+"Apertura: briefing, cajas, muelle y secciones":"Opening: briefing, tills, dock and departments",
+"Cierre: recuperación por secciones y arqueos":"Closing: recovery by department and cashing up",
+"Refuerzo de pico (caja, probadores, secciones)":"Peak reinforcement (tills, fitting rooms, departments)",
+"Turno de planta por secciones":"Shop-floor shift by department",
+"Jefe/a de turno":"Duty manager",
+"flota sin sección fija · cola, probadores y atascos":"floats with no fixed department · queue, fitting rooms and bottlenecks",
+"Recepción por la mañana, nunca en el pico":"Goods receiving in the morning, never at peak",
+"Hoy no hay reparto: aprovecha la mañana para reposición fuerte y visual. Los días con camión, la recepción va por la mañana, nunca en el pico.":"No delivery today: use the morning for heavy replenishment and visual. On lorry days, goods receiving happens in the morning, never at peak.",
+"Quién: equipo de almacén y jefe de almacén · Cuándo: 09:00–12:00":"Who: stockroom team and stockroom lead · When: 09:00–12:00",
+"Etiquetado y alarmado en los valles":"Labelling and security tagging in quiet periods",
+"Quién: equipo en valle, sin atender a la vez · Cuándo: mañana y primera tarde":"Who: team in quiet periods, not serving at the same time · When: morning and early afternoon",
+"Visual grande = turno extra con tienda cerrada":"Major visual = extra shift with store closed",
+"Quién: equipo visual reforzado · Cuándo: antes de abrir y tras cerrar":"Who: reinforced visual team · When: before opening and after closing",
+"Visual ligero en valle, con hora de fin":"Light visual in quiet periods, with a finish time",
+"El cambio de hoy cabe en las horas tranquilas, pero ponle hora de fin antes de la subida de las 17:00: mesas a medias y carros en pasillos durante el pico cuestan más ventas de lo que luce el cambio.":"Today’s change fits in the quiet hours, but give it a finish time before the 17:00 build-up: half-finished tables and cages in the aisles during peak cost more sales than the change earns.",
+"Quién: 1–2 personas con ojo visual · Cuándo: valles de mañana y tarde":"Who: 1–2 people with a visual eye · When: morning and afternoon quiet periods",
+"Visual de mantenimiento cada día":"Maintenance visual every day",
+"Sin cambio grande hoy, toca mantenimiento: escaparate, mesas, maniquíes y cartelería en los valles. El día que llegue la nueva colección, elige «cambio grande» en las reglas y mira el turno extra con tienda cerrada que hace falta.":"With no major change today, it’s maintenance: window, tables, mannequins and signage in the quiet periods. The day the new collection arrives, choose “major change” in the rules and look at the extra closed-store shift it needs.",
+"Quién: responsable visual · Cuándo: horas valle":"Who: visual lead · When: quiet hours",
+"Caja nunca sin relevo, arqueo nunca con cola":"Till never without cover, cashing up never with a queue",
+"Quién: equipo de caja central + responsable en apertura/cierre · Cuándo: todo el día":"Who: cash-desk team + lead at opening/closing · When: all day",
+"Reposición antes del pico o rotura en el pico":"Replenishment before peak or out-of-stock at peak",
+"Quién: planta por secciones · Cuándo: valles, fuerte antes de las 17:00":"Who: shop floor by department · When: quiet periods, heavy before 17:00",
+"El coste real se pasa del objetivo: ajusta sin romper el servicio":"Real cost is over target: adjust without breaking service",
+"Quién: quien hace el cuadrante · Cuándo: al planificar la semana":"Who: whoever builds the rota · When: when planning the week",
+"Coste bajo control contando todo: protege el pico":"Cost under control counting everything: protect peak",
+"Quién: jefe/a de sección · Cuándo: antes del pico":"Who: department manager · When: before peak",
+"Mínimos por sección: el suelo que no se negocia":"Minimum cover by department: the floor you don’t negotiate",
+"Quién: jefe de turno por planta · Cuándo: todo el día":"Who: duty manager per floor · When: all day",
+"Click & collect con volumen, sin robar el pico":"Click & collect at volume, without stealing peak",
+"Quién: equipo omnicanal/almacén · Cuándo: valles y entrega reforzada a última hora":"Who: omnichannel/stockroom team · When: quiet periods and reinforced handover late in the day",
+"Inventario cíclico: stock fiable o venta perdida":"Cycle counting: reliable stock or lost sales",
+"Quién: jefe de sección con su equipo · Cuándo: mañanas en valle":"Who: department manager with their team · When: quiet mornings",
+"Campañas y aperturas: el plan se hace semanas antes":"Campaigns and openings: the plan is made weeks ahead",
+"Quién: dirección y subdirección · Cuándo: planificación de campaña":"Who: store management and deputy · When: campaign planning",
+"La semana no es plana: no copies el lunes al sábado":"The week isn’t flat: don’t copy Monday onto Saturday",
+"Quién: quien hace el cuadrante · Cuándo: cada semana":"Who: whoever builds the rota · When: every week",
+"Curva de demanda y personas necesarias por hora, incluyendo antes de abrir y tras cerrar":"Demand curve and people needed per hour, including before opening and after closing",
+"Ver":"View",
+"Ventas por hora-persona trabajada, contando todas las tareas":"Sales per person-hour worked, counting every task",
+"revisa cajas, etiquetado aplazable o clientes por persona antes de tocar el pico o el cierre.":"check delivery boxes, labelling that can wait, or customers per person before touching peak or closing.",
+"¿Cuántas personas, dónde y a qué hora? La decisión, en 10 segundos.":"How many people, where and when? The decision, in 10 seconds.",
+"Abierta 10:00–22:00 · equipo 09:00–23:00 · conversión 24,8 % · ticket 36,23 € · escala 60+ (H&M Costanera Center, IKEA Parque Arauco) · datos sintéticos":"Open 10:00–22:00 · team 09:00–23:00 · conversion 24.8% · basket €36.23 · 60+ scale (H&M Costanera Center, IKEA Parque Arauco) · synthetic data",
+"Día":"Day","Formato":"Format",
+"La curva del día":"The curve of the day",
+"Turnos y reparto en el pico":"Shifts and peak allocation",
+"quién entra, quién cubre cada sección":"who comes in, who covers each department",
+"Detalle de tareas":"Task detail",
+"todo el trabajo invisible, contado":"all the invisible work, counted",
+"Supuestos: 12 prendas/caja · recepción 3,2 min/caja · etiquetado 100/h · reposición 240/h · caja 32 cobros/h · click & collect 5 min · devolución 6 min. Tareas en valles, pausa en el pico.":"Assumptions: 12 items/box · goods receiving 3.2 min/box · labelling 100/h · replenishment 240/h · till 32 transactions/h · click & collect 5 min · return 6 min. Tasks in quiet periods, paused at peak.",
+"Cuadrante y coste de la semana":"Weekly rota and cost",
+"personas por hora, lunes a domingo":"people per hour, Monday to Sunday",
+"Hora a hora":"Hour by hour",
+"tramo a tramo y el día del jefe":"block by block and the manager’s day",
+"Reglas avanzadas":"Advanced rules",
+"mínimos, ritmo, coste y descansos":"minimums, pace, cost and breaks",
+"Formato y equipo":"Format and team",
+"escala 60+: roles y mínimos":"60+ scale: roles and minimums",
+"Avisos prácticos":"Practical alerts",
+"los errores caros, evitados":"the expensive mistakes, avoided",
+"Sistemas":"Systems",
+"sin Excel: datos que entran solos":"no Excel: data that flows in by itself",
+"Datos que entran solos (TPV, tráfico, muelle, online, turnos); el plan sale directo al equipo. Sin Excel.":"Data flows in by itself (POS, footfall, dock, online, scheduling); the plan goes straight to the team. No Excel.",
+"Glosario":"Glossary","sin jerga":"jargon-free",
+"Retail KPI Lab · Proyecto 1 · Datos sintéticos a escala de tienda grande/flagship (plantilla 62–118). Ningún dato es de una empresa real.":"Retail KPI Lab · Project 1 · Synthetic data at large-store/flagship scale (headcount 62–118). No data comes from a real company."
+
+};
+var I18N_PATTERNS=[
+[/^Pico a las (\d\d:\d\d):$/,"Peak at $1:"],
+[/^(\d+) personas con las (\d+) secciones cubiertas, tareas pausadas, caja y probadores reforzados \(([\d,]+) cobros esa hora\), jefe de turno flotando y nadie de descanso\.$/,"$1 people with all $2 departments covered, tasks paused, tills and fitting rooms reinforced ($3 transactions that hour), duty manager floating and nobody on a break."],
+[/^([\d,]+) clientes · pico (\d\d:\d\d) con (\d+) personas · jornada (\d\d:\d\d)–23:00, tareas incluidas\.$/,"$1 customers · peak $2 with $3 people · team day $4–23:00, tasks included."],
+[/^Tienda (muy grande|grande|flagship)$/,function(m,a){return a.charAt(0).toUpperCase()+a.slice(1)+" store";}],
+[/^([\d.]+ m²) · plantilla de (\d+) personas$/,"$1 · headcount of $2 people"],
+[/^Tienda (muy grande|grande|flagship) · ([\d.]+ m²) de superficie de venta$/,
+  function(m,a,b){return a.charAt(0).toUpperCase()+a.slice(1)+" store · "+b+" of sales floor";}],
+[/^([\s\S]*) Cambiar de tamaño reajusta tráfico, mínimo en tienda, ritmo de atención y cajas de mercancía a valores típicos de ese formato; después ajustas tú las reglas\.$/,
+  function(m,a){return (I18N_EXACT[a]||a)+" Changing size resets footfall, minimum cover, service pace and delivery boxes to typical values for that format; then you adjust the rules yourself.";}],
+[/^Tienda (muy grande|grande|flagship) · tipo ([^\s]+) · ([\d,]+) clientes · (\d+) cajas \((\d+) palets\)$/,
+  function(m,a,t,c,b,p){return a.charAt(0).toUpperCase()+a.slice(1)+" store · "+t+" day · "+c+" customers · "+b+" boxes ("+p+" pallets)";}],
+[/^A las (\d\d:\d\d), con ([\d,]+) clientes en esa hora y (\d+) secciones abiertas$/,"At $1, with $2 customers in that hour and $3 departments open"],
+[/^([\d.]+ h) trabajadas en total, de (\d\d:\d\d) a 23:00$/,"$1 worked in total, from $2 to 23:00"],
+[/^Tareas que no son vender: el ([\d.]+%) de la carga del día$/,"Tasks that aren’t selling: $1 of the day’s workload"],
+[/^(€[\d,]+) de personal contando todas las tareas\. Solo venta saldría ([\d.]+%): la diferencia es el trabajo invisible\. Objetivo: ([\d.]+%)\.$/,"$1 on people counting every task. Selling only would come out at $2: the difference is the invisible work. Target: $3."],
+[/^(€[\d,]+) de personal · (€[\d,]+) de ventas · ([\d,]+) h \(([\d.]+) jornadas completas equivalentes\) · ([\d.]+ h) de tareas$/,"$1 on people · $2 in sales · $3 h ($4 full-time equivalents) · $5 of tasks"],
+[/^Uno por sección \((\d+)\): su zona, su rotura de stock, su visual y su equipo\. En el pico están en su sección, no en almacén\.$/,"One per department ($1): their area, their out-of-stocks, their visual and their team. At peak they are in their department, not in the stockroom."],
+[/^Personas en plantilla para cubrir la semana \(([\d,]+) h, unas ([\d.]+) jornadas completas equivalentes\): mañana, tarde, fin de semana y refuerzos de campaña\.$/,"People on the headcount to cover the week ($1 h, about $2 full-time equivalents): mornings, afternoons, weekends and campaign reinforcement."],
+[/^(8|12|16) cajas$/,"$1 tills"],
+[/^Resumen en 10 segundos · ([^\s]+)$/,"10-second summary · $1"],
+[/^Coste real ([\d.]+%) · (.+)$/,"Real cost $1 · $2"],
+[/^(\d+) personas · ([\d.]+ h) trabajadas \(([\d.]+ h) de tareas\) · (€[\d,]+) de ventas esperadas · (€[\d,]+) de personal\.$/,"$1 people · $2 worked ($3 of tasks) · $4 expected sales · $5 on people."],
+[/^llegan (\d+) cajas \((\d+) palets\) y hay ([\d,]+) prendas por etiquetar\/alarmar\. Recepción desde las 09:00, etiquetado en los valles y click & collect al día, nunca en el pico\.$/,"$1 boxes arrive ($2 pallets) and there are $3 items to label/security-tag. Goods receiving from 09:00, labelling in quiet periods and click & collect up to date, never at peak."],
+[/^(\d\d:\d\d): (\d+) personas con las (\d+) secciones cubiertas, tareas pausadas, caja y probadores reforzados \(([\d,]+) cobros esa hora\), jefe de turno flotando y nadie de descanso\.$/,"$1: $2 people with all $3 departments covered, tasks paused, tills and fitting rooms reinforced ($4 transactions that hour), duty manager floating and nobody on a break."],
+[/^Coste por encima del objetivo \(([\d.]+%) vs ([\d.]+%)\):$/,"Cost above target ($1 vs $2):"],
+[/^El ([^\s]+) la carga de trabajo es de ([\d.]+ h): ([\d.]+ h) de venta en planta y caja y ([\d.]+ h) de tareas y servicios que no se ven en la caja registradora pero sin los cuales no hay venta\.( Hoy además hay cambio visual grande con tienda cerrada\.| Hoy además hay cambio visual ligero en valle\.)?$/,
+  function(m,d,total,sell,task,suffix){var s=suffix?(suffix.indexOf("grande")>=0?" Today there is also a major visual change with the store closed.":" Today there is also a light visual change in a quiet period."):"";
+    return "On "+d+" the workload is "+total+": "+sell+" of selling on the shop floor and tills and "+task+" of tasks and services that don’t show on the till but without which there is no sale."+s;}],
+[/^Venta en planta y caja: ([\d.]+ h) · ([\d.]+%)$/,"Selling on the shop floor and tills: $1 · $2"],
+[/^Tareas y servicios \(probadores, devoluciones, almacén, visual, apertura y cierre\): ([\d.]+ h) · ([\d.]+%)$/,"Tasks and services (fitting rooms, returns, stockroom, visual, opening and closing): $1 · $2"],
+[/^De cada 10 horas de trabajo del equipo, unas ([\d.]+) no son vender: son recibir, etiquetar, reponer, hacer visual, abrir y cerrar\. Parte se absorbe en las horas valle con el equipo que ya está en tienda \(([\d.]+ h)\); el resto exige personas u horas que hay que planificar, no improvisar\.$/,"Out of every 10 hours the team works, about $1 aren’t selling: they are receiving, labelling, replenishing, visual, opening and closing. Some is absorbed in quiet hours by the team already in store ($2); the rest needs people or hours that must be planned, not improvised."],
+[/^([\d.]+ h) trabajadas · (€[\d,]+)\. Es el número bonito… y falso: las tareas se hacen igual, robando manos a la planta\.$/,"$1 worked · $2. It’s the pretty number… and a false one: the tasks get done anyway, stealing hands from the shop floor."],
+[/^([\d.]+ h) trabajadas · (€[\d,]+)\. El coste real de abrir, vender, reponer y cerrar bien\.$/,"$1 worked · $2. The real cost of opening, selling, replenishing and closing properly."],
+[/^\+([\d.]+ h) y \+([\d.]+) puntos de coste laboral este día\. No pagarlo en horas se paga en roturas, colas y tienda desordenada\.$/,"+$1 and +$2 labour-cost points today. Not paying for it in hours means paying in out-of-stocks, queues and an untidy store."],
+[/^Ejemplo hoy: (\d+) cajas en la tienda; se abren las de la mañana y queda el resto listo para el pico\.$/,"Example today: $1 tills in the store; the morning ones are opened and the rest stay ready for peak."],
+[/^Ejemplo hoy: llegan (\d+) cajas \((\d+) palets\) → equipo de almacén de (\d+) personas durante unas ([\d.]+) h\.$/,"Example today: $1 boxes arrive ($2 pallets) → stockroom team of $3 people for about $4 h."],
+[/^Ejemplo hoy: ([\d,]+) prendas a etiquetar\/alarmar → unas ([\d.]+ h) repartidas en los valles\.$/,"Example today: $1 items to label/security-tag → about $2 spread across quiet periods."],
+[/^Ejemplo hoy: mantenimiento del equipo visual, unas ([\d.]+ h) en valles\.$/,"Example today: visual-team maintenance, about $1 in quiet periods."],
+[/^Ejemplo hoy: cambio ligero = unas ([\d.]+ h) de equipo visual en valle, además del mantenimiento\.$/,"Example today: light change = about $1 of visual team in quiet periods, on top of maintenance."],
+[/^Ejemplo hoy: unas ([\d.]+ h) de equipo visual, la mayoría con tienda cerrada antes de abrir y tras cerrar\.$/,"Example today: about $1 of visual team, most of it with the store closed before opening and after closing."],
+[/^Ejemplo hoy: se venden unas ([\d,]+) prendas → reponerlas y ordenar lleva unas ([\d.]+ h) repartidas en el día\.$/,"Example today: about $1 items sell → replenishing them and tidying takes about $2 spread across the day."],
+[/^Ejemplo hoy: (\d+) probadores; en el pico hacen falta (\d+) personas solo ahí\.$/,"Example today: $1 fitting rooms; at peak, $2 people are needed there alone."],
+[/^Ejemplo hoy: unos (\d+) pedidos a preparar y entregar, unas ([\d.]+ h) de trabajo\.$/,"Example today: about $1 orders to pick and hand over, about $2 of work."],
+[/^Ejemplo hoy: unas (\d+) devoluciones\/cambios, unas ([\d.]+ h) de trabajo\.$/,"Example today: about $1 returns/exchanges, about $2 of work."],
+[/^Ejemplo hoy: conteo cíclico de una sección, unas ([\d.]+ h) en la mañana\.$/,"Example today: cycle count of one department, about $1 in the morning."],
+[/^Ejemplo hoy: unas ([\d.]+ h) entre formación y reuniones, en valles\.$/,"Example today: about $1 across training and meetings, in quiet periods."],
+[/^Ejemplo hoy: a las (\d\d:\d\d) entran ([\d,]+) clientes; con (\d+) secciones abiertas, cada persona cubre a unos (\d+) clientes por hora\.$/,"Example today: at $1, $2 customers come in; with $3 departments open, each person covers about $4 customers per hour."],
+[/^Ejemplo hoy: a las (\d\d:\d\d) hay unos ([\d,]+) cobros en una hora → hacen falta (\d+) de las (\d+) cajas abiertas\.$/,"Example today: at $1 there are about $2 transactions in one hour → $3 of the $4 tills need to be open."],
+[/^Ejemplo hoy: recuperación completa de ([\d.]+ m²) tras cerrar, unas ([\d.]+ h) entre todo el equipo de cierre\.$/,"Example today: full recovery of $1 after closing, about $2 across the whole closing team."],
+[/^Ejemplo hoy: arqueo de las cajas usadas y cierre Z, unas ([\d.]+ h) con la tienda ya vacía\.$/,"Example today: cashing up the tills used and the Z-read, about $1 with the store already empty."],
+[/^El ([^\s]+) entran unos ([\d,]+) clientes entre las 10:00 y las 22:00, pero la jornada del equipo va de (\d\d:\d\d) a 23:00: antes de abrir se prepara la tienda y se recibe mercancía, y tras cerrar se recoge y se hace el arqueo\. El pico de clientes llega a las (\d\d:\d\d) con (\d+) personas en total\.$/,"On $1 about $2 customers come in between 10:00 and 22:00, but the team day runs from $3 to 23:00: before opening the store is prepared and goods are received, and after closing everything is cleared and the tills are cashed up. Customer peak arrives at $4 with $5 people in total."],
+[/^([\d,]+) clientes · (€[\d,]+)\s*$/,"$1 customers · $2 "],
+[/^venta ([\d.]+) pers\. \+ tareas ([\d.]+) pers\.(?: \((.+)\))?$/,
+  function(m,a,b,tasks){return "selling "+a+" people + tasks "+b+" people"+(tasks?" ("+tasks+")":"");}],
+[/^Lectura rápida: a las 09:00, con la tienda aún cerrada, ya hacen falta (\d+) personas \(preparación, apertura de caja(, recepción)?\)\. A las (\d\d:\d\d) solo entran ([\d,]+) clientes: es el momento de etiquetar, reponer y hacer visual\. A las (\d\d:\d\d) entran ([\d,]+): tareas pausadas y todo el equipo a vender y a caja\.$/,
+  function(m,n,rec,t1,c1,t2,c2){return "Quick read: at 09:00, with the store still closed, "+n+" people are already needed (preparation, opening the tills"+(rec?", goods receiving":"")+"). At "+t1+" only "+c1+" customers come in: that is the moment to label, replenish and do visual. At "+t2+", "+c2+" come in: tasks paused and the whole team selling and on tills.";}],
+[/^(\d\d:\d\d): ([\d,]+) clientes, (€[\d,]+), (\d+) personas \(venta \+ tareas\)$/,"$1: $2 customers, $3, $4 people (selling + tasks)"],
+[/^Ver ([^\s]+)$/,"View $1"],
+[/^([^\s]+) (\d\d:\d\d)(, tienda cerrada)?: (\d+) personas, ([\d,]+) clientes, tareas ([\d.]+) personas$/,
+  function(m,d,t,closed,n,c,task){return d+" "+t+(closed?", store closed":"")+": "+n+" people, "+c+" customers, tasks "+task+" people";}],
+[/^Para el ([^\s]+) hacen falta (\d+) personas y ([\d.]+ h) trabajadas, contando pre-apertura y post-cierre\. Ningún turno pasa de (\d+) horas(; los de 6\+ horas llevan descanso de (\d+) minutos por bloques de sección, con relevo para no bajar nunca del mínimo de cada zona ni dejar caja o probadores solos)?\.$/,
+  function(m,d,n,h,max,clause,br){return "For "+d+", "+n+" people and "+h+" worked are needed, counting pre-opening and post-closing. No shift goes over "+max+" hours"+(clause?"; shifts of 6+ hours include a "+br+"-minute break in department blocks, with cover so no area ever drops below its minimum and tills or fitting rooms are never left alone":"")+ ".";}],
+[/^(.+) · (\d+) h(?: · descanso (\d+) min hacia las (\d\d:\d\d))?$/,
+  function(m,role,len,br,t){return (I18N_EXACT[role]||role)+" · "+len+" h"+(br?" · "+br+" min break around "+t:"");}],
+[/^× (\d+) personas?$/,"× $1 people"],
+[/^Colchón: ([\d.]+ h) trabajadas por encima del mínimo calculado \(los turnos no se cortan a la carta\)\. No es tiempo perdido: es el margen para imprevistos, una cola que se forma o una recepción que se alarga\.$/,"Buffer: $1 worked above the calculated minimum (shifts don’t cut to order). It is not wasted time: it is the margin for the unexpected, a queue forming or a delivery running long."],
+[/^A las (\d\d:\d\d) hay (\d+) personas y las tareas están pausadas: (\d+) en caja \(([\d,]+) cobros en esa hora\), (\d+) en probadores, 1 jefe de turno flotando y (\d+) en planta\. Ninguna sección baja de 1 persona y cada una lleva a su responsable incluido:$/,"At $1 there are $2 people and tasks are paused: $3 on tills ($4 transactions that hour), $5 in fitting rooms, 1 duty manager floating and $6 on the shop floor. No department drops below 1 person and each includes its manager:"],
+[/^(\d+) de (\d+) cajas abiertas · relevo asegurado$/,"$1 of $2 tills open · cover guaranteed"],
+[/^(\d+) probadores · cola, tallas y devolución a planta$/,"$1 fitting rooms · queue, sizes and returns to floor"],
+[/^(\d+)% de las ventas · (.+)$/,function(m,p,note){return p+"% of sales · "+(I18N_EXACT[note]||note);}],
+[/^El ([^\s]+) de un jefe de tienda, franja a franja: qué toca, cuántas personas hacen falta y qué vigilar\. Tienda abierta 10:00–22:00 en (\d+ plantas?); el trabajo empieza antes en el muelle y termina después en la recuperación\.$/,"$1 for a store manager, block by block: what’s on, how many people are needed and what to watch. Store open 10:00–22:00 across $2; work starts earlier at the dock and ends later with recovery."],
+[/^, y el equipo de almacén empieza la$/,", and the stockroom team starts"],
+[/^recepción por el muelle$/,"goods receiving at the dock"],
+[/^\((\d+) cajas, (\d+) palets hoy\)$/,"($1 boxes, $2 pallets today)"],
+[/^\. Meta vs\. last year, pico a las (\d\d:\d\d), mínimos por sección, descansos por bloques y tareas con dueño\.$/,". Target vs. last year, peak at $1, minimums by department, breaks in blocks and tasks with owners."],
+[/^Tienda abierta en todas las plantas\. Cada sección atiende a los primeros clientes mientras almacén sigue con (.+)\. Los jefes de sección comprueban que lo nuevo está en planta con precio y alarma y que no hay roturas de tallas clave\.$/,"Store open on every floor. Each department serves the first customers while the stockroom carries on with $1. Department managers check that new stock is on the shop floor priced and tagged and that there are no key-size out-of-stocks."],
+[/^\. Cada jefe de sección revisa su informe de roturas y decide qué sube hoy de almacén; inventario cíclico y formación van en esta ventana\.$/,". Each department manager reviews their out-of-stock report and decides what comes up from the stockroom today; cycle counting and training go in this window."],
+[/^, probadores vacíos, mesas perfectas, pedidos click & collect preparados y briefing corto del pico por planta: caja, probadores y cada sección con nombre y apellido\.$/,", fitting rooms empty, tables perfect, click & collect orders picked and a short peak briefing by floor: tills, fitting rooms and every department named person by person."],
+[/^secciones cubiertas con su responsable, probadores con equipo propio y cajas reforzadas por planta \(([\d,]+) cobros previstos esta hora\)\. El jefe de turno flota y mueve gente donde se forma el atasco\.$/,"departments covered with their managers, fitting rooms with their own team and tills reinforced by floor ($1 transactions expected this hour). The duty manager floats and moves people to where the bottleneck forms."],
+[/^Objetivo: que el personal no pase del ([\d.]+%) de las ventas, contando todas las tareas\. La semana completa sale al ([\d.]+%) real; si solo contaras la venta parecería ([\d.]+%), pero las ([\d.]+ h) de tareas de la semana se harían igual\.$/,"Target: people should not exceed $1 of sales, counting every task. The full week comes out at $2 real; if you only counted selling it would look like $3, but the week’s $4 of tasks would get done anyway."],
+[/^Productividad de hoy: (€[\d,]+) de ventas por hora-persona trabajada\. El día más eficiente es el ([^\s]+) \(([\d.]+%)\): mucha venta por hora de equipo\. El más caro es el ([^\s]+) \(([\d.]+%)\): entran menos clientes pero la recepción, el etiquetado, la apertura y el cierre cuestan casi lo mismo\. Ahí no se recorta equipo: se usa el valle para dejar la tienda lista para el pico y para el fin de semana\.$/,"Today’s productivity: $1 of sales per person-hour worked. The most efficient day is $2 ($3): lots of sales per team hour. The most expensive is $4 ($5): fewer customers come in but goods receiving, labelling, opening and closing cost almost the same. That is not where you cut the team: you use the quiet period to leave the store ready for peak and for the weekend."],
+[/^Hoy llegan (\d+) cajas \((\d+) palets\) por el muelle: descarga, conteo y entrada en sistema antes de que la tienda se llene\. Si el camión llega a las (\d\d:\d\d), se descarga y se deja en almacén; el conteo espera al valle\. Programar la recepción en hora pico es quitar manos a la venta justo cuando más vale cada persona\.$/,"Today $1 boxes arrive ($2 pallets) through the dock: unloading, counting and booking in before the store fills up. If the lorry arrives at $3, it is unloaded and left in the stockroom; counting waits for the quiet period. Scheduling goods receiving at peak hour means taking hands away from selling exactly when each person is worth most."],
+[/^Las ([\d,]+) prendas de hoy se etiquetan y alarman en las horas tranquilas \((\d\d:\d\d) es la más floja\)\. Prenda sin precio no se cobra y prenda sin alarma se pierde: si el etiquetado se deja «para cuando haya un hueco», el hueco no llega y la mercancía no sale a planta\.$/,"Today’s $1 items are labelled and security-tagged in the quiet hours ($2 is the quietest). An item with no price can’t be sold and an untagged item gets lost: if labelling is left “for when there’s a gap”, the gap never comes and the stock never reaches the shop floor."],
+[/^Nueva colección o campaña no se monta entre cliente y cliente: hoy el plan mete equipo de 08:00 a 10:00 y de 22:00 a 23:00\. Cuesta horas, sí, pero la alternativa es una tienda patas arriba en el pico \((.+)\) y el cambio a medias dos días\.$/,"A new collection or campaign isn’t built between customers: today the plan puts a team in from 08:00 to 10:00 and 22:00 to 23:00. It costs hours, yes, but the alternative is a store upside down at peak ($1) and the change half-finished for two days."],
+[/^En el pico \((\d\d:\d\d)\) hay unos ([\d,]+) cobros en una hora: cajas reforzadas por planta, devoluciones en mostrador separado y relevos pactados antes de los descansos\. La apertura de caja se hace antes de las 10:00 y el arqueo con cierre Z tras las 22:00, con la tienda vacía: 1 responsable, 30 minutos, sin prisa\.$/,"At peak ($1) there are about $2 transactions in one hour: tills reinforced by floor, returns at a separate counter and cover agreed before breaks. Tills are opened before 10:00 and cashing up with the Z-read happens after 22:00, with the store empty: 1 manager, 30 minutes, no rush."],
+[/^Hoy se venden unas ([\d,]+) prendas\. La reposición fuerte va en el valle de tarde \(15:00–17:00\): tallas rellenas, probadores vacíos, mesas perfectas\. En el pico \((.+)\) solo probadores y urgencias: cada persona en almacén es un cliente sin atender\.$/,"Today about $1 items sell. Heavy replenishment goes in the afternoon quiet period (15:00–17:00): sizes filled, fitting rooms empty, tables perfect. At peak ($2), fitting rooms and emergencies only: every person in the stockroom is a customer left unserved."],
+[/^El ([^\s]+) sale al ([\d.]+%) contando todo, frente al objetivo del ([\d.]+%)\. Antes de recortar, mira dónde: ¿demasiadas cajas un día flojo\?, ¿etiquetado que puede esperar a mañana\?, ¿clientes por persona de (\d+) a (\d+) si el servicio lo aguanta\? Recortar el pico o la apertura\/cierre sale caro: se pierde más venta y orden del que se ahorra\.$/,"$1 comes out at $2 counting everything, against a target of $3. Before cutting, look where: too many delivery boxes on a quiet day? Labelling that can wait until tomorrow? Customers per person from $4 to $5 if service can take it? Cutting peak or opening/closing is expensive: you lose more sales and order than you save."],
+[/^El ([^\s]+) sale al ([\d.]+%) real, dentro del objetivo del ([\d.]+%), con las tareas ya dentro\. Con ese margen, la prioridad no es ahorrar una hora: es que a las (\d\d:\d\d) no falte nadie y que la tienda abra y cierre como debe\.$/,"$1 comes out at $2 real, within the $3 target, with tasks already included. With that headroom, the priority isn’t saving an hour: it’s that at $4 nobody is missing and the store opens and closes as it should."],
+[/^Con (\d+) secciones abiertas, el mínimo de (\d+) personas no es un capricho: es 1 persona por sección, caja y jefe de turno\. Si un descanso o una baja deja una sección sola, se mueve gente de la zona más tranquila o entra el relevo; lo que no se hace es dejar Mujer o Niño\/a sin nadie en el pico\.$/,"With $1 departments open, the minimum of $2 people isn’t a whim: it is 1 person per department, tills and the duty manager. If a break or an absence leaves a department alone, people move from the quietest area or cover comes in; what you don’t do is leave Women or Kids with nobody at peak."],
+[/^Hoy hay unos (\d+) pedidos online: picking en valles, hora límite clara y solo entregas en el pico\. Si el picking se hace con los pasillos llenos, se bloquea la tienda y el stock deja de ser fiable para planta y online a la vez\.$/,"Today there are about $1 online orders: picking in quiet periods, a clear deadline and handovers only at peak. If picking happens with the aisles full, the store gets blocked and stock stops being reliable for the shop floor and online at the same time."],
+[/^Una sección contada cada mañana entre semana mantiene el sistema honesto: tallas que existen, roturas reales y click & collect que no promete lo que no hay\. En una tienda de ([\d.]+ m²), esperar al inventario general es gestionar a ciegas todo el año\.$/,"One department counted every weekday morning keeps the system honest: sizes that exist, real out-of-stocks and click & collect that doesn’t promise what isn’t there. In a $1 store, waiting for the full stocktake means managing blind all year."],
+[/^Rebajas, Navidad, nueva colección o apertura: prueba la demanda en \+40\/\+60 % y el cambio visual grande, y mira el equipo que sale\. Ese es el momento de contratar refuerzos y formarlos, no la semana del pico con la plantilla de (\d+) ya al límite\.$/,"Sale, Christmas, new collection or opening: try demand at +40/+60% and the major visual change, and look at the team that comes out. That is the moment to hire reinforcement and train them, not peak week with the headcount of $1 already at its limit."],
+[/^El lunes necesita (\d+) personas y ([\d.]+ h) \((\d+) cajas, mucho trabajo invisible\); el sábado, (\d+) personas y ([\d.]+ h) con (€[\d,]+) de ventas esperadas\. El mismo cuadrante todos los días significa sobrar el lunes y ahogarse el sábado\.$/,"Monday needs $1 people and $2 ($3 boxes, lots of invisible work); Saturday, $4 people and $5 with $6 in expected sales. The same rota every day means being overstaffed on Monday and drowning on Saturday."],
+[/^(\d+) personas$/,"$1 people"],
+[/^(\d+) clientes$/,"$1 customers"],
+[/^(\d+) cajas$/,"$1 boxes"],
+[/^([+-]?\d+) %$/,"$1%"],
+[/^Venta ([\d.]+ h)$/,"Selling $1"],
+[/^Tareas ([\d.]+ h)$/,"Tasks $1"]
+];
+var I18N_PHRASES=[
+["Ver en español","View in Spanish"],
+["briefing y preparación de apertura","opening briefing and preparation"],
+["probadores: cola y devolución a planta","fitting rooms: queue and returns to floor"],
+["click & collect y pedidos online en tienda","click & collect and online orders in store"],
+["cierre de cajas (arqueos y z)","cashing up the tills (reconciliation and Z-read)"],
+["atención al cliente en planta","customer service on the shop floor"],
+["caja central: cobro y cola","cash desk: payment and queue"],
+["cierre y recuperación de tienda","closing and store recovery"],
+["inventario cíclico por secciones","cycle counting by department"],
+["formación y reuniones de equipo","training and team meetings"],
+["recepción de mercancía","goods receiving"],["etiquetado y alarmado","labelling and security tagging"],
+["reposición en planta","shop-floor replenishment"],["devoluciones y cambios","returns and exchanges"],
+["apertura de cajas","opening the tills"],["visual merchandising","visual merchandising"],
+["dentro del objetivo","within target"],["justos: vigilar","tight: keep an eye on it"],
+["por encima del objetivo","above target"],
+["1.900 m²","1,900 m²"],["3.200 m²","3,200 m²"],["5.200 m²","5,200 m²"],
+["Muy grande","Very large"],["Grande","Large"],["muy grande","very large"],["grande","large"],
+["lunes","Monday"],["martes","Tuesday"],["miércoles","Wednesday"],["jueves","Thursday"],
+["viernes","Friday"],["sábado","Saturday"],["domingo","Sunday"],
+["horas valle","quiet hours"],["hora valle","quiet hour"],["en los valles","in quiet periods"],
+["en valle","in a quiet period"],["valles","quiet periods"],["valle","quiet"],
+["hora pico","peak hour"],["en el pico","at peak"],["pico","peak"],["medio","medium"],["alto","high"],
+["jefes de sección","department managers"],["jefe de sección","department manager"],
+["jefe de turno","duty manager"],["jefe de tienda","store manager"],["jefes","managers"],["jefe","manager"],
+["coste laboral","labour cost"],["clientes por persona","customers per person"],
+["cajas abiertas","tills open"],["caja central","cash desk"],
+["en planta","on the shop floor"],["por planta","per floor"],["cada planta","each floor"],
+["su planta","their floor"],["una planta","one floor"],["plantas","floors"],["planta","shop floor"],
+["secciones","departments"],["sección","department"],
+["probadores","fitting rooms"],["almacén","stockroom"],["muelle","loading dock"],
+["palets","pallets"],["prendas","items"],["clientes","customers"],["cliente","customer"],
+["personas","people"],["persona","person"],["tienda","store"],["equipo","team"],
+["tareas","tasks"],["tarea","task"],["ventas","sales"],["venta","selling"],
+["reposición","replenishment"],["etiquetado","labelling"],["alarmado","security tagging"],
+["recepción","goods receiving"],["descansos","breaks"],["descanso","break"],
+["turnos","shifts"],["turno","shift"],["coste","cost"],["objetivo","target"],
+["cajas","boxes"],["caja","till"],["cerrada","closed"],["abierta","open"]
+];
+var I18N_PHRASE_RES=I18N_PHRASES.slice().sort(function(a,b){return b[0].length-a[0].length;}).map(function(p){
+  var esc=p[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  return [new RegExp("(?<![\\p{L}])"+esc+"(?![\\p{L}])","giu"),p[1]];
+});
+function translateString(s){
+  if(!s||state.lang!=="en") return s;
+  var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  var lead=m[1], core=m[2], trail=m[3];
+  if(!core) return s;
+  if(Object.prototype.hasOwnProperty.call(I18N_EXACT,core)) return lead+I18N_EXACT[core]+trail;
+  var out=core;
+  I18N_PATTERNS.forEach(function(p){ out=out.replace(p[0],p[1]); });
+  I18N_PHRASE_RES.forEach(function(p){ out=out.replace(p[0],p[1]); });
+  return lead+out+trail;
+}
+var i18nTextOriginals=new WeakMap();
+var i18nAttrOriginals=new WeakMap();
+function applyI18n(){
+  document.documentElement.lang=state.lang;
+  document.title=state.lang==="en"?"Demand-Based Shift Planner":"Planificador de Turnos por Demanda";
+  var esBtn=$("langEs"), enBtn=$("langEn");
+  if(esBtn) esBtn.setAttribute("aria-pressed",state.lang==="es"?"true":"false");
+  if(enBtn) enBtn.setAttribute("aria-pressed",state.lang==="en"?"true":"false");
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nodes=[], node;
+  while((node=walker.nextNode())) nodes.push(node);
+  nodes.forEach(function(n){
+    var parent=n.parentNode;
+    if(!parent||parent.nodeName==="SCRIPT"||parent.nodeName==="STYLE") return;
+    if(!i18nTextOriginals.has(n)) i18nTextOriginals.set(n,n.nodeValue);
+    n.nodeValue=translateString(i18nTextOriginals.get(n));
+  });
+  document.querySelectorAll("[aria-label],[title],[placeholder],[alt]").forEach(function(el){
+    if(!i18nAttrOriginals.has(el)) i18nAttrOriginals.set(el,{});
+    var store=i18nAttrOriginals.get(el);
+    ["aria-label","title","placeholder","alt"].forEach(function(attr){
+      if(!el.hasAttribute(attr)) return;
+      if(!(attr in store)) store[attr]=el.getAttribute(attr);
+      el.setAttribute(attr,translateString(store[attr]));
+    });
+  });
+  updateThemeButton();
+}
+function updateThemeButton(){
+  var btn=$("themeToggle"); if(!btn) return;
+  var light=state.theme==="light", en=state.lang==="en";
+  btn.setAttribute("aria-pressed",light?"true":"false");
+  btn.setAttribute("aria-label",light?(en?"Switch to dark appearance":"Cambiar a visualización oscura")
+                                     :(en?"Switch to light appearance":"Cambiar a visualización clara"));
+  var txt=$("themeToggleText");
+  if(txt) txt.textContent=light?(en?"Dark":"Oscuro"):(en?"Light":"Claro");
+}
+function setTheme(theme){
+  if(state.theme===theme) return;
+  state.theme=theme;
+  document.documentElement.setAttribute("data-theme",theme);
+  var meta=$("colorSchemeMeta"); if(meta) meta.setAttribute("content",theme);
+  render();
+}
+function setLanguage(lang){
+  if(state.lang===lang) return;
+  state.lang=lang;
+  setFormats();
+  render();
+}
+function rules(){
+  return {
+    minStaff:+$("minStaff").value,
+    perPerson:+$("perPerson").value,
+    costHour:+$("costHour").value,
+    maxHours:+$("maxHours").value,
+    demand:+$("demand").value,
+    target:+$("target").value,
+    breakMin:+$("breakMin").value,
+    boxes:+$("boxes").value,
+    tagPct:+$("tagLevel").value,
+    visual:$("visual").value
+  };
+}
+
+/* Modelo de tareas: cada tarea suma horas-persona y se coloca en su tramo.
+   Las de horario abierto van a los valles y se pausan en el pico; el visual
+   grande va con tienda cerrada. El equipo necesario por hora es
+   venta (clientes/persona) + tareas de esa hora, con el mínimo de tienda. */
+function planDay(dayIdx,r,isVisualDay){
+  var day=DAYS[dayIdx];
+  var size=SIZES[state.size], f=size.factor, sf=Math.pow(f,0.65);
+  var totalTraffic=day.traffic*f*(1+r.demand/100);
+  var openData={};
+  OPEN.forEach(function(h,i){
+    var traffic=Math.round(totalTraffic*SHAPE[i]/SHAPE_SUM);
+    openData[h]={traffic:traffic,sales:traffic*CONV*TICKET,trans:traffic*CONV};
+  });
+  var sales=OPEN.reduce(function(a,h){return a+openData[h].sales;},0);
+  var traffic=OPEN.reduce(function(a,h){return a+openData[h].traffic;},0);
+  var unitsSold=traffic*CONV*UPT;
+
+  var effBoxes=Math.round(r.boxes*day.delivery);
+  var unitsIn=effBoxes*12;
+  var unitsTagged=Math.round(unitsIn*r.tagPct);
+  var visual=isVisualDay?r.visual:"none";
+
+  var taskFte={}, taskBreak={}, taskMap={}, taskOrder=[];
+  HOURS.forEach(function(h){taskFte[h]=0;taskBreak[h]=[];});
+  function addTask(key,name,cat,hours,weights,meta){
+    if(!taskMap[key]){taskMap[key]={key:key,name:name,cat:cat,hours:0,meta:meta};taskOrder.push(key);}
+    taskMap[key].hours+=hours;
+    if(meta) taskMap[key].meta=meta;
+    var wsum=Object.keys(weights).reduce(function(a,k){return a+weights[k];},0);
+    if(hours<=0||wsum<=0) return;
+    Object.keys(weights).forEach(function(k){
+      var h=+k, fte=hours*weights[k]/wsum;
+      taskFte[h]+=fte;
+      var ex=null;
+      taskBreak[h].forEach(function(t){if(t.name===name)ex=t;});
+      if(ex) ex.fte+=fte; else taskBreak[h].push({name:name,fte:fte});
+    });
+  }
+
+  var palets=Math.ceil(effBoxes/18);
+  var recHours=effBoxes*3.2/60;
+  var recPeople=recHours>6?4:(recHours>2.5?3:(recHours>0?2:0));
+  var tagHours=unitsTagged/100;
+  var repoHours=unitsSold/240;
+  var vmBase=3*sf;
+  var vmLight=7*sf, vmBig=20*sf;
+  var orders=Math.round(traffic*0.007);
+  var ccHours=orders*5/60;
+  var returns=Math.round(traffic*CONV*0.025);
+  var devHours=returns*6/60;
+  var probHours=traffic*CONV*0.004;
+  var weekday=dayIdx<5;
+  var invHours=(weekday?2.5:0.8)*sf;
+  var formHours=(weekday?1.5:0.5)*sf;
+  var peakOpen=OPEN.reduce(function(a,h){return openData[h].traffic>openData[a].traffic?h:a;},OPEN[0]);
+  var peakTrans=openData[peakOpen].trans;
+
+  addTask("prep","Briefing y preparación de apertura","tarea",2.2*sf,{9:1},{
+    includes:"Briefing de apertura con jefes de sección: meta vs. last year, pico esperado, reparto por secciones, descansos y tareas con dueño · luces, música y temperatura · probadores vacíos · perchas y bolsas en cada caja · repaso de escaparate y mesas de entrada.",
+    when:"Antes de abrir, 09:30–10:00 (en el plan, franja 09:00).",who:"Jefe de turno con todo el equipo de mañana; cada jefe de sección baja el mensaje a su zona.",
+    risk:"Si no se hace: la tienda abre desordenada, los primeros clientes encuentran probadores ocupados y nadie sabe la meta ni su tarea.",
+    example:"Ejemplo hoy: equipo de mañana completo 15 min de briefing + preparación por secciones antes de abrir."});
+  addTask("apcaja","Apertura de cajas","tarea",1.1*sf,{9:1},{
+    includes:"Sacar los fondos de la caja fuerte · contar y cuadrar cada caja que se abre · comprobar datáfonos, impresoras, bolsas y alarmas de reserva · dejar cambio en cada caja y una caja de reserva lista para el pico.",
+    when:"Antes de abrir, sin clientes delante.",who:"Responsable de caja con el jefe de turno; cada fondo, contado por una sola persona.",
+    risk:"Si se hace mal: descuadre todo el día, cola en el primer cobro por falta de cambio y discusión imposible de resolver al cierre.",
+    example:"Ejemplo hoy: "+size.cajas+" cajas en la tienda; se abren las de la mañana y queda el resto listo para el pico."});
+  addTask("recepcion","Recepción de mercancía","tarea",recHours,{9:0.35,10:0.35,11:0.2,12:0.1},{
+    includes:"Descargar palets en el muelle · contar cajas por palet y comprobar albarán · escanear y dar entrada en el sistema · abrir y revisar (defectos, tallas, colección) · separar por sección lo que sube a planta de lo que queda en almacén · retirar cartón y film.",
+    when:"Mañana, empezando antes de abrir por el muelle. Nunca en hora pico.",who:"Equipo de almacén dedicado; el jefe de almacén valida el albarán y prioriza qué sube primero.",
+    risk:"Si no se hace o se hace a medias: mercancía en el sistema que no está en planta (rotura de stock fantasma), tallas que faltan en el pico y almacén bloqueado.",
+    example:effBoxes>0?("Ejemplo hoy: llegan "+effBoxes+" cajas ("+palets+" palets) → equipo de almacén de "+recPeople+" personas durante unas "+fmt1.format(recHours/recPeople)+" h."):"Ejemplo hoy: sin reparto; el equipo de almacén va a reposición, inventario y click & collect."});
+  addTask("etiquetado","Etiquetado y alarmado","tarea",tagHours,{10:0.2,11:0.25,12:0.2,15:0.2,16:0.15},{
+    includes:"Poner etiqueta de precio y talla · colocar alarma antirrobo en su sitio (sin dañar la prenda) · percha o doblado según sección · dejarlo listo para salir a planta en carros por sección.",
+    when:"Horas valle de mañana y primera tarde, tras la recepción. Se pausa en el pico.",who:"Mesas de etiquetado en almacén, por secciones; quien etiqueta no atiende a la vez.",
+    risk:"Si se salta: prendas sin precio que no se pueden cobrar, prendas sin alarma que se pierden, y carros parados en almacén mientras planta está vacía.",
+    example:unitsTagged>0?("Ejemplo hoy: "+fmt.format(unitsTagged)+" prendas a etiquetar/alarmar → unas "+hrs(tagHours)+" repartidas en los valles."):"Ejemplo hoy: sin mercancía nueva, no hay etiquetado."});
+  addTask("vm","Visual merchandising","tarea",vmBase,{10:0.3,11:0.3,15:0.2,16:0.2},{
+    includes:"Mantenimiento diario: reponer el producto del escaparate y las mesas · tallas y colores en orden · cartelería y precios correctos · maniquíes vestidos y sin arrugas.",
+    when:"Mantenimiento en valle. Cambio grande (nueva colección/campaña): con tienda cerrada.",who:"Equipo visual (visual merchandisers); el jefe de sección valida su zona.",
+    risk:"Si no se hace: la tienda se ve vacía y desordenada aunque haya stock, y el producto nuevo no se vende porque nadie lo ve.",
+    example:"Ejemplo hoy: mantenimiento del equipo visual, unas "+hrs(vmBase)+" en valles."});
+  if(visual==="light"){
+    addTask("vm","Visual merchandising","tarea",vmLight,{10:0.25,11:0.3,12:0.2,15:0.15,16:0.1},{
+      includes:"Cambio ligero: escaparate o mesas de entrada de una sección. Mover producto, rehacer tallas/colores, cartelería nueva y foto de control para la central al terminar.",
+      when:"Hoy, en horas valle de mañana y primera tarde. Se pausa si entra gente.",who:"Equipo visual con apoyo de la sección; el resto cubre planta sin bajar mínimos.",
+      risk:"Si se hace en el pico: mesas a medias, pasillos bloqueados con carros y clientes sin atender.",
+      example:"Ejemplo hoy: cambio ligero = unas "+hrs(vmLight)+" de equipo visual en valle, además del mantenimiento."});
+  }
+  if(visual==="big"){
+    addTask("vm","Visual merchandising","tarea",vmBig*0.55,{8:0.5,9:0.5},null);
+    addTask("vm","Visual merchandising","tarea",vmBig*0.3,{22:1},null);
+    addTask("vm","Visual merchandising","tarea",vmBig*0.15,{10:0.5,11:0.5},{
+      includes:"Cambio grande de nueva colección/campaña: vaciar y rehacer escaparate, mesas de entrada y secciones completas, cartelería de toda la tienda, maniquíes y retoque final ya con la tienda abierta. En rebajas/Navidad se suma la señalética de precios.",
+      when:"Hoy con tienda cerrada: 08:00–10:00 antes de abrir y 22:00–23:00 tras cerrar, más 1 h de retoque en valle.",who:"Visual team completo + refuerzo de secciones (turno extra), dirigido por subdirector/jefe de turno; no es «lo hacemos entre cliente y cliente».",
+      risk:"Si se intenta en horario abierto: tienda patas arriba en el pico, conversión por el suelo y el cambio queda a medias dos días.",
+      example:"Ejemplo hoy: unas "+hrs(vmBig)+" de equipo visual, la mayoría con tienda cerrada antes de abrir y tras cerrar."});
+  }
+  addTask("reposicion","Reposición en planta","tarea",repoHours,{10:0.12,11:0.12,12:0.1,13:0.08,14:0.1,15:0.12,16:0.1,17:0.06,20:0.1,21:0.1},{
+    includes:"Subir de almacén lo que se ha vendido, por sección · rellenar tallas y colores que faltan · devolver a su sitio lo que sale de probadores · ordenar mesas y lineales tras el paso de clientes · retirar perchas y alarmas sueltas.",
+    when:"Todo el día en dosis pequeñas, fuerte en valle y antes del pico. En el pico solo probadores y urgencias.",who:"Cada sección repone lo suyo; el jefe de sección decide prioridades con el informe de roturas.",
+    risk:"Si no se hace: rotura de stock con la prenda en el almacén, probadores llenos de ropa, mesas desordenadas y venta perdida en el pico.",
+    example:"Ejemplo hoy: se venden unas "+fmt.format(unitsSold)+" prendas → reponerlas y ordenar lleva unas "+hrs(repoHours)+" repartidas en el día."});
+
+  addTask("probadores","Probadores: cola y devolución a planta","venta",probHours,{12:0.08,13:0.08,17:0.14,18:0.22,19:0.24,20:0.16,21:0.08},{
+    includes:"Controlar la cola y el número de prendas por cliente · llevar tallas a los probadores · recoger lo no comprado y devolverlo a su sección (no a una montaña) · vigilar pérdida desconocida sin incomodar.",
+    when:"Fuerte en el pico de tarde; en valle lo absorbe cada sección.",who:"Equipo de probadores dedicado en pico, coordinado por el jefe de turno.",
+    risk:"Si no se cubre: cola que abandona, probadores llenos de ropa, prendas que no vuelven a planta y más hurto.",
+    example:"Ejemplo hoy: "+size.probadores+" probadores; en el pico hacen falta "+Math.max(2,Math.ceil(peakTrans/75))+" personas solo ahí."});
+  addTask("clickcollect","Click & collect y pedidos online en tienda","tarea",ccHours,{10:0.18,11:0.18,12:0.14,15:0.14,16:0.14,17:0.1,20:0.12},{
+    includes:"Preparar pedidos online desde almacén y planta (picking) · etiquetar y guardar por cliente · entregar en el punto de recogida comprobando identidad · gestionar pedidos no recogidos y devoluciones online.",
+    when:"En valles y con hora límite de preparación; la entrega se refuerza a la salida del trabajo.",who:"Equipo omnicanal/almacén; en el pico solo entregas, nada de picking en pasillos llenos.",
+    risk:"Si no se planifica: pedidos que vencen sin preparar, cola en recogida mezclada con caja y stock que el sistema cree en planta pero está en una bolsa.",
+    example:"Ejemplo hoy: unos "+orders+" pedidos a preparar y entregar, unas "+hrs(ccHours)+" de trabajo."});
+  addTask("devoluciones","Devoluciones y cambios","venta",devHours,{10:0.15,11:0.15,12:0.12,13:0.1,16:0.12,17:0.12,18:0.12,20:0.12},{
+    includes:"Atender devoluciones y cambios sin bloquear la caja de cobro · revisar estado de la prenda · re-etiquetar/alarmar y devolver a planta o a almacén según temporada · resolver incidencias de ticket y pago.",
+    when:"Todo el día, con mostrador o caja separada en el pico y tras rebajas/Navidad.",who:"Caja central con persona dedicada en pico; el jefe de turno resuelve los casos difíciles.",
+    risk:"Si se mezcla con el cobro: la cola de pagar se para por una devolución y se pierden ventas ya decididas.",
+    example:"Ejemplo hoy: unas "+returns+" devoluciones/cambios, unas "+hrs(devHours)+" de trabajo."});
+  addTask("inventario","Inventario cíclico por secciones","tarea",invHours,{9:0.4,10:0.35,11:0.25},{
+    includes:"Contar por zonas una sección cada día (rotación semanal) · investigar diferencias entre sistema y planta · corregir ubicaciones y tallas fantasma · dejar el stock fiable para reposición y click & collect.",
+    when:"Mañana en valle, antes del pico; nunca con la tienda llena.",who:"Jefe de sección con 1–2 personas de su zona; el subdirector revisa diferencias.",
+    risk:"Si no se hace: el sistema promete tallas que no están, se pierde venta en planta y online, y el inventario general se convierte en un drama.",
+    example:"Ejemplo hoy: conteo cíclico de una sección, unas "+hrs(invHours)+" en la mañana."});
+  addTask("formacion","Formación y reuniones de equipo","tarea",formHours,{11:0.5,15:0.5},{
+    includes:"Formación de producto y de nuevas incorporaciones · reunión semanal de jefes de sección (resultados, roturas, campaña) · feedback individual y planes de desarrollo · simulacros y prevención de riesgos.",
+    when:"En valles entre semana, con cobertura pactada; nunca robando el pico del sábado.",who:"Subdirector/jefes de sección con su equipo, por turnos para no dejar la sección sola.",
+    risk:"Si no se planifica: equipo nuevo sin formar en el pico, jefes sin información y los mismos errores cada semana.",
+    example:"Ejemplo hoy: unas "+hrs(formHours)+" entre formación y reuniones, en valles."});
+
+  var salesNeededHours=0, cajaHours=0;
+  OPEN.forEach(function(h){
+    salesNeededHours+=Math.max(r.minStaff,Math.ceil(openData[h].traffic/r.perPerson));
+    cajaHours+=openData[h].trans/32;
+  });
+  cajaHours=Math.min(cajaHours,salesNeededHours*0.5);
+  addTask("atencion","Atención al cliente en planta","venta",Math.max(0,salesNeededHours-cajaHours),{},{
+    includes:"Saludar y orientar en cada sección · ayudar con tallas y alternativas · acompañar a probadores · cerrar la venta y sugerir compra complementaria · mantener la sección presentable entre cliente y cliente. El jefe de turno flota sin sección fija para tapar atascos.",
+    when:"Todo el horario abierto, con todo el equipo en el pico.",who:"Equipo de planta por secciones, cada una con su responsable; mínimo 1 persona por sección siempre.",
+    risk:"Si falta gente aquí: clientes que no encuentran talla y se van, probadores sin atender y conversión que cae aunque entre mucha gente.",
+    example:"Ejemplo hoy: a las "+hh(peakOpen)+" entran "+fmt.format(openData[peakOpen].traffic)+" clientes; con "+size.sections+" secciones abiertas, cada persona cubre a unos "+fmt.format(r.perPerson)+" clientes por hora."});
+  addTask("caja","Caja central: cobro y cola","venta",cajaHours,{},{
+    includes:"Cobrar en efectivo y tarjeta en las cajas abiertas · quitar alarmas y embolsar · ofrecer compra complementaria · vigilar la cola y abrir caja extra antes de que se forme · derivar devoluciones al mostrador separado.",
+    when:"Todo el día; refuerzo en el pico y relevo en descansos, nunca caja sola sin relevo.",who:"Equipo de caja central; responsable de caja en el pico y relevos pactados en descansos.",
+    risk:"Si falta: cola que hace abandonar compras ya decididas, errores de cobro por prisa y alarmas que salen puestas.",
+    example:"Ejemplo hoy: a las "+hh(peakOpen)+" hay unos "+fmt.format(peakTrans)+" cobros en una hora → hacen falta "+Math.min(size.cajas,Math.max(2,Math.ceil(peakTrans/32)))+" de las "+size.cajas+" cajas abiertas."});
+  addTask("cierre","Cierre y recuperación de tienda","tarea",5.5*sf,{22:1},{
+    includes:"Últimos clientes fuera con amabilidad · recoger probadores y devolver cada prenda a su sección · recuperar mesas, lineales y pasillos por zonas · basura y cartón fuera · luces, música y alarma · ronda de cierre con prevención y tienda lista para mañana.",
+    when:"Tras cerrar, 22:00–23:00. Empieza suave en la última hora abierta.",who:"Equipo de cierre por secciones con el jefe de turno; nadie cierra una zona solo.",
+    risk:"Si se hace con prisa o solo: tienda sucia al abrir mañana, prendas perdidas en probadores y riesgo de seguridad al salir una persona sola de noche.",
+    example:"Ejemplo hoy: recuperación completa de "+size.m2+" tras cerrar, unas "+hrs(5.5*sf)+" entre todo el equipo de cierre."});
+  addTask("cierrecaja","Cierre de cajas (arqueos y Z)","tarea",1.1*sf,{22:1},{
+    includes:"Arquear cada caja abierta y cuadrarla con el sistema · revisar tarjetas, devoluciones y descuadres · imprimir el cierre Z · preparar los fondos de mañana · guardar todo en la caja fuerte y registrar incidencias.",
+    when:"Tras cerrar, sin cola y sin prisa. Nunca solo con la tienda llena.",who:"Responsable de caja con el jefe de turno; el resto del equipo recupera la tienda.",
+    risk:"Si se hace mal: descuadre sin explicación, dinero mal guardado y un problema contable que persigue al jefe toda la semana.",
+    example:"Ejemplo hoy: arqueo de las cajas usadas y cierre Z, unas "+hrs(1.1*sf)+" con la tienda ya vacía."});
+
+  var hours=HOURS.map(function(h){
+    var open=h>=10&&h<=21;
+    var tr=open?openData[h].traffic:0;
+    var salesRaw=open?tr/r.perPerson:0;
+    var salesNeeded=open?Math.max(r.minStaff,Math.ceil(salesRaw)):0;
+    var needed=open?Math.max(r.minStaff,Math.ceil(salesRaw+taskFte[h]-1e-9)):Math.ceil(taskFte[h]-1e-9);
+    return {hour:h,open:open,traffic:tr,sales:open?openData[h].sales:0,trans:open?openData[h].trans:0,
+            salesNeeded:salesNeeded,salesRaw:salesRaw,taskFte:taskFte[h],
+            tasks:taskBreak[h].slice().sort(function(a,b){return b.fte-a.fte;}),
+            needed:needed,byDemand:Math.ceil(salesRaw)};
+  });
+  var neededHours=hours.reduce(function(a,x){return a+x.needed;},0);
+  var taskHours=taskOrder.reduce(function(a,k){return a+((k!=="atencion"&&k!=="caja")?taskMap[k].hours:0);},0);
+  var shifts=buildShifts(hours,r);
+  var coverage=HOURS.map(function(_,i){
+    return shifts.reduce(function(a,s){return a+((i>=s.start&&i<s.end)?1:0);},0);
+  });
+  var presenceHours=shifts.reduce(function(a,s){return a+(s.end-s.start);},0);
+  var breakHours=shifts.reduce(function(a,s){return a+(s.hasBreak?r.breakMin/60:0);},0);
+  var workedHours=presenceHours-breakHours;
+  var cost=workedHours*r.costHour;
+
+  /* Comparativa: qué costaría el día si solo contáramos la venta */
+  var salesOnlyHours=OPEN.map(function(h){
+    return {hour:h,traffic:openData[h].traffic,needed:Math.max(r.minStaff,Math.ceil(openData[h].traffic/r.perPerson))};
+  });
+  var soShifts=buildShifts(salesOnlyHours,r);
+  var soWorked=soShifts.reduce(function(a,s){return a+(s.end-s.start)-(s.hasBreak?r.breakMin/60:0);},0);
+  var soCost=soWorked*r.costHour;
+
+  var extraNeeded=neededHours-salesNeededHours;
+  return {day:day,hours:hours,sales:sales,traffic:traffic,unitsSold:unitsSold,
+          effBoxes:effBoxes,palets:palets,orders:orders,returns:returns,unitsTagged:unitsTagged,visual:visual,size:size,
+          tasks:taskOrder.map(function(k){return taskMap[k];}),
+          taskHours:taskHours,salesNeededHours:salesNeededHours,
+          absorbed:Math.max(0,Math.min(taskHours,taskHours-(workedHours-soWorked))),
+          neededHours:neededHours,shifts:shifts,coverage:coverage,
+          presenceHours:presenceHours,workedHours:workedHours,
+          cost:cost,laborPct:sales?cost/sales*100:0,
+          soWorked:soWorked,soCost:soCost,soPct:sales?soCost/sales*100:0,
+          peak:Math.max.apply(null,hours.map(function(x){return x.needed;})),
+          people:shifts.length};
+}
+
+/* Construye turnos que cubren la necesidad: en cada paso elige el turno
+   (inicio y duración, 3h..máximo) que cubre más huecos por hora contratada. */
+function buildShifts(hours,r){
+  var n=hours.length;
+  var deficit=hours.map(function(x){return x.needed;});
+  var shifts=[], guard=0;
+  while(deficit.some(function(d){return d>0;}) && guard++<160){
+    var best=null;
+    for(var start=0;start<n;start++){
+      for(var len=3;len<=r.maxHours && start+len<=n;len++){
+        var covered=0, demand=0;
+        for(var i=start;i<start+len;i++){
+          if(deficit[i]>0) covered++;
+          demand+=hours[i].traffic;
+        }
+        if(!covered) continue;
+        var score=covered/len + len*0.006 + demand/1000000;
+        if(!best || score>best.score) best={start:start,end:start+len,score:score};
+      }
+    }
+    if(!best) break;
+    shifts.push({start:best.start,end:best.end});
+    for(var j=best.start;j<best.end;j++) deficit[j]--;
+  }
+  var coverage=hours.map(function(_,i){
+    return shifts.reduce(function(a,s){return a+((i>=s.start&&i<s.end)?1:0);},0);
+  });
+  var openHours=hours.filter(function(x){return x.traffic>0;});
+  var avgTraffic=openHours.length?openHours.reduce(function(a,x){return a+x.traffic;},0)/openHours.length:0;
+  var breakCount=hours.map(function(){return 0;});
+  shifts.forEach(function(s){
+    s.hasBreak = r.breakMin>0 && (s.end-s.start)>=6;
+    if(s.hasBreak){
+      var candidates=[];
+      for(var c=s.start+2;c<s.end-1;c++) if(hours[c].traffic>0&&hours[c].traffic<avgTraffic*1.25) candidates.push(c);
+      if(!candidates.length) for(var c2=s.start+2;c2<s.end-1;c2++) candidates.push(c2);
+      var bestI=candidates[0], bestScore=-999;
+      candidates.forEach(function(i){
+        var surplus=coverage[i]-hours[i].needed;
+        var score=surplus*3 - breakCount[i]*2 - hours[i].traffic/60;
+        if(score>bestScore){bestScore=score;bestI=i;}
+      });
+      s.breakAt=hours[bestI].hour;
+      breakCount[bestI]++;
+    }
+  });
+  if(r.breakMin>0){
+    var guard2=0;
+    while(guard2++<10){
+      var cov=hours.map(function(_,i){
+        return shifts.reduce(function(a,s){return a+((i>=s.start&&i<s.end)?1:0);},0);
+      });
+      var deficit2=hours.map(function(x,i){
+        var absent=Math.ceil(breakCount[i]*r.breakMin/60);
+        return x.needed-(cov[i]-absent);
+      });
+      if(!deficit2.some(function(d){return d>0.01;})) break;
+      var bestR=null, maxRelief=Math.min(5,r.maxHours);
+      for(var start2=0;start2<n;start2++){
+        for(var len2=3;len2<=maxRelief && start2+len2<=n;len2++){
+          var covered2=0;
+          for(var i2=start2;i2<start2+len2;i2++) if(deficit2[i2]>0.01) covered2++;
+          if(!covered2) continue;
+          var scoreR=covered2/len2 + len2*0.006;
+          if(!bestR || scoreR>bestR.score) bestR={start:start2,end:start2+len2,score:scoreR};
+        }
+      }
+      if(!bestR) break;
+      shifts.push({start:bestR.start,end:bestR.end,hasBreak:false,relief:true});
+    }
+  }
+  shifts.sort(function(a,b){return a.start-b.start || a.end-b.end;});
+  return shifts;
+}
+
+function semClass(p,target){
+  if(p<=target) return "ok";
+  if(p<=target+2) return "warn";
+  return "bad";
+}
+function semText(p,target){
+  if(p<=target) return "Dentro del objetivo";
+  if(p<=target+2) return "Justos: vigilar";
+  return "Por encima del objetivo";
+}
+function kindOf(traffic,avg){
+  if(traffic>=avg*1.25) return "pico";
+  if(traffic<=avg*0.72) return "valle";
+  return "normal";
+}
+
+function render(){
+  var r=rules();
+  $("minStaffOut").textContent=r.minStaff+" personas";
+  $("perPersonOut").textContent=r.perPerson+" clientes";
+  $("costHourOut").textContent=fmt1.format(r.costHour)+" €/h";
+  $("maxHoursOut").textContent=r.maxHours+" h";
+  $("demandOut").textContent=(r.demand>0?"+":"")+r.demand+" %";
+  $("targetOut").textContent=pct(r.target);
+  $("boxesOut").textContent=r.boxes+" cajas";
+
+  var week=DAYS.map(function(_,i){return planDay(i,r,i===state.day);});
+  var plan=week[state.day];
+  var weekSales=week.reduce(function(a,p){return a+p.sales;},0);
+  var weekCost=week.reduce(function(a,p){return a+p.cost;},0);
+  var weekHours=week.reduce(function(a,p){return a+p.workedHours;},0);
+  var weekTask=week.reduce(function(a,p){return a+p.taskHours;},0);
+  var weekSoCost=week.reduce(function(a,p){return a+p.soCost;},0);
+  var weekPct=weekCost/weekSales*100;
+  var weekSoPct=weekSoCost/weekSales*100;
+  var avgTraffic=plan.traffic/12;
+  var peakHour=plan.hours.filter(function(x){return x.open;})
+    .reduce(function(a,x){return x.traffic>a.traffic?x:a;},plan.hours[2]);
+  var valle=plan.hours.filter(function(x){return x.open;})
+    .reduce(function(a,x){return x.traffic<a.traffic?x:a;},plan.hours[2]);
+
+  var size=SIZES[state.size];
+  $("sizeBtns").innerHTML=Object.keys(SIZES).map(function(k){
+    var z=SIZES[k];
+    return '<button type="button" class="size-btn" data-size="'+k+'" aria-pressed="'+(k===state.size)+'">'+
+      "Tienda "+z.label.toLowerCase()+'<small>'+z.m2+" · plantilla de "+z.plantilla+" personas</small></button>";
+  }).join("");
+  $("sizeTitle").textContent="Tienda "+size.label.toLowerCase()+" · "+size.m2+" de superficie de venta";
+  $("sizeSpecs").innerHTML=
+    spec("Plantas",size.plantas,"con caja y probadores por planta")+
+    spec("Secciones",size.sections,"grandes, cada una con jefe/a de sección")+
+    spec("Plantilla",size.plantilla+" personas","con contratos de mañana, tarde y fin de semana")+
+    spec("Cajas",size.cajas,"repartidas por planta + reserva para el pico")+
+    spec("Probadores",size.probadores,"con equipo propio en el pico")+
+    spec("Almacén",size.muelle,"recepción por palets")+
+    spec("Mínimo en tienda",r.minStaff+" personas","suelo con tienda abierta");
+  $("sizeRead").textContent=size.read+" Cambiar de tamaño reajusta tráfico, mínimo en tienda, ritmo de atención y cajas de mercancía a valores típicos de ese formato; después ajustas tú las reglas.";
+  function spec(label,value,note){
+    return '<div class="spec"><div class="label">'+label+'</div><div class="value">'+value+'</div><div class="note">'+note+'</div></div>';
+  }
+
+  $("dayBtns").innerHTML=DAYS.map(function(d,i){
+    return '<button type="button" class="day-btn" data-day="'+i+'" aria-pressed="'+(i===state.day)+'">'+
+      d.name+'<small>'+d.tipo+'</small></button>';
+  }).join("");
+
+  var taskShare=plan.taskHours/(plan.taskHours+plan.salesNeededHours)*100;
+  $("kpis").innerHTML=
+    kpi("Ventas esperadas",eur(plan.sales),"Con conversión 24,8 % y ticket 36,23 €",true)+
+    kpi("Equipo en hora pico",peakHour.needed+" personas","A las "+hh(peakHour.hour)+", con "+fmt.format(peakHour.traffic)+" clientes en esa hora y "+size.sections+" secciones abiertas")+
+    kpi("Trabajo invisible",hrs(plan.taskHours),"Tareas que no son vender: el "+pct(taskShare)+" de la carga del día")+
+    kpi("Semana completa",pct(weekPct),eur(weekCost)+" de personal · "+eur(weekSales)+" de ventas · "+fmt.format(weekHours)+" h ("+fmt1.format(weekHours/38)+" jornadas completas equivalentes) · "+hrs(weekTask)+" de tareas");
+
+  renderOrg(plan,r,weekHours);
+  renderExec(plan,r,peakHour,valle);
+  renderTasks(plan,r,taskShare);
+  renderCurve(plan,r,avgTraffic,peakHour,valle);
+  renderHeat(week);
+  renderShifts(plan,r,peakHour);
+  renderJefe(plan,r,avgTraffic,peakHour);
+  renderCost(week,plan,r,weekPct,weekSoPct,weekTask);
+  renderActions(plan,week,r,peakHour,valle,weekPct);
+  applyI18n();
+}
+
+function kpi(label,value,note,hero){
+  return '<div class="card kpi'+(hero?" hero":"")+'"><div class="label">'+label+'</div>'+
+    '<div class="value">'+value+'</div><div class="note">'+note+'</div></div>';
+}
+
+function renderOrg(plan,r,weekHours){
+  var size=plan.size;
+  var jefesSeccion=size.sections;
+  var visual=Math.max(2,Math.round(2*size.factor));
+  var almacen=Math.max(3,Math.round(3*size.factor));
+  var roles=[
+    {n:"1",role:"Director/a + subdirector/a",p:"Dueños del presupuesto de horas y del coste laboral. El subdirector baja el plan a la semana: picos de campaña, vacaciones y cobertura de bajas sin romper mínimos."},
+    {n:size.plantas==="1 planta"?"1 por turno":"1 por planta y turno",role:"Jefes/as de turno",p:"Mandan en el día y flotan sin sección fija en el pico: vigilan cola de caja y probadores de su planta, mueven gente donde se forma el atasco y deciden qué tarea se pausa."},
+    {n:jefesSeccion,role:"Jefes/as de sección",p:"Uno por sección ("+size.sections+"): su zona, su rotura de stock, su visual y su equipo. En el pico están en su sección, no en almacén."},
+    {n:visual,role:"Equipo visual",p:"Escaparate, mesas de entrada y cambios de colección/campaña. El cambio grande va con tienda cerrada, en turno extra planificado."},
+    {n:almacen,role:"Equipo de almacén",p:"Muelle, recepción por palets, etiquetado/alarmado, inventario cíclico y preparación de click & collect. Su mañana decide si la tarde vende."},
+    {n:size.cajas+" cajas",role:"Caja central",p:"Varias cajas por planta, responsable de caja, devoluciones en mostrador separado y arqueos por planta. Relevos pactados: ninguna caja queda sola ni se arquea con cola."},
+    {n:size.plantilla,role:"Plantilla total",p:"Personas en plantilla para cubrir la semana ("+fmt.format(weekHours)+" h, unas "+fmt1.format(weekHours/38)+" jornadas completas equivalentes): mañana, tarde, fin de semana y refuerzos de campaña."},
+    {n:"Externo",role:"Prevención y limpieza",p:"Seguridad/prevención y limpieza continua son servicios externos: se coordinan en el briefing y en el cierre, pero no computan en el coste laboral de tienda."}
+  ];
+  $("orgGrid").innerHTML=roles.map(function(x){
+    return '<article class="card"><div class="n">'+x.n+'</div><div class="role">'+x.role+'</div><p>'+x.p+'</p></article>';
+  }).join("");
+}
+
+function renderExec(plan,r,peakHour,valle){
+  var morning=plan.hours.filter(function(x){return x.hour===9;})[0];
+  var closing=plan.hours.filter(function(x){return x.hour===22;})[0];
+  var firstHour=plan.hours.filter(function(x){return x.needed>0;})[0].hour;
+  var a1=plan.effBoxes?
+    "<b>Mañana de muelle:</b> llegan "+plan.effBoxes+" cajas ("+plan.palets+" palets) y hay "+fmt.format(plan.unitsTagged)+" prendas por etiquetar/alarmar. Recepción desde las 09:00, etiquetado en los valles y click & collect al día, nunca en el pico.":
+    "<b>Mañana sin reparto:</b> aprovecha el valle para reposición fuerte y visual; deja la tienda perfecta antes de la tarde.";
+  var a2="<b>Pico a las "+hh(peakHour.hour)+":</b> "+peakHour.needed+" personas con las "+plan.size.sections+" secciones cubiertas, tareas pausadas, caja y probadores reforzados ("+fmt.format(peakHour.trans)+" cobros esa hora), jefe de turno flotando y nadie de descanso.";
+  var a3=plan.visual==="big"?
+    "<b>Cambio visual grande hoy:</b> equipo extra con tienda cerrada de 08:00 a 10:00 y de 22:00 a 23:00. No se monta entre clientes.":
+    plan.visual==="light"?
+    "<b>Cambio visual ligero hoy:</b> en valles y terminado antes de las 17:00, con mesas perfectas para el pico.":
+    "<b>Cierre como debe ser:</b> equipo de cierre por secciones de 22:00 a 23:00 para recuperación completa y arqueos con cierre Z, sin prisa y nunca una zona sola.";
+  if(plan.laborPct>r.target+2) a3="<b>Coste por encima del objetivo ("+pct(plan.laborPct)+" vs "+pct(r.target)+"):</b> revisa cajas, etiquetado aplazable o clientes por persona antes de tocar el pico o el cierre.";
+  $("execSummary").innerHTML=
+    '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">'+
+      '<h2 style="margin:0">Resumen en 10 segundos · '+plan.day.name+'</h2>'+
+      '<span class="sem '+semClass(plan.laborPct,r.target)+'">Coste real '+pct(plan.laborPct)+' · '+semText(plan.laborPct,r.target).toLowerCase()+'</span></div>'+
+    '<div class="exec-grid"><div>'+
+      '<div class="exec-slots">'+
+        slot(hh(firstHour),plan.hours.filter(function(x){return x.hour===firstHour;})[0].needed,firstHour===8?"visual tienda cerrada":"apertura y recepción")+
+        slot(hh(valle.hour),valle.needed,"valle: tareas y reposición")+
+        slot(hh(peakHour.hour),peakHour.needed,"pico: todo a vender")+
+        slot("22:00",closing.needed,"cierre y arqueo")+
+      '</div>'+
+      '<p class="sub" style="margin:10px 0 0">'+plan.people+' personas · '+hrs(plan.workedHours)+' trabajadas ('+hrs(plan.taskHours)+' de tareas) · '+eur(plan.sales)+' de ventas esperadas · '+eur(plan.cost)+' de personal.</p>'+
+    '</div><div><h3 style="margin-bottom:8px">Las 3 acciones del día</h3><ol class="exec-actions">'+
+      '<li>'+a1+'</li><li>'+a2+'</li><li>'+a3+'</li></ol></div></div>';
+  function slot(t,n,d){
+    return '<div class="exec-slot"><div class="t">'+t+'</div><div class="n">'+n+'</div><div class="d">personas<br>'+d+'</div></div>';
+  }
+}
+
+function renderTasks(plan,r,taskShare){
+  $("taskSub").textContent="El "+plan.day.name.toLowerCase()+" la carga de trabajo es de "+hrs(plan.salesNeededHours+plan.taskHours)+
+    ": "+hrs(plan.salesNeededHours)+" de venta en planta y caja y "+hrs(plan.taskHours)+" de tareas y servicios que no se ven en la caja registradora pero sin los cuales no hay venta."+
+    (plan.visual==="big"?" Hoy además hay cambio visual grande con tienda cerrada.":plan.visual==="light"?" Hoy además hay cambio visual ligero en valle.":"");
+  var total=plan.salesNeededHours+plan.taskHours;
+  var wV=plan.salesNeededHours/total*100, wT=100-wV;
+  $("taskStack").innerHTML=
+    '<div class="venta" style="width:'+wV.toFixed(1)+'%" title="Venta '+hrs(plan.salesNeededHours)+'"></div>'+
+    '<div class="tareas" style="width:'+wT.toFixed(1)+'%" title="Tareas '+hrs(plan.taskHours)+'"></div>';
+  var prevLegend=document.getElementById("taskStackLegend");
+  if(prevLegend) prevLegend.remove();
+  $("taskStack").insertAdjacentHTML("afterend",
+    '<div class="legend" id="taskStackLegend"><span><i class="sw" style="background:var(--teal2)"></i> Venta en planta y caja: '+hrs(plan.salesNeededHours)+' · '+pct(wV)+'</span>'+
+    '<span><i class="sw" style="background:var(--task-fill)"></i> Tareas y servicios (probadores, devoluciones, almacén, visual, apertura y cierre): '+hrs(plan.taskHours)+' · '+pct(wT)+'</span></div>');
+
+  $("taskStackRead").textContent="De cada 10 horas de trabajo del equipo, unas "+fmt1.format(wT/10)+
+    " no son vender: son recibir, etiquetar, reponer, hacer visual, abrir y cerrar. Parte se absorbe en las horas valle con el equipo que ya está en tienda ("+
+    hrs(plan.absorbed)+"); el resto exige personas u horas que hay que planificar, no improvisar.";
+  var diffH=plan.workedHours-plan.soWorked, diffE=plan.cost-plan.soCost, diffP=plan.laborPct-plan.soPct;
+  $("taskCompare").innerHTML=
+    '<div class="cmp"><div class="label">Si solo cuentas la venta</div><div class="value">'+pct(plan.soPct)+'</div>'+
+      '<div class="note">'+hrs(plan.soWorked)+' trabajadas · '+eur(plan.soCost)+'. Es el número bonito… y falso: las tareas se hacen igual, robando manos a la planta.</div></div>'+
+    '<div class="cmp real"><div class="label">Contando todas las tareas</div><div class="value">'+pct(plan.laborPct)+'</div>'+
+      '<div class="note">'+hrs(plan.workedHours)+' trabajadas · '+eur(plan.cost)+'. El coste real de abrir, vender, reponer y cerrar bien.</div></div>'+
+    '<div class="cmp"><div class="label">Lo que cuesta el trabajo invisible</div><div class="value">+'+eur(diffE)+'</div>'+
+      '<div class="note">+'+hrs(diffH)+' y +'+fmt1.format(diffP)+' puntos de coste laboral este día. No pagarlo en horas se paga en roturas, colas y tienda desordenada.</div></div>';
+
+  var maxH=Math.max.apply(null,plan.tasks.map(function(t){return t.hours;}));
+  $("taskList").innerHTML=plan.tasks.map(function(t){
+    var m=t.meta||{};
+    return '<article class="task-row'+(t.cat==="venta"?" venta":"")+'">'+
+      '<div><strong>'+t.name+'</strong> <span class="pill '+(t.cat==="venta"?"normal":"cerrada")+'">'+(t.cat==="venta"?"venta":"tarea")+'</span></div>'+
+      '<div class="hrs">'+hrs(t.hours)+'<small>horas-persona</small></div>'+
+      '<div class="task-bar"><i style="width:'+(maxH?t.hours/maxH*100:0).toFixed(1)+'%"></i></div>'+
+      '<div class="detail">'+
+        '<span><b>Qué incluye:</b> '+m.includes+'</span>'+
+        '<span><b>Cuándo:</b> '+m.when+' <b>Quién:</b> '+m.who+'</span>'+
+        '<span class="example">'+m.example+'</span>'+
+        '<span class="risk"><b>Si no se hace:</b> '+m.risk.replace(/^Si [^:]*: /,"")+'</span>'+
+      '</div></article>';
+  }).join("");
+}
+
+function renderCurve(plan,r,avgTraffic,peakHour,valle){
+  var firstHour=plan.hours.filter(function(x){return x.needed>0;})[0].hour;
+  $("curveSub").textContent=fmt.format(plan.traffic)+" clientes · pico "+hh(peakHour.hour)+" con "+peakHour.needed+" personas · jornada "+hh(firstHour)+"–23:00, tareas incluidas.";
+  renderChart(plan);
+  $("hourRows").innerHTML=plan.hours.map(function(x){
+    var k=x.open?kindOf(x.traffic,avgTraffic):"cerrada";
+    var taskNames=x.tasks.filter(function(t){return t.fte>=0.15;})
+      .map(function(t){return t.name.toLowerCase();}).join(", ");
+    var meta=x.open?
+      fmt.format(x.traffic)+' clientes · '+eur(x.sales)+' <span class="pill '+k+'">'+k+'</span><br>venta '+fmt1.format(x.salesRaw)+' pers. + tareas '+fmt1.format(x.taskFte)+' pers.'+(taskNames?' ('+taskNames+')':''):
+      '<span class="pill cerrada">tienda cerrada</span><br>'+(taskNames?taskNames:'sin equipo necesario');
+    return '<div class="hour-row'+(x.open?"":" closed")+'"><div class="h">'+hh(x.hour)+'</div>'+
+      '<div class="meta">'+meta+'</div>'+
+      '<div class="people">'+x.needed+'<small>personas</small></div></div>';
+  }).join("");
+  var morning=plan.hours.filter(function(x){return x.hour===9;})[0];
+  $("curveRead").textContent="Lectura rápida: a las 09:00, con la tienda aún cerrada, ya hacen falta "+morning.needed+
+    " personas (preparación, apertura de caja"+(plan.effBoxes?", recepción":"")+"). A las "+hh(valle.hour)+" solo entran "+fmt.format(valle.traffic)+
+    " clientes: es el momento de etiquetar, reponer y hacer visual. A las "+hh(peakHour.hour)+" entran "+fmt.format(peakHour.traffic)+
+    ": tareas pausadas y todo el equipo a vender y a caja.";
+}
+
+var CHART={
+  dark:{bar:"#2a9d8c",peak:"#45c4b0",valle:"rgba(148,163,158,.45)",value:"#eef2f1",
+    hour:"#b8c2bf",closedHour:"#96a39f",shade:"rgba(255,255,255,.05)",axis:"#343e43",
+    sales:"#9aa8a3",people:"#e8eeec",dot:"#45c4b0",dotStroke:"#171b1d",peopleLabel:"#e8eeec"},
+  light:{bar:"#3d9c8d",peak:"#0e7c6f",valle:"#c4d8d3",value:"#1a1f1e",
+    hour:"#4c5754",closedHour:"#66716d",shade:"rgba(26,31,30,.06)",axis:"#dde3e1",
+    sales:"#8a9691",people:"#1a1f1e",dot:"#0e7c6f",dotStroke:"#ffffff",peopleLabel:"#1a1f1e"}
+};
+function renderChart(plan){
+  var c=CHART[state.theme];
+  var W=720,H=320,padL=36,padR=64,padT=26,padB=34;
+  var iw=W-padL-padR, ih=H-padT-padB;
+  var vals=plan.hours.map(function(x){return state.metric==="traffic"?x.traffic:x.sales;});
+  var maxV=Math.max.apply(null,vals)*1.15||1;
+  var maxP=Math.max.apply(null,plan.hours.map(function(x){return x.needed;}))*1.25||1;
+  var bw=iw/HOURS.length;
+  var avg=plan.traffic/12;
+  var shade="";
+  plan.hours.forEach(function(x,i){
+    if(!x.open) shade+='<rect x="'+(padL+i*bw)+'" y="'+padT+'" width="'+bw+'" height="'+ih+'" fill="'+c.shade+'"/>';
+  });
+  var bars=plan.hours.map(function(x,i){
+    var v=vals[i], h=ih*v/maxV;
+    var k=x.open?kindOf(x.traffic,avg):"cerrada";
+    var fill=k==="pico"?c.peak:(k==="valle"?c.valle:c.bar);
+    return (x.open?'<rect x="'+(padL+i*bw+3)+'" y="'+(padT+ih-h)+'" width="'+(bw-6)+'" height="'+h+'" rx="5" fill="'+fill+'">'+
+      '<title>'+hh(x.hour)+': '+fmt.format(x.traffic)+' clientes, '+eur(x.sales)+', '+x.needed+' personas (venta + tareas)</title></rect>'+
+      '<text x="'+(padL+i*bw+bw/2)+'" y="'+(padT+ih-h-6)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="'+c.value+'">'+
+        (state.metric==="traffic"?fmt.format(x.traffic):fmt.format(x.sales))+'</text>':"")+
+      '<text x="'+(padL+i*bw+bw/2)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="'+(x.open?c.hour:c.closedHour)+'">'+x.hour+'</text>';
+  }).join("");
+  var pts=plan.hours.map(function(x,i){
+    return (padL+i*bw+bw/2)+","+(padT+ih-ih*x.needed/maxP);
+  }).join(" ");
+  var salesPts=plan.hours.filter(function(x){return x.open;}).map(function(x){
+    var i=HOURS.indexOf(x.hour);
+    return (padL+i*bw+bw/2)+","+(padT+ih-ih*x.salesNeeded/maxP);
+  }).join(" ");
+  var dots=plan.hours.map(function(x,i){
+    var cx=padL+i*bw+bw/2, cy=padT+ih-ih*x.needed/maxP;
+    return '<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="'+c.dot+'" stroke="'+c.dotStroke+'" stroke-width="1.5"/>'+
+      '<text x="'+cx+'" y="'+(cy-10)+'" text-anchor="middle" font-size="12" font-weight="800" fill="'+c.peopleLabel+'">'+x.needed+'</text>';
+  }).join("");
+  $("chart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Curva de demanda y personas necesarias por hora, incluyendo antes de abrir y tras cerrar">'+
+    shade+
+    '<line x1="'+padL+'" y1="'+(padT+ih)+'" x2="'+(W-padR)+'" y2="'+(padT+ih)+'" stroke="'+c.axis+'"/>'+
+    bars+
+    '<polyline points="'+salesPts+'" fill="none" stroke="'+c.sales+'" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>'+
+    '<polyline points="'+pts+'" fill="none" stroke="'+c.people+'" stroke-width="2.5" stroke-linejoin="round"/>'+dots+
+    '<text x="'+(W-padR+6)+'" y="'+(padT+4)+'" font-size="11" fill="'+c.peopleLabel+'">personas</text>'+
+    '</svg>';
+  $("legendBars").textContent=state.metric==="traffic"?"Barras: clientes que entran por hora":"Barras: ventas esperadas por hora (€)";
+}
+
+function renderHeat(week){
+  var maxNeeded=Math.max.apply(null,week.reduce(function(a,p){return a.concat(p.hours.map(function(x){return x.needed;}));},[]));
+  var head='<div class="heat-row"><div></div>'+HOURS.map(function(h){return '<div class="heat-head">'+h+'</div>';}).join("")+'</div>';
+  $("heat").innerHTML=head+week.map(function(p,i){
+    return '<div class="heat-row"><button type="button" class="heat-day" data-day="'+i+'" aria-pressed="'+(i===state.day)+'" aria-label="Ver '+p.day.name+'">'+p.day.short+'</button>'+
+      p.hours.map(function(x){
+        var a=x.needed?0.10+0.85*(x.needed/maxNeeded):0.03;
+        var light=state.theme==="light";
+        var rgb=light?"14,124,111":"42,157,140";
+        var ink=light?"#12312b":"#eef2f1";
+        return '<button type="button" class="cell'+(i===state.day?" sel":"")+(x.open?"":" closed")+'" data-day="'+i+'" '+
+          'style="background:rgba('+rgb+','+a.toFixed(2)+');color:'+ink+'" '+
+          'aria-label="'+p.day.name+' '+hh(x.hour)+(x.open?"":", tienda cerrada")+': '+x.needed+' personas, '+fmt.format(x.traffic)+' clientes, tareas '+fmt1.format(x.taskFte)+' personas">'+x.needed+'</button>';
+      }).join("")+'</div>';
+  }).join("");
+}
+
+function allocate(total,count){
+  var secs=SECTIONS.slice(0,count);
+  var shareSum=secs.reduce(function(a,x){return a+x.share;},0);
+  var base=secs.map(function(){return total>=count?1:0;});
+  var rest=total-base.reduce(function(a,b){return a+b;},0);
+  var raw=secs.map(function(x){return x.share/shareSum*Math.max(0,rest);});
+  var extra=raw.map(function(x){return Math.floor(x);});
+  var left=rest-extra.reduce(function(a,b){return a+b;},0);
+  var order=raw.map(function(x,i){return {i:i,frac:x-Math.floor(x)};})
+    .sort(function(a,b){return b.frac-a.frac;});
+  for(var k=0;k<left;k++) extra[order[k%order.length].i]++;
+  return base.map(function(b,i){return b+extra[i];});
+}
+
+function renderShifts(plan,r,peakHour){
+  var groups={};
+  plan.shifts.forEach(function(s){
+    var key=s.start+"-"+s.end+"-"+(s.hasBreak?s.breakAt:"")+"-"+(s.relief?"R":"");
+    if(!groups[key]) groups[key]={s:s,n:0};
+    groups[key].n++;
+  });
+  var groupList=Object.keys(groups).map(function(k){return groups[k];})
+    .sort(function(a,b){return a.s.start-b.s.start||a.s.end-b.s.end;});
+  var over=plan.workedHours-plan.neededHours;
+  $("shiftSub").textContent="Para el "+plan.day.name.toLowerCase()+" hacen falta "+plan.people+
+    " personas y "+hrs(plan.workedHours)+" trabajadas, contando pre-apertura y post-cierre. Ningún turno pasa de "+r.maxHours+
+    " horas"+(r.breakMin?"; los de 6+ horas llevan descanso de "+r.breakMin+" minutos por bloques de sección, con relevo para no bajar nunca del mínimo de cada zona ni dejar caja o probadores solos":"")+".";
+  $("shifts").innerHTML=groupList.map(function(g){
+    var s=g.s, len=s.end-s.start;
+    var startH=HOURS[s.start], endH=HOURS[s.end-1]+1;
+    var role=s.relief?"Relevo de descansos por bloques":
+      startH===8?"Equipo visual con tienda cerrada + apertura":
+      startH===9?"Apertura: briefing, cajas, muelle y secciones":
+      endH===23?"Cierre: recuperación por secciones y arqueos":
+      len<=4?"Refuerzo de pico (caja, probadores, secciones)":"Turno de planta por secciones";
+    return '<div class="shift"><span class="when">'+hh(startH)+" – "+hh(endH)+'</span>'+
+      '<span class="count">× '+g.n+(g.n===1?" persona":" personas")+'</span>'+
+      '<span class="meta">'+role+' · '+len+' h'+(s.hasBreak?' · descanso '+r.breakMin+' min hacia las '+hh(s.breakAt):'')+'</span></div>';
+  }).join("")+
+  '<p class="sub" style="margin:6px 0 0">Colchón: '+hrs(Math.max(0,over))+
+  ' trabajadas por encima del mínimo calculado (los turnos no se cortan a la carta). No es tiempo perdido: es el margen para imprevistos, una cola que se forma o una recepción que se alarga.</p>';
+
+  var size=plan.size;
+  var cajaPeople=Math.min(size.cajas,Math.max(2,Math.ceil(peakHour.trans/32)));
+  var probPeople=Math.max(2,Math.ceil(peakHour.trans/75));
+  var jefeTurno=1;
+  var plantaPeople=Math.max(0,peakHour.needed-cajaPeople-probPeople-jefeTurno);
+  var secs=SECTIONS.slice(0,size.sections);
+  var shareSum=secs.reduce(function(a,x){return a+x.share;},0);
+  var alloc=allocate(plantaPeople,size.sections);
+  $("sectionSub").textContent="A las "+hh(peakHour.hour)+" hay "+peakHour.needed+" personas y las tareas están pausadas: "+
+    cajaPeople+" en caja ("+fmt.format(peakHour.trans)+" cobros en esa hora), "+probPeople+" en probadores, 1 jefe de turno flotando y "+
+    plantaPeople+" en planta. Ninguna sección baja de 1 persona y cada una lleva a su responsable incluido:";
+  $("sections").innerHTML=
+    '<div class="sec-row"><div><strong>Jefe/a de turno</strong><div class="meta">flota sin sección fija · cola, probadores y atascos</div></div>'+
+      '<div class="n">1<small>persona</small></div></div>'+
+    '<div class="sec-row"><div><strong>Caja central</strong><div class="meta">'+cajaPeople+" de "+size.cajas+' cajas abiertas · relevo asegurado</div></div>'+
+      '<div class="n">'+cajaPeople+'<small>personas</small></div></div>'+
+    '<div class="sec-row"><div><strong>Probadores</strong><div class="meta">'+size.probadores+' probadores · cola, tallas y devolución a planta</div></div>'+
+      '<div class="n">'+probPeople+'<small>personas</small></div></div>'+
+    secs.map(function(s,i){
+      return '<div class="sec-row"><div><strong>'+s.name+'</strong><div class="meta">'+fmt.format(s.share/shareSum*100)+' % de las ventas · '+s.note+'</div></div>'+
+        '<div class="n">'+alloc[i]+'<small>personas</small></div></div>';
+    }).join("");
+}
+
+function jefeText(plan,x,r,avgTraffic,peakHour){
+  var h=x.hour, k=x.open?kindOf(x.traffic,avgTraffic):"cerrada";
+  var tasks=x.tasks.filter(function(t){return t.fte>=0.15;}).map(function(t){return t.name.toLowerCase();});
+  var taskTxt=tasks.length?tasks.join(", "):"";
+  if(h===8){
+    if(x.needed>0) return {phase:"Antes de abrir · tienda cerrada",
+      what:"<b>Cambio visual grande.</b> Equipo visual dentro con la tienda cerrada: escaparate y mesas principales sin clientes de por medio.",
+      warn:"Aviso: esto es un turno extra planificado, no «llegar un poco antes» sin pagarlo."};
+    return {phase:"Tienda cerrada",
+      what:"Nadie dentro todavía. Solo se entra a esta hora si hay cambio visual grande o recepción excepcional.",
+      warn:""};
+  }
+  if(h===9) return {phase:"Antes de abrir",
+    what:"<b>Briefing de apertura con jefes de sección, apertura de cajas por planta</b>"+(plan.effBoxes?", y el equipo de almacén empieza la <b>recepción por el muelle</b> ("+plan.effBoxes+" cajas, "+plan.palets+" palets hoy)":"")+
+      ". Meta vs. last year, pico a las "+hh(peakHour.hour)+", mínimos por sección, descansos por bloques y tareas con dueño.",
+    warn:"Aviso: no se abre sin fondos contados en cada planta, probadores vacíos, click & collect al día y cada sección con su responsable."};
+  if(h===10) return {phase:"Apertura",
+    what:"Tienda abierta en todas las plantas. Cada sección atiende a los primeros clientes mientras almacén sigue con "+(taskTxt||"reposición")+". Los jefes de sección comprueban que lo nuevo está en planta con precio y alarma y que no hay roturas de tallas clave.",
+    warn:plan.effBoxes?"Aviso: la recepción no roba gente de planta si empieza a entrar público; se pausa y se retoma en el valle.":""};
+  if(h===11||h===12) return {phase:k==="valle"?"Hora valle":"Media mañana",
+    what:"Momento de <b>"+(taskTxt||"reposición y orden")+"</b>. Cada jefe de sección revisa su informe de roturas y decide qué sube hoy de almacén; inventario cíclico y formación van en esta ventana.",
+    warn:"Aviso: etiquetado y visual se hacen ahora o no se hacen; en el pico no habrá manos."};
+  if(h===13||h===14) return {phase:"Mediodía",
+    what:"Ritmo medio y <b>descansos por bloques de sección</b>, con relevo en caja y probadores de cada planta: quien descansa avisa y espera a que llegue su sustituto.",
+    warn:"Aviso: ninguna sección baja de su mínimo por los descansos, y ninguna caja queda sin relevo."};
+  if(h===15||h===16) return {phase:"Valle de tarde · preparar el pico",
+    what:"Última ventana tranquila: terminar <b>"+(taskTxt||"etiquetado y reposición")+"</b>, probadores vacíos, mesas perfectas, pedidos click & collect preparados y briefing corto del pico por planta: caja, probadores y cada sección con nombre y apellido.",
+    warn:"Aviso: lo que no quede repuesto a las 17:00 será rotura de stock a las 19:00."};
+  if(h===17) return {phase:"Subida hacia el pico",
+    what:"Se <b>pausan las tareas</b>: carros fuera de pasillos, picking detenido y todo el equipo a planta, probadores y caja. Cada jefe de turno se coloca donde ve su planta entera.",
+    warn:"Aviso: nada de empezar recepción, etiquetado ni visual a esta hora."};
+  if(h>=18&&h<=20) return {phase:"Hora pico",
+    what:"<b>Todo el equipo a vender:</b> secciones cubiertas con su responsable, probadores con equipo propio y cajas reforzadas por planta ("+fmt.format(x.trans)+" cobros previstos esta hora). El jefe de turno flota y mueve gente donde se forma el atasco.",
+    warn:"Aviso: nadie en almacén ni de descanso en el pico; cada persona que falta se paga en conversión."};
+  if(h===21) return {phase:"Última hora abierta",
+    what:"Cierre suave por plantas: últimos clientes bien atendidos, recoger probadores, primera recuperación de mesas y preparar el cierre. No se empiezan tareas largas ni picking nuevo.",
+    warn:"Aviso: el arqueo espera a que la tienda esté vacía; contar dinero con cola es buscar un descuadre."};
+  return {phase:"Tras cerrar · tienda cerrada",
+    what:"<b>Cierre y recuperación por secciones + arqueos de todas las cajas con cierre Z</b>, ronda con prevención y alarma, sin prisa."+
+      (plan.visual==="big"?" Hoy además, <b>visual grande post-cierre</b> con el equipo extra.":""),
+    warn:"Aviso: nadie cierra una planta solo de noche ni se va sin cuadrar su caja."};
+}
+
+function renderJefe(plan,r,avgTraffic,peakHour){
+  $("jefeSub").textContent="El "+plan.day.name.toLowerCase()+" de un jefe de tienda, franja a franja: qué toca, cuántas personas hacen falta y qué vigilar. "+
+    "Tienda abierta 10:00–22:00 en "+plan.size.plantas.toLowerCase()+"; el trabajo empieza antes en el muelle y termina después en la recuperación.";
+  $("jefeRows").innerHTML=plan.hours.map(function(x){
+    var j=jefeText(plan,x,r,avgTraffic,peakHour);
+    return '<div class="jefe-row'+(x.open?"":" closed")+'">'+
+      '<div><div class="h">'+hh(x.hour)+'</div><div class="phase">'+j.phase+'</div></div>'+
+      '<div><div class="what">'+j.what+'</div>'+(j.warn?'<div class="warn">'+j.warn+'</div>':"")+'</div>'+
+      '<div class="people">'+x.needed+'<small>personas</small></div></div>';
+  }).join("");
+}
+
+function renderCost(week,plan,r,weekPct,weekSoPct,weekTask){
+  $("costSub").textContent="Objetivo: que el personal no pase del "+pct(r.target)+" de las ventas, contando todas las tareas. La semana completa sale al "+
+    pct(weekPct)+" real; si solo contaras la venta parecería "+pct(weekSoPct)+", pero las "+hrs(weekTask)+" de tareas de la semana se harían igual.";
+  $("costBars").innerHTML=week.map(function(p){
+    var w=Math.min(100,p.laborPct/(r.target*1.8)*100);
+    return '<div class="bar-row"><div>'+p.day.name+'</div>'+
+      '<div class="bar-track"><div class="bar-fill'+(p.laborPct>r.target?" over":"")+'" style="width:'+w.toFixed(1)+'%"></div></div>'+
+      '<div class="val">'+pct(p.laborPct)+'</div></div>';
+  }).join("");
+  var worst=week.reduce(function(a,p){return p.laborPct>a.laborPct?p:a;},week[0]);
+  var best=week.reduce(function(a,p){return p.laborPct<a.laborPct?p:a;},week[0]);
+  $("costRead").textContent="Productividad de hoy: "+eur(plan.sales/plan.workedHours)+" de ventas por hora-persona trabajada. El día más eficiente es el "+best.day.name.toLowerCase()+" ("+pct(best.laborPct)+
+    "): mucha venta por hora de equipo. El más caro es el "+worst.day.name.toLowerCase()+" ("+pct(worst.laborPct)+
+    "): entran menos clientes pero la recepción, el etiquetado, la apertura y el cierre cuestan casi lo mismo. Ahí no se recorta equipo: se usa el valle para dejar la tienda lista para el pico y para el fin de semana.";
+}
+
+function renderActions(plan,week,r,peakHour,valle,weekPct){
+  var avg=plan.traffic/12;
+  var picoHours=plan.hours.filter(function(x){return x.open&&kindOf(x.traffic,avg)==="pico";});
+  var picoTxt=picoHours.length?hh(picoHours[0].hour)+"–"+hh(picoHours[picoHours.length-1].hour+1):hh(peakHour.hour);
+  var sat=week[5], mon=week[0];
+  var cards=[];
+  cards.push({icon:"📦",title:"Recepción por la mañana, nunca en el pico",
+    body:plan.effBoxes?("Hoy llegan "+plan.effBoxes+" cajas ("+plan.palets+" palets) por el muelle: descarga, conteo y entrada en sistema antes de que la tienda se llene. Si el camión llega a las "+hh(peakHour.hour)+
+      ", se descarga y se deja en almacén; el conteo espera al valle. Programar la recepción en hora pico es quitar manos a la venta justo cuando más vale cada persona.")
+      :"Hoy no hay reparto: aprovecha la mañana para reposición fuerte y visual. Los días con camión, la recepción va por la mañana, nunca en el pico.",
+    who:"Quién: equipo de almacén y jefe de almacén · Cuándo: 09:00–12:00"});
+  cards.push({icon:"🏷️",title:"Etiquetado y alarmado en los valles",
+    body:"Las "+fmt.format(plan.unitsTagged)+" prendas de hoy se etiquetan y alarman en las horas tranquilas ("+hh(valle.hour)+" es la más floja). "+
+      "Prenda sin precio no se cobra y prenda sin alarma se pierde: si el etiquetado se deja «para cuando haya un hueco», el hueco no llega y la mercancía no sale a planta.",
+    who:"Quién: equipo en valle, sin atender a la vez · Cuándo: mañana y primera tarde"});
+  if(plan.visual==="big"){
+    cards.push({icon:"🪟",title:"Visual grande = turno extra con tienda cerrada",
+      body:"Nueva colección o campaña no se monta entre cliente y cliente: hoy el plan mete equipo de 08:00 a 10:00 y de 22:00 a 23:00. "+
+        "Cuesta horas, sí, pero la alternativa es una tienda patas arriba en el pico ("+picoTxt+") y el cambio a medias dos días.",
+      who:"Quién: equipo visual reforzado · Cuándo: antes de abrir y tras cerrar"});
+  }else if(plan.visual==="light"){
+    cards.push({icon:"🪟",title:"Visual ligero en valle, con hora de fin",
+      body:"El cambio de hoy cabe en las horas tranquilas, pero ponle hora de fin antes de la subida de las 17:00: mesas a medias y carros en pasillos durante el pico cuestan más ventas de lo que luce el cambio.",
+      who:"Quién: 1–2 personas con ojo visual · Cuándo: valles de mañana y tarde"});
+  }else{
+    cards.push({icon:"🪟",title:"Visual de mantenimiento cada día",
+      body:"Sin cambio grande hoy, toca mantenimiento: escaparate, mesas, maniquíes y cartelería en los valles. "+
+        "El día que llegue la nueva colección, elige «cambio grande» en las reglas y mira el turno extra con tienda cerrada que hace falta.",
+      who:"Quién: responsable visual · Cuándo: horas valle"});
+  }
+  cards.push({icon:"🧾",title:"Caja nunca sin relevo, arqueo nunca con cola",
+    body:"En el pico ("+hh(peakHour.hour)+") hay unos "+fmt.format(peakHour.trans)+" cobros en una hora: cajas reforzadas por planta, devoluciones en mostrador separado y relevos pactados antes de los descansos. "+
+      "La apertura de caja se hace antes de las 10:00 y el arqueo con cierre Z tras las 22:00, con la tienda vacía: 1 responsable, 30 minutos, sin prisa.",
+    who:"Quién: equipo de caja central + responsable en apertura/cierre · Cuándo: todo el día"});
+  cards.push({icon:"🧺",title:"Reposición antes del pico o rotura en el pico",
+    body:"Hoy se venden unas "+fmt.format(plan.unitsSold)+" prendas. La reposición fuerte va en el valle de tarde (15:00–17:00): tallas rellenas, probadores vacíos, mesas perfectas. "+
+      "En el pico ("+picoTxt+") solo probadores y urgencias: cada persona en almacén es un cliente sin atender.",
+    who:"Quién: planta por secciones · Cuándo: valles, fuerte antes de las 17:00"});
+  if(plan.laborPct>r.target){
+    cards.push({icon:"⚖️",title:"El coste real se pasa del objetivo: ajusta sin romper el servicio",
+      body:"El "+plan.day.name.toLowerCase()+" sale al "+pct(plan.laborPct)+" contando todo, frente al objetivo del "+pct(r.target)+
+        ". Antes de recortar, mira dónde: ¿demasiadas cajas un día flojo?, ¿etiquetado que puede esperar a mañana?, ¿clientes por persona de "+r.perPerson+" a "+(r.perPerson+3)+
+        " si el servicio lo aguanta? Recortar el pico o la apertura/cierre sale caro: se pierde más venta y orden del que se ahorra.",
+      who:"Quién: quien hace el cuadrante · Cuándo: al planificar la semana"});
+  }else{
+    cards.push({icon:"✅",title:"Coste bajo control contando todo: protege el pico",
+      body:"El "+plan.day.name.toLowerCase()+" sale al "+pct(plan.laborPct)+" real, dentro del objetivo del "+pct(r.target)+
+        ", con las tareas ya dentro. Con ese margen, la prioridad no es ahorrar una hora: es que a las "+hh(peakHour.hour)+" no falte nadie y que la tienda abra y cierre como debe.",
+      who:"Quién: jefe/a de sección · Cuándo: antes del pico"});
+  }
+  cards.push({icon:"🧭",title:"Mínimos por sección: el suelo que no se negocia",
+    body:"Con "+plan.size.sections+" secciones abiertas, el mínimo de "+r.minStaff+" personas no es un capricho: es 1 persona por sección, caja y jefe de turno. "+
+      "Si un descanso o una baja deja una sección sola, se mueve gente de la zona más tranquila o entra el relevo; lo que no se hace es dejar Mujer o Niño/a sin nadie en el pico.",
+    who:"Quién: jefe de turno por planta · Cuándo: todo el día"});
+  cards.push({icon:"🛍️",title:"Click & collect con volumen, sin robar el pico",
+    body:"Hoy hay unos "+plan.orders+" pedidos online: picking en valles, hora límite clara y solo entregas en el pico. "+
+      "Si el picking se hace con los pasillos llenos, se bloquea la tienda y el stock deja de ser fiable para planta y online a la vez.",
+    who:"Quién: equipo omnicanal/almacén · Cuándo: valles y entrega reforzada a última hora"});
+  cards.push({icon:"🔢",title:"Inventario cíclico: stock fiable o venta perdida",
+    body:"Una sección contada cada mañana entre semana mantiene el sistema honesto: tallas que existen, roturas reales y click & collect que no promete lo que no hay. "+
+      "En una tienda de "+plan.size.m2+", esperar al inventario general es gestionar a ciegas todo el año.",
+    who:"Quién: jefe de sección con su equipo · Cuándo: mañanas en valle"});
+  cards.push({icon:"🎄",title:"Campañas y aperturas: el plan se hace semanas antes",
+    body:"Rebajas, Navidad, nueva colección o apertura: prueba la demanda en +40/+60 % y el cambio visual grande, y mira el equipo que sale. "+
+      "Ese es el momento de contratar refuerzos y formarlos, no la semana del pico con la plantilla de "+plan.size.plantilla+" ya al límite.",
+    who:"Quién: dirección y subdirección · Cuándo: planificación de campaña"});
+  cards.push({icon:"📅",title:"La semana no es plana: no copies el lunes al sábado",
+    body:"El lunes necesita "+mon.people+" personas y "+hrs(mon.workedHours)+" ("+mon.effBoxes+" cajas, mucho trabajo invisible); el sábado, "+sat.people+
+      " personas y "+hrs(sat.workedHours)+" con "+eur(sat.sales)+" de ventas esperadas. El mismo cuadrante todos los días significa sobrar el lunes y ahogarse el sábado.",
+    who:"Quién: quien hace el cuadrante · Cuándo: cada semana"});
+  $("actions").innerHTML=cards.map(function(c){
+    return '<article class="card action"><div class="icon" aria-hidden="true">'+c.icon+'</div>'+
+      '<h3 style="margin-top:6px">'+c.title+'</h3><p>'+c.body+'</p><p class="who">'+c.who+'</p></article>';
+  }).join("");
+}
+
+document.addEventListener("click",function(e){
+  var sizeBtn=e.target.closest("[data-size]");
+  if(sizeBtn){
+    state.size=sizeBtn.getAttribute("data-size");
+    var z=SIZES[state.size];
+    $("minStaff").value=z.minStaff;
+    $("perPerson").value=z.perPerson;
+    $("boxes").value=z.boxes;
+    render();
+    return;
+  }
+  var btn=e.target.closest("[data-day]");
+  if(btn){ state.day=+btn.getAttribute("data-day"); render(); }
+});
+["minStaff","perPerson","costHour","maxHours","demand","target","breakMin","boxes","tagLevel","visual"].forEach(function(id){
+  $(id).addEventListener("input",render);
+  $(id).addEventListener("change",render);
+});
+$("themeToggle").addEventListener("click",function(){setTheme(state.theme==="light"?"dark":"light");});
+$("langEs").addEventListener("click",function(){setLanguage("es");});
+$("langEn").addEventListener("click",function(){setLanguage("en");});
+$("tglTraffic").addEventListener("click",function(){
+  state.metric="traffic";
+  $("tglTraffic").setAttribute("aria-pressed","true");
+  $("tglSales").setAttribute("aria-pressed","false");
+  render();
+});
+$("tglSales").addEventListener("click",function(){
+  state.metric="sales";
+  $("tglSales").setAttribute("aria-pressed","true");
+  $("tglTraffic").setAttribute("aria-pressed","false");
+  render();
+});
+render();
+})();
+</script>
+
+</body>
+</html>
