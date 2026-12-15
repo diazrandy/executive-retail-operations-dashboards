@@ -145,6 +145,67 @@ svg.chart{width:100%;height:auto;display:block}
 .insight.warn{background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 13%,var(--panel)),var(--panel))}
 .insight.good{background:linear-gradient(160deg,color-mix(in srgb,var(--teal) 14%,var(--panel)),var(--panel))}
 
+/* HOURLY TRACKING */
+.hourly{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:14px}
+.hourly-controls{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:18px;margin:18px 0;padding:16px;background:var(--panel2);border-radius:16px}
+.hctl label{display:block;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.hctl label output{font-family:"JetBrains Mono",monospace;color:var(--teal);font-size:1rem;float:right;letter-spacing:0}
+.hchips{display:flex;flex-wrap:wrap;gap:7px}
+.hchip{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:700;font-size:.88rem;min-height:38px}
+.hchip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.hchip[aria-pressed="true"]{color:#04211e}}
+.hctl input[type=range]{width:100%;accent-color:var(--teal);height:38px;margin:0}
+.hctl .hint{color:var(--muted);font-size:.82rem;line-height:1.4}
+.semaphore{display:flex;gap:14px;align-items:center;border-radius:16px;padding:16px 18px;margin-bottom:14px;border:1px solid var(--line)}
+.semaphore .lamp{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 0 6px color-mix(in srgb,currentColor 18%,transparent)}
+.semaphore h3{margin:0;font-size:1.12rem}
+.semaphore p{margin:3px 0 0;color:var(--muted);line-height:1.5}
+.semaphore p b{color:var(--ink)}
+.semaphore.ok{background:linear-gradient(120deg,color-mix(in srgb,var(--teal) 16%,var(--panel)),var(--panel));color:var(--teal)}
+.semaphore.risk{background:linear-gradient(120deg,color-mix(in srgb,var(--amber) 18%,var(--panel)),var(--panel));color:var(--amber)}
+.semaphore.bad{background:linear-gradient(120deg,color-mix(in srgb,#e11d48 14%,var(--panel)),var(--panel));color:#e11d48}
+.semaphore h3,.semaphore p{color:var(--ink)}
+.semaphore p{color:var(--muted)}
+.hkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.hkpi{background:var(--panel2);border-radius:16px;padding:16px}
+.hkpi .lab{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hkpi .val{font-family:"JetBrains Mono",monospace;font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:700;margin:7px 0 4px;line-height:1.05}
+.hkpi .ctx{color:var(--muted);font-size:.87rem;line-height:1.45}
+.hkpi .ctx b{color:var(--teal)}
+.hkpi .ctx b.neg{color:#e11d48}
+.hourly-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.metric-seg{display:flex;background:var(--panel2);border-radius:999px;padding:4px;gap:2px}
+.metric-seg button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.87rem;min-height:36px}
+.metric-seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.now-actions{display:grid;gap:10px}
+.now-actions h3{margin:2px 0 2px;font-size:1.05rem}
+.now-act{border:1px solid var(--line);border-radius:14px;padding:14px 16px;line-height:1.5}
+.now-act .when{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:5px}
+.now-act p{margin:0;color:var(--muted)}
+.now-act p b{color:var(--ink)}
+.tramos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.tramo{border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.tramo.current{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 35%,transparent)}
+.tramo.done{opacity:.55}
+.tramo .time{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--teal);font-size:.9rem}
+.tramo h4{margin:6px 0 7px;font-size:1rem;line-height:1.25}
+.tramo p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
+.tramo .staff{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-weight:800;font-size:.86rem}
+.tramo .state{position:absolute;top:12px;right:12px;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tramo.current .state{color:var(--teal)}
+.htbl{margin-top:20px}
+.htbl-head,.htbl-row{display:grid;grid-template-columns:.8fr 1fr 1fr 1.35fr .9fr;gap:10px;align-items:center;padding:10px 6px}
+.htbl-head{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line)}
+.htbl-row{border-bottom:1px solid var(--line);font-size:.94rem}
+.htbl-row:last-child{border-bottom:0}
+.htbl-row .hh{font-family:"JetBrains Mono",monospace;font-weight:700}
+.htbl-row .num{font-family:"JetBrains Mono",monospace;font-weight:600}
+.htbl-row.future{color:var(--muted)}
+.htbl-row .diff-ok{color:var(--teal);font-weight:800}
+.htbl-row .diff-bad{color:#e11d48;font-weight:800}
+.htbl-row .signal{font-weight:700;font-size:.86rem}
+.hourly-note{color:var(--muted);font-size:.88rem;line-height:1.55;margin:14px 0 0}
+
 /* SIMULATOR */
 .sim{background:radial-gradient(700px 300px at 90% -20%,rgba(45,212,191,.32),transparent 60%),var(--hero);
   color:var(--hero-ink);border-radius:var(--radius);padding:26px;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -172,6 +233,10 @@ svg.chart{width:100%;height:auto;display:block}
 .section-sub{color:var(--muted);margin:0 0 16px;line-height:1.55;max-width:760px}
 
 @media (max-width:900px){
+  .hourly-controls{grid-template-columns:1fr}
+  .hkpis{grid-template-columns:repeat(2,1fr)}
+  .hourly-grid{grid-template-columns:1fr}
+  .tramos{grid-template-columns:repeat(2,1fr)}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .grid2,.grid2b{grid-template-columns:1fr}
   .sim-grid{grid-template-columns:1fr}
@@ -193,6 +258,14 @@ svg.chart{width:100%;height:auto;display:block}
   .tbl-row .sec{grid-column:1/-1}
   .tbl-row .metric::before{content:attr(data-lab);display:block;font-family:Archivo,sans-serif;
     font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .hourly{padding:18px 16px}
+  .hkpis{grid-template-columns:1fr 1fr;gap:10px}
+  .hkpi{padding:14px}
+  .hkpi .val{font-size:1.18rem}
+  .tramos{grid-template-columns:1fr}
+  .htbl-head{display:none}
+  .htbl-row{grid-template-columns:1fr 1fr;row-gap:7px;padding:13px 2px}
+  .htbl-row .num::before{content:attr(data-lab);display:block;font-family:Archivo,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
   .week{height:200px;gap:5px}
   .day .dval{font-size:.62rem}
   .filters{top:0}
@@ -329,6 +402,81 @@ svg.chart{width:100%;height:auto;display:block}
       <p>Mujer lidera en ventas (<b>382.692&nbsp;€</b>, 31,9&nbsp;%) a base de tráfico, pero convierte por debajo de la media (<b>23,9&nbsp;%</b>). Hombre vende menos con mucho menos tráfico gracias a su conversión (<b>26,9&nbsp;%</b>) y ticket (<b>44,20&nbsp;€</b>).</p>
       <p class="action"><span>Acción →</span> en Mujer, foco en conversión (probadores, tallas disponibles, atención en punta); en Hombre, foco en atraer tráfico, porque su máquina de vender ya funciona.</p>
     </article>
+  </section>
+
+  <h2 class="section-title">Seguimiento por hora: el día comercial en directo</h2>
+  <p class="section-sub">La meta del día se construye desde <b>last year (LY)</b>: mismo día del año anterior +3&nbsp;% de crecimiento. Cada hora se compara el acumulado real contra el acumulado que la meta exigía a esa hora, y se recalcula el ritmo necesario para cerrar en meta. Perfil horario y escenarios <b>sintéticos</b>, coherentes con los totales del dataset (conversión ≈24,8&nbsp;%, ticket ≈36&nbsp;€).</p>
+
+  <section class="hourly" aria-label="Seguimiento comercial por hora">
+    <div class="panel-head">
+      <div>
+        <h2 style="margin:0;font-size:1.22rem;font-weight:800">¿Vamos a llegar a la meta de hoy?</h2>
+        <p class="desc" style="color:var(--muted);margin:6px 0 0;line-height:1.5;font-size:.95rem">Simula el corte a cualquier hora (10:00–22:00), con tres tipos de día y tres escenarios de desempeño. Todo se recalcula: semáforo, ritmo necesario y acciones.</p>
+      </div>
+      <span class="tag" style="font-size:.74rem;padding:5px 11px">DATOS SINTÉTICOS · SIMULACIÓN</span>
+    </div>
+
+    <div class="hourly-controls">
+      <div class="hctl">
+        <label>Tipo de día (base LY)</label>
+        <div class="hchips" id="dayChips" role="group" aria-label="Tipo de día"></div>
+        <p class="hint" id="dayHint" style="margin:9px 0 0"></p>
+      </div>
+      <div class="hctl">
+        <label>Escenario de hoy</label>
+        <div class="hchips" id="scenChips" role="group" aria-label="Escenario de desempeño"></div>
+        <p class="hint" style="margin:9px 0 0">Cómo viene el día frente a LY, hora a hora: tráfico y conversión se mueven juntos, como en tienda real.</p>
+      </div>
+      <div class="hctl">
+        <label for="cutHour">Hora de corte <output id="cutOut">18:00</output></label>
+        <input type="range" id="cutHour" min="11" max="22" step="1" value="18">
+        <p class="hint" style="margin:0">Horas ya cerradas hasta el corte. Mueve el corte y mira cómo cambia la lectura: la misma mañana floja se recupera o se agrava según el pico de tarde.</p>
+      </div>
+    </div>
+
+    <div class="semaphore" id="semaphore" role="status"></div>
+
+    <div class="hkpis">
+      <article class="hkpi"><div class="lab">Meta del día</div><div class="val" id="hMeta">—</div><div class="ctx" id="hMetaCtx"></div></article>
+      <article class="hkpi"><div class="lab" id="hCumLab">Acumulado al corte</div><div class="val" id="hCum">—</div><div class="ctx" id="hCumCtx"></div></article>
+      <article class="hkpi"><div class="lab">Ritmo necesario · resto del día</div><div class="val" id="hPace">—</div><div class="ctx" id="hPaceCtx"></div></article>
+      <article class="hkpi"><div class="lab">Proyección de cierre</div><div class="val" id="hProj">—</div><div class="ctx" id="hProjCtx"></div></article>
+    </div>
+
+    <div class="hourly-grid">
+      <div>
+        <div class="panel-head" style="margin-bottom:8px">
+          <div>
+            <h3 style="margin:0;font-size:1.05rem">Curva del día comercial · 10:00–22:00</h3>
+            <p style="color:var(--muted);margin:4px 0 0;font-size:.9rem;line-height:1.45">Barra clara: meta de la hora (LY +3&nbsp;%). Barra sólida: real, solo hasta el corte. El pico 18:00–20:00 concentra ≈26&nbsp;% de la venta del día.</p>
+          </div>
+          <div class="metric-seg" id="metricSeg" role="group" aria-label="Métrica de la curva horaria">
+            <button type="button" data-metric="sales" aria-pressed="true">Ventas</button>
+            <button type="button" data-metric="traffic" aria-pressed="false">Tráfico</button>
+            <button type="button" data-metric="conv" aria-pressed="false">Conversión</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <svg class="chart" id="hourlyChart" viewBox="0 0 900 370" role="img" aria-label="Curva por hora del día comercial frente a la meta"></svg>
+        </div>
+        <div class="legend" style="margin-top:6px">
+          <span><i class="sw" style="background:var(--teal)"></i>Real (hasta el corte)</span>
+          <span><i class="sw" style="background:var(--line)"></i>Meta de la hora · LY +3 %</span>
+          <span><i class="sw" style="background:var(--amber)"></i>Hora de corte</span>
+        </div>
+      </div>
+      <div class="now-actions">
+        <h3>Acciones aplicables ahora</h3>
+        <div id="nowActions" style="display:grid;gap:10px"></div>
+      </div>
+    </div>
+
+    <h3 style="margin:24px 0 4px;font-size:1.05rem">Plan por tramo: qué hacer según el comportamiento de cada hora</h3>
+    <p style="color:var(--muted);margin:0;line-height:1.5;font-size:.93rem">Equipo sugerido en planta según el tráfico previsto del tramo para el tipo de día elegido. El tramo actual se marca según la hora de corte.</p>
+    <div class="tramos" id="tramos"></div>
+
+    <div class="htbl" id="hourlyTable" aria-label="Detalle hora a hora"></div>
+    <p class="hourly-note"><b>Cómo leerlo en tienda:</b> si el acumulado va por debajo de la meta acumulada, no se espera al cierre: se actúa en la siguiente hora pico, que es donde el tráfico permite recuperar. Si el valle va flojo pero el pico aún no llega, la acción es preparar (reposición, visual, descansos hechos) para convertir el pico al máximo. La conversión necesaria del resto del día sale de dividir las ventas que faltan entre el tráfico previsto y el ticket medio.</p>
   </section>
 
   <section class="sim" aria-label="Simulador comercial">
@@ -618,6 +766,280 @@ function renderTable(dates){
   }).join("");
   el("compTable").innerHTML=head+body;
 }
+
+/* ---------- Seguimiento por hora (sintético) ---------- */
+var HOURS=[10,11,12,13,14,15,16,17,18,19,20,21];
+/* Perfil del día comercial: peso del tráfico, conversión y ticket por hora.
+   Calibrado para reproducir los totales del dataset: conversión ≈24,8 %, ticket ≈36 €. */
+var H_TRAFFIC=[.045,.075,.105,.095,.070,.055,.060,.085,.115,.130,.100,.065];
+var H_CONV=[.270,.260,.235,.225,.230,.240,.235,.240,.250,.255,.260,.270];
+var H_TICKET=[34,35,36,37,36,35,35,36,37,38,37,36];
+var DAY_TYPES=[
+  {id:"lunes", label:"Lunes · valle", ly:10450, traffic:1180, hint:"LY lunes: 10.450 € · 1.180 visitas. Día de tareas operativas y preparación."},
+  {id:"medio", label:"Jueves · medio", ly:13600, traffic:1520, hint:"LY jueves: 13.600 € · 1.520 visitas. El día tipo entre semana."},
+  {id:"sabado",label:"Sábado · pico", ly:18250, traffic:2075, hint:"LY sábado: 18.250 € · 2.075 visitas. Aquí se gana la semana."}
+];
+var SCENARIOS=[
+  {id:"flojo", label:"Día flojo", factors:[.98,.97,.95,.94,.96,.98,.97,.95,.94,.95,.97,.99]},
+  {id:"ritmo", label:"En ritmo",  factors:[1.04,1.03,1.02,1.01,1.03,1.04,1.02,1.03,1.04,1.03,1.04,1.05]},
+  {id:"fuerte",label:"Día fuerte",factors:[1.09,1.08,1.07,1.06,1.08,1.09,1.08,1.09,1.11,1.12,1.10,1.09]}
+];
+var TRAMOS=[
+  {from:10,to:12,name:"Apertura con intención",desc:"Poco tráfico pero el que más convierte (26–27 %): cliente que viene a comprar. Tienda impecable desde la apertura, tallas completas y atención inmediata; nada de reposición visible.",action:"Foco ticket/UPT: venta completa y cross-selling, la conversión ya viene dada."},
+  {from:12,to:15,name:"Mediodía de paseo",desc:"Sube el tráfico y cae la conversión (22,5–23,5 %): mucha visita de exploración. Es la hora de captar, no solo de cobrar.",action:"Foco conversión: saludo en 30 segundos, probadores ágiles, producto héroe en pasillo."},
+  {from:15,to:17,name:"Valle de preparación",desc:"El tráfico toca fondo (≈5,5–6 %/hora). Vender aquí cuesta el doble que en el pico; el valor está en dejar la tienda lista.",action:"Reposición, visual y descansos escalonados ahora, para que el pico no pille a nadie fuera de planta."},
+  {from:17,to:20,name:"Pico de tarde",desc:"Tres horas concentran ≈33 % del tráfico y ≈34 % de la venta. La conversión se recupera (24–25,5 %) con el cliente que sale del trabajo.",action:"Refuerzo total en planta: cero tareas operativas, probadores y caja reforzados, jefe de sección en suelo."},
+  {from:20,to:22,name:"Cierre fuerte",desc:"El tráfico baja pero la conversión vuelve a subir (26–27 %): quien entra a esta hora compra. La última hora no se regala.",action:"Cierre activo: última llamada de probadores, caja sin cola y venta adicional en caja (UPT)."}
+];
+var hState={day:1, scen:0, cut:18, metric:"sales"};
+
+function hourlyModel(){
+  var day=DAY_TYPES[hState.day], scen=SCENARIOS[hState.scen];
+  var raw=HOURS.map(function(h,i){return H_TRAFFIC[i]*H_CONV[i]*H_TICKET[i];});
+  var rawSum=raw.reduce(function(x,y){return x+y;},0);
+  var ticketScale=day.ly/(day.traffic*rawSum);
+  var rows=HOURS.map(function(h,i){
+    var lySales=day.ly*raw[i]/rawSum;
+    var lyTraffic=day.traffic*H_TRAFFIC[i];
+    var ticket=H_TICKET[i]*ticketScale;
+    var f=scen.factors[i];
+    var trafficFactor=1+(f-1)*0.55;
+    var realTraffic=lyTraffic*trafficFactor;
+    var realConv=H_CONV[i]*(f/trafficFactor);
+    return {
+      hour:h, lySales:lySales, meta:lySales*1.03, real:lySales*f,
+      lyTraffic:lyTraffic, realTraffic:realTraffic,
+      lyConv:H_CONV[i], realConv:realConv, ticket:ticket,
+      done:h<hState.cut
+    };
+  });
+  var metaTotal=rows.reduce(function(x,r){return x+r.meta;},0);
+  var cumReal=0,cumMeta=0;
+  rows.forEach(function(r){
+    cumMeta+=r.meta; r.cumMeta=cumMeta;
+    if(r.done){cumReal+=r.real;}
+    r.cumReal=r.done?cumReal:null;
+  });
+  var doneRows=rows.filter(function(r){return r.done;});
+  var restRows=rows.filter(function(r){return !r.done;});
+  var cumDiff=cumReal-cumMetaOf(rows);
+  function cumMetaOf(rs){var s=0;rs.forEach(function(r){if(r.done)s+=r.meta;});return s;}
+  var metaCum=cumMetaOf(rows);
+  var remaining=metaTotal-cumReal;
+  var plannedRest=restRows.reduce(function(x,r){return x+r.meta;},0);
+  var restTraffic=restRows.reduce(function(x,r){return x+r.lyTraffic;},0);
+  var restTicket=restRows.length?restRows.reduce(function(x,r){return x+r.ticket*r.lyTraffic;},0)/restTraffic:0;
+  var paceRatio=metaCum?cumReal/metaCum:1;
+  var projection=cumReal+plannedRest*paceRatio;
+  return {day:day,scen:scen,rows:rows,metaTotal:metaTotal,cumReal:cumReal,metaCum:metaCum,
+    cumDiff:cumReal-metaCum,cumPct:metaCum?(cumReal-metaCum)/metaCum:0,
+    remaining:remaining,plannedRest:plannedRest,restHours:restRows.length,
+    restTraffic:restTraffic,restTicket:restTicket,
+    needPerHour:restRows.length?remaining/restRows.length:0,
+    needUplift:plannedRest?remaining/plannedRest-1:0,
+    needConv:(restTraffic&&restTicket)?remaining/(restTraffic*restTicket):0,
+    projection:projection,projPct:projection/metaTotal-1,paceRatio:paceRatio};
+}
+
+function signedEur(v){return (v>=0?"+":"−")+eur(Math.abs(v));}
+function signedPct(v,d){return (v>=0?"+":"−")+pct(Math.abs(v),d===undefined?1:d);}
+
+function renderHourly(){
+  var m=hourlyModel();
+  el("dayHint").textContent=m.day.hint;
+  el("cutOut").textContent=hState.cut+":00";
+
+  /* Semáforo */
+  var sem=el("semaphore"), cls, title, body;
+  var closed=hState.cut>=22;
+  if(closed){
+    cls=m.cumDiff>=0?"ok":"bad";
+    title=m.cumDiff>=0?"Día cerrado en meta":"Día cerrado por debajo de la meta";
+    body="Cierre a las 22:00 con <b>"+eur(m.cumReal)+"</b> frente a una meta de <b>"+eur(m.metaTotal)+"</b> ("+signedEur(m.cumDiff)+" · "+signedPct(m.cumPct)+"), y <b>"+signedPct(m.cumReal/m.day.ly-1)+"</b> vs LY. Mueve el corte a una hora anterior para ver las decisiones del día.";
+  }else if(m.cumPct>=0.01){
+    cls="ok"; title="Por encima de la meta acumulada";
+    body="A las <b>"+hState.cut+":00</b> llevamos <b>"+eur(m.cumReal)+"</b>, <b>"+signedEur(m.cumDiff)+" ("+signedPct(m.cumPct)+")</b> sobre lo que la meta exigía a esta hora. El colchón permite proteger conversión sin forzar descuento.";
+  }else if(m.cumPct>=-0.02){
+    cls="risk"; title="Pegados a la meta: se decide en el pico";
+    body="A las <b>"+hState.cut+":00</b> llevamos <b>"+eur(m.cumReal)+"</b>, <b>"+signedEur(m.cumDiff)+" ("+signedPct(m.cumPct)+")</b> frente a la meta acumulada. Nada perdido todavía, pero el resto del día no admite una hora floja.";
+  }else{
+    cls="bad"; title="Por debajo: toca recuperar en las próximas horas";
+    body="A las <b>"+hState.cut+":00</b> llevamos <b>"+eur(m.cumReal)+"</b>, <b>"+signedEur(m.cumDiff)+" ("+signedPct(m.cumPct)+")</b> frente a la meta acumulada. La recuperación no se pide al cierre: se busca donde está el tráfico que queda.";
+  }
+  sem.className="semaphore "+cls;
+  sem.innerHTML='<span class="lamp" style="background:currentColor"></span><div><h3>'+title+'</h3><p>'+body+'</p></div>';
+
+  /* KPIs */
+  el("hMeta").textContent=eur(m.metaTotal);
+  el("hMetaCtx").innerHTML="LY mismo día <b>"+eur(m.day.ly)+"</b> · objetivo <b>+3,0 % vs LY</b>";
+  el("hCumLab").textContent="Acumulado a las "+hState.cut+":00";
+  el("hCum").textContent=eur(m.cumReal);
+  el("hCumCtx").innerHTML="meta acumulada "+eur(m.metaCum)+" · <b class=\""+(m.cumDiff<0?"neg":"")+"\">"+signedEur(m.cumDiff)+" ("+signedPct(m.cumPct)+")</b> · "+signedPct(m.cumReal/(m.day.ly*(m.metaCum/m.metaTotal))-1)+" vs LY a esta hora";
+  if(closed){
+    el("hPace").textContent="—";
+    el("hPaceCtx").innerHTML="Día cerrado: ya no quedan horas para recuperar ni para perder.";
+  }else{
+    el("hPace").textContent=eur(m.needPerHour)+"/h";
+    el("hPaceCtx").innerHTML="faltan <b>"+eur(m.remaining)+"</b> en "+m.restHours+" h · <b class=\""+(m.needUplift>0.02?"neg":"")+"\">"+signedPct(m.needUplift)+"</b> vs el ritmo planificado · conversión necesaria <b>"+pct(m.needConv)+"</b> con el tráfico previsto";
+  }
+  el("hProj").textContent=eur(m.projection);
+  el("hProjCtx").innerHTML="si el resto del día rinde al ritmo actual ("+signedPct(m.paceRatio-1)+" vs meta): <b class=\""+(m.projPct<0?"neg":"")+"\">"+signedPct(m.projPct)+" vs meta</b> · "+signedPct(m.projection/m.day.ly-1)+" vs LY";
+
+  renderHourlyChart(m);
+  renderNowActions(m);
+  renderTramos(m);
+  renderHourlyTable(m);
+}
+
+function renderHourlyChart(m){
+  var W=900,H=370,pl=64,pr=14,pt=26,pb=42;
+  var metric=hState.metric;
+  var val=function(r,kind){
+    if(metric==="sales")return kind==="meta"?r.meta:r.real;
+    if(metric==="traffic")return kind==="meta"?r.lyTraffic*1.01:r.realTraffic;
+    return kind==="meta"?r.lyConv*1.02:r.realConv;
+  };
+  var fmt=function(v){
+    if(metric==="sales")return eurK(v);
+    if(metric==="traffic")return nf.format(Math.round(v));
+    return pct(v,0);
+  };
+  var max=0;
+  m.rows.forEach(function(r){max=Math.max(max,val(r,"meta"),val(r,"real"));});
+  max*=1.14;
+  var slot=(W-pl-pr)/12, bw=slot*0.62;
+  var X=function(i){return pl+slot*i+slot/2;};
+  var Y=function(v){return pt+(H-pt-pb)*(1-v/max);};
+  var out="";
+  for(var g=0;g<=4;g++){
+    var gv=max*g/4, gy=Y(gv);
+    out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)"/>'
+        +'<text class="axis" x="'+(pl-8)+'" y="'+(gy+4)+'" text-anchor="end">'+fmt(gv)+'</text>';
+  }
+  m.rows.forEach(function(r,i){
+    var mv=val(r,"meta"), rv=val(r,"real");
+    out+='<rect x="'+(X(i)-bw/2)+'" y="'+Y(mv)+'" width="'+bw+'" height="'+(H-pb-Y(mv))+'" rx="6" fill="var(--line)" opacity=".65"/>';
+    if(r.done){
+      var over=metric==="sales"?(r.real>=r.meta):(rv>=mv);
+      out+='<rect x="'+(X(i)-bw*0.31)+'" y="'+Y(rv)+'" width="'+(bw*0.62)+'" height="'+(H-pb-Y(rv))+'" rx="5" fill="'+(over?"var(--teal)":"#e11d48")+'"/>';
+    }
+    out+='<text class="axis" x="'+X(i)+'" y="'+(H-pb+22)+'" text-anchor="middle"'+(r.hour===hState.cut?' font-weight="700" fill="var(--amber)"':"")+'>'+r.hour+':00</text>';
+  });
+  if(hState.cut<22){
+    var cx=pl+slot*(hState.cut-10);
+    out+='<line x1="'+cx+'" x2="'+cx+'" y1="'+(pt-8)+'" y2="'+(H-pb)+'" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="6 5"/>'
+        +'<text class="axis" x="'+(cx+7)+'" y="'+(pt+4)+'" font-weight="700" fill="var(--amber)">corte '+hState.cut+':00</text>';
+  }
+  var peak=m.rows[9];
+  out+='<text class="axis" x="'+X(9)+'" y="'+(Y(val(peak,"meta"))-10)+'" text-anchor="middle" font-weight="700" fill="var(--teal)">pico 19:00 · '+eurK(peak.meta)+' meta</text>';
+  el("hourlyChart").innerHTML=out;
+}
+
+function renderNowActions(m){
+  var box=el("nowActions"), acts=[];
+  var next=m.rows[hState.cut-10];
+  if(hState.cut>=22){
+    acts.push({when:"Cierre del día",text:"<b>Registrar la lectura:</b> qué tramo ganó o perdió la meta y por qué (tráfico, conversión o ticket). Esa nota es la meta LY que heredará el año que viene."});
+    acts.push({when:"Mañana",text:"<b>Ajustar el cuadrante</b> con lo aprendido: si el pico convirtió por debajo, el refuerzo va a probadores/caja; si el valle rindió, se mueve ahí la reposición."});
+  }else{
+    if(m.cumPct<-0.02){
+      acts.push({when:"Ahora · recuperar "+eur(Math.abs(m.cumDiff)),text:"<b>Ritmo "+signedPct(m.needUplift)+" sobre el plan</b> en las "+m.restHours+" h que quedan. Se recupera con conversión ("+pct(m.needConv)+" necesaria), no con descuento: atención en planta y probadores sin espera."});
+    }else if(m.cumPct>=0.01){
+      acts.push({when:"Ahora · proteger el colchón",text:"<b>"+signedEur(m.cumDiff)+" por encima.</b> No bajar la guardia en el pico: mantener equipo completo y empujar ticket/UPT, que es donde el excedente se convierte en margen."});
+    }else{
+      acts.push({when:"Ahora · sin margen de error",text:"<b>A "+eur(Math.abs(m.cumDiff))+" de la meta acumulada.</b> La próxima hora marca el día: equipo completo en planta y cero tareas operativas hasta pasar el pico."});
+    }
+    if(next){
+      var share=H_TRAFFIC[hState.cut-10];
+      if(next.hour>=20){
+        acts.push({when:"Próxima hora · "+next.hour+":00 cierre",text:"<b>Cierre fuerte:</b> conversión de "+pct(next.lyConv,0)+" esperada con poco tráfico. Última llamada de probadores, caja sin cola y venta adicional en caja para subir UPT."});
+      }else if(share>=0.10){
+        acts.push({when:"Próxima hora · "+next.hour+":00 pico",text:"<b>Refuerzo de equipo:</b> llegan ≈"+nf.format(Math.round(next.lyTraffic))+" visitas (meta "+eur(next.meta)+"). Todos en planta, descansos ya hechos, jefe de sección en suelo vendiendo."});
+      }else if(next.lyConv<=0.235){
+        acts.push({when:"Próxima hora · "+next.hour+":00 foco conversión",text:"<b>Hay tráfico (≈"+nf.format(Math.round(next.lyTraffic))+" visitas) pero convierte solo "+pct(next.lyConv,0)+".</b> Saludo rápido, tallas disponibles y probadores ágiles: cada punto de conversión esta hora vale ≈"+eur(next.lyTraffic*0.01*next.ticket)+"."});
+      }else if(share<=0.06){
+        acts.push({when:"Próxima hora · "+next.hour+":00 valle",text:"<b>Valle (≈"+nf.format(Math.round(next.lyTraffic))+" visitas):</b> reposición, visual y descansos ahora. El objetivo de esta hora no es vender, es que el pico de las 18:00–20:00 convierta al máximo."});
+      }else{
+        acts.push({when:"Próxima hora · "+next.hour+":00 foco ticket",text:"<b>Convierte bien ("+pct(next.lyConv,0)+"):</b> a por ticket y UPT — venta completa, packs y cross-selling en probador y caja. Meta de la hora: "+eur(next.meta)+"."});
+      }
+    }
+    var peakLeft=m.rows.filter(function(r){return !r.done&&r.hour>=17&&r.hour<20;});
+    if(peakLeft.length&&hState.cut<17){
+      var peakMeta=peakLeft.reduce(function(x,r){return x+r.meta;},0);
+      acts.push({when:"Resto del día · el pico manda",text:"<b>17:00–20:00 concentra "+eur(peakMeta)+" de meta</b> ("+pct(peakMeta/m.metaTotal,0)+" del día). Todo lo operativo debe estar cerrado antes de las 17:00; ahí se gana o se pierde la jornada."});
+    }else if(hState.cut<20){
+      acts.push({when:"Resto del día · cierre",text:"<b>Las dos últimas horas convierten al 26–27 %.</b> No desmontar la tienda antes de tiempo: equipo hasta las 22:00 y cierre activo, que la última hora aporta "+eur(m.rows[11].meta)+" de meta."});
+    }
+  }
+  box.innerHTML=acts.map(function(a){
+    return '<article class="now-act"><div class="when">'+a.when+'</div><p>'+a.text+'</p></article>';
+  }).join("");
+}
+
+function renderTramos(m){
+  el("tramos").innerHTML=TRAMOS.map(function(t){
+    var rows=m.rows.filter(function(r){return r.hour>=t.from&&r.hour<t.to;});
+    var traffic=rows.reduce(function(x,r){return x+r.lyTraffic;},0);
+    var meta=rows.reduce(function(x,r){return x+r.meta;},0);
+    var staff=Math.max(3,Math.ceil((traffic/(t.to-t.from))/38));
+    var state=hState.cut>=t.to?"done":(hState.cut>t.from?"current":"");
+    var stateLab=state==="done"?"Hecho":(state==="current"?"Ahora":"Por venir");
+    return '<article class="tramo '+state+'"><span class="state">'+stateLab+'</span>'
+      +'<div class="time">'+t.from+':00–'+t.to+':00</div><h4>'+t.name+'</h4>'
+      +'<p>'+t.desc+'</p><p style="margin-top:8px"><b style="color:var(--ink)">Acción →</b> '+t.action+'</p>'
+      +'<div class="staff">'+staff+' en planta · meta tramo '+eur(meta)+'</div></article>';
+  }).join("");
+}
+
+function renderHourlyTable(m){
+  var head='<div class="htbl-head"><span>Hora</span><span>Meta hora</span><span>Real hora</span><span>Acumulado vs meta acumulada</span><span>Señal</span></div>';
+  var body=m.rows.map(function(r){
+    var signal, cumCell;
+    if(r.done){
+      var d=r.cumReal-r.cumMeta;
+      cumCell='<span class="'+(d>=0?"diff-ok":"diff-bad")+'">'+signedEur(d)+' ('+signedPct(d/r.cumMeta)+')</span>';
+      signal=r.real>=r.meta?"Sobre meta":"Bajo meta";
+    }else{
+      cumCell='<span style="color:var(--muted)">meta acum. '+eur(r.cumMeta)+'</span>';
+      signal=H_TRAFFIC[r.hour-10]>=0.10?"Pico: refuerzo":(H_TRAFFIC[r.hour-10]<=0.06?"Valle: preparar":(r.lyConv<=0.235?"Foco conversión":"Foco ticket/UPT"));
+    }
+    return '<div class="htbl-row'+(r.done?"":" future")+'">'
+      +'<span class="hh">'+r.hour+':00–'+(r.hour+1)+':00</span>'
+      +'<span class="num" data-lab="Meta hora">'+eur(r.meta)+'</span>'
+      +'<span class="num" data-lab="Real hora">'+(r.done?eur(r.real):"—")+'</span>'
+      +'<span class="num" data-lab="Acum. vs meta">'+cumCell+'</span>'
+      +'<span class="signal">'+signal+'</span></div>';
+  }).join("");
+  el("hourlyTable").innerHTML=head+body;
+}
+
+(function initHourly(){
+  var mkChips=function(boxId,items,get,set){
+    var box=el(boxId);
+    items.forEach(function(it,i){
+      var b=document.createElement("button");
+      b.type="button"; b.className="hchip"; b.textContent=it.label;
+      b.setAttribute("aria-pressed",get()===i?"true":"false");
+      b.addEventListener("click",function(){
+        set(i);
+        box.querySelectorAll(".hchip").forEach(function(c,j){c.setAttribute("aria-pressed",j===i?"true":"false");});
+        renderHourly();
+      });
+      box.appendChild(b);
+    });
+  };
+  mkChips("dayChips",DAY_TYPES,function(){return hState.day;},function(i){hState.day=i;});
+  mkChips("scenChips",SCENARIOS,function(){return hState.scen;},function(i){hState.scen=i;});
+  el("cutHour").addEventListener("input",function(){hState.cut=+this.value;renderHourly();});
+  el("metricSeg").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      hState.metric=b.dataset.metric;
+      el("metricSeg").querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+      renderHourly();
+    });
+  });
+  renderHourly();
+})();
 
 /* ---------- Simulador ---------- */
 (function initSim(){

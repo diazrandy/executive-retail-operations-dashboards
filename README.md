@@ -4,8 +4,10 @@ Laboratorio personal de Randy Díaz para aprender Python y análisis de datos ap
 *Personal lab by Randy Díaz to learn Python and data analysis applied to retail.*
 
 ## Dashboard
-Abre [`dashboard.html`](dashboard.html) en el navegador: KPIs, filtros por sección y periodo, tendencia, pulso semanal, comparativas e insights comerciales.
-*Open [`dashboard.html`](dashboard.html) in your browser: KPIs, section/period filters, trend, weekly pulse, comparisons and commercial insights.*
+**En vivo / Live:** https://diazrandy.github.io/retail-kpi-lab/
+
+KPIs, filtros por sección y periodo, tendencia, pulso semanal, comparativas, insights comerciales y **seguimiento por hora del día comercial**: meta según last year (+3%), acumulado vs meta, ritmo necesario y acciones aplicables por tramo horario.
+*KPIs, section/period filters, trend, weekly pulse, comparisons, commercial insights and **hourly tracking of the trading day**: target from last year (+3%), cumulative vs target, required pace and applicable actions by time slot.*
 
 ## Qué es / What it is
 Un proyecto de aprendizaje, honesto y publicable: generar datos sintéticos de una tienda (tráfico, conversión, ticket medio, UPT, ventas por sección y día) y analizarlos con Python para practicar las preguntas que un jefe de sección se hace cada mañana.
@@ -39,6 +41,7 @@ python3 src/analyze.py
 ## Roadmap
 - [x] Datos sintéticos + KPIs básicos en Python puro
 - [x] Dashboard visual interactivo
+- [x] Seguimiento por hora vs meta last year, con acciones por tramo
 - [x] Publicado en GitHub con README bilingüe
 - [ ] Versión con pandas: medias móviles, comparativa semana a semana
 - [ ] Gráficos con matplotlib
