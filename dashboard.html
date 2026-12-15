@@ -232,6 +232,46 @@ svg.chart{width:100%;height:auto;display:block}
 .section-title{margin:30px 0 6px;font-size:1.5rem;font-weight:900;letter-spacing:-.01em}
 .section-sub{color:var(--muted);margin:0 0 16px;line-height:1.55;max-width:760px}
 
+
+/* FRIENDLY LAYER */
+.anchor-nav{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.anchor-nav a{text-decoration:none;font-weight:800;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-size:.93rem}
+.anchor-nav a:first-child{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.anchor-nav a:first-child{color:#04211e}}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.guide .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.guide .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:grid;place-items:center;font-size:1.05rem}
+@media (prefers-color-scheme:dark){.guide .n{color:#04211e}}
+.guide b{display:block;margin-bottom:3px}
+.guide span{color:var(--muted);line-height:1.45;font-size:.93rem}
+.glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:26px}
+.glossary div{background:var(--panel2);border-radius:14px;padding:13px 16px;line-height:1.45;font-size:.92rem;color:var(--muted)}
+.glossary b{color:var(--ink)}
+.meaning{margin-top:14px;background:var(--panel2);border-radius:12px;padding:12px 15px;line-height:1.55;font-size:.94rem;color:var(--muted)}
+.meaning b{color:var(--teal)}
+.kpi .plain{font-weight:800;font-size:1.02rem;line-height:1.3;margin-bottom:2px}
+.hourly{border:2px solid var(--teal)}
+.semaphore{padding:20px}
+.semaphore .lamp{width:26px;height:26px}
+.semaphore h3{font-size:1.45rem}
+.semaphore p{font-size:1rem}
+.now-act{padding:18px;background:var(--panel2);border:0}
+.now-act .when{font-size:.78rem}
+.now-act p{color:var(--ink);font-size:1rem}
+.who-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.who-chip{background:var(--panel);border:1.5px solid var(--teal);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:800}
+.who-chip i{font-style:normal;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;font-size:.72rem;margin-right:5px}
+.tramos{grid-template-columns:repeat(3,1fr)}
+.tramo{padding:20px;background:var(--panel)}
+.tramo .time{font-size:1.05rem}
+.tramo h4{font-size:1.18rem}
+.tramo .why{margin-top:10px;font-size:.9rem}
+.tramo .why b{color:var(--teal)}
+.tramo .staff{font-size:.92rem;line-height:1.5}
+.big-note{font-size:1rem}
+@media (max-width:900px){.guide,.glossary{grid-template-columns:1fr}.tramos{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.tramos{grid-template-columns:1fr}.semaphore{align-items:flex-start}.anchor-nav a{flex:1 1 42%;text-align:center;border-radius:14px;padding:9px 10px;font-size:.88rem;line-height:1.25}}
+
 @media (max-width:900px){
   .hourly-controls{grid-template-columns:1fr}
   .hkpis{grid-template-columns:repeat(2,1fr)}
@@ -279,17 +319,17 @@ svg.chart{width:100%;height:auto;display:block}
   <div class="wrap">
     <div class="eyebrow">
       <span class="badge solid">RETAIL KPI LAB</span>
-      <span class="badge">Datos sintéticos de aprendizaje</span>
+      <span class="badge">Datos inventados para practicar (sintéticos)</span>
       <span class="badge">1 sep – 29 nov 2026 · 90 días</span>
     </div>
     <div class="hero-grid">
       <div>
-        <h1>La tienda,<br>leída en <span class="accent">números.</span></h1>
-        <p class="lead">Análisis comercial de cinco secciones —tráfico, conversión, ticket medio y UPT— para decidir dónde reforzar equipo, dónde convertir mejor y qué palanca mueve más ventas.</p>
+        <h1>¿Cómo va la tienda<br>y <span class="accent">qué hacemos ahora?</span></h1>
+        <p class="lead">Sin palabras raras. Primero miramos el día hora a hora y qué toca hacer en cada tramo. Después, el resumen del trimestre en números fáciles: cuánta gente entra, cuántos compran y cuánto gasta cada compra.</p>
       </div>
       <div class="hero-total">
         <div class="num" id="heroSales">—</div>
-        <div class="lab">Ventas totales · periodo completo</div>
+        <div class="lab">Todo lo vendido en 90 días</div>
         <div class="sub" id="heroSub">—</div>
       </div>
     </div>
@@ -298,6 +338,97 @@ svg.chart{width:100%;height:auto;display:block}
 
 <div class="wrap">
 
+  <nav class="anchor-nav" aria-label="Ir a una parte del dashboard">
+    <a href="#hora">1 · Qué hacer hora a hora</a>
+    <a href="#resumen">2 · El trimestre en fácil</a>
+    <a href="#graficos">3 · Gráficos explicados</a>
+    <a href="#simulador">4 · ¿Y si mejoramos algo?</a>
+  </nav>
+
+  <section class="guide" aria-label="Cómo leer este dashboard en 30 segundos">
+    <div class="step"><span class="n">1</span><div><b>Mira el semáforo</b><span>Verde: vamos bien. Ámbar: ojo. Rojo: hay que actuar ahora.</span></div></div>
+    <div class="step"><span class="n">2</span><div><b>Lee «Qué toca hacer ahora»</b><span>Te dice qué hacer, quién lo hace y cuándo. Sin vueltas.</span></div></div>
+    <div class="step"><span class="n">3</span><div><b>Busca tu tramo</b><span>Apertura, mañana, mediodía, tarde, hora pico o cierre: tu tarjeta te espera.</span></div></div>
+  </section>
+
+  <h2 class="section-title" id="hora">Lo más importante: qué hacer hora a hora</h2>
+  <p class="section-sub big-note">La <b>meta de hoy</b> es sencilla: vender un <b>3&nbsp;% más que el mismo día del año pasado</b> (eso es «LY»: <i>last year</i>, el año pasado). Cada hora comparamos lo que llevamos vendido con lo que deberíamos llevar a esa hora. Si vamos por detrás, aquí te decimos <b>qué hacer, quién y cuándo</b> para recuperar. Todo con datos inventados para practicar.</p>
+
+  <section class="hourly" aria-label="Seguimiento comercial por hora">
+    <div class="panel-head">
+      <div>
+        <h2 style="margin:0;font-size:1.35rem;font-weight:800">¿Llegamos hoy a la meta?</h2>
+        <p class="desc" style="color:var(--muted);margin:6px 0 0;line-height:1.5;font-size:.95rem">Juega con los tres botones: elige el día, cómo viene la jornada y qué hora es. El semáforo y las acciones cambian al instante, como pasaría en tienda.</p>
+      </div>
+      <span class="tag" style="font-size:.74rem;padding:5px 11px">DATOS INVENTADOS · PARA PRACTICAR</span>
+    </div>
+
+    <div class="hourly-controls">
+      <div class="hctl">
+        <label>1 · ¿Qué día es hoy?</label>
+        <div class="hchips" id="dayChips" role="group" aria-label="Tipo de día"></div>
+        <p class="hint" id="dayHint" style="margin:9px 0 0"></p>
+      </div>
+      <div class="hctl">
+        <label>2 · ¿Cómo viene el día?</label>
+        <div class="hchips" id="scenChips" role="group" aria-label="Escenario de desempeño"></div>
+        <p class="hint" style="margin:9px 0 0">Compara hoy con el mismo día del año pasado: si entra menos gente, también suele comprar menos gente.</p>
+      </div>
+      <div class="hctl">
+        <label for="cutHour">3 · ¿Qué hora es ahora? <output id="cutOut">18:00</output></label>
+        <input type="range" id="cutHour" min="11" max="22" step="1" value="18">
+        <p class="hint" style="margin:0">Mueve la hora y mira el semáforo: una mañana floja se puede recuperar en la hora pico de la tarde… si actuamos a tiempo.</p>
+      </div>
+    </div>
+
+    <div class="semaphore" id="semaphore" role="status"></div>
+
+    <div class="hkpis">
+      <article class="hkpi"><div class="lab">Meta de hoy · lo que hay que vender</div><div class="val" id="hMeta">—</div><div class="ctx" id="hMetaCtx"></div></article>
+      <article class="hkpi"><div class="lab" id="hCumLab">Acumulado al corte</div><div class="val" id="hCum">—</div><div class="ctx" id="hCumCtx"></div></article>
+      <article class="hkpi"><div class="lab">Hay que vender cada hora que queda</div><div class="val" id="hPace">—</div><div class="ctx" id="hPaceCtx"></div></article>
+      <article class="hkpi"><div class="lab">Si seguimos así, cerraremos en</div><div class="val" id="hProj">—</div><div class="ctx" id="hProjCtx"></div></article>
+    </div>
+
+    <div class="hourly-grid">
+      <div>
+        <div class="panel-head" style="margin-bottom:8px">
+          <div>
+            <h3 style="margin:0;font-size:1.05rem">El día hora a hora · de 10:00 a 22:00</h3>
+            <p style="color:var(--muted);margin:4px 0 0;font-size:.9rem;line-height:1.45">Barra clara: lo que había que vender esa hora. Barra de color: lo que vendimos de verdad (solo hasta la hora elegida). Verde = bien; rojo = por debajo.</p>
+          </div>
+          <div class="metric-seg" id="metricSeg" role="group" aria-label="Métrica de la curva horaria">
+            <button type="button" data-metric="sales" aria-pressed="true">Dinero vendido</button>
+            <button type="button" data-metric="traffic" aria-pressed="false">Gente que entra</button>
+            <button type="button" data-metric="conv" aria-pressed="false">Cuántos compran</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <svg class="chart" id="hourlyChart" viewBox="0 0 900 370" role="img" aria-label="Curva por hora del día comercial frente a la meta"></svg>
+        </div>
+        <div class="legend" style="margin-top:6px">
+          <span><i class="sw" style="background:var(--teal)"></i>Lo vendido (hasta la hora elegida)</span>
+          <span><i class="sw" style="background:var(--line)"></i>Lo que había que vender esa hora</span>
+          <span><i class="sw" style="background:var(--amber)"></i>La hora que elegiste</span>
+        </div>
+        <p class="meaning"><b>Qué significa esto:</b> la tienda no vende igual todo el día. La hora pico (18:00–20:00) vale más que toda la mañana junta: ahí es donde se gana o se pierde el día, y ahí tiene que estar el equipo.</p>
+      </div>
+      <div class="now-actions">
+        <h3 style="font-size:1.25rem">Qué toca hacer ahora</h3><p style="color:var(--muted);margin:0 0 4px;line-height:1.5">En cada tarjeta: <b style="color:var(--ink)">qué</b> hacer, <b style="color:var(--ink)">quién</b> lo hace y <b style="color:var(--ink)">cuándo</b>.</p>
+        <div id="nowActions" style="display:grid;gap:10px"></div>
+      </div>
+    </div>
+
+    <h3 style="margin:24px 0 4px;font-size:1.05rem">Tu turno, tramo a tramo</h3>
+    <p style="color:var(--muted);margin:0;line-height:1.5;font-size:.93rem">Seis tarjetas grandes, una por tramo. Busca la tuya: dice qué pasa a esa hora, qué hacer, quién lo hace y por qué. La tarjeta marcada «Estás aquí» sigue la hora que elegiste arriba.</p>
+    <div class="tramos" id="tramos"></div>
+
+    <div class="htbl" id="hourlyTable" aria-label="Detalle hora a hora"></div>
+    <p class="hourly-note"><b>La regla de oro:</b> si vamos por detrás, no se espera al cierre: se actúa en la siguiente hora con mucha gente, que es cuando se puede recuperar. Y si ahora hay poca gente, ese rato vale oro para preparar la tienda (reponer, ordenar, descansar por turnos) y llegar al pico con todo listo.</p>
+  </section>
+
+  <h2 class="section-title" id="resumen">Después: el trimestre en fácil</h2>
+  <p class="section-sub">Con el día bajo control, este es el resumen de los últimos 90 días. Elige una sección o un periodo y todo se recalcula.</p>
   <nav class="filters" aria-label="Filtros del dashboard">
     <div class="filters-row">
       <div class="chips" id="sectionChips" role="group" aria-label="Filtrar por sección"></div>
@@ -311,177 +442,117 @@ svg.chart{width:100%;height:auto;display:block}
   </nav>
 
   <section class="kpis" aria-label="Indicadores principales">
-    <article class="kpi"><div class="lab">Ventas</div><div class="val" id="kSales">—</div><div class="ctx" id="kSalesCtx"></div></article>
-    <article class="kpi"><div class="lab">Conversión</div><div class="val" id="kConv">—</div><div class="ctx" id="kConvCtx"></div></article>
-    <article class="kpi"><div class="lab">Ticket medio</div><div class="val" id="kTicket">—</div><div class="ctx" id="kTicketCtx"></div></article>
-    <article class="kpi"><div class="lab">UPT · unidades/ticket</div><div class="val" id="kUpt">—</div><div class="ctx" id="kUptCtx"></div></article>
+    <article class="kpi"><div class="plain">¿Cuánto hemos vendido?</div><div class="lab">Ventas</div><div class="val" id="kSales">—</div><div class="ctx" id="kSalesCtx"></div></article>
+    <article class="kpi"><div class="plain">¿Cuántos de los que entran compran?</div><div class="lab">Conversión</div><div class="val" id="kConv">—</div><div class="ctx" id="kConvCtx"></div></article>
+    <article class="kpi"><div class="plain">¿Cuánto gasta cada compra?</div><div class="lab">Ticket medio</div><div class="val" id="kTicket">—</div><div class="ctx" id="kTicketCtx"></div></article>
+    <article class="kpi"><div class="plain">¿Cuántas prendas lleva cada compra?</div><div class="lab">UPT · prendas por compra</div><div class="val" id="kUpt">—</div><div class="ctx" id="kUptCtx"></div></article>
   </section>
 
   <section class="strip" aria-label="Volumen">
-    <div class="item"><span class="lab">Tráfico (visitas)</span><span class="val" id="sTraffic">—</span></div>
-    <div class="item"><span class="lab">Transacciones</span><span class="val" id="sTrans">—</span></div>
-    <div class="item"><span class="lab">Unidades vendidas</span><span class="val" id="sUnits">—</span></div>
+    <div class="item"><span class="lab">Gente que ha entrado (tráfico)</span><span class="val" id="sTraffic">—</span></div>
+    <div class="item"><span class="lab">Compras hechas</span><span class="val" id="sTrans">—</span></div>
+    <div class="item"><span class="lab">Prendas/productos vendidos</span><span class="val" id="sUnits">—</span></div>
   </section>
 
+  <section class="glossary" aria-label="Palabras de tienda, explicadas en fácil">
+    <div><b>Conversión</b> = de cada 100 personas que entran, cuántas compran.</div>
+    <div><b>Ticket medio</b> = cuánto gasta, de media, cada compra.</div>
+    <div><b>UPT</b> = cuántas prendas o productos lleva cada compra.</div>
+    <div><b>Tráfico</b> = cuánta gente entra en la tienda.</div>
+    <div><b>LY</b> = el mismo día del año pasado (<i>last year</i>).</div>
+    <div><b>Meta</b> = lo que hay que vender hoy: LY + 3&nbsp;%.</div>
+  </section>
+  <h2 class="section-title" id="graficos" style="margin-top:6px">Gráficos explicados, uno a uno</h2>
+  <p class="section-sub">Cada gráfico lleva debajo una frase de «qué significa esto». Si solo lees esas frases, ya entiendes la tienda.</p>
   <div class="grid2">
     <section class="panel">
       <div class="panel-head">
         <div>
-          <h2>Tendencia de ventas diarias</h2>
-          <p class="desc">Cada punto es un día. La línea gruesa es la media móvil de 7 días: limpia el ruido del fin de semana y deja ver el ritmo real.</p>
+          <h2>¿Vendemos más o menos que hace unas semanas?</h2>
+          <p class="desc">Cada punto es un día. La línea gruesa es la media de los últimos 7 días: quita el sube-y-baja del fin de semana y deja ver el ritmo de verdad.</p>
         </div>
         <div class="legend">
-          <span><i class="sw" style="background:var(--blue)"></i>Ventas del día</span>
-          <span><i class="sw" style="background:var(--teal)"></i>Media 7 días</span>
+          <span><i class="sw" style="background:var(--blue)"></i>Lo vendido cada día</span>
+          <span><i class="sw" style="background:var(--teal)"></i>Media de 7 días (el ritmo real)</span>
         </div>
       </div>
       <div class="chart-box" id="trendBox">
         <svg class="chart" id="trend" viewBox="0 0 900 330" role="img" aria-label="Gráfico de tendencia de ventas diarias"></svg>
         <div class="tooltip" id="trendTip"></div>
       </div>
+      <p class="meaning"><b>Qué significa esto:</b> si la línea gruesa sube, la tienda va a mejor aunque un lunes flojo asuste. No juzgues la semana por un solo día: juzga la línea gruesa.</p>
     </section>
 
     <section class="panel">
-      <h2>Ventas por sección</h2>
-      <p class="desc">Peso de cada sección en el periodo seleccionado. Mujer y Hombre concentran el 60&nbsp;% del negocio.</p>
+      <h2>¿Qué sección vende más?</h2>
+      <p class="desc">Cuánto dinero pone cada sección. Mujer y Hombre juntas son el 60&nbsp;% de todo lo que vende la tienda.</p>
       <div class="bars" id="sectionBars"></div>
+      <p class="meaning"><b>Qué significa esto:</b> si Mujer tiene un mal día, se nota en toda la tienda. Las secciones grandes necesitan el equipo más fuerte en hora pico.</p>
     </section>
   </div>
 
   <div class="grid2b">
     <section class="panel">
-      <h2>El pulso de la semana</h2>
-      <p class="desc">Ventas medias por día de la semana. El sábado vende un <b>73&nbsp;% más</b> que el lunes: ahí se gana o se pierde la semana.</p>
+      <h2>¿Qué días vende más la tienda?</h2>
+      <p class="desc">Lo que se vende, de media, cada día de la semana. El sábado vende un <b>73&nbsp;% más</b> que el lunes.</p>
       <div class="week" id="weekChart"></div>
+      <p class="meaning"><b>Qué significa esto:</b> el fin de semana manda. Ahí va el equipo completo; las tareas pesadas (reponer, inventariar) se hacen lunes y martes, cuando entra menos gente.</p>
     </section>
 
     <section class="panel">
       <div class="panel-head">
         <div>
-          <h2>Conversión vs. ticket medio</h2>
-          <p class="desc">Cada burbuja es una sección; su tamaño, las ventas. Arriba a la derecha sería el ideal: convertir mucho y con ticket alto. Nadie está ahí todavía.</p>
+          <h2>¿Quién convierte y quién gasta?</h2>
+          <p class="desc">Cada burbuja es una sección (más grande = vende más). A la derecha: compra más gente. Arriba: cada compra gasta más. Lo ideal sería arriba a la derecha… y nadie está ahí todavía.</p>
         </div>
       </div>
       <div class="chart-box">
         <svg class="chart" id="scatter" viewBox="0 0 900 360" role="img" aria-label="Gráfico de dispersión conversión frente a ticket medio por sección"></svg>
       </div>
+      <p class="meaning"><b>Qué significa esto:</b> Belleza convence a casi todo el que entra, pero gasta poco. Hogar es al revés: gasta mucho, pero compra poca gente. Cada una necesita una ayuda distinta.</p>
     </section>
   </div>
 
   <section class="panel">
-    <h2>Comparativa por sección</h2>
-    <p class="desc">Las tres palancas comerciales, sección a sección. La barra bajo cada cifra compara contra la mejor sección en esa métrica.</p>
+    <h2>Las secciones, cara a cara</h2>
+    <p class="desc">Las tres preguntas clave por sección: ¿cuántos compran?, ¿cuánto gastan?, ¿cuántas prendas llevan? La barrita compara con la mejor en cada cosa.</p>
     <div class="tbl" id="compTable"></div>
+    <p class="meaning"><b>Qué significa esto:</b> no hay una sección buena en todo. La gracia está en copiar lo que cada una hace bien: la forma de vender de Belleza, el gasto de Hogar.</p>
   </section>
 
-  <h2 class="section-title">Lectura comercial</h2>
-  <p class="section-sub">Lo que estos números le dicen a un jefe de sección, con la acción que se deriva de cada señal. Análisis sobre el periodo completo de 90 días.</p>
+  <h2 class="section-title">Qué nos cuentan los números (y qué hacer)</h2>
+  <p class="section-sub">Cuatro historias cortas de los 90 días, cada una con su acción. Esto es lo que contaría un jefe de sección en la reunión de la mañana.</p>
 
   <section class="insights">
     <article class="insight warn">
       <div class="k" style="color:var(--amber)">Oportunidad · Hogar</div>
       <h3>Ticket de oro, conversión de barro</h3>
       <p>Hogar tiene el ticket más alto de la tienda (<b>52,42&nbsp;€</b>) pero convierte solo el <b>18,7&nbsp;%</b> del tráfico, frente al 24,8&nbsp;% medio. Quien compra, compra bien; el problema es cuántos se van sin comprar.</p>
-      <p class="action"><span>Acción →</span> presencia de equipo en horas punta, producto héroe visible desde pasillo y prueba/experiencia en tienda. Cada punto de conversión en Hogar vale ≈ 9.250&nbsp;€ por trimestre.</p>
+      <p class="action"><span>Qué hacer →</span> presencia de equipo en horas punta, producto héroe visible desde pasillo y prueba/experiencia en tienda. Cada punto de conversión en Hogar vale ≈ 9.250&nbsp;€ por trimestre.</p>
     </article>
     <article class="insight good">
       <div class="k" style="color:var(--teal)">Fortaleza · Belleza</div>
       <h3>La máquina de convertir</h3>
       <p>Belleza convierte el <b>30,5&nbsp;%</b> y mete <b>2,29 unidades</b> por ticket, lo mejor de la tienda, aunque con ticket bajo (<b>27,19&nbsp;€</b>). Es el territorio natural del cross-selling y los packs.</p>
-      <p class="action"><span>Acción →</span> rutinas completas y packs con precio ancla para subir ticket sin tocar la conversión. Proteger su staffing: es quien mejor aprovecha el tráfico.</p>
+      <p class="action"><span>Qué hacer →</span> rutinas completas y packs con precio ancla para subir ticket sin tocar la conversión. Proteger su staffing: es quien mejor aprovecha el tráfico.</p>
     </article>
     <article class="insight good">
       <div class="k" style="color:var(--blue)">Ritmo · Fin de semana</div>
       <h3>El sábado manda</h3>
       <p>El sábado promedia <b>18.386&nbsp;€</b> y el fin de semana concentra el <b>34,5&nbsp;%</b> de las ventas del trimestre. La conversión apenas cambia entre días: lo que cambia es el tráfico (2.075 visitas el sábado vs. 1.179 el lunes).</p>
-      <p class="action"><span>Acción →</span> cuadrante cargado viernes–domingo y tareas operativas (reposición, inventarios) desplazadas a lunes–martes, cuando el coste de oportunidad es menor.</p>
+      <p class="action"><span>Qué hacer →</span> cuadrante cargado viernes–domingo y tareas operativas (reposición, inventarios) desplazadas a lunes–martes, cuando el coste de oportunidad es menor.</p>
     </article>
     <article class="insight">
       <div class="k" style="color:var(--violet)">Equilibrio · Mujer y Hombre</div>
       <h3>Volumen contra eficiencia</h3>
       <p>Mujer lidera en ventas (<b>382.692&nbsp;€</b>, 31,9&nbsp;%) a base de tráfico, pero convierte por debajo de la media (<b>23,9&nbsp;%</b>). Hombre vende menos con mucho menos tráfico gracias a su conversión (<b>26,9&nbsp;%</b>) y ticket (<b>44,20&nbsp;€</b>).</p>
-      <p class="action"><span>Acción →</span> en Mujer, foco en conversión (probadores, tallas disponibles, atención en punta); en Hombre, foco en atraer tráfico, porque su máquina de vender ya funciona.</p>
+      <p class="action"><span>Qué hacer →</span> en Mujer, foco en conversión (probadores, tallas disponibles, atención en punta); en Hombre, foco en atraer tráfico, porque su máquina de vender ya funciona.</p>
     </article>
   </section>
 
-  <h2 class="section-title">Seguimiento por hora: el día comercial en directo</h2>
-  <p class="section-sub">La meta del día se construye desde <b>last year (LY)</b>: mismo día del año anterior +3&nbsp;% de crecimiento. Cada hora se compara el acumulado real contra el acumulado que la meta exigía a esa hora, y se recalcula el ritmo necesario para cerrar en meta. Perfil horario y escenarios <b>sintéticos</b>, coherentes con los totales del dataset (conversión ≈24,8&nbsp;%, ticket ≈36&nbsp;€).</p>
-
-  <section class="hourly" aria-label="Seguimiento comercial por hora">
-    <div class="panel-head">
-      <div>
-        <h2 style="margin:0;font-size:1.22rem;font-weight:800">¿Vamos a llegar a la meta de hoy?</h2>
-        <p class="desc" style="color:var(--muted);margin:6px 0 0;line-height:1.5;font-size:.95rem">Simula el corte a cualquier hora (10:00–22:00), con tres tipos de día y tres escenarios de desempeño. Todo se recalcula: semáforo, ritmo necesario y acciones.</p>
-      </div>
-      <span class="tag" style="font-size:.74rem;padding:5px 11px">DATOS SINTÉTICOS · SIMULACIÓN</span>
-    </div>
-
-    <div class="hourly-controls">
-      <div class="hctl">
-        <label>Tipo de día (base LY)</label>
-        <div class="hchips" id="dayChips" role="group" aria-label="Tipo de día"></div>
-        <p class="hint" id="dayHint" style="margin:9px 0 0"></p>
-      </div>
-      <div class="hctl">
-        <label>Escenario de hoy</label>
-        <div class="hchips" id="scenChips" role="group" aria-label="Escenario de desempeño"></div>
-        <p class="hint" style="margin:9px 0 0">Cómo viene el día frente a LY, hora a hora: tráfico y conversión se mueven juntos, como en tienda real.</p>
-      </div>
-      <div class="hctl">
-        <label for="cutHour">Hora de corte <output id="cutOut">18:00</output></label>
-        <input type="range" id="cutHour" min="11" max="22" step="1" value="18">
-        <p class="hint" style="margin:0">Horas ya cerradas hasta el corte. Mueve el corte y mira cómo cambia la lectura: la misma mañana floja se recupera o se agrava según el pico de tarde.</p>
-      </div>
-    </div>
-
-    <div class="semaphore" id="semaphore" role="status"></div>
-
-    <div class="hkpis">
-      <article class="hkpi"><div class="lab">Meta del día</div><div class="val" id="hMeta">—</div><div class="ctx" id="hMetaCtx"></div></article>
-      <article class="hkpi"><div class="lab" id="hCumLab">Acumulado al corte</div><div class="val" id="hCum">—</div><div class="ctx" id="hCumCtx"></div></article>
-      <article class="hkpi"><div class="lab">Ritmo necesario · resto del día</div><div class="val" id="hPace">—</div><div class="ctx" id="hPaceCtx"></div></article>
-      <article class="hkpi"><div class="lab">Proyección de cierre</div><div class="val" id="hProj">—</div><div class="ctx" id="hProjCtx"></div></article>
-    </div>
-
-    <div class="hourly-grid">
-      <div>
-        <div class="panel-head" style="margin-bottom:8px">
-          <div>
-            <h3 style="margin:0;font-size:1.05rem">Curva del día comercial · 10:00–22:00</h3>
-            <p style="color:var(--muted);margin:4px 0 0;font-size:.9rem;line-height:1.45">Barra clara: meta de la hora (LY +3&nbsp;%). Barra sólida: real, solo hasta el corte. El pico 18:00–20:00 concentra ≈26&nbsp;% de la venta del día.</p>
-          </div>
-          <div class="metric-seg" id="metricSeg" role="group" aria-label="Métrica de la curva horaria">
-            <button type="button" data-metric="sales" aria-pressed="true">Ventas</button>
-            <button type="button" data-metric="traffic" aria-pressed="false">Tráfico</button>
-            <button type="button" data-metric="conv" aria-pressed="false">Conversión</button>
-          </div>
-        </div>
-        <div class="chart-box">
-          <svg class="chart" id="hourlyChart" viewBox="0 0 900 370" role="img" aria-label="Curva por hora del día comercial frente a la meta"></svg>
-        </div>
-        <div class="legend" style="margin-top:6px">
-          <span><i class="sw" style="background:var(--teal)"></i>Real (hasta el corte)</span>
-          <span><i class="sw" style="background:var(--line)"></i>Meta de la hora · LY +3 %</span>
-          <span><i class="sw" style="background:var(--amber)"></i>Hora de corte</span>
-        </div>
-      </div>
-      <div class="now-actions">
-        <h3>Acciones aplicables ahora</h3>
-        <div id="nowActions" style="display:grid;gap:10px"></div>
-      </div>
-    </div>
-
-    <h3 style="margin:24px 0 4px;font-size:1.05rem">Plan por tramo: qué hacer según el comportamiento de cada hora</h3>
-    <p style="color:var(--muted);margin:0;line-height:1.5;font-size:.93rem">Equipo sugerido en planta según el tráfico previsto del tramo para el tipo de día elegido. El tramo actual se marca según la hora de corte.</p>
-    <div class="tramos" id="tramos"></div>
-
-    <div class="htbl" id="hourlyTable" aria-label="Detalle hora a hora"></div>
-    <p class="hourly-note"><b>Cómo leerlo en tienda:</b> si el acumulado va por debajo de la meta acumulada, no se espera al cierre: se actúa en la siguiente hora pico, que es donde el tráfico permite recuperar. Si el valle va flojo pero el pico aún no llega, la acción es preparar (reposición, visual, descansos hechos) para convertir el pico al máximo. La conversión necesaria del resto del día sale de dividir las ventas que faltan entre el tráfico previsto y el ticket medio.</p>
-  </section>
-
-  <section class="sim" aria-label="Simulador comercial">
-    <h2>Simulador: ¿y si mejoramos una palanca?</h2>
-    <p class="desc">Elige una sección y mueve las palancas. El cálculo usa su tráfico del periodo completo en el dataset sintético (90 días) y estima las ventas adicionales si la conversión o el ticket mejoran, manteniendo lo demás constante.</p>
+  <section class="sim" id="simulador" aria-label="Simulador comercial">
+    <h2>¿Y si mejoramos una sola cosa?</h2>
+    <p class="desc">Elige una sección y mueve los controles: ¿qué pasaría si comprara un poco más de gente, o si cada compra gastara un poco más? Calculado con los datos inventados de los 90 días.</p>
     <div class="sim-grid">
       <div>
         <label for="simSection">Sección</label>
@@ -489,31 +560,31 @@ svg.chart{width:100%;height:auto;display:block}
         <p class="hint" id="simBase" style="margin-top:12px"></p>
       </div>
       <div>
-        <label for="simConv">Conversión <output id="simConvOut">+0,0 pp</output></label>
+        <label for="simConv">Que compre más gente (conversión) <output id="simConvOut">+0,0 pp</output></label>
         <input type="range" id="simConv" min="0" max="8" step="0.5" value="0">
-        <label for="simTicket" style="margin-top:14px">Ticket medio <output id="simTicketOut">+0 %</output></label>
+        <label for="simTicket" style="margin-top:14px">Que cada compra gaste más (ticket) <output id="simTicketOut">+0 %</output></label>
         <input type="range" id="simTicket" min="0" max="25" step="1" value="0">
       </div>
       <div class="sim-result">
-        <div class="lab">Ventas adicionales / trimestre</div>
+        <div class="lab">Dinero extra en el trimestre</div>
         <div class="big" id="simResult">+0 €</div>
-        <div class="sub" id="simResultSub">Mueve una palanca para ver el impacto.</div>
+        <div class="sub" id="simResultSub">Mueve un control y mira cuánto dinero extra saldría.</div>
       </div>
     </div>
   </section>
 
   <section class="method" aria-label="Metodología">
     <div class="m">
-      <h3>De dónde salen los datos</h3>
-      <p>Dataset <b>sintético</b> generado en Python para el proyecto <code>retail-kpi-lab</code>: 450 filas, 90 días × 5 secciones, con patrones realistas de tráfico semanal y estacionalidad. Ningún dato real de tienda.</p>
+      <h3>¿Estos datos son reales?</h3>
+      <p>No: son <b>inventados para practicar</b> (sintéticos), generados con Python para el proyecto <code>retail-kpi-lab</code>: 90 días × 5 secciones, con un ritmo parecido al de una tienda real. Ningún dato de ninguna tienda de verdad.</p>
     </div>
     <div class="m">
-      <h3>Cómo se calcula cada KPI</h3>
-      <p>Conversión = <code>transacciones / tráfico</code> · Ticket medio = <code>ventas / transacciones</code> · UPT = <code>unidades / transacciones</code>. Los agregados se recalculan desde los totales, nunca promediando porcentajes.</p>
+      <h3>¿Cómo se calcula cada número?</h3>
+      <p>Conversión = <code>compras ÷ gente que entra</code> · Ticket = <code>ventas ÷ compras</code> · UPT = <code>prendas ÷ compras</code>. Siempre desde los totales, nunca promediando porcentajes.</p>
     </div>
     <div class="m">
-      <h3>Para qué sirve</h3>
-      <p>Práctica de análisis comercial con datos: el mismo razonamiento —palancas, comparativas, simulación de escenarios— que se aplica en tienda para decidir staffing, foco por sección y objetivos.</p>
+      <h3>¿Para qué sirve todo esto?</h3>
+      <p>Para practicar la lectura de tienda con datos: decidir dónde poner el equipo, a qué sección ayudar y qué hacer en cada hora del día. Lo mismo que se hace en una tienda de verdad, sin miedo a equivocarse.</p>
     </div>
   </section>
 
@@ -564,7 +635,7 @@ function el(id){return document.getElementById(id);}
 (function(){
   var a=agg(RAW);
   el("heroSales").textContent=eur(a.sales);
-  el("heroSub").textContent=eur(a.sales/90)+" al día · conversión "+pct(a.conv)+" · ticket "+dec(a.ticket,2)+" €";
+  el("heroSub").textContent=eur(a.sales/90)+" al día · de cada 100 que entran, compran "+Math.round(a.conv*100)+" · cada compra gasta "+dec(a.ticket,2)+" €";
 })();
 
 /* ---------- Filtros ---------- */
@@ -598,16 +669,16 @@ function render(){
   var rows=filtered(), a=agg(rows);
   var dates=ALL_DATES.slice(-state.days);
   var secName=state.section<0?"Toda la tienda":SECTIONS[state.section].name;
-  el("filterNote").innerHTML="Mostrando <strong>"+secName+"</strong> · últimos <strong>"+state.days+" días</strong> ("+fmtDate(dates[0])+" – "+fmtDate(dates[dates.length-1])+" 2026)";
+  el("filterNote").innerHTML="Estás viendo: <strong>"+secName+"</strong> · últimos <strong>"+state.days+" días</strong> ("+fmtDate(dates[0])+" – "+fmtDate(dates[dates.length-1])+" 2026). Toca otra sección para comparar.";
 
   el("kSales").innerHTML=eur(a.sales);
-  el("kSalesCtx").innerHTML="<b>"+eur(a.sales/state.days)+"</b> de media al día";
+  el("kSalesCtx").innerHTML="Eso es <b>"+eur(a.sales/state.days)+"</b> cada día, de media.";
   el("kConv").innerHTML=pct(a.conv);
-  el("kConvCtx").innerHTML="<b>"+nf.format(a.trans)+"</b> compras de "+nf.format(a.traffic)+" visitas";
+  el("kConvCtx").innerHTML="De cada 100 personas que entran, <b>compran "+Math.round(a.conv*100)+"</b>.";
   el("kTicket").innerHTML=dec(a.ticket,2)+' <small>€</small>';
-  el("kTicketCtx").innerHTML="ingreso medio por transacción";
+  el("kTicketCtx").innerHTML="Cada compra deja eso, de media, en caja.";
   el("kUpt").innerHTML=dec(a.upt,2);
-  el("kUptCtx").innerHTML="<b>"+nf.format(a.units)+"</b> unidades en el periodo";
+  el("kUptCtx").innerHTML="Cada compra se lleva eso en prendas/productos.";
   el("sTraffic").textContent=nf.format(a.traffic);
   el("sTrans").textContent=nf.format(a.trans);
   el("sUnits").textContent=nf.format(a.units);
@@ -733,7 +804,7 @@ function renderScatter(dates){
     out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(gy)+'" y2="'+Y(gy)+'" stroke="var(--line)"/>'
         +'<text class="axis" x="'+(pl-8)+'" y="'+(Y(gy)+4)+'" text-anchor="end">'+gy+' €</text>';
   }
-  out+='<text class="axis" x="'+((pl+W-pr)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-weight="700">CONVERSIÓN →</text>';
+  out+='<text class="axis" x="'+((pl+W-pr)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-weight="700">DE CADA 100 QUE ENTRAN, COMPRAN →</text>';
   secs.forEach(function(s){
     var r=16+30*Math.sqrt(s.sales/maxSales);
     var dim=(state.section>=0 && state.section!==s.idx)?' opacity=".25"':"";
@@ -754,14 +825,14 @@ function renderTable(dates){
     return '<div class="metric" data-lab="'+lab+'"><span class="'+(isBest?"best":"")+'">'+val+(isBest?'<span class="tag">TOP</span>':"")+'</span>'
       +'<div class="mini"><i style="width:'+(ratio*100).toFixed(0)+'%;background:'+color+'"></i></div></div>';
   };
-  var head='<div class="tbl-head"><span>Sección</span><span>Conversión</span><span>Ticket medio</span><span>UPT</span><span>Ventas</span></div>';
+  var head='<div class="tbl-head"><span>Sección</span><span>De cada 100, compran</span><span>Gasta cada compra</span><span>Prendas por compra (UPT)</span><span>Ventas</span></div>';
   var body=secs.map(function(s){
     var dim=(state.section>=0 && state.section!==s.idx)?' style="opacity:.4"':"";
     return '<div class="tbl-row"'+dim+'>'
-      +'<span class="sec"><span class="dot" style="background:'+s.color+'"></span><span>'+s.name+'<small>'+nf.format(s.traffic)+' visitas</small></span></span>'
-      +cell("Conversión",pct(s.conv),s.conv/maxConv,s.color,s.conv===maxConv)
-      +cell("Ticket medio",dec(s.ticket,2)+" €",s.ticket/maxTicket,s.color,s.ticket===maxTicket)
-      +cell("UPT",dec(s.upt,2),s.upt/maxUpt,s.color,s.upt===maxUpt)
+      +'<span class="sec"><span class="dot" style="background:'+s.color+'"></span><span>'+s.name+'<small>'+nf.format(s.traffic)+' personas entraron</small></span></span>'
+      +cell("De cada 100, compran",pct(s.conv),s.conv/maxConv,s.color,s.conv===maxConv)
+      +cell("Gasta cada compra",dec(s.ticket,2)+" €",s.ticket/maxTicket,s.color,s.ticket===maxTicket)
+      +cell("Prendas por compra",dec(s.upt,2),s.upt/maxUpt,s.color,s.upt===maxUpt)
       +'<div class="metric" data-lab="Ventas">'+eur(s.sales)+'</div></div>';
   }).join("");
   el("compTable").innerHTML=head+body;
@@ -775,21 +846,34 @@ var H_TRAFFIC=[.045,.075,.105,.095,.070,.055,.060,.085,.115,.130,.100,.065];
 var H_CONV=[.270,.260,.235,.225,.230,.240,.235,.240,.250,.255,.260,.270];
 var H_TICKET=[34,35,36,37,36,35,35,36,37,38,37,36];
 var DAY_TYPES=[
-  {id:"lunes", label:"Lunes · valle", ly:10450, traffic:1180, hint:"LY lunes: 10.450 € · 1.180 visitas. Día de tareas operativas y preparación."},
-  {id:"medio", label:"Jueves · medio", ly:13600, traffic:1520, hint:"LY jueves: 13.600 € · 1.520 visitas. El día tipo entre semana."},
-  {id:"sabado",label:"Sábado · pico", ly:18250, traffic:2075, hint:"LY sábado: 18.250 € · 2.075 visitas. Aquí se gana la semana."}
+  {id:"lunes", label:"Lunes tranquilo", ly:10450, traffic:1180, hint:"El año pasado ese lunes se vendieron 10.450 € y entraron 1.180 personas. Día para tareas pesadas y preparar la tienda."},
+  {id:"medio", label:"Jueves normal", ly:13600, traffic:1520, hint:"El año pasado ese jueves se vendieron 13.600 € y entraron 1.520 personas. Un día normal entre semana."},
+  {id:"sabado",label:"Sábado fuerte", ly:18250, traffic:2075, hint:"El año pasado ese sábado se vendieron 18.250 € y entraron 2.075 personas. Aquí se gana la semana."}
 ];
 var SCENARIOS=[
-  {id:"flojo", label:"Día flojo", factors:[.98,.97,.95,.94,.96,.98,.97,.95,.94,.95,.97,.99]},
-  {id:"ritmo", label:"En ritmo",  factors:[1.04,1.03,1.02,1.01,1.03,1.04,1.02,1.03,1.04,1.03,1.04,1.05]},
-  {id:"fuerte",label:"Día fuerte",factors:[1.09,1.08,1.07,1.06,1.08,1.09,1.08,1.09,1.11,1.12,1.10,1.09]}
+  {id:"flojo", label:"Viene flojo", factors:[.98,.97,.95,.94,.96,.98,.97,.95,.94,.95,.97,.99]},
+  {id:"ritmo", label:"Va en ritmo",  factors:[1.04,1.03,1.02,1.01,1.03,1.04,1.02,1.03,1.04,1.03,1.04,1.05]},
+  {id:"fuerte",label:"Viene fuerte",factors:[1.09,1.08,1.07,1.06,1.08,1.09,1.08,1.09,1.11,1.12,1.10,1.09]}
 ];
 var TRAMOS=[
-  {from:10,to:12,name:"Apertura con intención",desc:"Poco tráfico pero el que más convierte (26–27 %): cliente que viene a comprar. Tienda impecable desde la apertura, tallas completas y atención inmediata; nada de reposición visible.",action:"Foco ticket/UPT: venta completa y cross-selling, la conversión ya viene dada."},
-  {from:12,to:15,name:"Mediodía de paseo",desc:"Sube el tráfico y cae la conversión (22,5–23,5 %): mucha visita de exploración. Es la hora de captar, no solo de cobrar.",action:"Foco conversión: saludo en 30 segundos, probadores ágiles, producto héroe en pasillo."},
-  {from:15,to:17,name:"Valle de preparación",desc:"El tráfico toca fondo (≈5,5–6 %/hora). Vender aquí cuesta el doble que en el pico; el valor está en dejar la tienda lista.",action:"Reposición, visual y descansos escalonados ahora, para que el pico no pille a nadie fuera de planta."},
-  {from:17,to:20,name:"Pico de tarde",desc:"Tres horas concentran ≈33 % del tráfico y ≈34 % de la venta. La conversión se recupera (24–25,5 %) con el cliente que sale del trabajo.",action:"Refuerzo total en planta: cero tareas operativas, probadores y caja reforzados, jefe de sección en suelo."},
-  {from:20,to:22,name:"Cierre fuerte",desc:"El tráfico baja pero la conversión vuelve a subir (26–27 %): quien entra a esta hora compra. La última hora no se regala.",action:"Cierre activo: última llamada de probadores, caja sin cola y venta adicional en caja (UPT)."}
+  {from:10,to:11,name:"Apertura",desc:"Entra poca gente, pero es la que más compra: viene a tiro hecho. La tienda tiene que estar perfecta desde que se levanta la persiana.",
+   action:"Tallas completas, probadores libres y saludo al momento. Nada de cajas ni reposición a la vista.",
+   who:"Equipo de apertura",why:"La primera impresión vende: quien entra a las 10:00 ya decidió comprar, solo hay que no estropearlo."},
+  {from:11,to:13,name:"Mañana",desc:"Empieza a entrar más gente y compra muy bien (de cada 100, unos 25). Es el momento de vender la compra completa.",
+   action:"A por la segunda prenda: «¿lo quieres ver con esto?» en probador y en caja. Packs y conjuntos a la vista.",
+   who:"Equipo en planta + caja",why:"Aquí la gente ya compra; la palanca es que cada compra lleve más prendas (subir el UPT)."},
+  {from:13,to:15,name:"Mediodía",desc:"Entra mucha gente de paseo, pero compra menos (de cada 100, unos 23). Mucha mirada, poca caja… si no ayudamos.",
+   action:"Saludar en menos de 30 segundos, producto estrella en el pasillo y probadores sin cola.",
+   who:"Equipo en planta",why:"Hay gente de sobra: el trabajo no es atraer, es convertir paseo en compra."},
+  {from:15,to:17,name:"Tarde tranquila",desc:"La hora valle: entra la mitad de gente que en el pico. Vender aquí cuesta el doble; preparar, en cambio, vale oro.",
+   action:"Reponer tallas, ordenar la tienda y descansos por turnos. Todo listo antes de las 17:00.",
+   who:"Reposición + descansos",why:"Lo que prepares ahora es lo que se vende a las 19:00. El pico no perdona una talla que falta."},
+  {from:17,to:20,name:"Hora pico",desc:"Tres horas que valen un tercio de todo el día. Sale la gente del trabajo y la tienda se llena.",
+   action:"Todo el equipo en planta vendiendo. Cero tareas internas. Probadores y caja reforzados.",
+   who:"Todo el equipo + responsable en planta",why:"Aquí se gana o se pierde la meta del día. Cada persona en planta convierte gente en ventas."},
+  {from:20,to:22,name:"Cierre",desc:"Entra menos gente, pero vuelve a comprar mucho (de cada 100, unos 27): quien entra a esta hora, compra.",
+   action:"Última llamada de probadores, caja sin cola y venta adicional en caja. No desmontar la tienda antes de tiempo.",
+   who:"Equipo de cierre + caja",why:"La última hora no se regala: es de las que mejor convierten de todo el día."}
 ];
 var hState={day:1, scen:0, cut:18, metric:"sales"};
 
@@ -854,36 +938,36 @@ function renderHourly(){
   var closed=hState.cut>=22;
   if(closed){
     cls=m.cumDiff>=0?"ok":"bad";
-    title=m.cumDiff>=0?"Día cerrado en meta":"Día cerrado por debajo de la meta";
-    body="Cierre a las 22:00 con <b>"+eur(m.cumReal)+"</b> frente a una meta de <b>"+eur(m.metaTotal)+"</b> ("+signedEur(m.cumDiff)+" · "+signedPct(m.cumPct)+"), y <b>"+signedPct(m.cumReal/m.day.ly-1)+"</b> vs LY. Mueve el corte a una hora anterior para ver las decisiones del día.";
+    title=m.cumDiff>=0?"Vamos bien: día cerrado en meta":"Hay que actuar: cerramos por debajo";
+    body="Cerramos a las 22:00 con <b>"+eur(m.cumReal)+"</b> y la meta era <b>"+eur(m.metaTotal)+"</b> ("+signedEur(m.cumDiff)+"). Frente al año pasado: <b>"+signedPct(m.cumReal/m.day.ly-1)+"</b>. Mueve la hora hacia atrás para ver qué se podía haber hecho.";
   }else if(m.cumPct>=0.01){
-    cls="ok"; title="Por encima de la meta acumulada";
-    body="A las <b>"+hState.cut+":00</b> llevamos <b>"+eur(m.cumReal)+"</b>, <b>"+signedEur(m.cumDiff)+" ("+signedPct(m.cumPct)+")</b> sobre lo que la meta exigía a esta hora. El colchón permite proteger conversión sin forzar descuento.";
+    cls="ok"; title="Vamos bien";
+    body="Son las <b>"+hState.cut+":00</b> y llevamos <b>"+eur(m.cumReal)+"</b>: <b>"+signedEur(m.cumDiff)+"</b> más de lo que tocaba a esta hora. Hay colchón: a cuidar que la gente siga comprando, sin regalar descuentos.";
   }else if(m.cumPct>=-0.02){
-    cls="risk"; title="Pegados a la meta: se decide en el pico";
-    body="A las <b>"+hState.cut+":00</b> llevamos <b>"+eur(m.cumReal)+"</b>, <b>"+signedEur(m.cumDiff)+" ("+signedPct(m.cumPct)+")</b> frente a la meta acumulada. Nada perdido todavía, pero el resto del día no admite una hora floja.";
+    cls="risk"; title="Ojo: vamos justos";
+    body="Son las <b>"+hState.cut+":00</b> y llevamos <b>"+eur(m.cumReal)+"</b> ("+signedEur(m.cumDiff)+" frente a lo que tocaba). No está perdido, pero ya no cabe una hora floja: la hora pico decide.";
   }else{
-    cls="bad"; title="Por debajo: toca recuperar en las próximas horas";
-    body="A las <b>"+hState.cut+":00</b> llevamos <b>"+eur(m.cumReal)+"</b>, <b>"+signedEur(m.cumDiff)+" ("+signedPct(m.cumPct)+")</b> frente a la meta acumulada. La recuperación no se pide al cierre: se busca donde está el tráfico que queda.";
+    cls="bad"; title="Hay que actuar ahora";
+    body="Son las <b>"+hState.cut+":00</b> y llevamos <b>"+eur(m.cumReal)+"</b>: <b>"+signedEur(m.cumDiff)+"</b> por debajo de lo que tocaba. No esperes al cierre: se recupera en las horas con más gente que quedan.";
   }
   sem.className="semaphore "+cls;
   sem.innerHTML='<span class="lamp" style="background:currentColor"></span><div><h3>'+title+'</h3><p>'+body+'</p></div>';
 
   /* KPIs */
   el("hMeta").textContent=eur(m.metaTotal);
-  el("hMetaCtx").innerHTML="LY mismo día <b>"+eur(m.day.ly)+"</b> · objetivo <b>+3,0 % vs LY</b>";
-  el("hCumLab").textContent="Acumulado a las "+hState.cut+":00";
+  el("hMetaCtx").innerHTML="El año pasado este día: <b>"+eur(m.day.ly)+"</b>. Meta = eso + 3&nbsp;%.";
+  el("hCumLab").textContent="Ya llevamos vendido a las "+hState.cut+":00";
   el("hCum").textContent=eur(m.cumReal);
-  el("hCumCtx").innerHTML="meta acumulada "+eur(m.metaCum)+" · <b class=\""+(m.cumDiff<0?"neg":"")+"\">"+signedEur(m.cumDiff)+" ("+signedPct(m.cumPct)+")</b> · "+signedPct(m.cumReal/(m.day.ly*(m.metaCum/m.metaTotal))-1)+" vs LY a esta hora";
+  el("hCumCtx").innerHTML="A esta hora tocaba llevar "+eur(m.metaCum)+": vamos <b class=\""+(m.cumDiff<0?"neg":"")+"\">"+signedEur(m.cumDiff)+"</b>.";
   if(closed){
     el("hPace").textContent="—";
-    el("hPaceCtx").innerHTML="Día cerrado: ya no quedan horas para recuperar ni para perder.";
+    el("hPaceCtx").innerHTML="Tienda cerrada: ya no quedan horas para recuperar ni para perder.";
   }else{
     el("hPace").textContent=eur(m.needPerHour)+"/h";
-    el("hPaceCtx").innerHTML="faltan <b>"+eur(m.remaining)+"</b> en "+m.restHours+" h · <b class=\""+(m.needUplift>0.02?"neg":"")+"\">"+signedPct(m.needUplift)+"</b> vs el ritmo planificado · conversión necesaria <b>"+pct(m.needConv)+"</b> con el tráfico previsto";
+    el("hPaceCtx").innerHTML="Faltan <b>"+eur(m.remaining)+"</b> en "+m.restHours+" horas. Para llegar, de cada 100 que entren tienen que comprar <b>"+Math.round(m.needConv*100)+"</b>.";
   }
   el("hProj").textContent=eur(m.projection);
-  el("hProjCtx").innerHTML="si el resto del día rinde al ritmo actual ("+signedPct(m.paceRatio-1)+" vs meta): <b class=\""+(m.projPct<0?"neg":"")+"\">"+signedPct(m.projPct)+" vs meta</b> · "+signedPct(m.projection/m.day.ly-1)+" vs LY";
+  el("hProjCtx").innerHTML="Eso sería <b class=\""+(m.projPct<0?"neg":"")+"\">"+signedPct(m.projPct)+" frente a la meta</b> y "+signedPct(m.projection/m.day.ly-1)+" frente al año pasado.";
 
   renderHourlyChart(m);
   renderNowActions(m);
@@ -928,10 +1012,10 @@ function renderHourlyChart(m){
   if(hState.cut<22){
     var cx=pl+slot*(hState.cut-10);
     out+='<line x1="'+cx+'" x2="'+cx+'" y1="'+(pt-8)+'" y2="'+(H-pb)+'" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="6 5"/>'
-        +'<text class="axis" x="'+(cx+7)+'" y="'+(pt+4)+'" font-weight="700" fill="var(--amber)">corte '+hState.cut+':00</text>';
+        +'<text class="axis" x="'+(cx+7)+'" y="'+(pt+4)+'" font-weight="700" fill="var(--amber)">son las '+hState.cut+':00</text>';
   }
   var peak=m.rows[9];
-  out+='<text class="axis" x="'+X(9)+'" y="'+(Y(val(peak,"meta"))-10)+'" text-anchor="middle" font-weight="700" fill="var(--teal)">pico 19:00 · '+eurK(peak.meta)+' meta</text>';
+  out+='<text class="axis" x="'+X(9)+'" y="'+(Y(val(peak,"meta"))-10)+'" text-anchor="middle" font-weight="700" fill="var(--teal)">hora pico 19:00 · meta '+eurK(peak.meta)+'</text>';
   el("hourlyChart").innerHTML=out;
 }
 
@@ -939,40 +1023,41 @@ function renderNowActions(m){
   var box=el("nowActions"), acts=[];
   var next=m.rows[hState.cut-10];
   if(hState.cut>=22){
-    acts.push({when:"Cierre del día",text:"<b>Registrar la lectura:</b> qué tramo ganó o perdió la meta y por qué (tráfico, conversión o ticket). Esa nota es la meta LY que heredará el año que viene."});
-    acts.push({when:"Mañana",text:"<b>Ajustar el cuadrante</b> con lo aprendido: si el pico convirtió por debajo, el refuerzo va a probadores/caja; si el valle rindió, se mueve ahí la reposición."});
+    acts.push({when:"Ahora · cierre del día",who:"Responsable de turno",text:"<b>Anota qué pasó:</b> ¿en qué tramo se ganó o se perdió el día, y por qué: entró poca gente, compró poca o gastó poco? Esa nota es oro para el año que viene."});
+    acts.push({when:"Mañana, antes de abrir",who:"Responsable de turno",text:"<b>Ajusta los turnos</b> con lo aprendido: si en la hora pico compró poca gente, refuerza probadores y caja; si la hora valle rindió, mueve ahí la reposición."});
   }else{
     if(m.cumPct<-0.02){
-      acts.push({when:"Ahora · recuperar "+eur(Math.abs(m.cumDiff)),text:"<b>Ritmo "+signedPct(m.needUplift)+" sobre el plan</b> en las "+m.restHours+" h que quedan. Se recupera con conversión ("+pct(m.needConv)+" necesaria), no con descuento: atención en planta y probadores sin espera."});
+      acts.push({when:"Ahora mismo",who:"Todo el equipo en planta",text:"<b>Hay que recuperar "+eur(Math.abs(m.cumDiff))+".</b> En las "+m.restHours+" horas que quedan, de cada 100 que entren tienen que comprar "+Math.round(m.needConv*100)+". Se logra atendiendo mejor, no bajando precios: nadie sin saludar y probadores sin espera."});
     }else if(m.cumPct>=0.01){
-      acts.push({when:"Ahora · proteger el colchón",text:"<b>"+signedEur(m.cumDiff)+" por encima.</b> No bajar la guardia en el pico: mantener equipo completo y empujar ticket/UPT, que es donde el excedente se convierte en margen."});
+      acts.push({when:"Ahora mismo",who:"Equipo en planta + caja",text:"<b>Vamos "+signedEur(m.cumDiff)+" por encima: a protegerlo.</b> Equipo completo en la hora pico y a por la segunda prenda en cada compra: así el colchón crece en vez de evaporarse."});
     }else{
-      acts.push({when:"Ahora · sin margen de error",text:"<b>A "+eur(Math.abs(m.cumDiff))+" de la meta acumulada.</b> La próxima hora marca el día: equipo completo en planta y cero tareas operativas hasta pasar el pico."});
+      acts.push({when:"Ahora mismo",who:"Todo el equipo en planta",text:"<b>Estamos a "+eur(Math.abs(m.cumDiff))+" de lo que tocaba.</b> La próxima hora marca el día: todo el mundo vendiendo y cero tareas internas hasta pasar la hora pico."});
     }
     if(next){
       var share=H_TRAFFIC[hState.cut-10];
       if(next.hour>=20){
-        acts.push({when:"Próxima hora · "+next.hour+":00 cierre",text:"<b>Cierre fuerte:</b> conversión de "+pct(next.lyConv,0)+" esperada con poco tráfico. Última llamada de probadores, caja sin cola y venta adicional en caja para subir UPT."});
+        acts.push({when:"A las "+next.hour+":00 · cierre",who:"Equipo de cierre + caja",text:"<b>Cierre fuerte:</b> entra poca gente pero compra mucho (de cada 100, unos "+Math.round(next.lyConv*100)+"). Última llamada de probadores, caja sin cola y segunda prenda en caja."});
       }else if(share>=0.10){
-        acts.push({when:"Próxima hora · "+next.hour+":00 pico",text:"<b>Refuerzo de equipo:</b> llegan ≈"+nf.format(Math.round(next.lyTraffic))+" visitas (meta "+eur(next.meta)+"). Todos en planta, descansos ya hechos, jefe de sección en suelo vendiendo."});
+        acts.push({when:"A las "+next.hour+":00 · hora pico",who:"Todo el equipo + responsable en planta",text:"<b>Refuerzo total:</b> entrarán unas "+nf.format(Math.round(next.lyTraffic))+" personas y hay que vender "+eur(next.meta)+" en esa hora. Descansos ya hechos y responsable vendiendo en planta, no en la trastienda."});
       }else if(next.lyConv<=0.235){
-        acts.push({when:"Próxima hora · "+next.hour+":00 foco conversión",text:"<b>Hay tráfico (≈"+nf.format(Math.round(next.lyTraffic))+" visitas) pero convierte solo "+pct(next.lyConv,0)+".</b> Saludo rápido, tallas disponibles y probadores ágiles: cada punto de conversión esta hora vale ≈"+eur(next.lyTraffic*0.01*next.ticket)+"."});
+        acts.push({when:"A las "+next.hour+":00 · que compre más gente",who:"Equipo en planta",text:"<b>Entrará gente (≈"+nf.format(Math.round(next.lyTraffic))+" personas) pero compra poca: de cada 100, unos "+Math.round(next.lyConv*100)+".</b> Saludo rápido, tallas a mano y probadores sin cola. Si compra 1 de cada 100 más, son ≈"+eur(next.lyTraffic*0.01*next.ticket)+" extra en la hora."});
       }else if(share<=0.06){
-        acts.push({when:"Próxima hora · "+next.hour+":00 valle",text:"<b>Valle (≈"+nf.format(Math.round(next.lyTraffic))+" visitas):</b> reposición, visual y descansos ahora. El objetivo de esta hora no es vender, es que el pico de las 18:00–20:00 convierta al máximo."});
+        acts.push({when:"A las "+next.hour+":00 · hora tranquila",who:"Reposición + descansos por turnos",text:"<b>Hora valle (≈"+nf.format(Math.round(next.lyTraffic))+" personas):</b> a reponer, ordenar y descansar ahora. El objetivo de esta hora no es vender: es que a las 18:00–20:00 todo esté listo para vender al máximo."});
       }else{
-        acts.push({when:"Próxima hora · "+next.hour+":00 foco ticket",text:"<b>Convierte bien ("+pct(next.lyConv,0)+"):</b> a por ticket y UPT — venta completa, packs y cross-selling en probador y caja. Meta de la hora: "+eur(next.meta)+"."});
+        acts.push({when:"A las "+next.hour+":00 · que cada compra lleve más",who:"Equipo en planta + caja",text:"<b>La gente ya compra bien (de cada 100, unos "+Math.round(next.lyConv*100)+"):</b> ahora toca la segunda prenda — conjuntos, packs y sugerencia en probador y caja. Meta de la hora: "+eur(next.meta)+"."});
       }
     }
     var peakLeft=m.rows.filter(function(r){return !r.done&&r.hour>=17&&r.hour<20;});
     if(peakLeft.length&&hState.cut<17){
       var peakMeta=peakLeft.reduce(function(x,r){return x+r.meta;},0);
-      acts.push({when:"Resto del día · el pico manda",text:"<b>17:00–20:00 concentra "+eur(peakMeta)+" de meta</b> ("+pct(peakMeta/m.metaTotal,0)+" del día). Todo lo operativo debe estar cerrado antes de las 17:00; ahí se gana o se pierde la jornada."});
+      acts.push({when:"Hoy 17:00–20:00 · la hora pico manda",who:"Todo el equipo",text:"<b>De 17:00 a 20:00 hay que vender "+eur(peakMeta)+"</b> ("+pct(peakMeta/m.metaTotal,0)+" de todo el día). Todo lo demás —reponer, ordenar, descansar— tiene que estar hecho antes de las 17:00."});
     }else if(hState.cut<20){
-      acts.push({when:"Resto del día · cierre",text:"<b>Las dos últimas horas convierten al 26–27 %.</b> No desmontar la tienda antes de tiempo: equipo hasta las 22:00 y cierre activo, que la última hora aporta "+eur(m.rows[11].meta)+" de meta."});
+      acts.push({when:"Hoy 20:00–22:00 · cierre",who:"Equipo de cierre",text:"<b>En las dos últimas horas compra mucha gente</b> (de cada 100, unos 27). No desmontéis la tienda antes de tiempo: equipo hasta las 22:00, que solo la última hora vale "+eur(m.rows[11].meta)+"."});
     }
   }
   box.innerHTML=acts.map(function(a){
-    return '<article class="now-act"><div class="when">'+a.when+'</div><p>'+a.text+'</p></article>';
+    return '<article class="now-act"><div class="when">Cuándo · '+a.when+'</div><p>'+a.text+'</p>'
+      +'<div class="who-row"><span class="who-chip"><i>Quién</i>'+(a.who||"Equipo en planta")+'</span></div></article>';
   }).join("");
 }
 
@@ -983,31 +1068,34 @@ function renderTramos(m){
     var meta=rows.reduce(function(x,r){return x+r.meta;},0);
     var staff=Math.max(3,Math.ceil((traffic/(t.to-t.from))/38));
     var state=hState.cut>=t.to?"done":(hState.cut>t.from?"current":"");
-    var stateLab=state==="done"?"Hecho":(state==="current"?"Ahora":"Por venir");
+    var stateLab=state==="done"?"Ya pasó":(state==="current"?"Estás aquí":"Viene después");
     return '<article class="tramo '+state+'"><span class="state">'+stateLab+'</span>'
       +'<div class="time">'+t.from+':00–'+t.to+':00</div><h4>'+t.name+'</h4>'
-      +'<p>'+t.desc+'</p><p style="margin-top:8px"><b style="color:var(--ink)">Acción →</b> '+t.action+'</p>'
-      +'<div class="staff">'+staff+' en planta · meta tramo '+eur(meta)+'</div></article>';
+      +'<p>'+t.desc+'</p>'
+      +'<p style="margin-top:10px"><b style="color:var(--ink)">Qué hacer →</b> '+t.action+'</p>'
+      +'<div class="who-row"><span class="who-chip"><i>Quién</i>'+t.who+'</span><span class="who-chip"><i>Cuándo</i>'+t.from+':00–'+t.to+':00</span></div>'
+      +'<p class="why"><b>Por qué:</b> '+t.why+'</p>'
+      +'<div class="staff">'+staff+' personas en planta · meta de este tramo: '+eur(meta)+'</div></article>';
   }).join("");
 }
 
 function renderHourlyTable(m){
-  var head='<div class="htbl-head"><span>Hora</span><span>Meta hora</span><span>Real hora</span><span>Acumulado vs meta acumulada</span><span>Señal</span></div>';
+  var head='<div class="htbl-head"><span>Hora</span><span>Había que vender</span><span>Vendimos</span><span>Cómo vamos en total</span><span>Qué toca</span></div>';
   var body=m.rows.map(function(r){
     var signal, cumCell;
     if(r.done){
       var d=r.cumReal-r.cumMeta;
       cumCell='<span class="'+(d>=0?"diff-ok":"diff-bad")+'">'+signedEur(d)+' ('+signedPct(d/r.cumMeta)+')</span>';
-      signal=r.real>=r.meta?"Sobre meta":"Bajo meta";
+      signal=r.real>=r.meta?"Bien: sobre la meta":"Ojo: bajo la meta";
     }else{
-      cumCell='<span style="color:var(--muted)">meta acum. '+eur(r.cumMeta)+'</span>';
-      signal=H_TRAFFIC[r.hour-10]>=0.10?"Pico: refuerzo":(H_TRAFFIC[r.hour-10]<=0.06?"Valle: preparar":(r.lyConv<=0.235?"Foco conversión":"Foco ticket/UPT"));
+      cumCell='<span style="color:var(--muted)">a esa hora tocaba llevar '+eur(r.cumMeta)+'</span>';
+      signal=r.hour>=20?"Cierre: equipo hasta las 22:00":(H_TRAFFIC[r.hour-10]>=0.10?"Hora pico: todo el equipo":(H_TRAFFIC[r.hour-10]<=0.06?"Hora tranquila: preparar":(r.lyConv<=0.235?"Que compre más gente":"Que cada compra lleve más")));
     }
     return '<div class="htbl-row'+(r.done?"":" future")+'">'
       +'<span class="hh">'+r.hour+':00–'+(r.hour+1)+':00</span>'
-      +'<span class="num" data-lab="Meta hora">'+eur(r.meta)+'</span>'
-      +'<span class="num" data-lab="Real hora">'+(r.done?eur(r.real):"—")+'</span>'
-      +'<span class="num" data-lab="Acum. vs meta">'+cumCell+'</span>'
+      +'<span class="num" data-lab="Había que vender">'+eur(r.meta)+'</span>'
+      +'<span class="num" data-lab="Vendimos">'+(r.done?eur(r.real):"—")+'</span>'
+      +'<span class="num" data-lab="Cómo vamos en total">'+cumCell+'</span>'
       +'<span class="signal">'+signal+'</span></div>';
   }).join("");
   el("hourlyTable").innerHTML=head+body;
@@ -1052,16 +1140,16 @@ function renderHourlyTable(m){
     var idx=+sel.value;
     var base=agg(RAW.filter(function(r){return r[1]===idx;}));
     var dConv=+el("simConv").value, dTicket=+el("simTicket").value;
-    el("simConvOut").textContent="+"+dec(dConv,1)+" pp";
+    el("simConvOut").textContent="+"+dec(dConv,1)+" de cada 100";
     el("simTicketOut").textContent="+"+dTicket+" %";
-    el("simBase").innerHTML="Base trimestral de <b>"+SECTIONS[idx].name+"</b>: "+nf.format(base.traffic)+" visitas · conversión "+pct(base.conv)+" · ticket "+dec(base.ticket,2)+" € · ventas "+eur(base.sales)+".";
+    el("simBase").innerHTML="Hoy, <b>"+SECTIONS[idx].name+"</b> en 90 días: entraron "+nf.format(base.traffic)+" personas, de cada 100 compran "+Math.round(base.conv*100)+", cada compra gasta "+dec(base.ticket,2)+" € y vende "+eur(base.sales)+".";
     var newTrans=base.traffic*(base.conv+dConv/100);
     var newSales=newTrans*base.ticket*(1+dTicket/100);
     var extra=newSales-base.sales;
     el("simResult").textContent="+"+eur(extra);
     el("simResultSub").innerHTML=extra>0
-      ? "≈ <b>"+eur(extra/3)+"</b> al mes · nuevo total trimestral <b>"+eur(newSales)+"</b> ("+pct(extra/base.sales)+" más)"
-      : "Mueve una palanca para ver el impacto.";
+      ? "≈ <b>"+eur(extra/3)+"</b> más cada mes · vendería <b>"+eur(newSales)+"</b> en el trimestre ("+pct(extra/base.sales)+" más)"
+      : "Mueve un control y mira cuánto dinero extra saldría.";
   }
   sel.addEventListener("change",update);
   el("simConv").addEventListener("input",update);
