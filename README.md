@@ -1,12 +1,12 @@
-# retail-kpi-lab
+# Executive Retail Operations Dashboards
 
 Laboratorio personal de Randy Díaz para aprender Python y análisis de datos aplicado a retail.
 *Personal lab by Randy Díaz to learn Python and data analysis applied to retail.*
 
 ## Dashboards ejecutivos / Executive dashboards
-**KPI Lab en vivo / Live:** https://diazrandy.github.io/retail-kpi-lab/
-**Planificador de turnos / Shift planner:** https://diazrandy.github.io/retail-kpi-lab/planificador.html
-**Previsor de Stock y Reposición / Stock Forecaster:** https://diazrandy.github.io/retail-kpi-lab/previsor.html
+**KPI Lab en vivo / Live:** https://diazrandy.github.io/executive-retail-operations-dashboards/
+**Planificador de turnos / Shift planner:** https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html
+**Previsor de Stock y Reposición / Stock Forecaster:** https://diazrandy.github.io/executive-retail-operations-dashboards/previsor.html
 
 Todos bilingües ES/EN, con modo claro/oscuro, precisos y concisos para tomar acción en segundos. El planificador cuenta todas las tareas de una tienda grande/flagship (plantilla 60+), no solo vender.
 *All bilingual ES/EN, light/dark mode, precise and concise for acting in seconds. The planner counts every task in a large/flagship store (60+ staff), not just selling.*
