@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Previsor de Stock y Reposición</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12181a; --panel:#1b2325; --panel2:#212b2d; --line:#2e3a3c;
+    --text:#e9efee; --muted:#9db0b1; --faint:#718587;
+    --teal:#3aa99b; --teal-soft:rgba(58,169,155,.14); --teal-text:#6fc7ba;
+    --red:#d97a70; --red-bg:rgba(201,86,79,.15);
+    --amber:#d3a856; --amber-bg:rgba(201,154,60,.14);
+    --green:#6fb287; --green-bg:rgba(79,154,106,.14);
+    --shadow:0 10px 28px rgba(0,0,0,.28);
+  }
+  html[data-theme="light"]{
+    --bg:#f3f5f3; --panel:#ffffff; --panel2:#eef2f0; --line:#d9e1de;
+    --text:#1d2b2c; --muted:#5c6f6e; --faint:#849695;
+    --teal:#0f766e; --teal-soft:rgba(15,118,110,.09); --teal-text:#0b5f58;
+    --red:#b34a42; --red-bg:rgba(179,74,66,.09);
+    --amber:#9a741f; --amber-bg:rgba(154,116,31,.10);
+    --green:#357a4e; --green-bg:rgba(53,122,78,.10);
+    --shadow:0 8px 24px rgba(29,43,44,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.45;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    transition:background .2s,color .2s;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 18px 44px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+  /* ---------- top ---------- */
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .meta{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.04em;
+    color:var(--teal-text);background:var(--teal-soft);border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px}
+  .meta .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
+  h1{font-size:clamp(1.55rem,3.4vw,2.15rem);line-height:1.12;margin:10px 0 4px;font-weight:700;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0;font-size:.98rem}
+  .toggles{display:flex;gap:8px;align-items:center;flex:none;padding-top:2px}
+  .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{padding:6px 14px;border-radius:999px;font-size:.86rem;font-weight:600;color:var(--muted);min-height:34px}
+  .seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+  html[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0c1716}
+  .theme-btn{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;font-size:.86rem;font-weight:600;color:var(--muted)}
+  .theme-btn svg{width:15px;height:15px;flex:none}
+
+  /* ---------- controls ---------- */
+  .controls{display:grid;grid-template-columns:1.5fr 1.2fr .9fr;gap:12px;margin:20px 0 14px}
+  .ctl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .ctl label{display:block;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pills button{padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted);background:var(--panel2)}
+  .pills button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  html[data-theme="dark"] .pills button[aria-pressed="true"]{color:#0c1716}
+  .pills button:hover{border-color:var(--teal)}
+  .ctl .hint{font-size:.78rem;color:var(--faint);margin-top:8px}
+
+  /* ---------- verdict ---------- */
+  .verdict{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;background:var(--panel);box-shadow:var(--shadow)}
+  .lamp{flex:none;width:16px;height:16px;border-radius:50%;margin-top:5px}
+  .lamp.red{background:var(--red);box-shadow:0 0 0 5px var(--red-bg)}
+  .lamp.amber{background:var(--amber);box-shadow:0 0 0 5px var(--amber-bg)}
+  .lamp.green{background:var(--green);box-shadow:0 0 0 5px var(--green-bg)}
+  .verdict p{margin:0;font-size:clamp(1.02rem,2.2vw,1.22rem);font-weight:600;line-height:1.4}
+  .verdict p .hl{color:var(--teal-text)}
+  .verdict .v-sub{font-size:.9rem;font-weight:400;color:var(--muted);margin-top:4px}
+
+  /* ---------- KPIs ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .kpi .k-label{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .kpi .k-value{font-family:"IBM Plex Mono",monospace;font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:600;line-height:1.15;margin:5px 0 3px}
+  .kpi .k-value small{font-size:.95rem;color:var(--muted);font-weight:500}
+  .kpi .k-sub{font-size:.84rem;color:var(--muted)}
+  .kpi.alert .k-value{color:var(--red)}
+  .kpi.warn .k-value{color:var(--amber)}
+
+  /* ---------- main grid ---------- */
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 18px}
+  .card h2{font-size:1.05rem;margin:0 0 2px;font-weight:700}
+  .card .c-sub{font-size:.86rem;color:var(--muted);margin:0 0 12px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:10px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:10px;height:10px;border-radius:3px;flex:none}
+  .chart-box{position:relative}
+  .chart-box svg{display:block;width:100%;height:auto}
+  .bar{cursor:pointer}
+  .bar:hover rect,.bar:focus rect{opacity:.82}
+  .tooltip{position:absolute;pointer-events:none;background:var(--text);color:var(--bg);
+    font-size:.8rem;line-height:1.45;padding:9px 11px;border-radius:9px;opacity:0;transition:opacity .12s;
+    max-width:250px;z-index:5;box-shadow:var(--shadow)}
+  .tooltip.on{opacity:1}
+  .tooltip b{display:block;font-size:.85rem}
+
+  /* ---------- replenishment list ---------- */
+  .rep{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .rep li{display:grid;grid-template-columns:26px 1fr auto;gap:11px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+  .rep li:first-child{border-top:0;padding-top:2px}
+  .rank{width:24px;height:24px;border-radius:50%;background:var(--teal-soft);color:var(--teal-text);
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .rep .r-name{font-weight:600;font-size:.97rem}
+  .rep .r-meta{font-size:.82rem;color:var(--muted);margin-top:1px}
+  .src{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .chip{font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+  .chip b{color:var(--text);font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .chip.fast{border-color:var(--teal);color:var(--teal-text);background:var(--teal-soft)}
+  .chip.fast b{color:var(--teal-text)}
+  .rep .r-qty{text-align:right}
+  .rep .r-qty .q{font-family:"IBM Plex Mono",monospace;font-size:1.28rem;font-weight:600;line-height:1.1}
+  .rep .r-qty .u{font-size:.74rem;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+  .rep .r-qty .eur{font-size:.82rem;color:var(--teal-text);font-weight:600;margin-top:3px;white-space:nowrap}
+  .badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:1px;margin-left:6px;white-space:nowrap}
+  .badge.red{background:var(--red-bg);color:var(--red)}
+  .badge.amber{background:var(--amber-bg);color:var(--amber)}
+  .badge.green{background:var(--green-bg);color:var(--green)}
+  .star{color:var(--amber);font-size:.85em}
+
+  /* ---------- actions ---------- */
+  .actions{margin-top:12px}
+  .act{display:grid;grid-template-columns:74px 1fr auto;gap:13px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+  .act:first-of-type{border-top:0}
+  .act .when{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal-text);font-size:.95rem;padding-top:1px}
+  .act .what{font-weight:600}
+  .act .detail{font-size:.86rem;color:var(--muted)}
+  .act .who{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--line);
+    padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+  /* ---------- details ---------- */
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:15px 18px;font-weight:700;font-size:1rem;min-height:52px}
+  summary::-webkit-details-marker{display:none}
+  summary .s-sub{font-weight:400;font-size:.85rem;color:var(--muted);display:block;margin-top:1px}
+  summary .chev{flex:none;width:18px;height:18px;color:var(--faint);transition:transform .18s}
+  details[open] summary .chev{transform:rotate(180deg)}
+  .d-body{padding:2px 18px 18px;border-top:1px solid var(--line)}
+
+  .sec-row{display:grid;grid-template-columns:130px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .sec-row:first-child{border-top:0}
+  .sec-row .s-name{font-weight:700}
+  .sec-row .s-meta{font-size:.8rem;color:var(--muted)}
+  .track{height:10px;background:var(--panel2);border-radius:999px;position:relative;overflow:visible}
+  .fill{height:100%;border-radius:999px;background:var(--teal)}
+  .fill.red{background:var(--red)} .fill.amber{background:var(--amber)} .fill.green{background:var(--green)}
+  .target-tick{position:absolute;top:-3px;width:2px;height:16px;background:var(--text);opacity:.55;border-radius:2px}
+  .sec-row .s-days{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;white-space:nowrap}
+  .sec-row .s-days small{display:block;font-family:"IBM Plex Sans",sans-serif;font-weight:400;color:var(--faint);font-size:.74rem}
+
+  .tbl{width:100%}
+  .t-head,.t-row{display:grid;grid-template-columns:1.7fr .8fr .75fr .75fr .7fr .85fr 1.35fr;gap:10px;align-items:center}
+  .t-head{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+    padding:12px 0 8px;border-bottom:1px solid var(--line)}
+  .t-row{padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .t-row:last-child{border-bottom:0}
+  .t-row .num{font-family:"IBM Plex Mono",monospace;text-align:right}
+  .t-head .num{text-align:right}
+  .t-row .nm{font-weight:600}
+  .t-row .nm small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+  .t-row .from{font-size:.8rem;color:var(--muted);line-height:1.5}
+
+  .exc{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+  .exc:first-child{border-top:0}
+  .exc .e-name{font-weight:600}
+  .exc .e-meta{font-size:.83rem;color:var(--muted)}
+  .exc .e-val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;white-space:nowrap}
+  .exc .e-val small{display:block;font-family:"IBM Plex Sans",sans-serif;font-weight:400;color:var(--faint);font-size:.74rem}
+
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px}
+  .flow .node{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:.86rem;font-weight:600}
+  .flow .node small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+  .flow .arr{color:var(--teal);font-weight:700}
+  .method p{color:var(--muted);font-size:.92rem;margin:10px 0}
+  .method b{color:var(--text)}
+  .gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .gloss div{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+  .gloss dt{font-weight:700;font-size:.9rem}
+  .gloss dd{margin:3px 0 0;font-size:.85rem;color:var(--muted)}
+  footer{margin-top:22px;font-size:.8rem;color:var(--faint);text-align:center}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .controls{grid-template-columns:1fr 1fr}
+    .ctl:first-child{grid-column:1/-1}
+    .gloss{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:14px 13px 38px}
+    .controls{grid-template-columns:1fr}
+    .act{grid-template-columns:58px 1fr}
+    .act .who{grid-column:2;justify-self:start}
+    .sec-row{grid-template-columns:1fr auto}
+    .sec-row .track{grid-column:1/-1;order:3}
+    .t-head{display:none}
+    .t-row{grid-template-columns:1fr auto auto;gap:6px 12px;padding:12px 0}
+    .t-row .nm{grid-column:1/-1}
+    .t-row .from{grid-column:1/-1}
+    .t-row .num{text-align:left}
+    .t-row .num::before{content:attr(data-l) " ";font-family:"IBM Plex Sans",sans-serif;font-size:.72rem;
+      text-transform:uppercase;letter-spacing:.05em;color:var(--faint);font-weight:700}
+    .exc{grid-template-columns:1fr auto}
+    .exc .who{grid-column:1/-1;justify-self:start}
+    .rep li{grid-template-columns:24px 1fr auto;gap:9px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <span class="meta"><span class="dot"></span><span data-i="meta"></span></span>
+      <h1 data-i="title"></h1>
+      <p class="sub" data-i="subtitle"></p>
+    </div>
+    <div class="toggles">
+      <div class="seg" role="group" aria-label="Language">
+        <button id="btn-es" aria-pressed="true">ES</button>
+        <button id="btn-en" aria-pressed="false">EN</button>
+      </div>
+      <button class="theme-btn" id="btn-theme" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="theme-label"></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Controls">
+    <div class="ctl">
+      <label data-i="ctlDay"></label>
+      <div class="pills" id="day-pills"></div>
+    </div>
+    <div class="ctl">
+      <label data-i="ctlScenario"></label>
+      <div class="pills" id="scen-pills"></div>
+      <div class="hint" data-i="scenHint"></div>
+    </div>
+    <div class="ctl">
+      <label data-i="ctlCoverage"></label>
+      <div class="pills" id="cov-pills"></div>
+      <div class="hint" data-i="covHint"></div>
+    </div>
+  </section>
+
+  <section class="verdict" aria-live="polite">
+    <span class="lamp red" id="lamp"></span>
+    <div>
+      <p id="verdict"></p>
+      <p class="v-sub" id="verdict-sub"></p>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <section class="card">
+      <h2 data-i="chartTitle"></h2>
+      <p class="c-sub" data-i="chartSub"></p>
+      <div class="chart-box" id="chart-box">
+        <div id="chart"></div>
+        <div class="tooltip" id="tooltip" role="status"></div>
+      </div>
+      <div class="legend" id="chart-legend"></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i="repTitle"></h2>
+      <p class="c-sub" data-i="repSub"></p>
+      <ol class="rep" id="rep-list"></ol>
+    </section>
+  </div>
+
+  <section class="card actions">
+    <h2 data-i="actTitle"></h2>
+    <p class="c-sub" data-i="actSub"></p>
+    <div id="act-list"></div>
+  </section>
+
+  <details id="d-sections">
+    <summary><span><span data-i="secTitle"></span><span class="s-sub" data-i="secSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body" id="sec-body"></div>
+  </details>
+
+  <details id="d-table">
+    <summary><span><span data-i="tblTitle"></span><span class="s-sub" data-i="tblSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body"><div class="tbl" id="tbl"></div></div>
+  </details>
+
+  <details id="d-excess">
+    <summary><span><span data-i="excTitle"></span><span class="s-sub" data-i="excSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body" id="exc-body"></div>
+  </details>
+
+  <details id="d-method">
+    <summary><span><span data-i="metTitle"></span><span class="s-sub" data-i="metSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body method" id="met-body"></div>
+  </details>
+
+  <footer data-i="footer"></footer>
+</div>
+
+<script>
+"use strict";
+/* ================= data (synthetic) ================= */
+var DAY_F = [0.82,0.88,0.95,1.06,1.30,1.55,1.14]; /* Mon..Sun */
+var SCEN = { calm:0.85, base:1, peak:1.30 };
+/* floor = units on shop floor · base = units/day at factor 1.0
+   back = units in stockroom · transfer = units available from nearby stores
+   space = m² per unit on the floor */
+var ITEMS = [
+ {id:1, sec:"women", es:"Vestido lino midi", en:"Linen midi dress", price:39.99, floor:118, base:42, back:60, transfer:90, space:.045},
+ {id:2, sec:"women", es:"Blazer de sastre", en:"Tailored blazer", price:59.99, floor:96, base:18, back:35, transfer:40, space:.05},
+ {id:3, sec:"women", es:"Top canalé", en:"Ribbed top", price:14.99, floor:340, base:55, back:220, transfer:150, space:.015},
+ {id:4, sec:"women", es:"Falda satén", en:"Satin skirt", price:29.99, floor:210, base:22, back:70, transfer:60, space:.03},
+ {id:5, sec:"women", es:"Abrigo de lana", en:"Wool coat", price:89.99, floor:210, base:4, back:40, transfer:0, space:.08},
+ {id:6, sec:"men", es:"Camisa oxford", en:"Oxford shirt", price:29.99, floor:82, base:30, back:45, transfer:80, space:.025},
+ {id:7, sec:"men", es:"Pantalón chino", en:"Chino trousers", price:34.99, floor:180, base:26, back:90, transfer:70, space:.03},
+ {id:8, sec:"men", es:"Camiseta premium", en:"Premium T-shirt", price:17.99, floor:520, base:70, back:300, transfer:200, space:.012},
+ {id:9, sec:"men", es:"Sudadera con capucha", en:"Hooded sweatshirt", price:39.99, floor:260, base:20, back:80, transfer:50, space:.04},
+ {id:10, sec:"men", es:"Jersey punto grueso", en:"Chunky knit jumper", price:44.99, floor:260, base:6, back:60, transfer:0, space:.055},
+ {id:11, sec:"beauty", es:"Sérum vitamina C", en:"Vitamin C serum", price:24.99, floor:74, base:35, back:30, transfer:60, space:.004},
+ {id:12, sec:"beauty", es:"Labial mate", en:"Matte lipstick", price:12.99, floor:310, base:48, back:180, transfer:120, space:.002},
+ {id:13, sec:"beauty", es:"Crema de manos", en:"Hand cream", price:9.99, floor:420, base:28, back:150, transfer:80, space:.003},
+ {id:14, sec:"home", es:"Juego de sábanas algodón", en:"Cotton bedding set", price:49.99, floor:58, base:14, back:25, transfer:35, space:.06},
+ {id:15, sec:"home", es:"Vela aromática", en:"Scented candle", price:16.99, floor:190, base:24, back:90, transfer:60, space:.01},
+ {id:16, sec:"home", es:"Toalla de baño", en:"Bath towel", price:19.99, floor:340, base:18, back:120, transfer:60, space:.035},
+ {id:17, sec:"home", es:"Manta polar", en:"Fleece blanket", price:29.99, floor:180, base:5, back:50, transfer:0, space:.07},
+ {id:18, sec:"acc", es:"Bolso bandolera", en:"Crossbody bag", price:39.99, floor:44, base:16, back:18, transfer:30, space:.03},
+ {id:19, sec:"acc", es:"Gafas de sol", en:"Sunglasses", price:19.99, floor:95, base:32, back:40, transfer:70, space:.006},
+ {id:20, sec:"acc", es:"Cinturón de piel", en:"Leather belt", price:24.99, floor:165, base:15, back:60, transfer:40, space:.008}
+];
+
+var T = {
+ es:{
+  meta:"Datos sintéticos · Tienda flagship · Plantilla 60+",
+  title:"Stock y reposición",
+  subtitle:"Qué se acaba, cuándo, y qué reponer hoy para no perder la venta.",
+  light:"Claro", dark:"Oscuro",
+  ctlDay:"Día de la semana", ctlScenario:"Escenario de demanda", ctlCoverage:"Cobertura objetivo",
+  scenHint:"Campaña = rebajas, evento o fin de semana largo.",
+  covHint:"Días de venta que debe cubrir la sala.",
+  days:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],
+  daysLong:["lunes","martes","miércoles","jueves","viernes","sábado","domingo"],
+  scen:{calm:"Tranquilo −15%",base:"Base",peak:"Campaña +30%"},
+  covUnit:function(n){return n+" días"},
+  sections:{women:"Mujer",men:"Hombre",beauty:"Beauty",home:"Hogar",acc:"Accesorios"},
+  verdictRed:function(day,reds,eur,units,cov){return "Este "+day+", <span class='hl'>"+reds+" referencias</span> rompen en menos de 3 días: <span class='hl'>"+eur+" €/día</span> en riesgo. Decidir hoy la reposición de <span class='hl'>"+units+" uds.</span> asegura "+cov+" días de cobertura."},
+  verdictAmber:function(day,reds,eur,units,cov){return "Este "+day+" hay <span class='hl'>"+reds+" referencia en rojo</span>: <span class='hl'>"+eur+" €/día</span> en riesgo. Decidir hoy la reposición de <span class='hl'>"+units+" uds.</span> asegura "+cov+" días de cobertura."},
+  verdictGreen:function(day,cov){return "Este "+day+" ninguna referencia rompe en menos de 3 días. Sala cubierta: vigila el exceso y prepara la cobertura de "+cov+" días."},
+  verdictSub:function(amber,star){return amber+" referencias en ámbar (3 a <7 días)"+(star?". Estrella en riesgo: "+star+".":".")},
+  kRed:"En rojo", kRedSub:"rotura en menos de 3 días",
+  kRisk:"Venta en riesgo", kRiskSub:"€/día si no se repone hoy",
+  kRep:"A reponer", kRepSub:function(cov){return "uds. para "+cov+" días · almacén hoy, resto 48 h–5 días"},
+  kExc:"Exceso de stock", kExcSub:function(m2,n){return "€ inmovilizados · "+m2+" m² liberables · "+n+" ref. >21 días"},
+  chartTitle:"Días hasta rotura — lo más urgente",
+  chartSub:"Días simulados con la curva semanal: tras el pico de hoy el ritmo baja, por eso dura más que stock ÷ ritmo de hoy. La raya marca tu cobertura objetivo.",
+  legRed:"Rojo · <3 días", legAmber:"Ámbar · 3 a <7 días", legGreen:"Verde · ≥7 días", legTarget:"Cobertura objetivo",
+  axisDays:"días",
+  repTitle:"Reposición prioritaria",
+  repSub:"Ordenada por venta protegida (€/día). Qué, cuánto y desde dónde.",
+  units:"uds.", perDay:"€/día protegidos",
+  srcBack:"Almacén · hoy", srcTransfer:"Traspaso · 48 h", srcOrder:"Pedido central · 5 días",
+  inDays:function(d){return d+" días"},
+  floorRate:function(f,r){return f+" en sala · hoy vende "+r+"/día"},
+  noRep:"Nada urgente que reponer con este escenario. Revisa el exceso abajo.",
+  actTitle:"Acciones de hoy", actSub:"Tres movimientos. Qué, quién y cuándo.",
+  act1What:function(n,units){return "Subir a sala "+units+" uds. de "+n},
+  act1Detail:"Antes de abrir: tallas y colores completos en la estrella en rojo. Etiquetado y alarmado en almacén, no en sala.",
+  act1Who:"Equipo de almacén",
+  act2What:function(units,eur){return "Confirmar traspasos: "+units+" uds. ("+eur+" €/día en juego)"},
+  act2Detail:"Llamar a las tiendas donantes antes del pico. Lo que no llegue en 48 h, escalar a pedido central hoy mismo.",
+  act2Who:"Duty manager",
+  act3What:function(n,m2){return "Liberar "+m2+" m² de exceso ("+n+")"},
+  act3Detail:"Mover a cabecera de salida o traspaso saliente. Ese espacio es para lo que sí rota este fin de semana.",
+  act3Who:"Resp. de sección + visual",
+  secTitle:"Stock por sección", secSub:"Días de cobertura media de la sala, ponderados por ritmo de venta.",
+  secMeta:function(refs,units,red){return refs+" familias · "+units+" uds. en sala"+(red?" · "+red+" en rojo":"")},
+  secDays:"días de cobertura",
+  tblTitle:"Todas las familias", tblSub:"★ = producto estrella por venta diaria. Ordenado por urgencia.",
+  thRef:"Referencia", thFloor:"En sala", thRate:"Ritmo hoy/día", thDays:"Días", thRep:"Reponer", thFrom:"Desde dónde",
+  lFloor:"sala", lRate:"/día", lDays:"días", lRep:"reponer",
+  fromNone:"—", fromBack:function(n){return n+" almacén"}, fromTransfer:function(n){return n+" traspaso"}, fromOrder:function(n){return n+" pedido"},
+  excTitle:"Exceso que ocupa espacio", excSub:"Más de 21 días de stock: no reponer, dar salida.",
+  excMeta:function(days,units){return days+" días de stock · "+units+" uds. por encima de 14 días"},
+  excValSub:function(m2){return "€ inmovilizados · "+m2+" m²"},
+  excAct:"Salida: cabecera / traspaso",
+  noExc:"Sin exceso con este escenario.",
+  metTitle:"Cómo se calcula · sistemas conectados", metSub:"Sin Excel: los sistemas se hablan y el cálculo se rehace solo.",
+  flow:[["POS / caja","ventas por hora"],["Inventario RFID","stock en sala"],["WMS almacén","reserva y picking"],["Traspasos","stock entre tiendas"],["Pedido central","reposición 5 días"]],
+  metP1:"<b>Días hasta rotura</b> = stock en sala ÷ ritmo de venta previsto, simulando día a día con la curva de cada día de la semana (el sábado vende 1,55× un día medio; el lunes, 0,82×).",
+  metP2:"<b>Cuánto reponer</b> = venta prevista durante tu cobertura objetivo − stock en sala. Se cubre en orden de velocidad: primero el <b>almacén de la tienda</b> (hoy), después <b>traspaso</b> de tiendas cercanas (48 h) y por último <b>pedido central</b> (5 días). Si la rotura llega antes que el pedido, la prioridad manda subir traspaso.",
+  metP3:"<b>Prioridad</b> = impacto en €: la lista se ordena por venta diaria protegida (€/día), de mayor a menor. El distintivo de días marca la urgencia de cada referencia.",
+  gloss:[["Cobertura","Días de venta que el stock actual puede sostener al ritmo previsto."],
+         ["Rotura","Momento en que la sala se queda sin unidades vendibles de una referencia."],
+         ["Ritmo de venta","Unidades/día previstas según día de la semana y escenario de demanda."]],
+  footer:"Proyecto 2 de la serie Retail Ops · Datos sintéticos de una tienda flagship (plantilla 60+) · Randy Díaz",
+  tt:function(name,sec,floor,rate,days,eur){return "<b>"+name+" · "+sec+"</b>"+floor+" uds. en sala · vende "+rate+"/día<br>Rotura en "+days+" días · "+eur+" €/día"}
+ },
+ en:{
+  meta:"Synthetic data · Flagship store · 60+ team",
+  title:"Stock & replenishment",
+  subtitle:"What runs out, when, and what to replenish today to protect sales.",
+  light:"Light", dark:"Dark",
+  ctlDay:"Day of week", ctlScenario:"Demand scenario", ctlCoverage:"Target coverage",
+  scenHint:"Campaign = sale, event or long weekend.",
+  covHint:"Days of sales the shop floor must cover.",
+  days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+  daysLong:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+  scen:{calm:"Quiet −15%",base:"Base",peak:"Campaign +30%"},
+  covUnit:function(n){return n+" days"},
+  sections:{women:"Women",men:"Men",beauty:"Beauty",home:"Home",acc:"Accessories"},
+  verdictRed:function(day,reds,eur,units,cov){return "This "+day+", <span class='hl'>"+reds+" lines</span> break in under 3 days: <span class='hl'>€"+eur+"/day</span> at risk. Deciding today's replenishment of <span class='hl'>"+units+" units</span> secures "+cov+"-day coverage."},
+  verdictAmber:function(day,reds,eur,units,cov){return "This "+day+" there is <span class='hl'>"+reds+" line in the red</span>: <span class='hl'>€"+eur+"/day</span> at risk. Deciding today's replenishment of <span class='hl'>"+units+" units</span> secures "+cov+"-day coverage."},
+  verdictGreen:function(day,cov){return "This "+day+" no line breaks within 3 days. Floor covered: watch the excess and prep for "+cov+"-day coverage."},
+  verdictSub:function(amber,star){return amber+" lines in amber (3 to <7 days)"+(star?". Star at risk: "+star+".":".")},
+  kRed:"In the red", kRedSub:"stockout in under 3 days",
+  kRisk:"Sales at risk", kRiskSub:"€/day if not replenished today",
+  kRep:"To replenish", kRepSub:function(cov){return "units for "+cov+" days · stockroom today, rest 48 h–5 days"},
+  kExc:"Excess stock", kExcSub:function(m2,n){return "€ tied up · "+m2+" m² to free · "+n+" lines >21 days"},
+  chartTitle:"Days to stockout — most urgent",
+  chartSub:"Days simulated on the weekly curve: after today\u2019s peak the rate drops, so stock lasts longer than stock ÷ today\u2019s rate. The line marks your target coverage.",
+  legRed:"Red · <3 days", legAmber:"Amber · 3 to <7 days", legGreen:"Green · ≥7 days", legTarget:"Target coverage",
+  axisDays:"days",
+  repTitle:"Priority replenishment",
+  repSub:"Ranked by sales protected (€/day). What, how much, and from where.",
+  units:"units", perDay:"€/day protected",
+  srcBack:"Stockroom · today", srcTransfer:"Transfer · 48 h", srcOrder:"Central order · 5 days",
+  inDays:function(d){return d+" days"},
+  floorRate:function(f,r){return f+" on floor · sells "+r+"/day today"},
+  noRep:"Nothing urgent to replenish in this scenario. Check the excess below.",
+  actTitle:"Today's actions", actSub:"Three moves. What, who, and when.",
+  act1What:function(n,units){return "Move "+units+" units of "+n+" to the floor"},
+  act1Detail:"Before opening: full sizes and colours on the red star line. Tagging and alarming in the stockroom, not on the floor.",
+  act1Who:"Stockroom team",
+  act2What:function(units,eur){return "Confirm transfers: "+units+" units (€"+eur+"/day at stake)"},
+  act2Detail:"Call donor stores before the peak. Anything that won't land in 48 h goes to a central order today.",
+  act2Who:"Duty manager",
+  act3What:function(n,m2){return "Free up "+m2+" m² of excess ("+n+")"},
+  act3Detail:"Move to an exit end-cap or outbound transfer. That space belongs to what actually turns this weekend.",
+  act3Who:"Section lead + visual",
+  secTitle:"Stock by section", secSub:"Average floor coverage in days, weighted by sales rate.",
+  secMeta:function(refs,units,red){return refs+" families · "+units+" units on floor"+(red?" · "+red+" in the red":"")},
+  secDays:"days of coverage",
+  tblTitle:"All families", tblSub:"★ = star line by daily sales. Sorted by urgency.",
+  thRef:"Line", thFloor:"On floor", thRate:"Today rate/day", thDays:"Days", thRep:"Replenish", thFrom:"From where",
+  lFloor:"floor", lRate:"/day", lDays:"days", lRep:"replenish",
+  fromNone:"—", fromBack:function(n){return n+" stockroom"}, fromTransfer:function(n){return n+" transfer"}, fromOrder:function(n){return n+" order"},
+  excTitle:"Excess taking up space", excSub:"Over 21 days of stock: don't replenish, move it out.",
+  excMeta:function(days,units){return days+" days of stock · "+units+" units above 14 days"},
+  excValSub:function(m2){return "€ tied up · "+m2+" m²"},
+  excAct:"Exit: end-cap / transfer out",
+  noExc:"No excess in this scenario.",
+  metTitle:"How it's calculated · connected systems", metSub:"No Excel: systems talk to each other and the maths redoes itself.",
+  flow:[["POS / till","hourly sales"],["RFID inventory","floor stock"],["Stockroom WMS","reserve & picking"],["Transfers","stock between stores"],["Central order","5-day replenishment"]],
+  metP1:"<b>Days to stockout</b> = floor stock ÷ forecast sales rate, simulated day by day with each weekday's curve (Saturday sells 1.55× an average day; Monday, 0.82×).",
+  metP2:"<b>How much to replenish</b> = forecast sales over your target coverage − floor stock. Covered in speed order: first the <b>store stockroom</b> (today), then <b>transfer</b> from nearby stores (48 h), finally <b>central order</b> (5 days). If stockout lands before the order does, priority pushes the transfer up.",
+  metP3:"<b>Priority</b> = € impact: the list is ranked by daily sales protected (€/day), highest first. The days badge marks each line\u2019s urgency.",
+  gloss:[["Coverage","Days of sales current stock can sustain at the forecast rate."],
+         ["Stockout","The moment the floor runs out of sellable units of a line."],
+         ["Sales rate","Forecast units/day by weekday and demand scenario."]],
+  footer:"Project 2 of the Retail Ops series · Synthetic flagship-store data (60+ team) · Randy Díaz",
+  tt:function(name,sec,floor,rate,days,eur){return "<b>"+name+" · "+sec+"</b>"+floor+" units on floor · sells "+rate+"/day<br>Stockout in "+days+" days · €"+eur+"/day"}
+ }
+};
+
+var state = { lang:"es", theme:"dark", day:5, scen:"base", cov:10 };
+function t(){ return T[state.lang]; }
+function locale(){ return state.lang==="es" ? "es-ES" : "en-GB"; }
+function fmt(n){ return Math.round(n).toLocaleString(locale(),{useGrouping:"always"}); }
+function fmt1(n){ return n.toLocaleString(locale(),{minimumFractionDigits:1,maximumFractionDigits:1}); }
+function name(it){ return state.lang==="es" ? it.es : it.en; }
+
+/* ================= model ================= */
+function rateOn(it, dayIdx){ return it.base * DAY_F[dayIdx] * SCEN[state.scen]; }
+function demandNext(it, days){
+  var s=0; for(var i=0;i<days;i++) s += rateOn(it,(state.day+i)%7); return s;
+}
+function daysToStockout(it){
+  var left=it.floor, d=0;
+  while(d<90){
+    var r=rateOn(it,(state.day+d)%7);
+    if(left<=r) return d + left/r;
+    left-=r; d++;
+  }
+  return 90;
+}
+function riskOf(days){ return days<3 ? "red" : (days<7 ? "amber" : "green"); }
+function compute(it){
+  var rate=rateOn(it,state.day);
+  var days=daysToStockout(it);
+  var qty=Math.max(0, Math.ceil(demandNext(it,state.cov)-it.floor));
+  var fromBack=Math.min(qty,it.back);
+  var fromTransfer=Math.min(qty-fromBack,it.transfer);
+  var fromOrder=qty-fromBack-fromTransfer;
+  var eurDay=it.price*rate;
+  var urgency = days<3 ? 1 : (days<7 ? 0.65 : 0.3);
+  var surplus=Math.max(0, Math.round(it.floor-demandNext(it,14)));
+  return {it:it, rate:rate, days:days, risk:riskOf(days), qty:qty,
+    fromBack:fromBack, fromTransfer:fromTransfer, fromOrder:fromOrder,
+    eurDay:eurDay, score:eurDay*urgency, surplus:surplus,
+    surplusEur:surplus*it.price, surplusM2:surplus*it.space};
+}
+function allComputed(){ return ITEMS.map(compute); }
+
+/* ================= render ================= */
+function renderControls(){
+  var dp=document.getElementById("day-pills"); dp.innerHTML="";
+  t().days.forEach(function(d,i){
+    var b=document.createElement("button"); b.textContent=d;
+    b.setAttribute("aria-pressed", state.day===i ? "true":"false");
+    b.onclick=function(){ state.day=i; render(); };
+    dp.appendChild(b);
+  });
+  var sp=document.getElementById("scen-pills"); sp.innerHTML="";
+  ["calm","base","peak"].forEach(function(k){
+    var b=document.createElement("button"); b.textContent=t().scen[k];
+    b.setAttribute("aria-pressed", state.scen===k ? "true":"false");
+    b.onclick=function(){ state.scen=k; render(); };
+    sp.appendChild(b);
+  });
+  var cp=document.getElementById("cov-pills"); cp.innerHTML="";
+  [7,10,14].forEach(function(n){
+    var b=document.createElement("button"); b.textContent=t().covUnit(n);
+    b.setAttribute("aria-pressed", state.cov===n ? "true":"false");
+    b.onclick=function(){ state.cov=n; render(); };
+    cp.appendChild(b);
+  });
+}
+
+function renderStatic(){
+  document.querySelectorAll("[data-i]").forEach(function(el){
+    var v=t()[el.getAttribute("data-i")];
+    if(typeof v==="string") el.textContent=v;
+  });
+  document.getElementById("theme-label").textContent = state.theme==="dark" ? t().light : t().dark;
+  document.getElementById("btn-es").setAttribute("aria-pressed", state.lang==="es"?"true":"false");
+  document.getElementById("btn-en").setAttribute("aria-pressed", state.lang==="en"?"true":"false");
+  document.documentElement.lang=state.lang;
+}
+
+function renderVerdict(rows){
+  var reds=rows.filter(function(r){return r.risk==="red"});
+  var ambers=rows.filter(function(r){return r.risk==="amber"});
+  var eurRisk=reds.reduce(function(s,r){return s+r.eurDay},0);
+  var topUnits=rows.reduce(function(s,r){return s+(r.days<state.cov?r.qty:0)},0);
+  var day=t().daysLong[state.day];
+  var lamp=document.getElementById("lamp");
+  var v=document.getElementById("verdict");
+  if(reds.length>=2){ lamp.className="lamp red"; v.innerHTML=t().verdictRed(day,reds.length,fmt(eurRisk),fmt(topUnits),state.cov); }
+  else if(reds.length===1){ lamp.className="lamp amber"; v.innerHTML=t().verdictAmber(day,1,fmt(eurRisk),fmt(topUnits),state.cov); }
+  else { lamp.className="lamp green"; v.innerHTML=t().verdictGreen(day,state.cov); }
+  var star=reds.slice().sort(function(a,b){return b.eurDay-a.eurDay})[0];
+  document.getElementById("verdict-sub").textContent =
+    t().verdictSub(ambers.length, star ? name(star.it)+" ("+(state.lang==="es"?fmt(star.eurDay)+" €/día":"€"+fmt(star.eurDay)+"/day")+")" : null);
+}
+
+function renderKpis(rows){
+  var reds=rows.filter(function(r){return r.risk==="red"});
+  var eurRisk=reds.reduce(function(s,r){return s+r.eurDay},0);
+  var repUnits=rows.reduce(function(s,r){return s+(r.days<state.cov?r.qty:0)},0);
+  var exc=rows.filter(function(r){return r.days>21});
+  var excEur=exc.reduce(function(s,r){return s+r.surplusEur},0);
+  var excM2=exc.reduce(function(s,r){return s+r.surplusM2},0);
+  var html=""
+   +'<div class="kpi'+(reds.length?' alert':'')+'"><div class="k-label">'+t().kRed+'</div>'
+   +'<div class="k-value">'+reds.length+'</div><div class="k-sub">'+t().kRedSub+'</div></div>'
+   +'<div class="kpi'+(eurRisk>0?' alert':'')+'"><div class="k-label">'+t().kRisk+'</div>'
+   +'<div class="k-value">'+fmt(eurRisk)+' <small>€</small></div><div class="k-sub">'+t().kRiskSub+'</div></div>'
+   +'<div class="kpi"><div class="k-label">'+t().kRep+'</div>'
+   +'<div class="k-value">'+fmt(repUnits)+' <small>'+t().units+'</small></div><div class="k-sub">'+t().kRepSub(state.cov)+'</div></div>'
+   +'<div class="kpi warn"><div class="k-label">'+t().kExc+'</div>'
+   +'<div class="k-value">'+fmt(excEur)+' <small>€</small></div><div class="k-sub">'+t().kExcSub(fmt1(excM2),exc.length)+'</div></div>';
+  document.getElementById("kpis").innerHTML=html;
+}
+
+function renderChart(rows){
+  var urgent=rows.slice().sort(function(a,b){return a.days-b.days}).slice(0,8);
+  var W=640, rowH=40, top=26, left=168, right=52;
+  var H=top+urgent.length*rowH+30;
+  var maxX=Math.max(state.cov+2, Math.ceil(Math.max.apply(null,urgent.map(function(r){return r.days}))+1));
+  maxX=Math.min(maxX,20);
+  var plotW=W-left-right;
+  function X(v){ return left + (v/maxX)*plotW; }
+  var ticks=[0,3,7,10,14,20].filter(function(v){return v<=maxX});
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+t().chartTitle+'">';
+  /* grid + axis */
+  ticks.forEach(function(v){
+    s+='<line x1="'+X(v)+'" y1="'+(top-8)+'" x2="'+X(v)+'" y2="'+(H-30)+'" stroke="var(--line)" stroke-width="1"/>';
+    s+='<text x="'+X(v)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="var(--faint)">'+v+'</text>';
+  });
+  s+='<text x="'+(W-right)+'" y="'+(H-12)+'" text-anchor="end" font-size="11" fill="var(--faint)">'+t().axisDays+'</text>';
+  /* target line */
+  s+='<line x1="'+X(state.cov)+'" y1="'+(top-14)+'" x2="'+X(state.cov)+'" y2="'+(H-30)+'" stroke="var(--text)" stroke-width="1.6" stroke-dasharray="5 4" opacity=".65"/>';
+  s+='<text x="'+X(state.cov)+'" y="'+(top-18)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">'+state.cov+'</text>';
+  urgent.forEach(function(r,i){
+    var y=top+i*rowH;
+    var col=r.risk==="red"?"var(--red)":(r.risk==="amber"?"var(--amber)":"var(--green)");
+    var bw=Math.max(4,X(Math.min(r.days,maxX))-left);
+    s+='<g class="bar" tabindex="0" data-id="'+r.it.id+'">'
+      +'<text x="'+(left-10)+'" y="'+(y+17)+'" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text)">'+name(r.it)+'</text>'
+      +'<rect x="'+left+'" y="'+y+'" width="'+bw+'" height="22" rx="5" fill="'+col+'"/>'
+      +'<text x="'+(left+bw+8)+'" y="'+(y+16)+'" font-size="12.5" font-weight="700" fill="'+col+'" font-family="IBM Plex Mono,monospace">'+fmt1(r.days)+'</text>'
+      +'</g>';
+  });
+  s+='</svg>';
+  document.getElementById("chart").innerHTML=s;
+  document.getElementById("chart-legend").innerHTML=
+    '<span><span class="sw" style="background:var(--red)"></span>'+t().legRed+'</span>'
+   +'<span><span class="sw" style="background:var(--amber)"></span>'+t().legAmber+'</span>'
+   +'<span><span class="sw" style="background:var(--green)"></span>'+t().legGreen+'</span>'
+   +'<span><span class="sw" style="background:var(--text);height:2px"></span>'+t().legTarget+' · '+state.cov+' '+t().axisDays+'</span>';
+
+  var tip=document.getElementById("tooltip");
+  var byId={}; rows.forEach(function(r){byId[r.it.id]=r});
+  document.querySelectorAll("#chart .bar").forEach(function(g){
+    function show(evt){
+      var r=byId[g.getAttribute("data-id")];
+      tip.innerHTML=t().tt(name(r.it),t().sections[r.it.sec],fmt(r.it.floor),fmt(r.rate),fmt1(r.days),fmt(r.eurDay));
+      tip.classList.add("on");
+      var box=document.getElementById("chart-box").getBoundingClientRect();
+      var x,y;
+      if(evt && evt.clientX){ x=evt.clientX-box.left; y=evt.clientY-box.top; }
+      else { var gr=g.getBoundingClientRect(); x=gr.left-box.left+gr.width/2; y=gr.top-box.top; }
+      tip.style.left=Math.min(Math.max(0,x-90),box.width-255)+"px";
+      tip.style.top=Math.max(0,y-86)+"px";
+    }
+    g.addEventListener("mouseenter",show);
+    g.addEventListener("mousemove",show);
+    g.addEventListener("click",show);
+    g.addEventListener("focus",function(){show(null)});
+    g.addEventListener("mouseleave",function(){tip.classList.remove("on")});
+    g.addEventListener("blur",function(){tip.classList.remove("on")});
+  });
+}
+
+function srcChips(r){
+  var h="";
+  if(r.fromBack) h+='<span class="chip fast"><b>'+fmt(r.fromBack)+'</b> '+t().srcBack+'</span>';
+  if(r.fromTransfer) h+='<span class="chip"><b>'+fmt(r.fromTransfer)+'</b> '+t().srcTransfer+'</span>';
+  if(r.fromOrder) h+='<span class="chip"><b>'+fmt(r.fromOrder)+'</b> '+t().srcOrder+'</span>';
+  return h;
+}
+function isStar(r){ return r.eurDay>=1200; }
+
+function renderRep(rows){
+  var top=rows.filter(function(r){return r.qty>0 && r.days<state.cov})
+    .sort(function(a,b){return b.eurDay-a.eurDay}).slice(0,5);
+  var el=document.getElementById("rep-list");
+  if(!top.length){ el.innerHTML='<li style="grid-template-columns:1fr"><span class="r-meta">'+t().noRep+'</span></li>'; return; }
+  el.innerHTML=top.map(function(r,i){
+    return '<li><span class="rank">'+(i+1)+'</span><div>'
+      +'<div class="r-name">'+(isStar(r)?'<span class="star">★</span> ':'')+name(r.it)
+      +'<span class="badge '+r.risk+'">'+t().inDays(fmt1(r.days))+'</span></div>'
+      +'<div class="r-meta">'+t().sections[r.it.sec]+' · '+t().floorRate(fmt(r.it.floor),fmt(r.rate))+'</div>'
+      +'<div class="src">'+srcChips(r)+'</div></div>'
+      +'<div class="r-qty"><div class="q">'+fmt(r.qty)+'</div><div class="u">'+t().units+'</div>'
+      +'<div class="eur">'+fmt(r.eurDay)+' '+t().perDay+'</div></div></li>';
+  }).join("");
+}
+
+function renderActions(rows){
+  var reds=rows.filter(function(r){return r.risk==="red"}).sort(function(a,b){return b.eurDay-a.eurDay});
+  var star=reds[0]||rows.slice().sort(function(a,b){return a.days-b.days})[0];
+  var transferUnits=rows.reduce(function(s,r){return s+(r.days<state.cov?r.fromTransfer:0)},0);
+  var transferEur=rows.filter(function(r){return r.days<state.cov && r.fromTransfer>0})
+    .reduce(function(s,r){return s+r.eurDay},0);
+  var exc=rows.filter(function(r){return r.days>21}).sort(function(a,b){return b.surplusEur-a.surplusEur});
+  var excM2=exc.reduce(function(s,r){return s+r.surplusM2},0);
+  var excName=exc.length?name(exc[0].it):"—";
+  var upUnits=star?Math.max(star.fromBack,Math.min(star.qty,star.it.back)):0;
+  var html=""
+   +'<div class="act"><span class="when">09:00</span><div><div class="what">'+t().act1What(name(star.it),fmt(upUnits||star.qty))+'</div>'
+   +'<div class="detail">'+t().act1Detail+'</div></div><span class="who">'+t().act1Who+'</span></div>'
+   +'<div class="act"><span class="when">11:00</span><div><div class="what">'+t().act2What(fmt(transferUnits),fmt(transferEur))+'</div>'
+   +'<div class="detail">'+t().act2Detail+'</div></div><span class="who">'+t().act2Who+'</span></div>'
+   +'<div class="act"><span class="when">17:00</span><div><div class="what">'+t().act3What(excName,fmt1(excM2))+'</div>'
+   +'<div class="detail">'+t().act3Detail+'</div></div><span class="who">'+t().act3Who+'</span></div>';
+  document.getElementById("act-list").innerHTML=html;
+}
+
+function renderSections(rows){
+  var order=["women","men","beauty","home","acc"];
+  var html=order.map(function(sec){
+    var rs=rows.filter(function(r){return r.it.sec===sec});
+    var units=rs.reduce(function(s,r){return s+r.it.floor},0);
+    var rate=rs.reduce(function(s,r){return s+r.rate},0);
+    var days=units/rate;
+    var red=rs.filter(function(r){return r.risk==="red"}).length;
+    var pct=Math.min(100,(days/Math.max(state.cov,14))*100);
+    var tick=Math.min(100,(state.cov/Math.max(state.cov,14))*100);
+    return '<div class="sec-row"><div><div class="s-name">'+t().sections[sec]+'</div>'
+      +'<div class="s-meta">'+t().secMeta(rs.length,fmt(units),red)+'</div></div>'
+      +'<div class="track"><div class="fill '+riskOf(days)+'" style="width:'+pct+'%"></div>'
+      +'<span class="target-tick" style="left:'+tick+'%"></span></div>'
+      +'<div class="s-days">'+fmt1(days)+'<small>'+t().secDays+'</small></div></div>';
+  }).join("");
+  document.getElementById("sec-body").innerHTML=html;
+}
+
+function fromText(r){
+  var parts=[];
+  if(r.fromBack) parts.push(t().fromBack(fmt(r.fromBack)));
+  if(r.fromTransfer) parts.push(t().fromTransfer(fmt(r.fromTransfer)));
+  if(r.fromOrder) parts.push(t().fromOrder(fmt(r.fromOrder)));
+  return parts.length?parts.join(" · "):t().fromNone;
+}
+function renderTable(rows){
+  var sorted=rows.slice().sort(function(a,b){return a.days-b.days});
+  var html='<div class="t-head"><span>'+t().thRef+'</span><span class="num">'+t().thFloor+'</span>'
+    +'<span class="num">'+t().thRate+'</span><span class="num">'+t().thDays+'</span>'
+    +'<span></span><span class="num">'+t().thRep+'</span><span>'+t().thFrom+'</span></div>';
+  html+=sorted.map(function(r){
+    return '<div class="t-row"><div class="nm">'+(isStar(r)?'<span class="star">★</span> ':'')+name(r.it)
+      +'<small>'+t().sections[r.it.sec]+' · '+(state.lang==="es"?fmt(r.eurDay)+' €/día':'€'+fmt(r.eurDay)+'/day')+'</small></div>'
+      +'<span class="num" data-l="'+t().lFloor+'">'+fmt(r.it.floor)+'</span>'
+      +'<span class="num" data-l="'+t().lRate+'">'+fmt(r.rate)+'</span>'
+      +'<span class="num" data-l="'+t().lDays+'">'+fmt1(r.days)+'</span>'
+      +'<span><span class="badge '+r.risk+'" style="margin:0">'+(r.risk==="red"?"●":(r.risk==="amber"?"●":"●"))+'</span></span>'
+      +'<span class="num" data-l="'+t().lRep+'">'+(r.qty?fmt(r.qty):"—")+'</span>'
+      +'<span class="from">'+fromText(r)+'</span></div>';
+  }).join("");
+  document.getElementById("tbl").innerHTML=html;
+}
+
+function renderExcess(rows){
+  var exc=rows.filter(function(r){return r.days>21}).sort(function(a,b){return b.surplusEur-a.surplusEur});
+  var el=document.getElementById("exc-body");
+  if(!exc.length){ el.innerHTML='<p style="color:var(--muted)">'+t().noExc+'</p>'; return; }
+  el.innerHTML=exc.map(function(r){
+    return '<div class="exc"><div><div class="e-name">'+name(r.it)+' <span style="color:var(--muted);font-weight:400">· '+t().sections[r.it.sec]+'</span></div>'
+      +'<div class="e-meta">'+t().excMeta(fmt1(r.days),fmt(r.surplus))+'</div></div>'
+      +'<div class="e-val">'+fmt(r.surplusEur)+' €<small>'+t().excValSub(fmt1(r.surplusM2))+'</small></div>'
+      +'<span class="who" style="font-size:.8rem;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:4px 10px;border-radius:999px;white-space:nowrap">'+t().excAct+'</span></div>';
+  }).join("");
+}
+
+function renderMethod(){
+  var flow=t().flow.map(function(n,i){
+    return (i?'<span class="arr">→</span>':"")+'<span class="node">'+n[0]+'<small>'+n[1]+'</small></span>';
+  }).join("");
+  document.getElementById("met-body").innerHTML=
+    '<div class="flow">'+flow+'</div>'
+    +'<p>'+t().metP1+'</p><p>'+t().metP2+'</p><p>'+t().metP3+'</p>'
+    +'<dl class="gloss">'+t().gloss.map(function(g){return '<div><dt>'+g[0]+'</dt><dd>'+g[1]+'</dd></div>'}).join("")+'</dl>';
+}
+
+function render(){
+  renderStatic(); renderControls();
+  var rows=allComputed();
+  renderVerdict(rows); renderKpis(rows); renderChart(rows);
+  renderRep(rows); renderActions(rows);
+  renderSections(rows); renderTable(rows); renderExcess(rows); renderMethod();
+}
+
+document.getElementById("btn-es").onclick=function(){ state.lang="es"; render(); };
+document.getElementById("btn-en").onclick=function(){ state.lang="en"; render(); };
+document.getElementById("btn-theme").onclick=function(){
+  state.theme = state.theme==="dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme",state.theme);
+  this.setAttribute("aria-pressed", state.theme==="light"?"true":"false");
+  renderStatic();
+};
+render();
+</script>
+</body>
+</html>

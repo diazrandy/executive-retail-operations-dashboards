@@ -6,9 +6,10 @@ Laboratorio personal de Randy Díaz para aprender Python y análisis de datos ap
 ## Dashboards ejecutivos / Executive dashboards
 **KPI Lab en vivo / Live:** https://diazrandy.github.io/retail-kpi-lab/
 **Planificador de turnos / Shift planner:** https://diazrandy.github.io/retail-kpi-lab/planificador.html
+**Previsor de Stock y Reposición / Stock Forecaster:** https://diazrandy.github.io/retail-kpi-lab/previsor.html
 
-Ambos bilingües ES/EN, con modo claro/oscuro, precisos y concisos para tomar acción en segundos. El planificador cuenta todas las tareas de una tienda grande/flagship (plantilla 60+), no solo vender.
-*Both bilingual ES/EN, light/dark mode, precise and concise for acting in seconds. The planner counts every task in a large/flagship store (60+ staff), not just selling.*
+Todos bilingües ES/EN, con modo claro/oscuro, precisos y concisos para tomar acción en segundos. El planificador cuenta todas las tareas de una tienda grande/flagship (plantilla 60+), no solo vender.
+*All bilingual ES/EN, light/dark mode, precise and concise for acting in seconds. The planner counts every task in a large/flagship store (60+ staff), not just selling.*
 
 KPIs, filtros por sección y periodo, tendencia, pulso semanal, comparativas, insights comerciales y **seguimiento por hora del día comercial**: meta según last year (+3%), acumulado vs meta, ritmo necesario y acciones aplicables por tramo horario.
 *KPIs, section/period filters, trend, weekly pulse, comparisons, commercial insights and **hourly tracking of the trading day**: target from last year (+3%), cumulative vs target, required pace and applicable actions by time slot.*
@@ -51,3 +52,5 @@ python3 src/analyze.py
 - [ ] Gráficos con matplotlib
 - [ ] Previsión simple (media móvil / regresión lineal desde cero)
 - [x] Planificador de turnos por demanda (tienda grande/flagship, todas las tareas)
+
+- [x] Previsor de Stock y Reposición: referencias prioritarias, ventas en riesgo, unidades a reponer, exceso, origen y tiempos (datos sintéticos)
