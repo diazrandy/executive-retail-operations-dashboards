@@ -1,56 +1,59 @@
 # Executive Retail Operations Dashboards
 
-Laboratorio personal de Randy Díaz para aprender Python y análisis de datos aplicado a retail.
-*Personal lab by Randy Díaz to learn Python and data analysis applied to retail.*
+**English** · [Español](README.es.md)
 
-## Dashboards ejecutivos / Executive dashboards
-**KPI Lab en vivo / Live:** https://diazrandy.github.io/executive-retail-operations-dashboards/
-**Planificador de turnos / Shift planner:** https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html
-**Previsor de Stock y Reposición / Stock Forecaster:** https://diazrandy.github.io/executive-retail-operations-dashboards/previsor.html
+Executive dashboards for retail managers: the decision first, in seconds. A personal lab by Randy Díaz to learn Python and data analysis applied to retail operations.
 
-Todos bilingües ES/EN, con modo claro/oscuro, precisos y concisos para tomar acción en segundos. El planificador cuenta todas las tareas de una tienda grande/flagship (plantilla 60+), no solo vender.
-*All bilingual ES/EN, light/dark mode, precise and concise for acting in seconds. The planner counts every task in a large/flagship store (60+ staff), not just selling.*
+## Live dashboards
 
-KPIs, filtros por sección y periodo, tendencia, pulso semanal, comparativas, insights comerciales y **seguimiento por hora del día comercial**: meta según last year (+3%), acumulado vs meta, ritmo necesario y acciones aplicables por tramo horario.
-*KPIs, section/period filters, trend, weekly pulse, comparisons, commercial insights and **hourly tracking of the trading day**: target from last year (+3%), cumulative vs target, required pace and applicable actions by time slot.*
+| Dashboard | Decision it supports |
+|---|---|
+| [KPI Lab](https://diazrandy.github.io/executive-retail-operations-dashboards/) | Where the trading day stands vs target, and what to do next by time slot |
+| [Shift Planner](https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html) | How to staff a large/flagship store (60+ team) counting every task, not just selling |
+| [Stock Forecaster](https://diazrandy.github.io/executive-retail-operations-dashboards/previsor.html) | What to replenish today to avoid lost sales: priorities, units, excess, lead times |
 
-## Qué es / What it is
-Un proyecto de aprendizaje, honesto y publicable: generar datos sintéticos de una tienda (tráfico, conversión, ticket medio, UPT, ventas por sección y día) y analizarlos con Python para practicar las preguntas que un jefe de sección se hace cada mañana.
+All bilingual ES/EN, light/dark mode, precise and concise for acting in seconds.
 
-*A honest, publishable learning project: generating synthetic store data (traffic, conversion, average ticket, UPT, sales by section and weekday) and analyzing it with Python to practice the questions a department manager asks every morning.*
+## What it is
 
-## Qué NO es / What it is NOT
-- No usa datos reales de ninguna empresa. / *No real company data.*
-- No contiene código de proyectos de 42 Madrid. / *No 42 Madrid project code.*
-- No pretende ser experiencia laboral en datos: es formación en curso, alineada con 42 Madrid (Common Core, Rank 01 completado) y Python. / *Not data work experience: training in progress, aligned with 42 Madrid (Common Core, Rank 01 done) and Python.*
+An honest, publishable learning project: generating synthetic store data (traffic, conversion, average ticket, UPT, sales by department and weekday) and analyzing it with Python to practice the questions a department manager asks every morning. The KPI Lab adds hourly tracking of the trading day: target from last year (+3%), cumulative vs target, required pace and applicable actions by time slot.
 
-## Preguntas que explora / Questions it explores
-1. ¿Cómo se mueven tráfico, conversión, ticket medio y UPT por día de semana?
-2. ¿Qué secciones empujan la venta y cuáles necesitan refuerzo de equipo?
-3. ¿Cómo se vería una previsión simple de stock/ventas para la semana siguiente?
-4. ¿Cómo planificar turnos según demanda esperada por franja?
+## What it is NOT
 
-## Estructura / Structure
-- `dashboard.html` — dashboard visual interactivo (datos sintéticos incrustados).
-- `src/generate_data.py` — genera datos sintéticos reproducibles (semilla fija) en `data/`.
-- `src/analyze.py` — calcula KPIs diarios y semanales e imprime un resumen.
-- `data/` — CSV generados (sintéticos).
-- `notebooks/` — exploración futura con pandas/matplotlib cuando avance en Python.
+- No real company data. **All data is synthetic.**
+- No 42 Madrid project code.
+- Not data work experience: training in progress, aligned with 42 Madrid (Common Core, Rank 01 done) and Python.
 
-## Uso / Usage
+## Questions it explores
+
+1. How do traffic, conversion, average ticket and UPT move by weekday?
+2. Which departments drive sales, and which need team reinforcement?
+3. What would a simple stock/sales forecast for next week look like?
+4. How to plan shifts around expected demand by time slot?
+
+## Structure
+
+- `index.html` / `dashboard.html` — KPI Lab (embedded synthetic data)
+- `planificador.html` — Shift Planner
+- `previsor.html` — Stock Forecaster
+- `src/generate_data.py` — reproducible synthetic data (fixed seed) into `data/`
+- `src/analyze.py` — daily and weekly KPIs with a printed summary
+- `data/` — generated CSVs (synthetic)
+
+## Usage
+
 ```bash
 python3 src/generate_data.py
 python3 src/analyze.py
 ```
 
 ## Roadmap
-- [x] Datos sintéticos + KPIs básicos en Python puro
-- [x] Dashboard visual interactivo
-- [x] Seguimiento por hora vs meta last year, con acciones por tramo
-- [x] Publicado en GitHub con README bilingüe
-- [ ] Versión con pandas: medias móviles, comparativa semana a semana
-- [ ] Gráficos con matplotlib
-- [ ] Previsión simple (media móvil / regresión lineal desde cero)
-- [x] Planificador de turnos por demanda (tienda grande/flagship, todas las tareas)
 
-- [x] Previsor de Stock y Reposición: referencias prioritarias, ventas en riesgo, unidades a reponer, exceso, origen y tiempos (datos sintéticos)
+- [x] Synthetic data + basic KPIs in pure Python
+- [x] Interactive visual dashboard
+- [x] Hourly tracking vs last-year target, with actions by time slot
+- [x] Shift planner by demand (large/flagship store, every task counted)
+- [x] Stock Forecaster: priorities, sales at risk, units to replenish, excess, lead times
+- [ ] Pandas version: moving averages, week-over-week comparison
+- [ ] Charts with matplotlib
+- [ ] Simple forecast (moving average / linear regression from scratch)

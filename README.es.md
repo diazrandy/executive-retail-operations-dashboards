@@ -1,0 +1,59 @@
+# Executive Retail Operations Dashboards
+
+[English](README.md) · **Español**
+
+Dashboards ejecutivos para managers de retail: la decisión primero, en segundos. Laboratorio personal de Randy Díaz para aprender Python y análisis de datos aplicado a operaciones retail.
+
+## Dashboards en vivo
+
+| Dashboard | Decisión que apoya |
+|---|---|
+| [KPI Lab](https://diazrandy.github.io/executive-retail-operations-dashboards/) | Cómo va el día comercial vs meta, y qué hacer por tramo horario |
+| [Planificador de Turnos](https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html) | Cómo cubrir una tienda grande/flagship (equipo 60+) contando todas las tareas, no solo vender |
+| [Previsor de Stock y Reposición](https://diazrandy.github.io/executive-retail-operations-dashboards/previsor.html) | Qué reponer hoy para no perder ventas: prioridades, unidades, exceso, tiempos |
+
+Todos bilingües ES/EN, con modo claro/oscuro, precisos y concisos para tomar acción en segundos.
+
+## Qué es
+
+Un proyecto de aprendizaje, honesto y publicable: generar datos sintéticos de una tienda (tráfico, conversión, ticket medio, UPT, ventas por sección y día) y analizarlos con Python para practicar las preguntas que un jefe de sección se hace cada mañana. El KPI Lab añade seguimiento por hora del día comercial: meta según last year (+3%), acumulado vs meta, ritmo necesario y acciones aplicables por tramo horario.
+
+## Qué NO es
+
+- No usa datos reales de ninguna empresa. **Todos los datos son sintéticos.**
+- No contiene código de proyectos de 42 Madrid.
+- No pretende ser experiencia laboral en datos: es formación en curso, alineada con 42 Madrid (Common Core, Rank 01 completado) y Python.
+
+## Preguntas que explora
+
+1. ¿Cómo se mueven tráfico, conversión, ticket medio y UPT por día de semana?
+2. ¿Qué secciones empujan la venta y cuáles necesitan refuerzo de equipo?
+3. ¿Cómo se vería una previsión simple de stock/ventas para la semana siguiente?
+4. ¿Cómo planificar turnos según demanda esperada por franja?
+
+## Estructura
+
+- `index.html` / `dashboard.html` — KPI Lab (datos sintéticos incrustados)
+- `planificador.html` — Planificador de Turnos
+- `previsor.html` — Previsor de Stock y Reposición
+- `src/generate_data.py` — genera datos sintéticos reproducibles (semilla fija) en `data/`
+- `src/analyze.py` — calcula KPIs diarios y semanales e imprime un resumen
+- `data/` — CSV generados (sintéticos)
+
+## Uso
+
+```bash
+python3 src/generate_data.py
+python3 src/analyze.py
+```
+
+## Roadmap
+
+- [x] Datos sintéticos + KPIs básicos en Python puro
+- [x] Dashboard visual interactivo
+- [x] Seguimiento por hora vs meta last year, con acciones por tramo
+- [x] Planificador de turnos por demanda (tienda grande/flagship, todas las tareas)
+- [x] Previsor de Stock y Reposición: referencias prioritarias, ventas en riesgo, unidades a reponer, exceso, origen y tiempos
+- [ ] Versión con pandas: medias móviles, comparativa semana a semana
+- [ ] Gráficos con matplotlib
+- [ ] Previsión simple (media móvil / regresión lineal desde cero)
