@@ -507,7 +507,7 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
   <div class="wrap">
     <div class="eyebrow">
       <span class="badge solid">RETAIL KPI LAB</span>
-      <span class="badge" data-i18n="badgeSynthetic">Datos inventados para practicar (sintéticos)</span>
+      <span class="badge" data-i18n="badgeSynthetic">Datos sintéticos de demostración</span>
       <span class="badge" data-i18n="badgeDates">1 sep – 29 nov 2026 · 90 días</span>
       <div class="lang-toggle theme-toggle" role="group" aria-label="Tema / Theme">
         <button type="button" data-theme-btn="light" aria-pressed="false" data-i18n="themeLight">Claro</button>
@@ -540,7 +540,7 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
         <h2 style="margin:0;font-size:1.35rem;font-weight:800" data-i18n="hourlyH2">¿Llegamos hoy a la meta?</h2>
         <p class="desc" style="color:var(--muted);margin:6px 0 0;line-height:1.5;font-size:.95rem" data-i18n="hourlyDesc">Elige día, cómo viene y la hora. Todo se recalcula al instante.</p>
       </div>
-      <span class="tag" style="font-size:.74rem;padding:5px 11px" data-i18n="tagSynthetic">DATOS INVENTADOS · PARA PRACTICAR</span>
+      <span class="tag" style="font-size:.74rem;padding:5px 11px" data-i18n="tagSynthetic">DATOS SINTÉTICOS DE DEMOSTRACIÓN</span>
     </div>
 
     <div class="hourly-controls">
@@ -636,7 +636,7 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
         <h2 style="margin:0;font-size:1.35rem;font-weight:800" data-i18n="goalsH2">¿Llegamos a la meta del mes?</h2>
         <p class="desc" style="color:var(--muted);margin:6px 0 0;line-height:1.5;font-size:.95rem" data-i18n="goalsDesc">Diciembre 2026: meta = LY + 3&nbsp;%, repartida por peso de cada día (un sábado vale más que un lunes). Cada día cerrado recalcula lo que queda.</p>
       </div>
-      <span class="tag" style="font-size:.74rem;padding:5px 11px" data-i18n="tagSynthetic">DATOS INVENTADOS · PARA PRACTICAR</span>
+      <span class="tag" style="font-size:.74rem;padding:5px 11px" data-i18n="tagSynthetic">DATOS SINTÉTICOS DE DEMOSTRACIÓN</span>
     </div>
 
     <div class="goals-controls">
@@ -826,7 +826,7 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
 
   <section class="sim" id="simulador" data-i18n-aria="ariaSim" aria-label="Simulador comercial">
     <h2 data-i18n="simH2">¿Y si mejoramos una sola cosa?</h2>
-    <p class="desc" data-i18n="simDesc">Elige una sección y mueve los controles: ¿qué pasaría si comprara un poco más de gente, o si cada compra gastara un poco más? Calculado con los datos inventados de los 90 días.</p>
+    <p class="desc" data-i18n="simDesc">Elige una sección y mueve los controles: ¿qué pasaría si comprara un poco más de gente, o si cada compra gastara un poco más? Calculado sobre los datos sintéticos de demostración de 90 días.</p>
     <div class="sim-grid">
       <div>
         <label for="simSection" data-i18n="simSectionLab">Sección</label>
@@ -847,20 +847,20 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
     </div>
   </section>
   </div></details>
-  <details class="layer"><summary><span data-i18n="layerMethod">Datos y método</span><span class="sub" data-i18n="layerMethodSub">sintéticos, cómo se calcula</span><span class="chev">›</span></summary><div class="layer-body">
+  <details class="layer"><summary><span data-i18n="layerMethod">Datos y método</span><span class="sub" data-i18n="layerMethodSub">datos sintéticos de demostración, cómo se calcula</span><span class="chev">›</span></summary><div class="layer-body">
 
   <section class="method" data-i18n-aria="ariaMethod" aria-label="Metodología">
     <div class="m">
-      <h3 data-i18n="method1h">¿Estos datos son reales?</h3>
-      <p data-i18n="method1p">No: son <b>inventados para practicar</b> (sintéticos), generados con Python para el proyecto <code>executive-retail-operations-dashboards</code>: 90 días × 5 secciones, con un ritmo parecido al de una tienda real. Ningún dato de ninguna tienda de verdad.</p>
+      <h3 data-i18n="method1h">Origen de los datos</h3>
+      <p data-i18n="method1p"><b>Datos sintéticos de demostración</b>, generados con Python para el proyecto <code>retail-kpi-lab</code>: 90 días × 5 secciones, con un ritmo comparable al de una tienda real. Ninguna cifra procede de una tienda real.</p>
     </div>
     <div class="m">
       <h3 data-i18n="method2h">¿Cómo se calcula cada número?</h3>
       <p data-i18n="method2p">Conversión = <code>compras ÷ gente que entra</code> · Ticket = <code>ventas ÷ compras</code> · UPT = <code>prendas ÷ compras</code>. Siempre desde los totales, nunca promediando porcentajes.</p>
     </div>
     <div class="m">
-      <h3 data-i18n="method3h">¿Para qué sirve todo esto?</h3>
-      <p data-i18n="method3p">Para practicar la lectura de tienda con datos: decidir dónde poner el equipo, a qué sección ayudar y qué hacer en cada hora del día. Lo mismo que se hace en una tienda de verdad, sin miedo a equivocarse.</p>
+      <h3 data-i18n="method3h">Uso en tienda</h3>
+      <p data-i18n="method3p">Apoyar la lectura comercial de tienda: decidir dónde situar al equipo, qué sección reforzar y qué acción tomar en cada hora del día.</p>
     </div>
   </section>
 
@@ -904,21 +904,14 @@ function secLabel(s){ return LANG === "es" ? s.name : s.nameEn; }
 /* Traducción al inglés de los textos fijos (el español vive en el HTML) */
 var I18N_EN = {
   themeLight:"Light", themeDark:"Dark",
-  badgeSynthetic:"Made-up data for practice (synthetic)",
+  badgeSynthetic:"Synthetic demonstration data",
   badgeDates:"1 Sep – 29 Nov 2026 · 90 days",
   heroTitle:"How is the store doing<br>and <span class=\"accent\">what do we do now?</span>",
   heroLead:"Today's target: sell 3% more than the same day last year (LY). Traffic light, numbers and what to do now.",
   heroLab:"Everything sold in 90 days",
-  nav1:"1 · What to do hour by hour", nav2:"2 · The quarter, made simple",
-  nav3:"3 · Charts explained", nav4:"4 · What if we improve one thing?",
-  guide1T:"Check the traffic light", guide1:"Green: we're on track. Amber: careful. Red: act now.",
-  guide2T:"Read “What to do now”", guide2:"It tells you what to do, who does it and when. No waffle.",
-  guide3T:"Find your part of the day", guide3:"Opening, morning, midday, afternoon, peak hour or closing: your card is waiting.",
-  hourTitle:"Most important: what to do, hour by hour",
-  hourSub:"Today's <b>target</b> is simple: sell <b>3% more than the same day last year</b> (that's “LY”: <i>last year</i>). Every hour we compare what we've sold so far with what we should have sold by now. If we're behind, this tells you <b>what to do, who does it and when</b> to catch up. All with made-up data for practice.",
   hourlyH2:"Will we hit today's target?",
   hourlyDesc:"Pick the day, how trading is going and the time. Everything recalculates instantly.",
-  tagSynthetic:"MADE-UP DATA · FOR PRACTICE",
+  tagSynthetic:"SYNTHETIC DEMONSTRATION DATA",
   ctlDay:"1 · What day is it today?", ctlScen:"2 · How is the day going?",
   scenHint:"Today vs. the same day last year.",
   ctlCut:"3 · What time is it now?",
@@ -941,9 +934,7 @@ var I18N_EN = {
   legendBelow:"<i class=\"sw-below\"></i>Below target",
   legendCut:"<i class=\"sw\" style=\"background:var(--amber)\"></i>The time you picked",
   scatterLegend:"Bubble size = sales · dashed lines = store average",
-  meaningHourly:"<b>What this means:</b> the store doesn't sell evenly all day. Peak hour (18:00–20:00) is worth more than the whole morning put together: that's where the day is won or lost, and that's where the team needs to be.",
   nowH3:"What to do now",
-  nowP:"On each card: <b style=\"color:var(--ink)\">what</b> to do, <b style=\"color:var(--ink)\">who</b> does it and <b style=\"color:var(--ink)\">when</b>.",
   tramosH3:"Your shift, part by part",
   tramosP:"Find your part of the day: what to do, who and why.",
   hourlyNote:"<b>The golden rule:</b> if we're behind, don't wait until closing: act in the next busy hour, when there's still time to recover. And if it's quiet now, that time is gold for getting the store ready (replenish, tidy, stagger breaks) so you hit the peak fully prepared.",
@@ -961,8 +952,6 @@ var I18N_EN = {
   gloss4:"<b>Footfall</b> = how many people come into the store.",
   gloss5:"<b>LY</b> = the same day last year.",
   gloss6:"<b>Target</b> = what we need to sell today: LY + 3%.",
-  chartsTitle:"Charts explained, one by one",
-  chartsSub:"Every chart has a “what this means” line underneath. Read just those lines and you already understand the store.",
   trendH2:"Are we selling more or less than a few weeks ago?",
   trendDesc:"Each dot is one day. The thick line is the average of the last 7 days: it smooths out the weekend ups and downs and shows the real pace.",
   legendDaily:"<i class=\"sw\" style=\"background:var(--blue)\"></i>Sold each day",
@@ -980,8 +969,6 @@ var I18N_EN = {
   tableH2:"Departments, head to head",
   tableDesc:"The three key questions per department: how many buy? how much do they spend? how many items do they take? The little bar compares against the best at each one.",
   meaningTable:"<b>What this means:</b> no department is good at everything. The trick is copying what each does well: Beauty's way of selling, Home's spend.",
-  insightsTitle:"What the numbers tell us (and what to do)",
-  insightsSub:"Four short stories from the 90 days, each with its action. This is what a department manager would say at the morning meeting.",
   ins1k:"Opportunity · Home", ins1h:"A golden ticket, a conversion problem",
   ins1p:"Home has the highest ticket in the store (<b>€52.42</b>) but converts only <b>18.7%</b> of footfall, against a 24.8% average. Those who buy, buy well; the problem is how many leave without buying.",
   ins1a:"<span>What to do →</span> team presence at peak hours, hero product visible from the aisle and hands-on trial in store. Every point of conversion in Home is worth ≈ €9,250 a quarter.",
@@ -995,23 +982,23 @@ var I18N_EN = {
   ins4p:"Women leads on sales (<b>€382,692</b>, 31.9%) on the back of footfall, but converts below average (<b>23.9%</b>). Men sells less with far less footfall thanks to its conversion (<b>26.9%</b>) and ticket (<b>€44.20</b>).",
   ins4a:"<span>What to do →</span> in Women, focus on conversion (fitting rooms, sizes available, attention at peak); in Men, focus on attracting footfall, because its selling machine already works.",
   simH2:"What if we improve just one thing?",
-  simDesc:"Pick a department and move the sliders: what would happen if a few more people bought, or if each purchase spent a little more? Calculated with the made-up 90-day data.",
+  simDesc:"Pick a department and move the sliders: what would happen if a few more people bought, or if each purchase spent a little more? Calculated from the 90-day synthetic demonstration data.",
   simSectionLab:"Department",
   simConvLab:"Get more people buying (conversion)",
   simTicketLab:"Get each purchase spending more (ticket)",
   simResultLab:"Extra money in the quarter",
-  method1h:"Is this data real?",
-  method1p:"No: it's <b>made up for practice</b> (synthetic), generated with Python for the <code>executive-retail-operations-dashboards</code> project: 90 days × 5 departments, with a rhythm like a real store's. No data from any real store.",
+  method1h:"Data source",
+  method1p:"<b>Synthetic demonstration data</b>, generated with Python for the <code>retail-kpi-lab</code> project: 90 days × 5 departments, with a rhythm comparable to a real store's. No figure comes from a real store.",
   method2h:"How is each number calculated?",
   method2p:"Conversion = <code>purchases ÷ people coming in</code> · Ticket = <code>sales ÷ purchases</code> · UPT = <code>items ÷ purchases</code>. Always from the totals, never by averaging percentages.",
-  method3h:"What's all this for?",
-  method3p:"Practising how to read a store with data: deciding where to put the team, which department to help and what to do at each hour of the day. The same as in a real store, with no fear of getting it wrong.",
+  method3h:"Use in store",
+  method3p:"Support commercial store reading: deciding where to place the team, which department to reinforce and what action to take at each hour of the day.",
   layerTramos:"Detail by part of day and hour by hour", layerTramosSub:"shift cards + table",
   layerGlossary:"Plain-English glossary", layerGlossarySub:"conversion, ticket, UPT, LY…",
   layerCharts:"Charts and department comparison", layerChartsSub:"trend, weekdays, departments",
   layerInsights:"What the numbers tell us", layerInsightsSub:"4 readings, each with its action",
   layerSim:"Simulator: what if we improve one thing?", layerSimSub:"conversion or ticket",
-  layerMethod:"Data and method", layerMethodSub:"synthetic, how it's calculated",
+  layerMethod:"Data and method", layerMethodSub:"synthetic demonstration data, how it's calculated",
   goalsH2:"Will we hit this month's target?",
   goalsDesc:"December 2026: target = LY + 3%, split by each day's weight (a Saturday is worth more than a Monday). Every closed day recalculates what's left.",
   goalCtlDay:"1 · What day is it today?",
@@ -1036,8 +1023,6 @@ var I18N_EN = {
   ariaGoals:"Month and year targets",
   ariaGoalScen:"Month attainment scenario",
   ariaGoalChart:"Month cumulative chart: actual against plan, with a marker on today and month-end projection",
-  ariaNav:"Go to a part of the dashboard",
-  ariaGuide:"How to read this dashboard in 30 seconds",
   ariaHourly:"Hourly trading tracker",
   ariaDay:"Day of the week", ariaScen:"Trading scenario",
   ariaMetric:"Hourly chart metric",
