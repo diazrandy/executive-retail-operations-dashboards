@@ -694,9 +694,9 @@ es:{
   ];},
   tableTitle:"Detalle hora a hora", tableSub:"Entradas, tickets, conversión y fuga estimada",
   th:["Hora","Entradas","Tickets","Conversión","Objetivo","Fuga €"],
-  methodTitle:"Cómo se calcula (sin Excel)", methodSub:"Los sistemas se hablan solos, cada hora",
+  methodTitle:"Cómo se calcula", methodSub:"Los sistemas se comunican entre sí, cada hora",
   flow:[["Contador de puerta","entradas por hora"],["TPV","tickets y ticket medio"],["Turnos","cobertura por zona"],["Stock","disponibilidad de tallas"],["Detector","fuga en ventas y €"]],
-  methodNote:"El objetivo no es plano: cada día tiene el suyo según su mezcla (Lun/Mar 17,4% · Mié 17,1% · Jue 16,9% · Vie 16,4% · Sáb 15,9% · Dom 16,7%; en descuentos, 19,6–20,6% según el día), calibrado contra el mismo día de semana comparable, no contra una media semanal. Fuga de una hora = (objetivo del día − conversión real) × entradas × ticket medio, solo cuando la conversión queda bajo objetivo. El reparto por causa es una estimación del modelo a partir de señales de tienda (cola de probadores, cajas abiertas, consultas de stock); en una tienda real esas señales vendrían de los sistemas, no de una hoja de cálculo recalculada a mano.",
+  methodNote:"El objetivo no es plano: cada día tiene el suyo según su mezcla (Lun/Mar 17,4% · Mié 17,1% · Jue 16,9% · Vie 16,4% · Sáb 15,9% · Dom 16,7%; en descuentos, 19,6–20,6% según el día), calibrado contra el mismo día de semana comparable, no contra una media semanal. Fuga de una hora = (objetivo del día − conversión real) × entradas × ticket medio, solo cuando la conversión queda bajo objetivo. El reparto por causa es una estimación del modelo a partir de señales de tienda (cola de probadores, cajas abiertas, consultas de stock); en una tienda real esas señales llegan directamente de los sistemas de tienda.",
   footLeft:"Datos sintéticos de demostración — ninguna cifra es de una tienda real.",
   footRight:"Serie: planificador de turnos · previsor de stock · detector de fugas",
   tip:function(d){return "<b>"+d.hour+"</b>"+d.traffic+" entradas · "+d.tickets+" tickets<br>Conversión "+d.conv+" (objetivo "+d.target+")<br>Fuga: "+d.eur;}
@@ -855,9 +855,9 @@ en:{
   ];},
   tableTitle:"Hour-by-hour detail", tableSub:"Footfall, transactions, conversion and estimated leak",
   th:["Hour","Footfall","Transactions","Conversion","Target","Leak €"],
-  methodTitle:"How it is calculated (no spreadsheet)", methodSub:"Systems talk to each other, every hour",
+  methodTitle:"How it is calculated", methodSub:"Systems communicate with each other, every hour",
   flow:[["Door counter","footfall by hour"],["POS","transactions & avg. basket"],["Rota","cover by zone"],["Stock","size availability"],["Detector","leak in sales and €"]],
-  methodNote:"The target is not flat: each day has its own, set by its mix (Mon/Tue 17.4% · Wed 17.1% · Thu 16.9% · Fri 16.4% · Sat 15.9% · Sun 16.7%; on sale days, 19.6–20.6% depending on the day), calibrated against the comparable weekday, not a weekly average. One hour's leak = (that day's target − actual conversion) × footfall × average basket, only when conversion falls below target. The split by cause is a model estimate from store signals (fitting-room queue, tills open, stock checks); in a real store those signals would come from the systems, not from a hand-recalculated spreadsheet.",
+  methodNote:"The target is not flat: each day has its own, set by its mix (Mon/Tue 17.4% · Wed 17.1% · Thu 16.9% · Fri 16.4% · Sat 15.9% · Sun 16.7%; on sale days, 19.6–20.6% depending on the day), calibrated against the comparable weekday, not a weekly average. One hour's leak = (that day's target − actual conversion) × footfall × average basket, only when conversion falls below target. The split by cause is a model estimate from store signals (fitting-room queue, tills open, stock checks); in a real store those signals come directly from the store systems.",
   footLeft:"Synthetic demo data — no figure comes from a real store.",
   footRight:"Series: shift planner · stock forecaster · leak detector",
   tip:function(d){return "<b>"+d.hour+"</b>"+d.traffic+" footfall · "+d.tickets+" transactions<br>Conversion "+d.conv+" (target "+d.target+")<br>Leak: "+d.eur;}
