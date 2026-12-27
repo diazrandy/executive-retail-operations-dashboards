@@ -285,9 +285,6 @@
   .flow .node small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
   .flow .arrow{color:var(--teal-text);font-weight:700}
   .note{font-size:.88rem;color:var(--muted);margin:8px 0 0}
-  .fb{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.93rem}
-  .fb li{margin:6px 0}
-  .fb b{color:var(--text)}
   footer{margin-top:18px;font-size:.8rem;color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   /* executive format: decision first, detail folded */
@@ -505,14 +502,6 @@
     </div>
   </details>
 
-  <details>
-    <summary>
-      <span><span id="feedbackTitle"></span><span class="s-sub" id="feedbackSub"></span></span>
-      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    </summary>
-    <div class="d-body"><ol class="fb" id="feedbackList"></ol></div>
-  </details>
-
   <footer>
     <span id="footLeft"></span>
     <span id="footRight"></span>
@@ -708,12 +697,6 @@ es:{
   methodTitle:"Cómo se calcula (sin Excel)", methodSub:"Los sistemas se hablan solos, cada hora",
   flow:[["Contador de puerta","entradas por hora"],["TPV","tickets y ticket medio"],["Turnos","cobertura por zona"],["Stock","disponibilidad de tallas"],["Detector","fuga en ventas y €"]],
   methodNote:"El objetivo no es plano: cada día tiene el suyo según su mezcla (Lun/Mar 17,4% · Mié 17,1% · Jue 16,9% · Vie 16,4% · Sáb 15,9% · Dom 16,7%; en descuentos, 19,6–20,6% según el día), calibrado contra el mismo día de semana comparable, no contra una media semanal. Fuga de una hora = (objetivo del día − conversión real) × entradas × ticket medio, solo cuando la conversión queda bajo objetivo. El reparto por causa es una estimación del modelo a partir de señales de tienda (cola de probadores, cajas abiertas, consultas de stock); en una tienda real esas señales vendrían de los sistemas, no de una hoja de cálculo recalculada a mano.",
-  feedbackTitle:"Antes de GitHub: tu feedback", feedbackSub:"Borrador para revisar, aún no publicado",
-  feedback:[
-    ["Objetivos por día","Lun/Mar 17,4% bajando a Sáb 15,9% (en descuentos 20,6% → 19,6%): ¿esos niveles encajan con tu experiencia, o ajustamos la escala?"],
-    ["Causas","¿añadirías «precio / promo poco clara» o «click & collect» como causa propia?"],
-    ["Simulador","¿el % recuperable ayuda a decidir, o prefieres escenarios fijos (prudente / ambicioso)?"]
-  ],
   footLeft:"Datos sintéticos de demostración — ninguna cifra es de una tienda real.",
   footRight:"Serie: planificador de turnos · previsor de stock · detector de fugas",
   tip:function(d){return "<b>"+d.hour+"</b>"+d.traffic+" entradas · "+d.tickets+" tickets<br>Conversión "+d.conv+" (objetivo "+d.target+")<br>Fuga: "+d.eur;}
@@ -875,12 +858,6 @@ en:{
   methodTitle:"How it is calculated (no spreadsheet)", methodSub:"Systems talk to each other, every hour",
   flow:[["Door counter","footfall by hour"],["POS","transactions & avg. basket"],["Rota","cover by zone"],["Stock","size availability"],["Detector","leak in sales and €"]],
   methodNote:"The target is not flat: each day has its own, set by its mix (Mon/Tue 17.4% · Wed 17.1% · Thu 16.9% · Fri 16.4% · Sat 15.9% · Sun 16.7%; on sale days, 19.6–20.6% depending on the day), calibrated against the comparable weekday, not a weekly average. One hour's leak = (that day's target − actual conversion) × footfall × average basket, only when conversion falls below target. The split by cause is a model estimate from store signals (fitting-room queue, tills open, stock checks); in a real store those signals would come from the systems, not from a hand-recalculated spreadsheet.",
-  feedbackTitle:"Before GitHub: your feedback", feedbackSub:"Draft for review, not published yet",
-  feedback:[
-    ["Targets by day","Mon/Tue 17.4% down to Sat 15.9% (sale days 20.6% → 19.6%): do those levels fit your experience, or should the scale move?"],
-    ["Causes","would you add “unclear price / promo” or “click & collect” as a cause of its own?"],
-    ["Simulator","does the recoverable % help you decide, or do you prefer fixed scenarios (cautious / ambitious)?"]
-  ],
   footLeft:"Synthetic demo data — no figure comes from a real store.",
   footRight:"Series: shift planner · stock forecaster · leak detector",
   tip:function(d){return "<b>"+d.hour+"</b>"+d.traffic+" footfall · "+d.tickets+" transactions<br>Conversion "+d.conv+" (target "+d.target+")<br>Leak: "+d.eur;}
@@ -1193,7 +1170,7 @@ function render(){
         (r.lostEUR>0?fmtEUR(r.lostEUR):"—")+"</span></div>";
     }).join("");
 
-  /* method + feedback */
+  /* method */
   document.getElementById("methodTitle").textContent=L.methodTitle;
   document.getElementById("methodSub").textContent=L.methodSub;
   document.getElementById("flow").innerHTML=L.flow.map(function(n,i){
@@ -1201,10 +1178,6 @@ function render(){
       '<span class="node">'+n[0]+"<small>"+n[1]+"</small></span>";
   }).join("");
   document.getElementById("methodNote").textContent=L.methodNote;
-  document.getElementById("feedbackTitle").textContent=L.feedbackTitle;
-  document.getElementById("feedbackSub").textContent=L.feedbackSub;
-  document.getElementById("feedbackList").innerHTML=L.feedback.map(function(f){
-    return "<li><b>"+f[0]+":</b> "+f[1]+"</li>";}).join("");
   document.getElementById("footLeft").textContent=L.footLeft;
   document.getElementById("footRight").textContent=L.footRight;
 
