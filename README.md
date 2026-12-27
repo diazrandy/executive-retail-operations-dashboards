@@ -15,9 +15,17 @@ Executive dashboards for retail managers: the decision first, in seconds. A pers
 
 All bilingual ES/EN, light/dark mode, precise and concise for acting in seconds.
 
+## How to read this series in 30 seconds
+
+1. KPI Lab — where the day stands. 2. Shift Planner — who covers it. 3. Stock Forecaster — what to replenish. 4. Conversion Leak Detector — where sales leak and how to fix it.
+
 ## What it is
 
 An honest, publishable learning project: generating synthetic store data (traffic, conversion, average ticket, UPT, sales by department and weekday) and analyzing it with Python to practice the questions a department manager asks every morning. The KPI Lab adds hourly tracking of the trading day: target from last year (+3%), cumulative vs target, required pace and applicable actions by time slot.
+
+## How to read this series in 30 seconds
+
+1. KPI Lab — where the day stands. 2. Shift Planner — who covers it. 3. Stock Forecaster — what to replenish. 4. Conversion Leak Detector — where sales leak and how to fix it.
 
 ## What it is NOT
 

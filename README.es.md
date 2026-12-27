@@ -15,6 +15,10 @@ Dashboards ejecutivos para managers de retail: la decisión primero, en segundos
 
 Todos bilingües ES/EN, con modo claro/oscuro, precisos y concisos para tomar acción en segundos.
 
+## Cómo leer esta serie en 30 segundos
+
+1. KPI Lab — cómo va el día. 2. Planificador — quién lo cubre. 3. Previsor — qué reponer. 4. Detector — dónde se fuga la venta y cómo corregirla.
+
 ## Qué es
 
 Un proyecto de aprendizaje, honesto y publicable: generar datos sintéticos de una tienda (tráfico, conversión, ticket medio, UPT, ventas por sección y día) y analizarlos con Python para practicar las preguntas que un jefe de sección se hace cada mañana. El KPI Lab añade seguimiento por hora del día comercial: meta según last year (+3%), acumulado vs meta, ritmo necesario y acciones aplicables por tramo horario.
