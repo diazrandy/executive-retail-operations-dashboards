@@ -35,6 +35,7 @@ Un proyecto de aprendizaje, honesto y publicable: generar datos sintéticos de u
 2. ¿Qué secciones empujan la venta y cuáles necesitan refuerzo de equipo?
 3. ¿Cómo se vería una previsión simple de stock/ventas para la semana siguiente?
 4. ¿Cómo planificar turnos según demanda esperada por franja?
+5. ¿Dónde se fuga la conversión por día y hora y qué acción corrige cada causa?
 
 ## Estructura
 

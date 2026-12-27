@@ -23,10 +23,6 @@ All bilingual ES/EN, light/dark mode, precise and concise for acting in seconds.
 
 An honest, publishable learning project: generating synthetic store data (traffic, conversion, average ticket, UPT, sales by department and weekday) and analyzing it with Python to practice the questions a department manager asks every morning. The KPI Lab adds hourly tracking of the trading day: target from last year (+3%), cumulative vs target, required pace and applicable actions by time slot.
 
-## How to read this series in 30 seconds
-
-1. KPI Lab — where the day stands. 2. Shift Planner — who covers it. 3. Stock Forecaster — what to replenish. 4. Conversion Leak Detector — where sales leak and how to fix it.
-
 ## What it is NOT
 
 - No real company data. **All data is synthetic.**
@@ -39,6 +35,7 @@ An honest, publishable learning project: generating synthetic store data (traffi
 2. Which departments drive sales, and which need team reinforcement?
 3. What would a simple stock/sales forecast for next week look like?
 4. How to plan shifts around expected demand by time slot?
+5. Where does conversion leak by day and hour, and which action fixes each cause?
 
 ## Structure
 
