@@ -498,6 +498,47 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
   .year-bars{grid-template-columns:repeat(6,1fr);height:auto;row-gap:16px}
   .ybar{height:150px}
 }
+/* DECISIÓN DE HOY · primera pantalla */
+.decision{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px 12px;margin-bottom:14px}
+.decision-top{display:grid;grid-template-columns:1.25fr 1.75fr;gap:18px;align-items:center}
+.decision .k{font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.decision .lamp{width:13px;height:13px;border-radius:50%;flex:none;box-shadow:0 0 0 5px color-mix(in srgb,currentColor 18%,transparent)}
+.decision.ok{color:var(--teal)} .decision.risk{color:var(--amber)} .decision.bad{color:var(--red)}
+.decision.ok .lamp{background:var(--teal);color:var(--teal)} .decision.risk .lamp{background:var(--amber);color:var(--amber)} .decision.bad .lamp{background:var(--red);color:var(--red)}
+.decision h2{margin:5px 0 4px;font-size:clamp(1.25rem,2.6vw,1.55rem);font-weight:900;letter-spacing:-.01em;color:var(--ink);line-height:1.15}
+.decision .act{margin:0;color:var(--muted);line-height:1.5;font-size:.95rem}
+.decision .act b{color:var(--ink)}
+.decision-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dstat{background:var(--panel2);border-radius:14px;padding:11px 14px;min-width:0}
+.dstat .lab{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.dstat .val{font-family:"JetBrains Mono",monospace;font-size:clamp(1.05rem,2.4vw,1.4rem);font-weight:700;margin:4px 0 2px;color:var(--ink);white-space:nowrap}
+.dstat .val.neg{color:var(--red)} .dstat .val.pos{color:var(--teal)}
+.dstat .sub{color:var(--muted);font-size:.8rem;line-height:1.35}
+.day-objectives{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.day-objectives .cap{font-size:.82rem;color:var(--muted);line-height:1.45;margin:0 0 8px}
+.day-objectives .cap b{color:var(--ink)}
+.obj-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end}
+.obj-day{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.obj-day .obar{width:100%;max-width:64px;height:34px;display:flex;align-items:flex-end}
+.obj-day .ofill{width:100%;border-radius:6px 6px 3px 3px;background:color-mix(in srgb,var(--blue) 45%,var(--panel2));min-height:5px}
+.obj-day.sel .ofill{background:var(--teal)}
+.obj-day .olab{font-weight:800;font-size:.8rem;color:var(--muted)}
+.obj-day.sel .olab{color:var(--teal)}
+.obj-day .oval{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.obj-day.sel .oval{color:var(--ink)}
+.decision-links{margin:10px 0 2px;font-size:.82rem;color:var(--muted)}
+.decision-links a{color:var(--teal);font-weight:700;text-decoration:none}
+.decision-links a:hover{text-decoration:underline}
+@media (max-width:900px){.decision-top{grid-template-columns:1fr;gap:12px}}
+@media (max-width:620px){
+  .decision{padding:14px 14px 10px}
+  .decision-stats{gap:7px}
+  .dstat{padding:9px 10px}
+  .dstat .val{font-size:.98rem}
+  .dstat .sub{font-size:.72rem}
+  .obj-day .oval{font-size:.6rem}
+  .obj-day .olab{font-size:.72rem}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
@@ -533,6 +574,8 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
 </header>
 
 <div class="wrap">
+
+  <section class="decision" id="todayDecision" role="status" aria-label="Decisión de hoy"></section>
 
   <section class="hourly" data-i18n-aria="ariaHourly" aria-label="Seguimiento comercial por hora">
     <div class="panel-head">
@@ -584,7 +627,7 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
     <div class="semaphore" id="semaphore" role="status"></div>
 
     <div class="hkpis">
-      <article class="hkpi"><div class="lab" data-i18n="hkpiMetaLab">Meta de hoy · lo que hay que vender</div><div class="val" id="hMeta">—</div><div class="ctx" id="hMetaCtx"></div></article>
+      <article class="hkpi"><div class="lab" data-i18n="hkpiMetaLab">Objetivo ajustado de hoy · lo que hay que vender</div><div class="val" id="hMeta">—</div><div class="ctx" id="hMetaCtx"></div></article>
       <article class="hkpi"><div class="lab" id="hCumLab">Acumulado al corte</div><div class="val" id="hCum">—</div><div class="ctx" id="hCumCtx"></div></article>
       <article class="hkpi"><div class="lab" data-i18n="hkpiPaceLab">Hay que vender cada hora que queda</div><div class="val" id="hPace">—</div><div class="ctx" id="hPaceCtx"></div></article>
       <article class="hkpi"><div class="lab" data-i18n="hkpiProjLab">Si seguimos así, cerraremos en</div><div class="val" id="hProj">—</div><div class="ctx" id="hProjCtx"></div></article>
@@ -856,7 +899,7 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
     </div>
     <div class="m">
       <h3 data-i18n="method2h">¿Cómo se calcula cada número?</h3>
-      <p data-i18n="method2p">Conversión = <code>compras ÷ gente que entra</code> · Ticket = <code>ventas ÷ compras</code> · UPT = <code>prendas ÷ compras</code>. Siempre desde los totales, nunca promediando porcentajes.</p>
+      <p data-i18n="method2p">Conversión = <code>compras ÷ gente que entra</code> · Ticket = <code>ventas ÷ compras</code> · UPT = <code>prendas ÷ compras</code>. Siempre desde los totales, nunca promediando porcentajes. Objetivo del día = mismo día del año pasado + 3&nbsp;%, ajustado por el peso de cada día (sábado ×1,38; lunes ×0,80 frente a un día medio).</p>
     </div>
     <div class="m">
       <h3 data-i18n="method3h">Uso en tienda</h3>
@@ -916,7 +959,7 @@ var I18N_EN = {
   scenHint:"Today vs. the same day last year.",
   ctlCut:"3 · What time is it now?",
   cutHint:"A weak morning can be recovered at peak… if we act in time.",
-  hkpiMetaLab:"Today's target · what we need to sell",
+  hkpiMetaLab:"Today's adjusted target · what we need to sell",
   hkpiPaceLab:"We need to sell, for each hour left",
   hkpiProjLab:"If we carry on like this, we'll close at",
   cumH3:"Sold vs. what we should have sold",
@@ -990,7 +1033,7 @@ var I18N_EN = {
   method1h:"Data source",
   method1p:"<b>Synthetic demonstration data</b>, generated with Python for the <code>retail-kpi-lab</code> project: 90 days × 5 departments, with a rhythm comparable to a real store's. No figure comes from a real store.",
   method2h:"How is each number calculated?",
-  method2p:"Conversion = <code>purchases ÷ people coming in</code> · Ticket = <code>sales ÷ purchases</code> · UPT = <code>items ÷ purchases</code>. Always from the totals, never by averaging percentages.",
+  method2p:"Conversion = <code>purchases ÷ people coming in</code> · Ticket = <code>sales ÷ purchases</code> · UPT = <code>items ÷ purchases</code>. Always from the totals, never by averaging percentages. Day target = same day last year + 3%, adjusted by each day's weight (Saturday ×1.38; Monday ×0.80 vs. an average day).",
   method3h:"Use in store",
   method3p:"Support commercial store reading: deciding where to place the team, which department to reinforce and what action to take at each hour of the day.",
   layerTramos:"Detail by part of day and hour by hour", layerTramosSub:"shift cards + table",
@@ -1656,10 +1699,82 @@ function hourlyModel(){
 function signedEur(v){return (v>=0?"+":"−")+eur(Math.abs(v));}
 function signedPct(v,d){return (v>=0?"+":"−")+pct(Math.abs(v),d===undefined?1:d);}
 
+/* Objetivo ajustado por día: LY del mismo día de semana + 3 %, expresado
+   como peso frente a un día medio (sábado ×1,38 · lunes ×0,80). */
+function dayWeight(day){
+  var avg=DAY_TYPES.reduce(function(s,d){return s+d.ly;},0)/DAY_TYPES.length;
+  return day.ly/avg;
+}
+function weightTxt(day){
+  var w=dayWeight(day).toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2});
+  return "×"+w;
+}
+function renderDecision(m,cls,title){
+  var closed=hState.cut>=22, dayName=LANG==="es"?m.day.name:m.day.nameEn;
+  var act;
+  if(closed){
+    act=m.cumDiff>=0
+      ?L("<b>Día cerrado en objetivo.</b> Anota qué tramo lo ganó y repite el equipo de ese tramo el próximo "+dayName+".",
+         "<b>Day closed on target.</b> Note which part of the day won it and repeat that team next "+dayName+".")
+      :L("<b>Día cerrado por debajo.</b> Anota en qué tramo se perdió —¿entró poca gente, compró poca o gastó poco?— y ajusta los turnos del próximo "+dayName+".",
+         "<b>Day closed below target.</b> Note where it was lost — few people in, few buying, or low spend? — and adjust next "+dayName+"'s rota.");
+  }else if(cls==="ok"){
+    act=L("<b>Proteger el colchón:</b> equipo completo en la hora pico y segunda prenda en cada compra, sin regalar descuentos.",
+          "<b>Protect the cushion:</b> full team at peak hour and the second item in every purchase, without giving away discounts.");
+  }else if(cls==="risk"){
+    act=L("<b>La próxima hora decide:</b> todo el equipo vendiendo y cero tareas internas hasta pasar la hora pico.",
+          "<b>The next hour decides:</b> whole team selling and zero back-of-house jobs until peak hour is over.");
+  }else{
+    act=L("<b>Recuperar "+eur(Math.abs(m.cumDiff))+"</b> en las horas de más gente que quedan: nadie sin saludar y probadores sin espera.",
+          "<b>Recover "+eur(Math.abs(m.cumDiff))+"</b> in the busy hours still to come: nobody left ungreeted and no waiting for fitting rooms.");
+  }
+  var maxObj=Math.max.apply(null,DAY_TYPES.map(function(d){return d.ly*1.03;}));
+  var week=DAY_TYPES.map(function(d,i){
+    var obj=d.ly*1.03;
+    return '<div class="obj-day'+(i===hState.day?" sel":"")+'">'
+      +'<div class="obar"><div class="ofill" style="height:'+Math.max(14,Math.round(obj/maxObj*100))+'%"></div></div>'
+      +'<span class="olab">'+(LANG==="es"?d.short:d.shortEn)+'</span>'
+      +'<span class="oval">'+eurK(obj)+'</span></div>';
+  }).join("");
+  var box=el("todayDecision");
+  box.className="decision "+cls;
+  box.setAttribute("aria-label",L("Decisión de hoy","Today's decision"));
+  box.innerHTML=
+    '<div class="decision-top"><div>'
+    +'<div class="k"><span class="lamp"></span>'
+    +L("Decisión de hoy · ","Today's decision · ")+dayName+" · "+hState.cut+':00</div>'
+    +'<h2>'+title+'</h2><p class="act">'+act+'</p></div>'
+    +'<div class="decision-stats">'
+    +'<div class="dstat"><div class="lab">'+L("Objetivo ajustado · ","Adjusted target · ")+dayName+'</div>'
+    +'<div class="val">'+eur(m.metaTotal)+'</div>'
+    +'<div class="sub">'+L("Peso del día ","Day weight ")+weightTxt(m.day)+L(" frente a un día medio · LY + 3 %"," vs. an average day · LY + 3%")+'</div></div>'
+    +'<div class="dstat"><div class="lab">'+L("Acumulado frente a lo que tocaba","Cumulative vs. where we should be")+'</div>'
+    +'<div class="val '+(m.cumDiff<0?"neg":"pos")+'">'+signedEur(m.cumDiff)+'</div>'
+    +'<div class="sub">'+eur(m.cumReal)+L(" de "," of ")+eur(m.metaCum)+L(" que tocaba a las "," due by ")+hState.cut+':00</div></div>'
+    +(closed
+      ?'<div class="dstat"><div class="lab">'+L("Cierre del día","Day close")+'</div>'
+       +'<div class="val">'+eur(m.cumReal)+'</div>'
+       +'<div class="sub">'+signedPct(m.cumReal/m.metaTotal-1)+L(" frente al objetivo"," against target")+'</div></div>'
+      :'<div class="dstat"><div class="lab">'+L("Ritmo necesario","Pace needed")+'</div>'
+       +'<div class="val">'+eur(m.needPerHour)+'/h</div>'
+       +'<div class="sub">'+L("Faltan ","Still need ")+eur(m.remaining)+L(" en "," in ")+m.restHours+L(" horas"," hours")+'</div></div>')
+    +'</div></div>'
+    +'<div class="day-objectives"><p class="cap"><b>'+L("Objetivo ajustado por día.","Target adjusted by day.")+'</b> '
+    +L("Cada día tiene el suyo según su peso (LY + 3 %): un lunes no se juzga con la meta del sábado.",
+       "Each day has its own, by its weight (LY + 3%): a Monday is not judged against Saturday's target.")+'</p>'
+    +'<div class="obj-week">'+week+'</div></div>'
+    +'<p class="decision-links">'+L("Serie Retail Ops · ","Retail Ops series · ")
+    +'<a href="https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html" target="_blank" rel="noopener">'
+    +L("Planificador de turnos","Shift planner")+' ↗</a> · '
+    +'<a href="https://diazrandy.github.io/executive-retail-operations-dashboards/detector.html" target="_blank" rel="noopener">'
+    +L("Detector de fugas de conversión","Conversion leak detector")+' ↗</a></p>';
+}
+
 function renderHourly(){
   var m=hourlyModel();
-  el("dayHint").textContent=L("El año pasado ese "+m.day.name+": ","Last year that "+m.day.nameEn+": ")
-    +eur(m.day.ly)+L(" y entraron "," with ")+nf.format(m.day.traffic)+L(" personas. "," people coming in. ")
+  el("dayHint").textContent=L("Objetivo ajustado del "+m.day.name+": ","Adjusted target for "+m.day.nameEn+": ")
+    +eur(m.metaTotal)+L(" (peso "," (weight ")+weightTxt(m.day)+L(" frente a un día medio; el año pasado ese día: "," vs. an average day; last year that day: ")
+    +eur(m.day.ly)+L(", con ",", with ")+nf.format(m.day.traffic)+L(" personas). "," people). ")
     +(LANG==="es"?m.day.character:m.day.characterEn);
   el("cutOut").textContent=hState.cut+":00";
 
@@ -1682,10 +1797,11 @@ function renderHourly(){
   }
   sem.className="semaphore "+cls;
   sem.innerHTML='<span class="lamp" style="background:currentColor"></span><div><h3>'+title+'</h3><p>'+body+'</p></div>';
+  renderDecision(m,cls,title);
 
   /* KPIs */
   el("hMeta").textContent=eur(m.metaTotal);
-  el("hMetaCtx").innerHTML=L("El año pasado este día: <b>","Last year this day: <b>")+eur(m.day.ly)+L("</b>. Meta = eso + 3&nbsp;%.","</b>. Target = that + 3%.");
+  el("hMetaCtx").innerHTML=L("El año pasado este día: <b>","Last year this day: <b>")+eur(m.day.ly)+L("</b>. Objetivo = eso + 3&nbsp;%, ajustado por el peso del día (","</b>. Target = that + 3%, adjusted by the day's weight (")+weightTxt(m.day)+L(" frente a un día medio)."," vs. an average day).");
   el("hCumLab").textContent=L("Ya llevamos vendido a las ","Sold so far by ")+hState.cut+":00";
   el("hCum").textContent=eur(m.cumReal);
   el("hCumCtx").innerHTML=L("A esta hora tocaba llevar ","By now we should have sold ")+eur(m.metaCum)+L(": vamos <b class=\"",": we're <b class=\"")+(m.cumDiff<0?"neg":"")+"\">"+signedEur(m.cumDiff)+"</b>.";

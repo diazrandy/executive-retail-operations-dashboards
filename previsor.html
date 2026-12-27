@@ -80,6 +80,26 @@
   .verdict p .hl{color:var(--teal-text)}
   .verdict .v-sub{font-size:.9rem;font-weight:400;color:var(--muted);margin-top:4px}
 
+  /* ---------- section semaphore (first screen) ---------- */
+  .sem{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .sem-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px 4px}
+  .sem-head h2{font-size:1.05rem;margin:0;font-weight:700}
+  .sem-head p{margin:0;font-size:.84rem;color:var(--muted)}
+  .sem-grid{display:grid;grid-template-columns:repeat(5,1fr)}
+  .sem-cell{padding:12px 18px 16px;border-left:1px solid var(--line)}
+  .sem-cell:first-child{border-left:0}
+  .sem-top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.97rem}
+  .sem-dot{flex:none;width:11px;height:11px;border-radius:50%}
+  .sem-dot.red{background:var(--red);box-shadow:0 0 0 4px var(--red-bg)}
+  .sem-dot.amber{background:var(--amber);box-shadow:0 0 0 4px var(--amber-bg)}
+  .sem-dot.green{background:var(--green);box-shadow:0 0 0 4px var(--green-bg)}
+  .sem-eur{font-family:"IBM Plex Mono",monospace;font-size:1.42rem;font-weight:600;line-height:1.2;margin:7px 0 1px}
+  .sem-eur small{font-size:.82rem;color:var(--muted);font-weight:500}
+  .sem-cell.red .sem-eur{color:var(--red)}
+  .sem-cell.amber .sem-eur{color:var(--amber)}
+  .sem-label{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .sem-meta{font-size:.83rem;color:var(--muted);margin-top:6px}
+
   /* ---------- KPIs ---------- */
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
   .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
@@ -194,6 +214,10 @@
   footer{margin-top:22px;font-size:.8rem;color:var(--faint);text-align:center}
 
   @media (max-width:900px){
+    .sem-grid{grid-template-columns:repeat(3,1fr)}
+    .sem-cell{border-top:1px solid var(--line)}
+    .sem-cell:nth-child(-n+3){border-top:0}
+    .sem-cell:nth-child(4){border-left:0}
     .grid{grid-template-columns:1fr}
     .kpis{grid-template-columns:repeat(2,1fr)}
     .controls{grid-template-columns:1fr 1fr}
@@ -202,7 +226,12 @@
   }
   @media (max-width:640px){
     .wrap{padding:14px 13px 38px}
-    .controls{grid-template-columns:1fr}
+    .controls{grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 12px}
+    .ctl{padding:10px 12px}
+    .ctl label{margin-bottom:7px}
+    .pills{gap:5px}
+    .pills button{padding:6px 10px;font-size:.84rem}
+    .ctl .hint{display:none}
     .act{grid-template-columns:58px 1fr}
     .act .who{grid-column:2;justify-self:start}
     .sec-row{grid-template-columns:1fr auto}
@@ -217,6 +246,13 @@
     .exc{grid-template-columns:1fr auto}
     .exc .who{grid-column:1/-1;justify-self:start}
     .rep li{grid-template-columns:24px 1fr auto;gap:9px}
+    .sem-grid{grid-template-columns:repeat(2,1fr)}
+    .sem-cell{padding:11px 14px 14px}
+    .sem-cell:nth-child(-n+3){border-top:1px solid var(--line)}
+    .sem-cell:nth-child(-n+2){border-top:0}
+    .sem-cell:nth-child(4){border-left:1px solid var(--line)}
+    .sem-cell:nth-child(odd){border-left:0}
+    .sem-eur{font-size:1.22rem}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -265,6 +301,11 @@
       <p id="verdict"></p>
       <p class="v-sub" id="verdict-sub"></p>
     </div>
+  </section>
+
+  <section class="sem" aria-label="Section semaphore">
+    <div class="sem-head"><h2 data-i="semTitle"></h2><p data-i="semSub"></p></div>
+    <div class="sem-grid" id="sec-sem"></div>
   </section>
 
   <section class="kpis" id="kpis"></section>
@@ -369,6 +410,11 @@ var T = {
   verdictAmber:function(day,reds,eur,units,cov){return "Este "+day+" hay <span class='hl'>"+reds+" referencia en rojo</span>: <span class='hl'>"+eur+" €/día</span> en riesgo. Decidir hoy la reposición de <span class='hl'>"+units+" uds.</span> asegura "+cov+" días de cobertura."},
   verdictGreen:function(day,cov){return "Este "+day+" ninguna referencia rompe en menos de 3 días. Sala cubierta: vigila el exceso y prepara la cobertura de "+cov+" días."},
   verdictSub:function(amber,star){return amber+" referencias en ámbar (3 a <7 días)"+(star?". Estrella en riesgo: "+star+".":".")},
+  semTitle:"Semáforo por sección",
+  semSub:"Ordenado por ventas en riesgo (€/día) · rojo: rotura en <3 días · ámbar: 3 a <7 · verde: ≥7",
+  semLabel:"en riesgo",
+  semMeta:function(red,amber,days){return (red?red+" en rojo":"sin rojo")+(amber?" · "+amber+" en ámbar":"")+" · "+days+" días de cobertura"},
+  eurDay:function(n){return n+" €/día"},
   kRed:"En rojo", kRedSub:"rotura en menos de 3 días",
   kRisk:"Venta en riesgo", kRiskSub:"€/día si no se repone hoy",
   kRep:"A reponer", kRepSub:function(cov){return "uds. para "+cov+" días · almacén hoy, resto 48 h–5 días"},
@@ -410,7 +456,7 @@ var T = {
   flow:[["POS / caja","ventas por hora"],["Inventario RFID","stock en sala"],["WMS almacén","reserva y picking"],["Traspasos","stock entre tiendas"],["Pedido central","reposición 5 días"]],
   metP1:"<b>Días hasta rotura</b> = stock en sala ÷ ritmo de venta previsto, simulando día a día con la curva de cada día de la semana (el sábado vende 1,55× un día medio; el lunes, 0,82×).",
   metP2:"<b>Cuánto reponer</b> = venta prevista durante tu cobertura objetivo − stock en sala. Se cubre en orden de velocidad: primero el <b>almacén de la tienda</b> (hoy), después <b>traspaso</b> de tiendas cercanas (48 h) y por último <b>pedido central</b> (5 días). Si la rotura llega antes que el pedido, la prioridad manda subir traspaso.",
-  metP3:"<b>Prioridad</b> = impacto en €: la lista se ordena por venta diaria protegida (€/día), de mayor a menor. El distintivo de días marca la urgencia de cada referencia.",
+  metP3:"<b>Prioridad</b> = impacto en €: la lista se ordena por venta diaria protegida (€/día), de mayor a menor. El distintivo de días marca la urgencia de cada referencia. El semáforo por sección usa el mismo criterio en €/día en riesgo que el resto de la serie: las secciones se ordenan por ese importe, de mayor a menor, para atacar primero donde más venta se pierde.",
   gloss:[["Cobertura","Días de venta que el stock actual puede sostener al ritmo previsto."],
          ["Rotura","Momento en que la sala se queda sin unidades vendibles de una referencia."],
          ["Ritmo de venta","Unidades/día previstas según día de la semana y escenario de demanda."]],
@@ -434,6 +480,11 @@ var T = {
   verdictAmber:function(day,reds,eur,units,cov){return "This "+day+" there is <span class='hl'>"+reds+" line in the red</span>: <span class='hl'>€"+eur+"/day</span> at risk. Deciding today's replenishment of <span class='hl'>"+units+" units</span> secures "+cov+"-day coverage."},
   verdictGreen:function(day,cov){return "This "+day+" no line breaks within 3 days. Floor covered: watch the excess and prep for "+cov+"-day coverage."},
   verdictSub:function(amber,star){return amber+" lines in amber (3 to <7 days)"+(star?". Star at risk: "+star+".":".")},
+  semTitle:"Section semaphore",
+  semSub:"Ranked by sales at risk (€/day) · red: stockout in <3 days · amber: 3 to <7 · green: ≥7",
+  semLabel:"at risk",
+  semMeta:function(red,amber,days){return (red?red+" in the red":"none in the red")+(amber?" · "+amber+" in amber":"")+" · "+days+" days of coverage"},
+  eurDay:function(n){return "€"+n+"/day"},
   kRed:"In the red", kRedSub:"stockout in under 3 days",
   kRisk:"Sales at risk", kRiskSub:"€/day if not replenished today",
   kRep:"To replenish", kRepSub:function(cov){return "units for "+cov+" days · stockroom today, rest 48 h–5 days"},
@@ -475,7 +526,7 @@ var T = {
   flow:[["POS / till","hourly sales"],["RFID inventory","floor stock"],["Stockroom WMS","reserve & picking"],["Transfers","stock between stores"],["Central order","5-day replenishment"]],
   metP1:"<b>Days to stockout</b> = floor stock ÷ forecast sales rate, simulated day by day with each weekday's curve (Saturday sells 1.55× an average day; Monday, 0.82×).",
   metP2:"<b>How much to replenish</b> = forecast sales over your target coverage − floor stock. Covered in speed order: first the <b>store stockroom</b> (today), then <b>transfer</b> from nearby stores (48 h), finally <b>central order</b> (5 days). If stockout lands before the order does, priority pushes the transfer up.",
-  metP3:"<b>Priority</b> = € impact: the list is ranked by daily sales protected (€/day), highest first. The days badge marks each line\u2019s urgency.",
+  metP3:"<b>Priority</b> = € impact: the list is ranked by daily sales protected (€/day), highest first. The days badge marks each line\u2019s urgency. The section semaphore uses the same €/day-at-risk criterion as the rest of the series: sections are ranked by that amount, highest first, so you act first where the most sales are lost.",
   gloss:[["Coverage","Days of sales current stock can sustain at the forecast rate."],
          ["Stockout","The moment the floor runs out of sellable units of a line."],
          ["Sales rate","Forecast units/day by weekday and demand scenario."]],
@@ -575,6 +626,30 @@ function renderVerdict(rows){
     t().verdictSub(ambers.length, star ? name(star.it)+" ("+(state.lang==="es"?fmt(star.eurDay)+" €/día":"€"+fmt(star.eurDay)+"/day")+")" : null);
 }
 
+function sectionStats(rows){
+  return ["women","men","beauty","home","acc"].map(function(sec){
+    var rs=rows.filter(function(r){return r.it.sec===sec});
+    var units=rs.reduce(function(s,r){return s+r.it.floor},0);
+    var rate=rs.reduce(function(s,r){return s+r.rate},0);
+    var reds=rs.filter(function(r){return r.risk==="red"});
+    var ambers=rs.filter(function(r){return r.risk==="amber"});
+    return {sec:sec, rs:rs, units:units, days:units/rate,
+      red:reds.length, amber:ambers.length,
+      riskEur:reds.reduce(function(s,r){return s+r.eurDay},0),
+      status:reds.length?"red":(ambers.length?"amber":"green")};
+  });
+}
+function renderSemaphore(rows){
+  var stats=sectionStats(rows).sort(function(a,b){return b.riskEur-a.riskEur || a.days-b.days});
+  document.getElementById("sec-sem").innerHTML=stats.map(function(st){
+    return '<div class="sem-cell '+st.status+'">'
+      +'<div class="sem-top"><span class="sem-dot '+st.status+'"></span>'+t().sections[st.sec]+'</div>'
+      +'<div class="sem-eur">'+fmt(st.riskEur)+' <small>'+(state.lang==="es"?"€/día":"€/day")+'</small></div>'
+      +'<div class="sem-label">'+t().semLabel+'</div>'
+      +'<div class="sem-meta">'+t().semMeta(st.red,st.amber,fmt1(st.days))+'</div></div>';
+  }).join("");
+}
+
 function renderKpis(rows){
   var reds=rows.filter(function(r){return r.risk==="red"});
   var eurRisk=reds.reduce(function(s,r){return s+r.eurDay},0);
@@ -586,7 +661,7 @@ function renderKpis(rows){
    +'<div class="kpi'+(reds.length?' alert':'')+'"><div class="k-label">'+t().kRed+'</div>'
    +'<div class="k-value">'+reds.length+'</div><div class="k-sub">'+t().kRedSub+'</div></div>'
    +'<div class="kpi'+(eurRisk>0?' alert':'')+'"><div class="k-label">'+t().kRisk+'</div>'
-   +'<div class="k-value">'+fmt(eurRisk)+' <small>€</small></div><div class="k-sub">'+t().kRiskSub+'</div></div>'
+   +'<div class="k-value">'+fmt(eurRisk)+' <small>'+(state.lang==="es"?"€/día":"€/day")+'</small></div><div class="k-sub">'+t().kRiskSub+'</div></div>'
    +'<div class="kpi"><div class="k-label">'+t().kRep+'</div>'
    +'<div class="k-value">'+fmt(repUnits)+' <small>'+t().units+'</small></div><div class="k-sub">'+t().kRepSub(state.cov)+'</div></div>'
    +'<div class="kpi warn"><div class="k-label">'+t().kExc+'</div>'
@@ -707,10 +782,11 @@ function renderSections(rows){
     var rate=rs.reduce(function(s,r){return s+r.rate},0);
     var days=units/rate;
     var red=rs.filter(function(r){return r.risk==="red"}).length;
+    var riskEur=rs.filter(function(r){return r.risk==="red"}).reduce(function(s,r){return s+r.eurDay},0);
     var pct=Math.min(100,(days/Math.max(state.cov,14))*100);
     var tick=Math.min(100,(state.cov/Math.max(state.cov,14))*100);
     return '<div class="sec-row"><div><div class="s-name">'+t().sections[sec]+'</div>'
-      +'<div class="s-meta">'+t().secMeta(rs.length,fmt(units),red)+'</div></div>'
+      +'<div class="s-meta">'+t().secMeta(rs.length,fmt(units),red)+(riskEur?' · '+t().eurDay(fmt(riskEur))+' '+t().semLabel:'')+'</div></div>'
       +'<div class="track"><div class="fill '+riskOf(days)+'" style="width:'+pct+'%"></div>'
       +'<span class="target-tick" style="left:'+tick+'%"></span></div>'
       +'<div class="s-days">'+fmt1(days)+'<small>'+t().secDays+'</small></div></div>';
@@ -768,7 +844,7 @@ function renderMethod(){
 function render(){
   renderStatic(); renderControls();
   var rows=allComputed();
-  renderVerdict(rows); renderKpis(rows); renderChart(rows);
+  renderVerdict(rows); renderSemaphore(rows); renderKpis(rows); renderChart(rows);
   renderRep(rows); renderActions(rows);
   renderSections(rows); renderTable(rows); renderExcess(rows); renderMethod();
 }

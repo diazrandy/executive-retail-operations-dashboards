@@ -211,6 +211,35 @@
     border-radius:10px;padding:11px 13px}
   .improve-check b{color:var(--teal-text)}
 
+  .today{margin-bottom:12px}
+  .today-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  .hist-head,.hist-row{display:grid;grid-template-columns:1.25fr .85fr .85fr .8fr;gap:10px;align-items:center}
+  .hist-head{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+    padding:4px 0 8px;border-bottom:1px solid var(--line)}
+  .hist-head .num,.hist-row .num{text-align:right;font-family:"IBM Plex Mono",monospace}
+  .hist-row{padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+  .hist-row .h-metric{color:var(--muted)}
+  .hist-row .h-today{font-weight:600}
+  .hist-row .h-yest{color:var(--muted)}
+  .delta{font-weight:600;font-size:.86rem;white-space:nowrap}
+  .delta.good{color:var(--green)} .delta.bad{color:var(--red)} .delta.neutral{color:var(--muted)}
+  .hist-chart{margin-top:12px}
+  .hist-chart svg{display:block;width:100%;height:auto}
+  .hist-reading{margin:12px 0 0;font-size:.92rem;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:11px 13px}
+  .hist-reading b{color:var(--teal-text)}
+  .plan-list{list-style:none;margin:0;padding:0}
+  .move{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:start}
+  .move:first-child{border-top:0;padding-top:4px}
+  .move-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:3px}
+  .move .when{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal-text);font-size:.95rem}
+  .move .who{font-size:.78rem;font-weight:600;color:var(--muted);background:var(--panel2);
+    border:1px solid var(--line);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .move .what{font-weight:700}
+  .move .detail{font-size:.88rem;color:var(--muted);margin-top:2px}
+  .plan-check{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
+  .plan-check b{color:var(--teal-text)}
+
   .manager{margin-bottom:12px}
   .routine{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 16px}
   .moment{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
@@ -316,6 +345,7 @@
     .controls{grid-template-columns:1fr}
     .routine{grid-template-columns:1fr 1fr}
     .now-grid{grid-template-columns:1fr}
+    .today-grid{grid-template-columns:1fr;gap:20px}
   }
   @media (max-width:640px){
     .wrap{padding:14px 12px 36px}
@@ -337,6 +367,9 @@
     .improve-row{grid-template-columns:1fr;gap:7px;padding:13px 8px}
     .cell-label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.07em;
       text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+    .hist-head,.hist-row{grid-template-columns:1.15fr .85fr .85fr .8fr;gap:7px}
+    .hist-row{font-size:.86rem}
+    .delta{font-size:.8rem}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -392,6 +425,25 @@
         <span class="rv" id="recoverVal">50%</span>
       </div>
       <div class="hint" id="recoverHint"></div>
+    </div>
+  </section>
+
+  <section class="card today">
+    <div class="today-grid">
+      <div>
+        <h2 id="histTitle"></h2>
+        <p class="c-sub" id="histSub"></p>
+        <div id="histTable"></div>
+        <div class="hist-chart" id="histChart"></div>
+        <div class="legend" id="histLegend"></div>
+        <p class="hist-reading" id="histReading" aria-live="polite"></p>
+      </div>
+      <div>
+        <h2 id="planTitle"></h2>
+        <p class="c-sub" id="planSub"></p>
+        <ol class="plan-list" id="planList"></ol>
+        <p class="plan-check" id="planCheck"></p>
+      </div>
     </div>
   </section>
 
@@ -543,7 +595,7 @@ var I18N={
 es:{
   title:"Detector de fugas de conversión",
   meta:"Serie Retail · Proyecto 3 de 7 · Datos sintéticos de demostración",
-  subtitle:"Fuga frente al objetivo de cada día: decisión, euros y acción ahora.",
+  subtitle:"Ayer vs hoy a la misma hora, fuga frente a objetivo y plan de hoy en 3 movimientos.",
   dayLabel:"Día · objetivo",
   dayHint:function(d){return "Objetivo "+d.day+": "+d.target+(d.sale?" en descuentos":"")+" · ajustado por mezcla del día (semana intencional ↑, finde paseo/grupos ↓).";},
   days:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],
@@ -685,18 +737,44 @@ es:{
       act:"Punto de recogida separado de caja con pedidos pre-preparados por franja."}
   },
   now:"Acción:",
-  actionsTitle:"Plan de acción de hoy",
+  histTitle:"Ayer vs hoy, a la misma hora",
+  histSub:function(d){return "Acumulado 10:00–"+d.cut+" · hoy ("+d.today+") frente a ayer ("+d.yesterday+"), mismo tipo de día y cada uno contra su objetivo. El corte sigue la hora del semáforo de abajo.";},
+  histCols:function(d){return ["Métrica","Hoy · "+d.today,"Ayer · "+d.yesterday,"Δ"];},
+  histConv:"Conversión acumulada", histGap:"Brecha vs objetivo",
+  histLeak:"Fuga acumulada", histTraffic:"Entradas", histTickets:"Tickets",
+  histChartLabel:"Brecha frente a objetivo por hora, hoy y ayer, hasta la hora de corte",
+  histLegend:function(d){return [["var(--teal)","Hoy ("+d.today+") — brecha vs objetivo (pp)"],
+    ["var(--muted)","Ayer ("+d.yesterday+") a la misma hora"]];},
+  histReading:function(d){
+    var head={
+      better:"<b>Mejor que ayer a esta hora:</b> la brecha frente a objetivo mejora "+d.gapDelta+" y la fuga acumulada no crece ("+d.leakDelta+"). Mantén el plan y protege la hora crítica.",
+      traffic:"<b>Convierte en línea con ayer, pero la fuga en € crece</b> ("+d.leakDelta+") con el tráfico: es capacidad en el pico, no demanda. Refuerza la causa nº 1 antes de la hora crítica.",
+      worse:"<b>Peor que ayer a esta hora:</b> brecha frente a objetivo "+d.gapDelta+" y fuga acumulada "+d.leakDelta+". Actúa sobre la causa nº 1 ahora; no esperes al cierre.",
+      mix:"<b>Fuga en € contenida ("+d.leakDelta+"), pero brecha frente a objetivo peor que ayer ("+d.gapDelta+"):</b> el volumen o la mezcla tapan el problema, no lo resuelven. La decisión sigue siendo la causa nº 1 antes del pico."
+    }[d.kind];
+    return head+" "+d.gapHour;
+  },
+  histGapHour:function(d){return "La mayor brecha frente a ayer se abre a las "+d.hour+" ("+d.delta+" en esa hora).";},
+  histNoGapHour:"Sin una hora de brecha clara frente a ayer hasta el corte.",
+  actionsTitle:function(d){return "Plan de hoy ("+d.day+") · 3 movimientos";},
   actionsSub:"Tres movimientos, con hora y responsable. Nada más: el resto es ruido.",
   actions:function(d){return [
-    {when:d.before,what:"Preparar la tarde antes del pico",detail:"Reposición de tallas centrales y probadores de planta 2 abiertos antes de que llegue la fuga, no durante.",who:"Jefa de planta"},
-    {when:d.peak,what:"Cubrir la hora crítica ("+d.hour+")",detail:d.topAction,who:"Responsable de turno"},
-    {when:d.after,what:"Cerrar el día midiendo",detail:"Comparar conversión de 17:00–21:00 con el objetivo del día y anotar qué causa bajó. Si no bajó, mañana se cambia el turno, no el discurso.",who:"Gerencia"}
+    {when:d.before,what:"Preparar la tarde antes del pico",
+     detail:"Tallas centrales repuestas, probadores de planta 2 abiertos, caja tradicional 4 lista y staff asignado a supervisar el autoservicio. Causa nº 1 prevista: "+d.cause+".",
+     who:"Responsable de planta"},
+    {when:d.peak,what:"Cubrir la hora crítica ("+d.hour+")",
+     detail:d.topAction+" Fuga prevista en esa hora: "+d.peakEUR+"; el objetivo es que baje frente a ayer a la misma hora.",
+     who:"Responsable de turno"},
+    {when:d.after,what:"Cerrar el día midiendo",
+     detail:"Conversión 17:00–21:00 frente al objetivo del día y acumulado frente a ayer al mismo corte. Si la causa nº 1 no bajó, mañana cambia el turno y la causa atacada, no el discurso.",
+     who:"Gerencia de tienda"}
   ];},
+  planCheck:function(d){return "<b>Comprobación a las "+d.check+":</b> fuga acumulada de hoy frente a ayer al mismo corte. Si no mejora, se cambia de causa en el siguiente pico.";},
   tableTitle:"Detalle hora a hora", tableSub:"Entradas, tickets, conversión y fuga estimada",
   th:["Hora","Entradas","Tickets","Conversión","Objetivo","Fuga €"],
   methodTitle:"Cómo se calcula", methodSub:"Los sistemas se comunican entre sí, cada hora",
   flow:[["Contador de puerta","entradas por hora"],["TPV","tickets y ticket medio"],["Turnos","cobertura por zona"],["Stock","disponibilidad de tallas"],["Detector","fuga en ventas y €"]],
-  methodNote:"El objetivo no es plano: cada día tiene el suyo según su mezcla (Lun/Mar 17,4% · Mié 17,1% · Jue 16,9% · Vie 16,4% · Sáb 15,9% · Dom 16,7%; en descuentos, 19,6–20,6% según el día), calibrado contra el mismo día de semana comparable, no contra una media semanal. Fuga de una hora = (objetivo del día − conversión real) × entradas × ticket medio, solo cuando la conversión queda bajo objetivo. El reparto por causa es una estimación del modelo a partir de señales de tienda (cola de probadores, cajas abiertas, consultas de stock); en una tienda real esas señales llegan directamente de los sistemas de tienda.",
+  methodNote:"El objetivo no es plano: cada día tiene el suyo según su mezcla (Lun/Mar 17,4% · Mié 17,1% · Jue 16,9% · Vie 16,4% · Sáb 15,9% · Dom 16,7%; en descuentos, 19,6–20,6% según el día), calibrado contra el mismo día de semana comparable, no contra una media semanal. Fuga de una hora = (objetivo del día − conversión real) × entradas × ticket medio, solo cuando la conversión queda bajo objetivo. El reparto por causa es una estimación del modelo a partir de señales de tienda (cola de probadores, cajas abiertas, consultas de stock); en una tienda real esas señales llegan directamente de los sistemas de tienda. La comparativa con ayer usa el mismo corte horario y el mismo tipo de día, y cada día se mide contra su propio objetivo, para no premiar ni castigar la mezcla del día.",
   footLeft:"Datos sintéticos de demostración — ninguna cifra es de una tienda real.",
   footRight:"Serie: planificador de turnos · previsor de stock · detector de fugas",
   tip:function(d){return "<b>"+d.hour+"</b>"+d.traffic+" entradas · "+d.tickets+" tickets<br>Conversión "+d.conv+" (objetivo "+d.target+")<br>Fuga: "+d.eur;}
@@ -704,7 +782,7 @@ es:{
 en:{
   title:"Conversion Leak Detector",
   meta:"Retail series · Project 3 of 7 · Synthetic demo data",
-  subtitle:"Leak vs each day's own target: decision, euros and action now.",
+  subtitle:"Yesterday vs today at the same hour, leak vs target, and today's plan in 3 moves.",
   dayLabel:"Day · target",
   dayHint:function(d){return "Target "+d.day+": "+d.target+(d.sale?" on sale days":"")+" · adjusted for the day's mix (intentional weekdays ↑, leisure/group weekends ↓).";},
   days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
@@ -846,18 +924,44 @@ en:{
       act:"Pickup point separate from tills, orders pre-picked by time band."}
   },
   now:"Action:",
-  actionsTitle:"Today's action plan",
+  histTitle:"Yesterday vs today, at the same hour",
+  histSub:function(d){return "Cumulative 10:00–"+d.cut+" · today ("+d.today+") vs yesterday ("+d.yesterday+"), same day type, each against its own target. The cut-off follows the traffic-light hour below.";},
+  histCols:function(d){return ["Metric","Today · "+d.today,"Yesterday · "+d.yesterday,"Δ"];},
+  histConv:"Cumulative conversion", histGap:"Gap vs target",
+  histLeak:"Cumulative leak", histTraffic:"Footfall", histTickets:"Transactions",
+  histChartLabel:"Gap vs target by hour, today and yesterday, up to the cut-off hour",
+  histLegend:function(d){return [["var(--teal)","Today ("+d.today+") — gap vs target (pp)"],
+    ["var(--muted)","Yesterday ("+d.yesterday+") at the same hour"]];},
+  histReading:function(d){
+    var head={
+      better:"<b>Better than yesterday at this hour:</b> the gap vs target improves by "+d.gapDelta+" and the cumulative leak is not growing ("+d.leakDelta+"). Hold the plan and protect the critical hour.",
+      traffic:"<b>Converting in line with yesterday, but the leak in € is growing</b> ("+d.leakDelta+") with footfall: this is peak capacity, not demand. Reinforce the No. 1 cause before the critical hour.",
+      worse:"<b>Worse than yesterday at this hour:</b> gap vs target "+d.gapDelta+" and cumulative leak "+d.leakDelta+". Act on the No. 1 cause now; do not wait for close.",
+      mix:"<b>Leak in € contained ("+d.leakDelta+"), but gap vs target worse than yesterday ("+d.gapDelta+"):</b> volume or mix is masking the problem, not solving it. The decision is still the No. 1 cause before the peak."
+    }[d.kind];
+    return head+" "+d.gapHour;
+  },
+  histGapHour:function(d){return "The widest gap vs yesterday opens at "+d.hour+" ("+d.delta+" that hour).";},
+  histNoGapHour:"No clear gap hour vs yesterday up to the cut-off.",
+  actionsTitle:function(d){return "Today's plan ("+d.day+") · 3 moves";},
   actionsSub:"Three moves, with a time and an owner. Nothing else: the rest is noise.",
   actions:function(d){return [
-    {when:d.before,what:"Prepare the afternoon before the peak",detail:"Core sizes replenished and floor-2 fitting rooms open before the leak arrives, not during it.",who:"Floor manager"},
-    {when:d.peak,what:"Cover the critical hour ("+d.hour+")",detail:d.topAction,who:"Duty manager"},
-    {when:d.after,what:"Close the day by measuring",detail:"Compare 17:00–21:00 conversion with the day's target and note which cause fell. If it did not fall, tomorrow the rota changes, not the speech.",who:"Store manager"}
+    {when:d.before,what:"Prepare the afternoon before the peak",
+     detail:"Core sizes replenished, floor-2 fitting rooms open, traditional till 4 ready and a staff member assigned to supervise self-checkout. Expected No. 1 cause: "+d.cause+".",
+     who:"Floor manager"},
+    {when:d.peak,what:"Cover the critical hour ("+d.hour+")",
+     detail:d.topAction+" Expected leak that hour: "+d.peakEUR+"; the aim is to beat yesterday at the same hour.",
+     who:"Duty manager"},
+    {when:d.after,what:"Close the day by measuring",
+     detail:"17:00–21:00 conversion vs the day's target, and the cumulative vs yesterday at the same cut-off. If the No. 1 cause did not fall, tomorrow the rota and the cause attacked change, not the speech.",
+     who:"Store manager"}
   ];},
+  planCheck:function(d){return "<b>Check at "+d.check+":</b> today's cumulative leak vs yesterday at the same cut-off. If it has not improved, change cause at the next peak.";},
   tableTitle:"Hour-by-hour detail", tableSub:"Footfall, transactions, conversion and estimated leak",
   th:["Hour","Footfall","Transactions","Conversion","Target","Leak €"],
   methodTitle:"How it is calculated", methodSub:"Systems communicate with each other, every hour",
   flow:[["Door counter","footfall by hour"],["POS","transactions & avg. basket"],["Rota","cover by zone"],["Stock","size availability"],["Detector","leak in sales and €"]],
-  methodNote:"The target is not flat: each day has its own, set by its mix (Mon/Tue 17.4% · Wed 17.1% · Thu 16.9% · Fri 16.4% · Sat 15.9% · Sun 16.7%; on sale days, 19.6–20.6% depending on the day), calibrated against the comparable weekday, not a weekly average. One hour's leak = (that day's target − actual conversion) × footfall × average basket, only when conversion falls below target. The split by cause is a model estimate from store signals (fitting-room queue, tills open, stock checks); in a real store those signals come directly from the store systems.",
+  methodNote:"The target is not flat: each day has its own, set by its mix (Mon/Tue 17.4% · Wed 17.1% · Thu 16.9% · Fri 16.4% · Sat 15.9% · Sun 16.7%; on sale days, 19.6–20.6% depending on the day), calibrated against the comparable weekday, not a weekly average. One hour's leak = (that day's target − actual conversion) × footfall × average basket, only when conversion falls below target. The split by cause is a model estimate from store signals (fitting-room queue, tills open, stock checks); in a real store those signals come directly from the store systems. The comparison with yesterday uses the same cut-off hour and the same day type, with each day measured against its own target, so the day's mix is neither rewarded nor punished.",
   footLeft:"Synthetic demo data — no figure comes from a real store.",
   footRight:"Series: shift planner · stock forecaster · leak detector",
   tip:function(d){return "<b>"+d.hour+"</b>"+d.traffic+" footfall · "+d.tickets+" transactions<br>Conversion "+d.conv+" (target "+d.target+")<br>Leak: "+d.eur;}
@@ -874,6 +978,8 @@ function fmtEUR(v){return new Intl.NumberFormat(state.lang==="es"?"es-ES":"en-GB
 function fmtNum(v){return new Intl.NumberFormat(state.lang==="es"?"es-ES":"en-GB").format(Math.round(v));}
 function fmtPct(v){return (state.lang==="es"?v.toFixed(1).replace(".",","):v.toFixed(1))+"%";}
 function fmtPP(v){var s=(v>0?"+":"")+(state.lang==="es"?v.toFixed(1).replace(".",","):v.toFixed(1));return s+" pp";}
+function fmtSignedEUR(v){return (v>0?"+":(v<0?"−":""))+fmtEUR(Math.abs(v));}
+function fmtSignedPct(v){return (v>0?"+":"")+fmtPct(v);}
 function hourLabel(h){return h+":00";}
 function fmtDec(v){return state.lang==="es"?v.toFixed(1).replace(".",","):v.toFixed(1);}
 
@@ -921,6 +1027,55 @@ function causesFor(row){
     var share=(isSale()?c.saleShares:c.shares)[band];
     return {id:c.id,share:share,eur:row.lostEUR*share/100,sales:row.lostSales*share/100};
   }).filter(function(c){return c.share>0;}).sort(function(a,b){return b.eur-a.eur;});
+}
+
+/* cumulative up to the same cut-off hour, for yesterday vs today */
+function accumulate(m,cut){
+  var rows=m.rows.filter(function(r){return r.h<=cut;});
+  var traffic=rows.reduce(function(a,r){return a+r.traffic;},0);
+  var tickets=rows.reduce(function(a,r){return a+r.tickets;},0);
+  var conv=traffic?tickets/traffic*100:0;
+  return {rows:rows,traffic:traffic,tickets:tickets,conv:conv,gap:conv-m.target,
+    lostEUR:rows.reduce(function(a,r){return a+r.lostEUR;},0),
+    lostSales:rows.reduce(function(a,r){return a+r.lostSales;},0)};
+}
+function histChartSVG(m,mY,cut){
+  var W=560,H=168,padL=54,padR=14,padT=14,padB=28;
+  var iw=W-padL-padR, ih=H-padT-padB;
+  var series=[{rows:m.rows,target:m.target,color:"var(--teal)",dash:"",width:2.4},
+              {rows:mY.rows,target:mY.target,color:"var(--muted)",dash:' stroke-dasharray="5 4"',width:1.8}];
+  var vals=[0];
+  series.forEach(function(s){s.rows.forEach(function(r){
+    if(r.h<=cut) vals.push(r.conv-s.target);});});
+  var lo=Math.min.apply(null,vals)-0.4, hi=Math.max.apply(null,vals)+0.4;
+  function x(i){return padL+iw*i/(HOURS.length-1);}
+  function y(v){return padT+ih-((v-lo)/(hi-lo))*ih;}
+  var s='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+t().histChartLabel+'">';
+  [hi-0.4,0,lo+0.4].forEach(function(v){
+    s+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y(v)+'" y2="'+y(v)+
+       '" stroke="var(--line)" stroke-width="'+(v===0?1.4:1)+'"/>';
+    s+='<text x="'+(padL-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="10.5" fill="var(--faint)" font-family="IBM Plex Mono,monospace">'+
+       fmtPP(v)+"</text>";
+  });
+  var cutIdx=HOURS.indexOf(cut);
+  s+='<line x1="'+x(cutIdx)+'" x2="'+x(cutIdx)+'" y1="'+padT+'" y2="'+(padT+ih)+
+     '" stroke="var(--teal)" stroke-width="1" stroke-dasharray="3 4" opacity=".65"/>';
+  series.forEach(function(sr){
+    var pts=[];
+    sr.rows.forEach(function(r,i){ if(r.h<=cut) pts.push(x(i)+","+y(r.conv-sr.target)); });
+    if(pts.length>1) s+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+sr.color+
+      '" stroke-width="'+sr.width+'" stroke-linejoin="round" stroke-linecap="round"'+sr.dash+"/>";
+    sr.rows.forEach(function(r,i){
+      if(r.h===cut) s+='<circle cx="'+x(i)+'" cy="'+y(r.conv-sr.target)+'" r="4" fill="var(--panel)" stroke="'+
+        sr.color+'" stroke-width="2"/>';
+    });
+  });
+  HOURS.forEach(function(h,i){
+    if(h%3===1||h===21) s+='<text x="'+x(i)+'" y="'+(H-9)+'" text-anchor="middle" font-size="10.5" fill="'+
+      (h===cut?"var(--text)":"var(--faint)")+'" font-weight="'+(h===cut?"700":"400")+
+      '" font-family="IBM Plex Mono,monospace">'+h+"</text>";
+  });
+  return s+"</svg>";
 }
 
 function render(){
@@ -986,6 +1141,69 @@ function render(){
     '<div class="kpi"><div class="k-label">'+L.kpiWorst+'</div>'+
       '<div class="k-value">'+hourLabel(m.worst.h)+'</div><div class="k-sub">'+
       L.kpiWorstSub({conv:fmtPct(m.worst.conv),eur:fmtEUR(m.worst.lostEUR)})+"</div></div>";
+
+  /* yesterday vs today at the same cut-off hour + today's 3-move plan */
+  if(HOURS.indexOf(state.nowHour)<0) state.nowHour=18;
+  var cut=state.nowHour, prevIdx=(state.day+6)%7, mY=compute(prevIdx);
+  var acc=accumulate(m,cut), accY=accumulate(mY,cut);
+  var gapDelta=acc.gap-accY.gap, leakDelta=acc.lostEUR-accY.lostEUR;
+  document.getElementById("histTitle").textContent=L.histTitle;
+  document.getElementById("histSub").textContent=L.histSub({
+    cut:hourLabel(cut),today:L.daysFull[state.day],yesterday:L.daysFull[prevIdx]});
+  function deltaCell(text,good){
+    return '<span class="num delta '+(good===null?"neutral":(good?"good":"bad"))+'">'+text+"</span>";
+  }
+  function histRow(metric,today,yesterday,delta){
+    return '<div class="hist-row"><span class="h-metric">'+metric+'</span>'+
+      '<span class="num h-today">'+today+'</span><span class="num h-yest">'+yesterday+"</span>"+delta+"</div>";
+  }
+  var cols=L.histCols({today:L.days[state.day],yesterday:L.days[prevIdx]});
+  document.getElementById("histTable").innerHTML=
+    '<div class="hist-head"><span>'+cols[0]+'</span><span class="num">'+cols[1]+
+    '</span><span class="num">'+cols[2]+'</span><span class="num">'+cols[3]+"</span></div>"+
+    histRow(L.histConv,fmtPct(acc.conv),fmtPct(accY.conv),
+      deltaCell(fmtPP(acc.conv-accY.conv),acc.conv>=accY.conv))+
+    histRow(L.histGap,fmtPP(acc.gap),fmtPP(accY.gap),
+      deltaCell(fmtPP(gapDelta),gapDelta>=0))+
+    histRow(L.histLeak,fmtEUR(acc.lostEUR),fmtEUR(accY.lostEUR),
+      deltaCell(fmtSignedEUR(leakDelta),leakDelta<=0))+
+    histRow(L.histTraffic,fmtNum(acc.traffic),fmtNum(accY.traffic),
+      deltaCell(fmtSignedPct(accY.traffic?(acc.traffic-accY.traffic)/accY.traffic*100:0),null))+
+    histRow(L.histTickets,fmtNum(acc.tickets),fmtNum(accY.tickets),
+      deltaCell(fmtSignedPct(accY.tickets?(acc.tickets-accY.tickets)/accY.tickets*100:0),
+        acc.tickets>=accY.tickets));
+  document.getElementById("histChart").innerHTML=histChartSVG(m,mY,cut);
+  document.getElementById("histLegend").innerHTML=
+    L.histLegend({today:L.daysFull[state.day],yesterday:L.daysFull[prevIdx]}).map(function(x){
+      return '<span><span class="sw" style="background:'+x[0]+'"></span>'+x[1]+"</span>";}).join("");
+  var worstGapHour=null;
+  m.rows.forEach(function(r,i){
+    if(r.h>cut) return;
+    var d=(r.conv-m.target)-(mY.rows[i].conv-mY.target);
+    if(!worstGapHour||d<worstGapHour.delta) worstGapHour={h:r.h,delta:d};
+  });
+  document.getElementById("histReading").innerHTML=L.histReading({
+    kind:gapDelta>=0?(leakDelta<=0?"better":"traffic"):(leakDelta>0?"worse":"mix"),
+    gapDelta:fmtPP(gapDelta),leakDelta:fmtSignedEUR(leakDelta),
+    gapHour:(worstGapHour&&worstGapHour.delta<-0.05)?
+      L.histGapHour({hour:hourLabel(worstGapHour.h),delta:fmtPP(worstGapHour.delta)}):
+      L.histNoGapHour});
+  document.getElementById("planTitle").textContent=
+    L.actionsTitle({day:L.daysFull[state.day]});
+  document.getElementById("planSub").textContent=L.actionsSub;
+  document.getElementById("planList").innerHTML=L.actions({
+    before:m.worst.h>16?"16:30":hourLabel(Math.max(10,m.worst.h-1)),
+    peak:hourLabel(m.worst.h),hour:hourLabel(m.worst.h),after:"21:30",
+    cause:L.causes[causes[0].id].name,topAction:L.causes[causes[0].id].act,
+    peakEUR:fmtEUR(m.worst.lostEUR)
+  }).map(function(a,i){
+    return '<li class="move"><span class="rank'+(i>0?" amber":"")+'">'+(i+1)+"</span>"+
+      '<div><div class="move-top"><span class="when">'+a.when+'</span>'+
+      '<span class="who">'+a.who+"</span></div>"+
+      '<div class="what">'+a.what+'</div><div class="detail">'+a.detail+"</div></div></li>";
+  }).join("");
+  document.getElementById("planCheck").innerHTML=
+    L.planCheck({check:hourLabel(Math.min(21,m.worst.h+1))});
 
   /* how each leak gets fixed: cause -> action -> expected result, ranked by € */
   document.getElementById("improveTitle").textContent=L.improveTitle;
