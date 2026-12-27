@@ -11,6 +11,7 @@ Executive dashboards for retail managers: the decision first, in seconds. A pers
 | [KPI Lab](https://diazrandy.github.io/executive-retail-operations-dashboards/) | Where the trading day stands vs target, and what to do next by time slot |
 | [Shift Planner](https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html) | How to staff a large/flagship store (60+ team) counting every task, not just selling |
 | [Stock Forecaster](https://diazrandy.github.io/executive-retail-operations-dashboards/previsor.html) | What to replenish today to avoid lost sales: priorities, units, excess, lead times |
+| [Conversion Leak Detector](https://diazrandy.github.io/executive-retail-operations-dashboards/detector.html) | Where conversion leaks by day and hour, in euros, and which action fixes each cause |
 
 All bilingual ES/EN, light/dark mode, precise and concise for acting in seconds.
 
@@ -36,6 +37,7 @@ An honest, publishable learning project: generating synthetic store data (traffi
 - `index.html` / `dashboard.html` — KPI Lab (embedded synthetic data)
 - `planificador.html` — Shift Planner
 - `previsor.html` — Stock Forecaster
+- `detector.html` — Conversion Leak Detector
 - `src/generate_data.py` — reproducible synthetic data (fixed seed) into `data/`
 - `src/analyze.py` — daily and weekly KPIs with a printed summary
 - `data/` — generated CSVs (synthetic)
@@ -54,6 +56,7 @@ python3 src/analyze.py
 - [x] Hourly tracking vs last-year target, with actions by time slot
 - [x] Shift planner by demand (large/flagship store, every task counted)
 - [x] Stock Forecaster: priorities, sales at risk, units to replenish, excess, lead times
+- [x] Conversion Leak Detector: day-adjusted targets, hourly traffic light, groups and discount mode
 - [ ] Pandas version: moving averages, week-over-week comparison
 - [ ] Charts with matplotlib
 - [ ] Simple forecast (moving average / linear regression from scratch)

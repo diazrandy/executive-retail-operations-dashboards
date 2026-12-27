@@ -11,6 +11,7 @@ Dashboards ejecutivos para managers de retail: la decisión primero, en segundos
 | [KPI Lab](https://diazrandy.github.io/executive-retail-operations-dashboards/) | Cómo va el día comercial vs meta, y qué hacer por tramo horario |
 | [Planificador de Turnos](https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html) | Cómo cubrir una tienda grande/flagship (equipo 60+) contando todas las tareas, no solo vender |
 | [Previsor de Stock y Reposición](https://diazrandy.github.io/executive-retail-operations-dashboards/previsor.html) | Qué reponer hoy para no perder ventas: prioridades, unidades, exceso, tiempos |
+| [Detector de Fugas de Conversión](https://diazrandy.github.io/executive-retail-operations-dashboards/detector.html) | Dónde se fuga la conversión por día y hora, en euros, y qué acción corrige cada causa |
 
 Todos bilingües ES/EN, con modo claro/oscuro, precisos y concisos para tomar acción en segundos.
 
@@ -36,6 +37,7 @@ Un proyecto de aprendizaje, honesto y publicable: generar datos sintéticos de u
 - `index.html` / `dashboard.html` — KPI Lab (datos sintéticos incrustados)
 - `planificador.html` — Planificador de Turnos
 - `previsor.html` — Previsor de Stock y Reposición
+- `detector.html` — Detector de Fugas de Conversión
 - `src/generate_data.py` — genera datos sintéticos reproducibles (semilla fija) en `data/`
 - `src/analyze.py` — calcula KPIs diarios y semanales e imprime un resumen
 - `data/` — CSV generados (sintéticos)
@@ -54,6 +56,7 @@ python3 src/analyze.py
 - [x] Seguimiento por hora vs meta last year, con acciones por tramo
 - [x] Planificador de turnos por demanda (tienda grande/flagship, todas las tareas)
 - [x] Previsor de Stock y Reposición: referencias prioritarias, ventas en riesgo, unidades a reponer, exceso, origen y tiempos
+- [x] Detector de Fugas de Conversión: objetivos por día, semáforo por hora, grupos y modo descuentos
 - [ ] Versión con pandas: medias móviles, comparativa semana a semana
 - [ ] Gráficos con matplotlib
 - [ ] Previsión simple (media móvil / regresión lineal desde cero)
