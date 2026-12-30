@@ -292,6 +292,38 @@
   .bg-example .gs-value{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.02rem;margin-top:2px}
   .bg-example .gs-value small{font-size:.78rem;color:var(--muted);font-weight:500}
 
+  .calendar{margin-bottom:12px}
+  .cal-pills{margin:2px 0 12px}
+  .cal-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:12px;align-items:start}
+  .cal-card{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:var(--teal-soft)}
+  .cc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .cc-name{font-weight:700;font-size:1.05rem}
+  .cal-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px 18px;margin-top:12px}
+  .cal-fields .cf-label{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-text)}
+  .cal-fields p{margin:3px 0 0;font-size:.9rem;color:var(--muted);line-height:1.5}
+  .cal-fields .cf-wide{grid-column:1/-1}
+  .cal-mode{margin-top:14px;background:var(--teal);color:#fff;font-weight:700;font-size:.9rem;
+    border-radius:999px;padding:8px 16px}
+  html[data-theme="dark"] .cal-mode{color:#0c1716}
+  .cal-mode[disabled]{background:var(--panel2);color:var(--muted);cursor:default;border:1px solid var(--line)}
+  .side-box{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:var(--panel2)}
+  .side-box h3{font-size:1rem;margin:0 0 3px}
+  .side-box .g-sub{font-size:.86rem;color:var(--muted);margin:0 0 6px}
+  .weight-row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:9px 0;border-top:1px solid var(--line)}
+  .weight-row:first-of-type{border-top:0}
+  .wr-name{font-weight:600;font-size:.9rem}
+  .wr-w{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal-text)}
+  .wgt-bar{grid-column:1/-1;height:7px;background:var(--panel);border-radius:999px;overflow:hidden}
+  .wgt-bar span{display:block;height:100%;border-radius:999px;background:var(--teal)}
+  .wgt-bar.low span{background:var(--faint)}
+  .wr-note{grid-column:1/-1;font-size:.84rem;color:var(--muted)}
+  .var-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .glossary{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .glossary div{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding:9px 0;line-height:1.5}
+  .glossary b{color:var(--text)}
+  @media (max-width:900px){.cal-grid{grid-template-columns:1fr}.var-grid{grid-template-columns:1fr}}
+  @media (max-width:640px){.cal-fields{grid-template-columns:1fr}.glossary{grid-template-columns:1fr}}
+
   details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
   summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding:15px 18px;font-weight:700;font-size:1rem;min-height:52px}
@@ -509,6 +541,25 @@
     </div>
   </section>
 
+  <section class="card calendar">
+    <h2 id="calTitle"></h2>
+    <p class="c-sub" id="calSub"></p>
+    <div class="pills cal-pills" id="calPills"></div>
+    <div class="cal-grid">
+      <div class="cal-card" id="calCard"></div>
+      <div class="side-box" id="marketingBox"></div>
+    </div>
+    <div class="var-grid" id="varGrid"></div>
+    <p class="improve-check" id="varCheck"></p>
+    <details class="inline">
+      <summary>
+        <span><span id="glossTitle"></span><span class="s-sub" id="glossSub"></span></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="d-body"><div class="glossary" id="glossBody"></div></div>
+    </details>
+  </section>
+
   <details class="evidence">
     <summary>
       <span><span id="evidenceTitle"></span><span class="s-sub" id="evidenceSub"></span></span>
@@ -590,12 +641,29 @@ var CAUSES=[
   {id:"collect", shares:{morning:0, midday:0, evening:0},  saleShares:{morning:10,midday:6, evening:4}}
 ];
 function bandOf(h){ return h<13?"morning":(h<18?"midday":"evening"); }
+/* trading calendar: each moment suggests the existing Normal / Sale mode,
+   it does not create a second set of numbers */
+var MOMENTS=[
+  {id:"normal",mode:"normal"},{id:"clases",mode:"normal"},{id:"estacion",mode:"normal"},
+  {id:"blackfriday",mode:"sale"},{id:"navidad",mode:"normal"},
+  {id:"postnavidad",mode:"sale"},{id:"rebajas",mode:"sale"}
+];
+function defaultMoment(){
+  var now=new Date(), mo=now.getMonth()+1, d=now.getDate();
+  if(mo===1||(mo===12&&d>=26)) return "postnavidad";
+  if(mo===11) return "blackfriday";
+  if(mo===12) return "navidad";
+  if((mo===8&&d>=15)||mo===9) return "clases";
+  if(mo===6||mo===7) return "rebajas";
+  if(mo===3||mo===4||mo===10) return "estacion";
+  return "normal";
+}
 
 var I18N={
 es:{
   title:"Detector de fugas de conversión",
   meta:"Serie Retail · Proyecto 3 de 7 · Datos sintéticos de demostración",
-  subtitle:"Ayer vs hoy a la misma hora, fuga frente a objetivo y plan de hoy en 3 movimientos.",
+  subtitle:"De cada 100 personas que entran, cuántas compran: ayer vs hoy a la misma hora, dónde se pierden ventas y plan de hoy en 3 movimientos.",
   dayLabel:"Día · objetivo",
   dayHint:function(d){return "Objetivo "+d.day+": "+d.target+(d.sale?" en descuentos":"")+" · ajustado por mezcla del día (semana intencional ↑, finde paseo/grupos ↓).";},
   days:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],
@@ -635,9 +703,9 @@ es:{
   groupsNote:function(d){return "<b>Reetiquetar no crea ventas:</b> con el objetivo recalibrado ("+d.targetPerson+" × "+d.size+"), la fuga en € no cambia. Lo que cambia es a quién atiendes y dónde no separas al grupo. El tamaño varía por franja: no apliques una media única a todo el día. Trabaja con el rango estimado ("+d.range+"), no con una cifra exacta.";},
   groupsOps:[
     ["Roles","detecta quién compra/prueba y quién valida. Atiende al comprador y dale sitio y papel al acompañante (tallas, opinión); no los separes."],
-    ["Probadores","cabinas contiguas o de grupo + runner de tallas; punto de espera del grupo dentro de la zona, no en el pasillo."],
-    ["Caja","una cola, un ticket: caja tradicional, o autoservicio supervisado por staff si la compra es pequeña; quien paga no se separa del grupo."],
-    ["Sin talla","reserva / click & collect a nombre del comprador, con recogida pensada para el grupo y QR para volver sin rehacer la visita."]
+    ["Probadores","cabinas contiguas o de grupo + persona de tallas; punto de espera del grupo dentro de la zona, no en el pasillo."],
+    ["Caja","una cola, un ticket: caja tradicional, o autoservicio supervisado por el equipo si la compra es pequeña; quien paga no se separa del grupo."],
+    ["Sin talla","reserva o compra en línea con recogida en tienda a nombre del comprador, con recogida pensada para el grupo y QR para volver sin rehacer la visita."]
   ],
   groupsSignal:"<b>Sin muestreo rutinario en puerta:</b> esas horas compiten con caja y probadores, que es donde está la fuga. En el día a día, estima el tamaño de grupo por franja con la ratio entradas/tickets y muéstralo como rango. <b>Calibra solo de forma puntual:</b> 15 min un viernes y un sábado al mes —o con quien ya saluda en puerta, sin crear un puesto— y solo si la estimación puede cambiar una decisión de turnos. Si la conversión por unidad aguanta y la de persona cae, es mezcla de grupos, no peor venta.",
   improveTitle:"Cómo se mejora cada fuga",
@@ -646,17 +714,17 @@ es:{
   improveCols:["Causa","Acción","Resultado esperado"],
   improveCheck:"<b>Se comprueba a la hora siguiente:</b> si la fuga en € baja, se repite el movimiento; si no baja, se cambia de causa — no se repite lo mismo más fuerte.",
   improve:{
-    till:["Abrir caja tradicional 4 y activar las cajas de autoservicio supervisadas por staff antes del pico, no cuando la cola ya abandonó. Compras pequeñas al autoservicio; ticket grande, caja tradicional.",
+    till:["Abrir caja tradicional 4 y activar las cajas de autoservicio supervisadas por el equipo antes del pico, no cuando la cola ya abandonó. Compras pequeñas al autoservicio; ticket grande, caja tradicional.",
       "Menos abandono en la hora crítica: la cola deja de matar ventas ya decididas."],
-    fitting:["Abrir probadores de planta 2 antes del pico y una persona reponiendo tallas (runner) hasta las 21:00.",
+    fitting:["Abrir probadores de planta 2 antes del pico y una persona reponiendo tallas hasta las 21:00.",
       "Menos abandono por espera: quien entra a probar, prueba."],
-    size:["Reponer tallas centrales de los top sellers a las 16:30; si falta la talla, ofrecer reserva / click & collect en el momento.",
+    size:["Reponer tallas centrales de los productos más vendidos a las 16:30; si falta la talla, ofrecer reserva o compra en línea con recogida en tienda en el momento.",
       "La venta no se pierde por talla: se cierra hoy o queda reservada."],
-    entry:["Contacto breve en puerta en franjas de mañana: saludo en los primeros 60 segundos y mesa de entrada con producto gancho. Sin perseguir grupos.",
+    entry:["Contacto breve en puerta en franjas de mañana: saludo en los primeros 60 segundos y mesa de entrada con producto destacado. Sin perseguir grupos.",
       "Más visitas con intención desde el primer minuto; menos entrar y salir sin mirar."],
     assist:["Mover una persona de reposición a venta asistida en la sección sin cobertura durante el pico.",
       "Dudas resueltas en planta; menos abandono por no encontrar ayuda."],
-    price:["Señalización clara de la promo en mesa y precio final visible antes de la cola; separar devoluciones post-Navidad de la compra nueva.",
+    price:["Señalización clara de la promoción en mesa y precio final visible antes de la cola; separar devoluciones post-Navidad de la compra nueva.",
       "Menos dudas y devoluciones bloqueando caja: quien viene a comprar, compra."],
     collect:["Punto de recogida separado de caja, con pedidos pre-preparados por franja.",
       "La recogida no bloquea a quien compra; la cola de caja es solo para pagar."]
@@ -667,11 +735,11 @@ es:{
     {when:"16:30 · Preparar",what:"Antes del pico",
      look:d.sale?"Descuentos: stock y tallas se agotan antes que el tráfico. La tarde concentra la fuga ("+d.aftEUR+").":
        "La tarde concentra la fuga ("+d.aftEUR+" de 17:00 a 21:00).",
-     decide:d.sale?"<b>Decide antes de abrir:</b> stock/tallas de oferta repuestos, turnos cargados a colas (caja, probadores, recogida) y promo clara en mesa. En rebajas no se improvisa a las 19:00.":
-       "<b>Decide:</b> mover horas a 17:00–21:00, abrir probadores planta 2, reponer tallas centrales y dejar caja tradicional 4 lista y el autoservicio con staff supervisor asignado. No repartir el equipo uniforme todo el día."},
+     decide:d.sale?"<b>Decide antes de abrir:</b> stock/tallas de oferta repuestos, turnos cargados a colas (caja, probadores, recogida) y promoción clara en mesa. En rebajas no se improvisa a las 19:00.":
+       "<b>Decide:</b> mover horas a 17:00–21:00, abrir probadores planta 2, reponer tallas centrales y dejar caja tradicional 4 lista y el autoservicio con una persona del equipo supervisándolo. No repartir el equipo uniforme todo el día."},
     {when:d.peak+" · Cubrir",what:"Hora crítica",
      look:"Entra más gente justo cuando menos se convierte. Causa nº 1: "+d.cause+".",
-     decide:"<b>Decide capacidad, no presión:</b> abrir caja tradicional, activar el autoservicio con supervisión de staff, una persona a probadores y otra a tallas."},
+     decide:"<b>Decide capacidad, no presión:</b> abrir caja tradicional, activar el autoservicio supervisado por el equipo, una persona a probadores y otra a tallas."},
     {when:"21:30 · Cerrar",what:"Medir el día",
      look:"Conversión 17:00–21:00 frente al objetivo de ese día y fuga recuperada en €.",
      decide:"<b>Decide:</b> si funcionó, ese turno se repite el próximo finde; si no, cambia la causa atacada, no añade horas a ciegas."},
@@ -690,27 +758,27 @@ es:{
     if(status==="green") return {main:"No tocar el equipo",
       detail:"La hora convierte. Aprovecha para reponer tallas y dejar probadores/caja listos para la siguiente franja, sin mover a nadie de su zona."};
     if(status==="amber") return {main:"Preparar, aún no mover",
-      detail:band==="evening"?"Deja caja tradicional 4 lista para abrir, staff asignado a supervisar el autoservicio, runner de tallas avisado y probadores planta 2 abiertos. Si la siguiente hora cae a rojo, actúas sin perder 20 minutos montando.":
+      detail:band==="evening"?"Deja caja tradicional 4 lista para abrir, una persona del equipo asignada a supervisar el autoservicio, persona de tallas avisada y probadores planta 2 abiertos. Si la siguiente hora cae a rojo, actúas sin perder 20 minutos montando.":
         band==="midday"?"Abre probadores antes de que se forme la cola y repone tallas centrales. Si la siguiente hora cae a rojo, ya estás cubierto.":
         "Refuerza puerta y mesa de entrada y repone tallas centrales. La fuga de mañana es contacto y talla, no colas."};
     return {main:band==="evening"?"Abrir caja tradicional 4 + autoservicio supervisado + probadores":
-        band==="midday"?"Abrir probadores planta 2 + runner de tallas":
+        band==="midday"?"Abrir probadores planta 2 + persona de tallas":
         "Persona fija en puerta + reposición de tallas centrales",
       detail:"No pidas «vender más»: es un problema de capacidad/contacto en esta franja. Mueve una persona de reposición a la causa nº 1 de esta hora."};
   },
   verifyNext:function(d){return "<b>A las "+d.hour+" compruebas:</b> si la conversión vuelve a ámbar/verde, mantén el movimiento; si sigue en rojo ("+d.conv+" en el dato de esa hora), cambia de causa —no repitas lo mismo más fuerte—.";},
   verifyClose:"<b>Al cierre compruebas:</b> conversión 17:00–21:00 frente al objetivo del día y qué causa bajó. Eso alimenta el turno del próximo viernes/sábado.",
   bigTitle:"Grupos muy grandes (5+): capacidad, no persecución",
-  bigIntro:"Familias, grupos de amigos y turistas inflan las entradas y casi nunca compran todos. <b>Ejemplo tipo IKEA:</b> una familia entera de paseo —showroom, restaurante, niños— entra como experiencia y compra, si compra, por hogar: 5 entradas y 1 ticket grande no son 4 fugas. <b>En medición se capan:</b> el tamaño medio estimado no pasa de 3, para no maquillar la conversión; ese hogar cuenta como una unidad que convirtió. Mide conversión por hogar/unidad, ticket y UPT, sin castigar a los acompañantes.",
+  bigIntro:"Familias, grupos de amigos y turistas inflan las entradas y casi nunca compran todos. <b>Ejemplo tipo IKEA:</b> una familia entera de paseo —exposición, restaurante, niños— entra como experiencia y compra, si compra, por hogar: 5 entradas y 1 ticket grande no son 4 fugas. <b>Al medir, se limita su peso:</b> el tamaño medio estimado no pasa de 3, para no maquillar la conversión; ese hogar cuenta como una unidad que convirtió. Mide conversión por hogar/unidad, ticket y unidades por ticket, sin castigar a los acompañantes.",
   bigSizeLabel:"Ejemplo: personas en el grupo, 1 ticket",
   bgPerPerson:"Conversión por persona", bgPerUnit:"Conversión por unidad",
   bgLost:"Fugas atribuidas si no compra",
   bgUnit:"1 unidad",
-  bigSignal:"<b>Señal de alerta:</b> suben entradas, baja la conversión por persona pero sube el ticket medio/UPT → probablemente son grupos grandes comprando bien. Ahí no se añade presión comercial: se protege caja y probadores.",
+  bigSignal:"<b>Señal de alerta:</b> suben entradas, baja la conversión por persona pero sube el ticket medio y unidades por ticket → probablemente son grupos grandes comprando bien. Ahí no se añade presión comercial: se protege caja y probadores.",
   bigOps:[
     ["Flujo sin bloqueo","restaurante/niños y acompañantes con su sitio, sin tapar pasillos ni el recorrido de compra."],
     ["Compra grande cubierta","probador amplio o cabinas seguidas; en formato hogar, almacén y caja tradicional pensados para ticket grande —el autoservicio supervisado, solo para compra pequeña—, sin separar al grupo."],
-    ["Si va a tardar","reserva, click & collect o entrega a domicilio para no perder la compra del hogar por la cola."]
+    ["Si va a tardar","reserva, compra en línea con recogida en tienda o entrega a domicilio para no perder la compra del hogar por la cola."]
   ],
   chartTitle:"Fuga por hora (€) y conversión frente a objetivo",
   chartSub:"Barras: euros que se escapan cada hora. Línea: conversión real. Guión: objetivo de ese día.",
@@ -722,18 +790,18 @@ es:{
   ofHour:"de la hora",
   causes:{
     fitting:{name:"Probadores — abandono por espera",meta:"Cola > 6 min · planta 2 cerrada",signal:"Señal: prendas devueltas sin probar suben a esa hora.",
-      act:"Abrir probadores de planta 2 y poner un runner de tallas hasta las 21:00."},
+      act:"Abrir probadores de planta 2 y poner una persona de tallas hasta las 21:00."},
     till:{name:"Caja — cola y abandono",meta:"Espera > 5 min · 3 cajas tradicionales abiertas de 6 · autoservicio sin supervisar",signal:"Señal: tickets caen mientras el tráfico sigue subiendo.",
-      act:"Abrir caja tradicional 4 y derivar las compras pequeñas a las cajas de autoservicio, con un staff supervisando la zona."},
-    size:{name:"Planta — talla no disponible",meta:"Top sellers sin talla central en mesa",signal:"Señal: consultas de stock sin venta en la misma hora.",
-      act:"Reponer tallas centrales de los 10 top sellers antes de las 17:00."},
+      act:"Abrir caja tradicional 4 y derivar las compras pequeñas a las cajas de autoservicio, con una persona del equipo supervisando la zona."},
+    size:{name:"Planta — talla no disponible",meta:"Productos más vendidos sin talla central en mesa",signal:"Señal: consultas de stock sin venta en la misma hora.",
+      act:"Reponer tallas centrales de los 10 productos más vendidos antes de las 17:00."},
     entry:{name:"Entrada — sin contacto",meta:"Sin saludo en los primeros 60 segundos",signal:"Señal: entradas altas, permanencia corta en zona de entrada.",
-      act:"Persona fija en puerta en horas valle y mesa de entrada con producto gancho."},
+      act:"Persona fija en puerta en horas valle y mesa de entrada con producto destacado."},
     assist:{name:"Planta — sin asistencia",meta:"Zonas sin cobertura en el pico",signal:"Señal: conversión cae donde el turno baja a mínimos.",
       act:"Mover una persona de reposición a venta asistida en el pico de tarde."},
-    price:{name:"Precio / promo poco clara",meta:"Descuento no visible en mesa o en caja",signal:"Señal: consultas de precio y devoluciones en caja suben en la hora.",
-      act:"Cartelería de promo en mesa y precio final visible antes de la cola; una persona resolviendo dudas fuera de caja."},
-    collect:{name:"Click & collect — recogida lenta",meta:"Cola de recogida mezclada con caja",signal:"Señal: pedidos listos esperando y cola única creciendo.",
+    price:{name:"Precio / promoción poco clara",meta:"Descuento no visible en mesa o en caja",signal:"Señal: consultas de precio y devoluciones en caja suben en la hora.",
+      act:"Cartelería de promoción en mesa y precio final visible antes de la cola; una persona resolviendo dudas fuera de caja."},
+    collect:{name:"Recogida de pedidos en línea — lenta",meta:"Cola de recogida mezclada con caja",signal:"Señal: pedidos listos esperando y cola única creciendo.",
       act:"Punto de recogida separado de caja con pedidos pre-preparados por franja."}
   },
   now:"Acción:",
@@ -760,7 +828,7 @@ es:{
   actionsSub:"Tres movimientos, con hora y responsable. Nada más: el resto es ruido.",
   actions:function(d){return [
     {when:d.before,what:"Preparar la tarde antes del pico",
-     detail:"Tallas centrales repuestas, probadores de planta 2 abiertos, caja tradicional 4 lista y staff asignado a supervisar el autoservicio. Causa nº 1 prevista: "+d.cause+".",
+     detail:"Tallas centrales repuestas, probadores de planta 2 abiertos, caja tradicional 4 lista y una persona del equipo asignada a supervisar el autoservicio. Causa nº 1 prevista: "+d.cause+".",
      who:"Responsable de planta"},
     {when:d.peak,what:"Cubrir la hora crítica ("+d.hour+")",
      detail:d.topAction+" Fuga prevista en esa hora: "+d.peakEUR+"; el objetivo es que baje frente a ayer a la misma hora.",
@@ -774,7 +842,90 @@ es:{
   th:["Hora","Entradas","Tickets","Conversión","Objetivo","Fuga €"],
   methodTitle:"Cómo se calcula", methodSub:"Los sistemas se comunican entre sí, cada hora",
   flow:[["Contador de puerta","entradas por hora"],["TPV","tickets y ticket medio"],["Turnos","cobertura por zona"],["Stock","disponibilidad de tallas"],["Detector","fuga en ventas y €"]],
-  methodNote:"El objetivo no es plano: cada día tiene el suyo según su mezcla (Lun/Mar 17,4% · Mié 17,1% · Jue 16,9% · Vie 16,4% · Sáb 15,9% · Dom 16,7%; en descuentos, 19,6–20,6% según el día), calibrado contra el mismo día de semana comparable, no contra una media semanal. Fuga de una hora = (objetivo del día − conversión real) × entradas × ticket medio, solo cuando la conversión queda bajo objetivo. El reparto por causa es una estimación del modelo a partir de señales de tienda (cola de probadores, cajas abiertas, consultas de stock); en una tienda real esas señales llegan directamente de los sistemas de tienda. La comparativa con ayer usa el mismo corte horario y el mismo tipo de día, y cada día se mide contra su propio objetivo, para no premiar ni castigar la mezcla del día.",
+  methodNote:"El objetivo no es plano: cada día tiene el suyo según su mezcla (Lun/Mar 17,4% · Mié 17,1% · Jue 16,9% · Vie 16,4% · Sáb 15,9% · Dom 16,7%; en descuentos, 19,6–20,6% según el día), calibrado contra el mismo día de semana comparable, no contra una media semanal. Fuga de una hora = (objetivo del día − conversión real) × entradas × ticket medio, solo cuando la conversión queda bajo objetivo. El reparto por causa es una estimación del modelo a partir de señales de tienda (cola de probadores, cajas abiertas, consultas de stock); en una tienda real esas señales llegan directamente de los sistemas de tienda. La comparativa con ayer usa el mismo corte horario y el mismo tipo de día, y cada día se mide contra su propio objetivo, para no premiar ni castigar la mezcla del día. El momento del calendario (vuelta a clases, Black Friday, rebajas, post-Navidad) fija la comparación equivalente y si toca modo Normal o Descuentos; el marketing en redes pesa por pedidos y reservas, no por «me gusta», y la variabilidad planificada se ajusta antes, mientras la no planificada se anota sin reescribir el objetivo a mediodía.",
+
+  calTitle:"Calendario comercial: el objetivo según el momento del año",
+  calSub:"El mismo % no significa lo mismo en vuelta a clases que en Black Friday. Elige el momento: cambia la intención de quien entra, cómo se lee el objetivo de cada día y la comparación justa.",
+  calFields:["Quién entra y con qué intención","Objetivo de cada día","Fuga más probable","Movimiento que toca","Comparación justa"],
+  calModeBtn:function(d){return d.active?
+    (d.mode==="sale"?"Modo Descuentos ya activado":"Ya estás en modo Normal"):
+    (d.mode==="sale"?"Activar modo Descuentos":"Volver a modo Normal");},
+  calModeNote:function(d){return d.mode==="sale"?
+    "Este momento se lee con el modo Descuentos de arriba: objetivo, ticket y margen de descuento, y causas de cola y precio.":
+    "Este momento se lee con el modo Normal de arriba: objetivo propio de cada día, sin precios de descuento.";},
+  moments:{
+    normal:{name:"Semana normal",period:"Entre campañas",
+      intent:"Compra habitual: más intención entre semana y más paseo y grupos el fin de semana.",
+      target:"El de cada día, en el selector de arriba: semana más alto, fin de semana más bajo por la mezcla. Nunca un objetivo único para los 7 días.",
+      risk:"La de cada franja: entrada y talla por la mañana, probadores a mediodía, colas por la tarde.",
+      move:"Horas a la tarde de viernes y sábado; preparar antes del pico, no durante.",
+      compare:"Mismo día de semana y misma hora. Ayer solo vale si es el mismo tipo de día."},
+    clases:{name:"Vuelta a clases",period:"Finales de agosto y septiembre",
+      intent:"Familias con lista cerrada (tallas, material, calzado): entra mucha gente en grupo, pero compra por familia. La tarde laborable y el sábado cargan el pico.",
+      target:"Mantén el objetivo de cada día y léelo también por unidad de compra: un adulto con dos niños no son 3 fugas. Una tarde laborable puede rendir como un sábado.",
+      risk:"Talla agotada en básicos y probadores con niños; cola de caja con compra grande.",
+      move:"Básicos y tallas centrales repuestos antes de las 16:30, probadores contiguos para la familia, caja tradicional para el ticket grande y recogida de pedidos separada.",
+      compare:"Contra la misma semana de vuelta a clases o la semana anterior del mismo periodo, no contra una semana normal de agosto."},
+    estacion:{name:"Cambio de estación",period:"Primavera y otoño · nueva colección",
+      intent:"Nueva colección: más mirar y probar, menos prisa. Suben las entradas y los probadores antes que las ventas.",
+      target:"No subas el objetivo solo porque entra más gente: al cambiar de estación la conversión baja unos días y sube el ticket de quien compra. Objetivo por día, leído junto al ticket medio.",
+      risk:"Probadores llenos de prueba sin compra y dudas de talla o estilo sin asistencia en planta.",
+      move:"Asistencia en probadores y planta en el pico, tallas de la nueva colección completas en mesa y escaparate y mesa de entrada con el mismo mensaje que en redes.",
+      compare:"Contra el cambio de estación anterior, misma semana de colección; no contra rebajas."},
+    blackfriday:{name:"Black Friday",period:"Finales de noviembre",
+      intent:"Compra decidida por precio y con prisa: entra quien ya comparó. El riesgo no es convencer, es atender.",
+      target:"El objetivo de descuentos de cada día (19,6–20,6% según el día): más alto que un día normal, pero el sábado sigue por debajo del lunes por la mezcla.",
+      risk:"Colas de caja y probadores, talla agotada en la oferta estrella y promoción poco clara.",
+      move:"Turnos cargados a las colas (caja tradicional, autoservicio supervisado por el equipo, probadores, recogida) y stock de oferta repuesto antes de abrir.",
+      compare:"Contra el Black Friday o descuento equivalente anterior, leyendo también el margen: vender más con menos margen no siempre es ganar."},
+    navidad:{name:"Navidad",period:"Diciembre · compra de regalo",
+      intent:"Regalo con fecha límite: intención alta, grupos que validan la compra y dudas de talla o de acierto.",
+      target:"Objetivo de cada día sin bajarlo por los acompañantes: léelo por unidad de compra y vigila el ticket. El fin de semana entra más paseo; entre semana, la compra es más decidida.",
+      risk:"Dudas sin resolver en planta, probadores y caja por la tarde; talla agotada del producto de regalo.",
+      move:"Asistencia para decidir (talla, alternativa, cambio claro), punto de envoltorio fuera de caja y caja tradicional para la compra grande.",
+      compare:"Contra la misma semana de diciembre anterior, mismo día y misma hora; no contra noviembre."},
+    postnavidad:{name:"Post-Navidad",period:"26 de diciembre – enero · devoluciones y rebajas",
+      intent:"Dos flujos mezclados: devoluciones y cambios, y compra nueva en rebajas. Si se mezclan, la conversión miente.",
+      target:"Objetivo de descuentos solo sobre la compra nueva: separa las devoluciones de entradas y tickets al leer el día, y mantén el objetivo propio de cada día.",
+      risk:"Devoluciones bloqueando caja y probadores, precio final poco claro y talla agotada en lo rebajado.",
+      move:"Devoluciones en un punto separado de la compra nueva, promoción y precio final visibles antes de la cola y recogida de pedidos aparte.",
+      compare:"Contra el post-Navidad equivalente, con margen y devoluciones junto a la conversión, nunca la conversión sola."},
+    rebajas:{name:"Rebajas",period:"Enero–febrero y junio–julio",
+      intent:"Caza de precio: entra quien esperaba la bajada. A medida que avanzan, queda menos talla y baja la intención.",
+      target:"Objetivo de descuentos de cada día al principio. Si la talla central se agota, el problema es el stock, no el equipo: no exijas el mismo % con la mesa vacía.",
+      risk:"Talla agotada, mesas desordenadas que esconden lo que queda y colas en caja.",
+      move:"Reponer y ordenar las mesas por talla antes del pico, señalizar el precio final y cargar los turnos a caja, probadores y recogida.",
+      compare:"Contra unas rebajas equivalentes y en la misma fase (primera semana contra primera semana), con el margen al lado."}
+  },
+  mktTitle:"Marketing que mueve la conversión (y el que no)",
+  mktSub:"En redes, el peso lo llevan los pedidos, no los «me gusta». Peso relativo para decidir turnos, de 0 a 100. En tienda, el escaparate y la mesa de entrada hacen el mismo trabajo en físico.",
+  mktWeights:[
+    ["Pedidos para recoger y reservas de talla",100,"Mueve turnos: es compra ya decidida que entra a una hora concreta."],
+    ["Visitas con intención (código, cita, lista guardada)",65,"Prepara stock, tallas y asistencia en esa franja."],
+    ["Guardados y compartidos",35,"Señal de interés: vigila las tallas, aún no muevas turnos."],
+    ["«Me gusta» y alcance",10,"No mueve turnos ni objetivo: puede subir mientras la conversión baja."]
+  ],
+  mktNote:"<b>Lectura honesta:</b> una campaña puede traer paseo y bajar la conversión en % mientras suben los tickets y los pedidos. Ahí no se castiga al equipo: se leen tickets, pedidos recogidos, ticket medio y conversión por unidad de compra. Publica cuando la tienda puede atenderlo —no en pleno pico de viernes sin cobertura— y con stock y tallas listos antes de publicar; escaparate, mesa de entrada y redes, con el mismo producto y el mismo precio.",
+  varCards:[
+    {when:"Variabilidad planificada · se sabe antes",what:"Calendario, campañas y previsión",
+     look:"Vuelta a clases, Black Friday, rebajas, cambio de estación, campaña en redes, festivo local y previsión de lluvia o calor.",
+     decide:"<b>Se ajusta antes:</b> objetivo de cada día, comparación equivalente y turnos cargados a la franja del pico. Si estaba en el calendario, no es una sorpresa: es el plan."},
+    {when:"Variabilidad no planificada · pasa en el día",what:"Lluvia, transporte, viral, incidencia",
+     look:"Un chaparrón que vacía o llena la tienda, un corte de transporte, una publicación que se viraliza, un competidor que abre, o caja y probadores fuera de servicio.",
+     decide:"<b>No se reescribe el objetivo a mediodía:</b> se protege la capacidad (caja, probadores, recogida), se anota la causa y se lee contra un día comparable. Solo si se repite deja de ser ruido y entra en el plan."}
+  ],
+  varCheck:"<b>Ruido o señal:</b> una hora mala es ruido; dos horas seguidas bajo objetivo y peor que ayer a la misma hora es señal. Ahí se actúa sobre la causa nº 1.",
+  glossTitle:"En palabras claras", glossSub:"Los términos de esta página, sin jerga",
+  glossary:[
+    ["Conversión","de cada 100 personas que entran, cuántas compran."],
+    ["Objetivo del día","la conversión que se espera ese día concreto, según su mezcla de clientes; no es el mismo un lunes que un sábado."],
+    ["Fuga","ventas que se pierden por quedar bajo el objetivo, contadas en ventas y en €."],
+    ["Punto porcentual (pp)","la diferencia entre dos porcentajes: de 15% a 17% hay 2 pp."],
+    ["Ticket medio","lo que gasta de media cada compra."],
+    ["Unidad de compra","quien compra como uno: una familia o un grupo, aunque entren varias personas."],
+    ["Unidades por ticket","cuántos productos lleva de media cada compra."],
+    ["Comprar en línea y recoger en tienda","el pedido llega hecho; en tienda solo se entrega, sin bloquear la caja."]
+  ],
   footLeft:"Datos sintéticos de demostración — ninguna cifra es de una tienda real.",
   footRight:"Serie: planificador de turnos · previsor de stock · detector de fugas",
   tip:function(d){return "<b>"+d.hour+"</b>"+d.traffic+" entradas · "+d.tickets+" tickets<br>Conversión "+d.conv+" (objetivo "+d.target+")<br>Fuga: "+d.eur;}
@@ -782,7 +933,7 @@ es:{
 en:{
   title:"Conversion Leak Detector",
   meta:"Retail series · Project 3 of 7 · Synthetic demo data",
-  subtitle:"Yesterday vs today at the same hour, leak vs target, and today's plan in 3 moves.",
+  subtitle:"Of every 100 people who walk in, how many buy: yesterday vs today at the same hour, where sales are lost, and today's plan in 3 moves.",
   dayLabel:"Day · target",
   dayHint:function(d){return "Target "+d.day+": "+d.target+(d.sale?" on sale days":"")+" · adjusted for the day's mix (intentional weekdays ↑, leisure/group weekends ↓).";},
   days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
@@ -839,7 +990,7 @@ en:{
       "Less queue abandonment: whoever comes to try on, tries on."],
     size:["Replenish core sizes of the top sellers at 16:30; if the size is missing, offer reserve / click & collect on the spot.",
       "The sale is not lost over a size: it closes today or stays reserved."],
-    entry:["Brief contact at the door in morning bands: greeting within 60 seconds and a hook-product table at the entrance. No chasing groups.",
+    entry:["Brief contact at the door in morning bands: greeting within 60 seconds and a bestseller table at the entrance. No chasing groups.",
       "More visits with intent from minute one; fewer walk-in, walk-out without looking."],
     assist:["Move one person from replenishment to assisted selling in the uncovered section during the peak.",
       "Questions answered on the floor; less abandonment from finding no help."],
@@ -888,12 +1039,12 @@ en:{
   verifyNext:function(d){return "<b>At "+d.hour+" you check:</b> if conversion is back to amber/green, keep the move; if it is still red ("+d.conv+" in that hour's data), change cause — do not repeat the same thing louder.";},
   verifyClose:"<b>At close you check:</b> 17:00–21:00 conversion vs the day's target and which cause fell. That feeds next Friday/Saturday's rota.",
   bigTitle:"Very large groups (5+): capacity, not pursuit",
-  bigIntro:"Families, groups of friends and tourists inflate footfall and almost never all buy. <b>IKEA-style example:</b> a whole family out for a stroll — showroom, restaurant, kids — walks in as an experience and buys, if it buys, per household: 5 entries and 1 large transaction are not 4 leaks. <b>In measurement they are capped:</b> estimated average size never exceeds 3, so conversion is not flattered; that household counts as one unit that converted. Measure conversion per household/unit, basket and UPT, without punishing companions.",
+  bigIntro:"Families, groups of friends and tourists inflate footfall and almost never all buy. <b>IKEA-style example:</b> a whole family out for a stroll — showroom, restaurant, kids — walks in as an experience and buys, if it buys, per household: 5 entries and 1 large transaction are not 4 leaks. <b>In measurement they are capped:</b> estimated average size never exceeds 3, so conversion is not flattered; that household counts as one unit that converted. Measure conversion per household/unit, basket and units per transaction, without punishing companions.",
   bigSizeLabel:"Example: people in the group, 1 transaction",
   bgPerPerson:"Conversion per person", bgPerUnit:"Conversion per unit",
   bgLost:"Leaks attributed if they do not buy",
   bgUnit:"1 unit",
-  bigSignal:"<b>Warning signal:</b> footfall rises, per-person conversion falls but average basket/UPT rises → probably large groups buying well. Do not add sales pressure there: protect tills and fitting rooms.",
+  bigSignal:"<b>Warning signal:</b> footfall rises, per-person conversion falls but average basket and units per transaction rise → probably large groups buying well. Do not add sales pressure there: protect tills and fitting rooms.",
   bigOps:[
     ["Flow without blocking","restaurant/kids and companions with their own place, not blocking aisles or the shopping route."],
     ["Large purchase covered","large cabin or adjacent cabins; in home format, warehouse and a traditional till set up for a large basket — supervised self-checkout only for small baskets — without splitting the group."],
@@ -915,7 +1066,7 @@ en:{
     size:{name:"Shop floor — size unavailable",meta:"Top sellers missing core sizes on the table",signal:"Signal: stock checks with no sale in the same hour.",
       act:"Replenish core sizes of the top 10 sellers before 17:00."},
     entry:{name:"Entrance — no contact",meta:"No greeting within the first 60 seconds",signal:"Signal: high footfall, short dwell time in the entrance zone.",
-      act:"Fixed greeter at the door in off-peak hours and a hook-product table at the entrance."},
+      act:"Fixed greeter at the door in off-peak hours and a bestseller table at the entrance."},
     assist:{name:"Shop floor — no assistance",meta:"Zones uncovered at peak",signal:"Signal: conversion drops where staffing hits minimums.",
       act:"Move one person from replenishment to assisted selling for the afternoon peak."},
     price:{name:"Unclear price / promo",meta:"Discount not visible on the table or at the till",signal:"Signal: price questions and till returns rise that hour.",
@@ -961,13 +1112,96 @@ en:{
   th:["Hour","Footfall","Transactions","Conversion","Target","Leak €"],
   methodTitle:"How it is calculated", methodSub:"Systems communicate with each other, every hour",
   flow:[["Door counter","footfall by hour"],["POS","transactions & avg. basket"],["Rota","cover by zone"],["Stock","size availability"],["Detector","leak in sales and €"]],
-  methodNote:"The target is not flat: each day has its own, set by its mix (Mon/Tue 17.4% · Wed 17.1% · Thu 16.9% · Fri 16.4% · Sat 15.9% · Sun 16.7%; on sale days, 19.6–20.6% depending on the day), calibrated against the comparable weekday, not a weekly average. One hour's leak = (that day's target − actual conversion) × footfall × average basket, only when conversion falls below target. The split by cause is a model estimate from store signals (fitting-room queue, tills open, stock checks); in a real store those signals come directly from the store systems. The comparison with yesterday uses the same cut-off hour and the same day type, with each day measured against its own target, so the day's mix is neither rewarded nor punished.",
+  methodNote:"The target is not flat: each day has its own, set by its mix (Mon/Tue 17.4% · Wed 17.1% · Thu 16.9% · Fri 16.4% · Sat 15.9% · Sun 16.7%; on sale days, 19.6–20.6% depending on the day), calibrated against the comparable weekday, not a weekly average. One hour's leak = (that day's target − actual conversion) × footfall × average basket, only when conversion falls below target. The split by cause is a model estimate from store signals (fitting-room queue, tills open, stock checks); in a real store those signals come directly from the store systems. The comparison with yesterday uses the same cut-off hour and the same day type, with each day measured against its own target, so the day's mix is neither rewarded nor punished. The calendar moment (back to school, Black Friday, sales, post-Christmas) sets the equivalent comparison and whether Normal or Sale mode applies; social marketing is weighted by orders and reservations, not likes, and planned variability is adjusted beforehand while unplanned variability is logged without rewriting the target at midday.",
+
+  calTitle:"Trading calendar: the target for each moment of the year",
+  calSub:"The same % does not mean the same in back-to-school as on Black Friday. Pick the moment: it changes who walks in and why, how each day's target is read, and the fair comparison.",
+  calFields:["Who walks in, and with what intent","Target for each day","Most likely leak","The move that fits","Fair comparison"],
+  calModeBtn:function(d){return d.active?
+    (d.mode==="sale"?"Sale mode already on":"Already in Normal mode"):
+    (d.mode==="sale"?"Switch on Sale mode":"Back to Normal mode");},
+  calModeNote:function(d){return d.mode==="sale"?
+    "This moment is read with the Sale mode above: discount target, basket and margin, and queue and price causes.":
+    "This moment is read with the Normal mode above: each day's own target, with no discount prices.";},
+  moments:{
+    normal:{name:"Normal week",period:"Between campaigns",
+      intent:"Everyday shopping: more intent on weekdays, more browsing and groups at the weekend.",
+      target:"Each day's own target, in the selector above: higher on weekdays, lower at the weekend because of the mix. Never one target for all 7 days.",
+      risk:"The one for each time band: entry and sizes in the morning, fitting rooms at midday, queues in the afternoon.",
+      move:"Hours onto Friday and Saturday afternoon; prepare before the peak, not during it.",
+      compare:"Same weekday, same hour. Yesterday only counts if it is the same day type."},
+    clases:{name:"Back to school",period:"Late August and September",
+      intent:"Families with a fixed list (sizes, supplies, shoes): many people walk in as a group, but they buy per family. Weekday afternoons and Saturday carry the peak.",
+      target:"Keep each day's target and read it per buying unit too: one adult with two children is not 3 leaks. A weekday afternoon can perform like a Saturday.",
+      risk:"Core sizes sold out in the basics and fitting rooms with children; a till queue with large baskets.",
+      move:"Basics and core sizes replenished before 16:30, adjacent fitting rooms for the family, a traditional till for the large basket and order pickup kept separate.",
+      compare:"Against the same back-to-school week or the previous week of the same period, not against a normal August week."},
+    estacion:{name:"Season change",period:"Spring and autumn · new collection",
+      intent:"New collection: more looking and trying on, less hurry. Footfall and fitting rooms rise before sales do.",
+      target:"Do not raise the target just because more people walk in: at a season change, conversion dips for a few days while the basket of those who buy rises. Target per day, read alongside average basket.",
+      risk:"Fitting rooms full of trying on without buying, and size or style questions with no help on the floor.",
+      move:"Help in fitting rooms and on the floor at the peak, full size runs of the new collection on the table, and window and entrance table carrying the same message as social media.",
+      compare:"Against the previous season change, same collection week; not against the sales."},
+    blackfriday:{name:"Black Friday",period:"Late November",
+      intent:"Price-decided and in a hurry: people walk in having already compared. The risk is not convincing them, it is serving them.",
+      target:"The sale target for each day (19.6–20.6% depending on the day): higher than a normal day, but Saturday still sits below Monday because of the mix.",
+      risk:"Till and fitting-room queues, the headline offer sold out in core sizes, and an unclear promotion.",
+      move:"Rota loaded onto the queues (traditional till, staff-supervised self-checkout, fitting rooms, pickup) and offer stock replenished before opening.",
+      compare:"Against the previous Black Friday or equivalent discount day, reading margin too: selling more at less margin is not always winning."},
+    navidad:{name:"Christmas",period:"December · gift shopping",
+      intent:"A gift with a deadline: high intent, groups validating the purchase, and doubts about size or getting it right.",
+      target:"Each day's target, not lowered for companions: read it per buying unit and watch the basket. Weekends bring more browsing; weekdays, more decided buying.",
+      risk:"Unresolved questions on the floor, afternoon fitting rooms and tills, and the gift product sold out in the right size.",
+      move:"Help to decide (size, alternative, clear exchanges), a gift-wrap point away from the till and a traditional till for the large purchase.",
+      compare:"Against the same December week last year, same day and hour; not against November."},
+    postnavidad:{name:"Post-Christmas",period:"26 December – January · returns and sales",
+      intent:"Two flows mixed together: returns and exchanges, and new purchases in the sales. Mixed together, conversion lies.",
+      target:"The sale target on new purchases only: separate returns from footfall and transactions when reading the day, and keep each day's own target.",
+      risk:"Returns blocking tills and fitting rooms, an unclear final price, and sale stock sold out in core sizes.",
+      move:"Returns at a point separate from new purchases, promotion and final price visible before the queue, and order pickup kept apart.",
+      compare:"Against the equivalent post-Christmas period, with margin and returns beside conversion, never conversion alone."},
+    rebajas:{name:"Sales",period:"January–February and June–July",
+      intent:"Bargain hunting: people who waited for the price drop walk in. As the sale goes on, fewer sizes remain and intent falls.",
+      target:"The sale target for each day at the start. If core sizes sell out, the problem is stock, not the team: do not demand the same % with an empty table.",
+      risk:"Sizes sold out, messy tables hiding what is left, and till queues.",
+      move:"Replenish and tidy tables by size before the peak, sign the final price, and load the rota onto tills, fitting rooms and pickup.",
+      compare:"Against an equivalent sale at the same stage (first week against first week), with margin alongside."}
+  },
+  mktTitle:"Marketing that moves conversion (and what does not)",
+  mktSub:"On social media, orders carry the weight, not likes. Relative weight for rota decisions, from 0 to 100. In store, the window and the entrance table do the same job in physical form.",
+  mktWeights:[
+    ["Orders for pickup and size reservations",100,"Moves the rota: a purchase already decided, arriving at a set hour."],
+    ["Visits with intent (code, appointment, saved list)",65,"Prepare stock, sizes and help for that time band."],
+    ["Saves and shares",35,"A sign of interest: watch the sizes, do not move the rota yet."],
+    ["Likes and reach",10,"Moves neither rota nor target: it can rise while conversion falls."]
+  ],
+  mktNote:"<b>An honest reading:</b> a campaign can bring browsing and pull conversion % down while transactions and orders rise. The team is not punished for that: read transactions, orders collected, average basket and conversion per buying unit. Publish when the store can serve it — not in the Friday peak with no cover — with stock and sizes ready before publishing; window, entrance table and social media with the same product and the same price.",
+  varCards:[
+    {when:"Planned variability · known in advance",what:"Calendar, campaigns and forecast",
+     look:"Back to school, Black Friday, sales, season change, a social campaign, a local holiday, and a rain or heat forecast.",
+     decide:"<b>Adjusted beforehand:</b> each day's target, the equivalent comparison and the rota loaded onto the peak band. If it was on the calendar, it is not a surprise: it is the plan."},
+    {when:"Unplanned variability · happens on the day",what:"Rain, transport, viral post, incident",
+     look:"A downpour that empties or fills the store, a transport closure, a post that goes viral, a competitor opening, or tills and fitting rooms out of service.",
+     decide:"<b>The target is not rewritten at midday:</b> protect capacity (tills, fitting rooms, pickup), log the cause and read against a comparable day. Only if it repeats does it stop being noise and enter the plan."}
+  ],
+  varCheck:"<b>Noise or signal:</b> one bad hour is noise; two hours in a row below target and worse than yesterday at the same hour is a signal. That is when you act on the No. 1 cause.",
+  glossTitle:"In plain words", glossSub:"This page's terms, without jargon",
+  glossary:[
+    ["Conversion","of every 100 people who walk in, how many buy."],
+    ["Target for the day","the conversion expected on that specific day, given its mix of shoppers; a Monday is not a Saturday."],
+    ["Leak","sales lost by falling below target, counted in sales and in €."],
+    ["Percentage point (pp)","the difference between two percentages: from 15% to 17% is 2 pp."],
+    ["Average basket","what each purchase spends on average."],
+    ["Buying unit","whoever buys as one: a family or a group, even if several people walk in."],
+    ["Units per transaction","how many products each purchase carries on average."],
+    ["Buy online, collect in store","the order arrives already made; in store it is only handed over, without blocking the till."]
+  ],
   footLeft:"Synthetic demo data — no figure comes from a real store.",
   footRight:"Series: shift planner · stock forecaster · leak detector",
   tip:function(d){return "<b>"+d.hour+"</b>"+d.traffic+" footfall · "+d.tickets+" transactions<br>Conversion "+d.conv+" (target "+d.target+")<br>Leak: "+d.eur;}
 }};
 
-var state={lang:"es",day:5,hour:null,cause:null,recover:50,theme:"dark",groupSize:1.6,nowHour:18,bigGroup:6,mode:"normal"};
+var state={lang:"es",day:5,hour:null,cause:null,recover:50,theme:"dark",groupSize:1.6,nowHour:18,bigGroup:6,mode:"normal",moment:defaultMoment()};
 function isSale(){return state.mode==="sale";}
 function effTarget(dayIdx){if(dayIdx===undefined)dayIdx=state.day;
   return isSale()?DAYS[dayIdx].saleTarget:DAYS[dayIdx].target;}
@@ -1332,6 +1566,49 @@ function render(){
       return "<li><b>"+op[0]+":</b> "+op[1]+"</li>";}).join("")+"</ul>"+
     '<div class="g-signal">'+L.bigSignal+"</div></div>";
 
+  /* trading calendar + marketing weight + variability + glossary */
+  document.getElementById("calTitle").textContent=L.calTitle;
+  document.getElementById("calSub").textContent=L.calSub;
+  if(!MOMENTS.some(function(x){return x.id===state.moment;})) state.moment="normal";
+  var moment=MOMENTS.filter(function(x){return x.id===state.moment;})[0];
+  var mi=L.moments[moment.id];
+  document.getElementById("calPills").innerHTML=MOMENTS.map(function(x){
+    var info=L.moments[x.id];
+    return '<button data-moment="'+x.id+'" aria-pressed="'+(x.id===state.moment)+
+      '" aria-label="'+info.name+" · "+info.period+'">'+info.name+"</button>";
+  }).join("");
+  var calVals=[mi.intent,mi.target,mi.risk,mi.move,mi.compare];
+  document.getElementById("calCard").innerHTML=
+    '<div class="cc-top"><span class="cc-name">'+mi.name+'</span>'+
+    '<span class="now-badge">'+mi.period+"</span></div>"+
+    '<div class="cal-fields">'+calVals.map(function(v,i){
+      return '<div'+(i===calVals.length-1?' class="cf-wide"':"")+'>'+
+        '<div class="cf-label">'+L.calFields[i]+"</div><p>"+v+"</p></div>";
+    }).join("")+"</div>"+
+    '<button class="cal-mode" id="calModeBtn" data-cal-mode="'+moment.mode+'"'+
+      (state.mode===moment.mode?" disabled":"")+">"+
+      L.calModeBtn({mode:moment.mode,active:state.mode===moment.mode})+"</button>"+
+    '<p class="g-note">'+L.calModeNote({mode:moment.mode})+"</p>";
+  document.getElementById("marketingBox").innerHTML=
+    "<h3>"+L.mktTitle+'</h3><p class="g-sub">'+L.mktSub+"</p>"+
+    L.mktWeights.map(function(w){
+      return '<div class="weight-row"><span class="wr-name">'+w[0]+'</span>'+
+        '<span class="wr-w">'+w[1]+"</span>"+
+        '<span class="wgt-bar'+(w[1]<=10?" low":"")+'"><span style="width:'+w[1]+'%"></span></span>'+
+        '<span class="wr-note">'+w[2]+"</span></div>";
+    }).join("")+
+    '<p class="g-note">'+L.mktNote+"</p>";
+  document.getElementById("varGrid").innerHTML=L.varCards.map(function(v){
+    return '<div class="moment"><div class="m-when">'+v.when+'</div>'+
+      '<div class="m-what">'+v.what+'</div><p class="m-look">'+v.look+'</p>'+
+      '<p class="m-decide">'+v.decide+"</p></div>";
+  }).join("");
+  document.getElementById("varCheck").innerHTML=L.varCheck;
+  document.getElementById("glossTitle").textContent=L.glossTitle;
+  document.getElementById("glossSub").textContent=L.glossSub;
+  document.getElementById("glossBody").innerHTML=L.glossary.map(function(g){
+    return "<div><b>"+g[0]+":</b> "+g[1]+"</div>";}).join("");
+
   /* chart */
   document.getElementById("chartTitle").textContent=L.chartTitle;
   document.getElementById("chartSub").textContent=L.chartSub;
@@ -1458,6 +1735,13 @@ function bind(m){
   });
   document.querySelectorAll("[data-now]").forEach(function(b){
     b.addEventListener("click",function(){ state.nowHour=+b.getAttribute("data-now"); render(); });
+  });
+  document.querySelectorAll("[data-moment]").forEach(function(b){
+    b.addEventListener("click",function(){ state.moment=b.getAttribute("data-moment"); render(); });
+  });
+  var calBtn=document.getElementById("calModeBtn");
+  if(calBtn) calBtn.addEventListener("click",function(){
+    state.mode=calBtn.getAttribute("data-cal-mode"); state.cause=null; render();
   });
   var br2=document.getElementById("bigRange");
   if(br2) br2.addEventListener("input",function(){

@@ -1,11 +1,12 @@
-# Pre-publication checklist / Checklist pre-publicación
+# Pre-publication checklist
 
-- [ ] Executive first screen: decision, one action, check time
-- [ ] ES/EN cleanly separated, one language at a time
-- [ ] Light/dark verified
-- [ ] No internal notes, drafts, feedback blocks or preview names
-- [ ] No mobile payment; traditional tills + supervised self-checkout only
-- [ ] Systems communicate with each other; no emphasis on spreadsheets
-- [ ] Day-adjusted targets where applicable
-- [ ] Synthetic demonstration data labelled
-- [ ] GitHub Pages verified live, no stale cache
+- [x] Decision first on every dashboard; detail folded
+- [x] Plain, understandable words without losing professionalism
+- [x] English and Spanish cleanly separated, with a clear selector
+- [x] Light and dark mode; teal and neutrals
+- [x] Commercial-year calendar: back to school, Black Friday, season changes, sales, post-Christmas
+- [x] Marketing weight by orders, in-store campaigns, day-by-day targets
+- [x] Planned and unplanned variability
+- [x] Annual inventory planning with hours and monthly control
+- [x] Traditional tills and supervised self-service only
+- [x] Synthetic data labelled; no internal, draft or review blocks

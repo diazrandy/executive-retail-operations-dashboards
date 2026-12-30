@@ -38,6 +38,8 @@ An honest, publishable learning project: generating synthetic store data (traffi
 4. How to plan shifts around expected demand by time slot?
 5. Where does conversion leak by day and hour, and which action fixes each cause?
 6. How do social campaigns, in-store campaigns and planned discounts affect orders, waiting time, money left and team load, day by day?
+7. How does the full commercial year — back to school, Black Friday, season changes, sales, post-Christmas — change targets by day, marketing weight and team needs?
+8. How many hours does annual inventory planning and monthly stock control need, scheduled without harming selling or pickup?
 
 ## Structure
 
@@ -66,6 +68,7 @@ python3 src/analyze.py
 - [x] Stock Forecaster: priorities, sales at risk, units to replenish, excess, lead times
 - [x] Conversion Leak Detector: day-adjusted targets, hourly traffic light, groups and discount mode
 - [x] Store and online, together: day-by-day targets, social and in-store campaigns, planned discounts (including post-Christmas)
+- [x] Full series: commercial-year calendar, marketing weight by orders, day-by-day targets, planned/unplanned variability and annual inventory with monthly control
 - [ ] Pandas version: moving averages, week-over-week comparison
 - [ ] Charts with matplotlib
 - [ ] Simple forecast (moving average / linear regression from scratch)

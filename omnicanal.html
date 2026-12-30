@@ -105,6 +105,49 @@
   .goal-row:last-child{border-bottom:0}.goal-row.sel{color:var(--teal-text);font-weight:700}
   .goal-row .num{font-family:"IBM Plex Mono",monospace}
   @media (max-width:900px){.today-grid{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr}}
+  .year-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .year-card{text-align:left;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--panel2);color:var(--muted);font-size:.84rem;line-height:1.4}
+  .year-card:hover{border-color:var(--teal)}
+  .year-card[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+  .year-card .y-month{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-text)}
+  .year-card b{display:block;color:var(--text);font-size:.92rem;margin:2px 0 4px}
+  .year-card .y-day{display:block;margin-top:6px;font-size:.8rem;color:var(--text)}
+  .var-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .var-card{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--panel2)}
+  .var-card h3{margin:0 0 6px;font-size:.98rem}
+  .var-card p{margin:0;font-size:.9rem;color:var(--muted)} .var-card p b{color:var(--text)}
+  @media (max-width:900px){.year-grid{grid-template-columns:1fr 1fr}.var-grid{grid-template-columns:1fr}}
+  @media (max-width:520px){.year-grid{grid-template-columns:1fr}}
+  .plan-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 12px}
+  .plan-kpi{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--panel2)}
+  .plan-kpi .k-label{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .plan-kpi .k-value{font-family:"IBM Plex Mono",monospace;font-size:1.45rem;font-weight:600;color:var(--teal-text);line-height:1.2;margin:4px 0 2px}
+  .plan-kpi .k-sub{font-size:.82rem;color:var(--muted)}
+  .plan-months{margin:4px 0 12px}
+  .plan-h{font-size:1rem;margin:18px 0 2px}
+  .plan-sub{font-size:.86rem;color:var(--muted);margin:0 0 10px}
+  .plan-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  .plan-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:760px}
+  .plan-table th{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+    text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .plan-table td{padding:8px 12px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+  .plan-table tr:last-child td{border-bottom:0}
+  .plan-table td.num,.plan-table th.num{font-family:"IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+  .plan-table tr.sel td{background:var(--teal-soft);color:var(--text)}
+  .plan-table tr.total td{font-weight:700;color:var(--text);background:var(--panel2)}
+  .plan-table .month-btn{font-weight:700;color:var(--teal-text);padding:0;min-height:0;text-align:left}
+  .plan-table td b{color:var(--text)}
+  .st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+  .st i{width:9px;height:9px;border-radius:50%;flex:none}
+  .st.ok{color:var(--green)} .st.ok i{background:var(--green)}
+  .st.warn{color:var(--amber)} .st.warn i{background:var(--amber)}
+  .st.bad{color:var(--red)} .st.bad i{background:var(--red)}
+  .cadence{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .cadence div{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--panel2);
+    font-size:.84rem;color:var(--muted);line-height:1.45}
+  .cadence div b{display:block;color:var(--text);font-size:.88rem;margin-bottom:3px}
+  @media (max-width:900px){.plan-kpis{grid-template-columns:1fr 1fr}.cadence{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.plan-kpis{grid-template-columns:1fr}.cadence{grid-template-columns:1fr}}
   .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:12px;align-items:start}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 18px}
   .card h2{font-size:1.05rem;margin:0 0 2px;font-weight:700}
@@ -236,6 +279,38 @@
     <div class="today-grid" id="todayGrid"></div>
   </section>
 
+  <details open id="yearDetails">
+    <summary><span><span id="yearTitle"></span><span class="s-sub" id="yearSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <div class="year-grid" id="yearGrid"></div>
+      <div class="var-grid">
+        <article class="var-card"><h3 id="plannedTitle"></h3><p id="plannedBody"></p></article>
+        <article class="var-card"><h3 id="unplannedTitle"></h3><p id="unplannedBody"></p></article>
+      </div>
+      <p class="note" id="yearNote"></p>
+    </div>
+  </details>
+
+  <details open id="planDetails">
+    <summary><span><span id="planTitle"></span><span class="s-sub" id="planSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <div class="plan-months pills" id="planMonths"></div>
+      <div class="plan-kpis" id="planKpis"></div>
+      <p class="note" id="planFocus"></p>
+      <h3 class="plan-h" id="planYearTitle"></h3><p class="plan-sub" id="planYearSub"></p>
+      <div class="plan-scroll" id="planYear"></div>
+      <h3 class="plan-h" id="planHoursTitle"></h3><p class="plan-sub" id="planHoursSub"></p>
+      <div class="plan-scroll" id="planHours"></div>
+      <p class="note" id="planHoursNote"></p>
+      <h3 class="plan-h" id="planControlTitle"></h3><p class="plan-sub" id="planControlSub"></p>
+      <div class="plan-scroll" id="planControl"></div>
+      <div class="cadence" id="planCadence"></div>
+      <p class="note" id="planNote"></p>
+    </div>
+  </details>
+
   <section class="grid">
     <article class="card">
       <h2 id="mixTitle"></h2><p class="c-sub" id="mixSub"></p>
@@ -290,6 +365,35 @@ var MODES={
 var BASE={storePurchases:7800, onlineOrders:1650, team:64, rosterHours:64*32};
 var DAY_ONLINE=[0.82,0.85,0.92,1.00,1.12,1.28,1.01];
 var DAY_SHARE_ADJ=[2,2,1,0,-1,-3,-2];
+/* Annual stock plan for the demo store: cover = weeks of stock at the planned
+   pace, onlineRefs = % of lines shown online with confirmed stock,
+   invHours = stock-counting hours/week inside receiving + replenishment. */
+var PLAN_MONTHS=[
+  {cover:2.6,units:47000,onlineRefs:82,countRefs:900,invHours:46,aged:17},
+  {cover:2.4,units:44000,onlineRefs:84,countRefs:700,invHours:38,aged:14},
+  {cover:3.2,units:58000,onlineRefs:88,countRefs:800,invHours:52,aged:9},
+  {cover:3.0,units:55000,onlineRefs:88,countRefs:650,invHours:42,aged:10},
+  {cover:2.9,units:53000,onlineRefs:90,countRefs:900,invHours:48,aged:8},
+  {cover:3.4,units:62000,onlineRefs:89,countRefs:750,invHours:54,aged:11},
+  {cover:2.7,units:50000,onlineRefs:87,countRefs:600,invHours:40,aged:13},
+  {cover:3.5,units:64000,onlineRefs:90,countRefs:800,invHours:56,aged:9},
+  {cover:3.1,units:57000,onlineRefs:91,countRefs:700,invHours:46,aged:8},
+  {cover:3.4,units:62000,onlineRefs:90,countRefs:850,invHours:54,aged:10},
+  {cover:3.8,units:70000,onlineRefs:92,countRefs:1000,invHours:62,aged:7},
+  {cover:3.3,units:61000,onlineRefs:93,countRefs:500,invHours:34,aged:6}
+];
+var DAYS_IN_MONTH=[31,28,31,30,31,30,31,31,30,31,30,31];
+/* People by band on an average day: [start-end, hours, selling, tills,
+   pickup + preparing orders, stock counting / receiving / replenishment].
+   Counting is zero in both peaks by rule, never by accident. */
+var PLAN_BANDS=[
+  ["08:30–10:00",1.5,3,1,3,7],
+  ["10:00–12:00",2,8,3,4,3],
+  ["12:00–14:00",2,9,4,6,0],
+  ["14:00–17:00",3,7,3,3,5],
+  ["17:00–20:00",3,10,5,5,0],
+  ["20:00–22:00",2,6,3,3,4]
+];
 
 function simulate(s){
   var m=MODES[s.mode];
@@ -350,14 +454,18 @@ function simulate(s){
 if(typeof module!=="undefined"&&module.exports){module.exports={simulate:simulate,MODES:MODES};}
 
 /* ===== Interface ===== */
-var state={lang:"es",theme:"dark",mode:"normal",growth:25,cc:55,sfs:25,accuracy:96,staff:6,returns:14,day:5,preset:"custom"};
+var state={lang:"es",theme:"dark",mode:"normal",growth:25,cc:55,sfs:25,accuracy:96,staff:6,returns:14,day:5,preset:"custom",month:0};
 var PRESETS={
   base:{mode:"normal",growth:0,cc:55,sfs:25,accuracy:96,staff:6,returns:14},
   stress:{mode:"normal",growth:68,cc:55,sfs:25,accuracy:96,staff:6,returns:14},
   balanced:{mode:"normal",growth:35,cc:65,sfs:20,accuracy:98,staff:8,returns:11},
   discount:{mode:"discount",growth:20,cc:55,sfs:15,accuracy:97,staff:10,returns:18},
   accuracy:{mode:"normal",growth:25,cc:55,sfs:30,accuracy:91,staff:6,returns:16},
-  postxmas:{mode:"discount",growth:10,cc:60,sfs:10,accuracy:97,staff:10,returns:24}
+  postxmas:{mode:"discount",growth:10,cc:60,sfs:10,accuracy:97,staff:10,returns:24},
+  season:{mode:"normal",growth:15,cc:55,sfs:20,accuracy:97,staff:7,returns:13},
+  school:{mode:"normal",growth:35,cc:65,sfs:15,accuracy:97,staff:8,returns:12},
+  blackfriday:{mode:"discount",growth:55,cc:60,sfs:15,accuracy:97,staff:11,returns:16},
+  xmas:{mode:"weekend",growth:45,cc:65,sfs:15,accuracy:97,staff:10,returns:12}
 };
 var I18N={
 es:{
@@ -369,7 +477,7 @@ es:{
   modeLabel:"Tipo de semana",modeHint:"Cada tipo de semana se juzga distinto: en rebajas la gente compra más barato, queda menos dinero y se espera más.",
   modes:{normal:"Normal",weekend:"Pico fin de semana",discount:"Rebajas"},
   presetLabel:"Ejemplos",presetHint:"Un toque y todo se recalcula: venta, dinero que queda, carga y hora prometida.",
-  presets:{base:"Base",stress:"Estrés +68% pedidos",balanced:"Con calma y bien hecho",discount:"Rebajas",accuracy:"No sabemos bien qué queda",postxmas:"Post Navidad"},
+  presets:{base:"Base",stress:"Estrés +68% pedidos",balanced:"Con calma y bien hecho",discount:"Rebajas",accuracy:"No sabemos bien qué queda",postxmas:"Post Navidad",season:"Cambio de estación",school:"Vuelta a clases",blackfriday:"Black Friday",xmas:"Navidad"},
   changeLabel:"Qué puedes cambiar",
   changes:{growth:"Más pedidos por internet",cc:"Comprar por internet y recoger en tienda",sfs:"Enviar a casa desde la tienda",accuracy:"Saber bien qué productos quedan",staff:"Personas al día preparando pedidos",returns:"Devoluciones de compras por internet"},
   changeUnits:{growth:"%",cc:"% pedidos",sfs:"% pedidos",accuracy:"%",staff:"pers.",returns:"% pedidos"},
@@ -444,13 +552,83 @@ es:{
   campBig:function(r){return fmtNum(r.storePurchases)+" compras/semana";},
   campBody:function(r){return "Escaparate, cartelería clara de precio y promoción, tallas completas y probadores y cajas sin cola larga: <b>cajas tradicionales y autoservicio supervisado</b>. Si la campaña llena la tienda pero rompe la recogida de pedidos, no está funcionando: se reparte personal antes del pico, no después.";},
   calTitle:"Descuentos del año, planificados",
-  calItems:[["Post Navidad","Devoluciones y cambios separados de la venta nueva; objetivo y equipo propios, no se juzga como semana normal."],
-            ["Rebajas de verano","Precio claro, tallas que se acaban y colas: preparar stock y personal antes de abrir."],
-            ["Vuelta a la rutina","Campaña en tienda y redes a la vez, solo si hay producto y capacidad de recogida."],
+  calItems:[["Post Navidad","Devoluciones y cambios separados de la venta nueva; objetivo y equipo propios."],
+            ["Rebajas","Invierno y verano: precio claro, tallas que se acaban y colas; preparar antes de abrir."],
+            ["Vuelta a clases","Agosto-septiembre: campaña en tienda y redes solo si hay producto y capacidad."],
             ["Black Friday / Navidad","Pico de pedidos: campaña por horas, hora prometida honesta y refuerzo antes del pico."]],
+  yearTitle:"El año completo: cada momento se prepara distinto",
+  yearSub:"Toca un momento y todo el panel se recalcula con ese ejemplo. El objetivo de cada día cambia con el momento: no es lo mismo un martes de rebajas que un sábado de Black Friday.",
+  yearItems:[
+    ["Enero","Post Navidad","Devoluciones y cambios separados de la venta nueva.","postxmas","Objetivo por día: proteger recogida y cambios; sábado, venta nueva sin tapar devoluciones."],
+    ["Febrero","Final de rebajas de invierno","Queda lo último: precio claro y tallas que se acaban.","discount","Objetivo por día: entre semana limpiar bien; fin de semana, colas cortas en cajas."],
+    ["Marzo","Cambio de estación: primavera","Entra lo nuevo y sale lo de invierno; escaparate y tallas completas.","season","Objetivo por día: probar qué se vende antes de empujar redes; sábado manda la tienda."],
+    ["Abril","Entretiempo y Semana Santa","El clima manda: si hace frío vuelve lo de invierno, si calienta, lo ligero.","season","Objetivo por día: revisar el tiempo cada mañana y mover producto y equipo ese mismo día."],
+    ["Mayo","Primavera plena","Venta más estable: buen momento para conteos y dejar el producto bien contado.","balanced","Objetivo por día: cumplir sin prisa y dejar precisión alta para el verano."],
+    ["Junio","Antes de rebajas de verano","Se prepara precio, tallas y equipo antes de que empiece la rebaja.","season","Objetivo por día: dejar todo listo entre semana; el fin de semana ya vende."],
+    ["Julio","Rebajas de verano","Precio claro, colas y tallas que vuelan: personal antes de abrir.","discount","Objetivo por día: sábado pico de tienda; pedidos por internet repartidos por horas valle."],
+    ["Agosto","Vuelta a clases: preparación","Familias preparando el curso y equipo de vacaciones: planificar turnos con tiempo.","school","Objetivo por día: recogida rápida entre semana; no prometer lo que no hay."],
+    ["Septiembre","Vuelta a clases y otoño","Pico de vuelta a la rutina y cambio de estación a la vez.","school","Objetivo por día: lunes a viernes manda la recogida; sábado, tienda llena sin romperla."],
+    ["Octubre","Cambio de estación: otoño-invierno","Entra lo de frío; entretiempo hasta que el clima se decide.","season","Objetivo por día: mover escaparate según el tiempo real, no según el calendario."],
+    ["Noviembre","Black Friday","Pico de pedidos en pocos días: campaña por horas y hora prometida honesta.","blackfriday","Objetivo por día: cada día tiene su techo de pedidos; si se llega, se frena la campaña."],
+    ["Diciembre","Navidad","Tienda llena y pedidos con fecha límite: nadie quiere llegar tarde.","xmas","Objetivo por día: últimos días, recoger en tienda antes que enviar; hora prometida realista."]
+  ],
+  plannedTitle:"Lo planificado: se prepara antes",
+  plannedBody:"Rebajas, vuelta a clases, Black Friday, Navidad y cambios de estación <b>se saben con meses</b>: producto, precio, escaparate, campaña en redes y equipo se dejan listos <b>antes</b> del pico, con objetivo propio por día. Si hay que improvisar en un momento planificado, algo se preparó tarde.",
+  unplannedTitle:"Lo no planificado: se responde el mismo día",
+  unplannedBody:"Clima que cambia de golpe, una campaña que se hace viral, una avería, bajas en el equipo, un proveedor que llega tarde o un evento en la zona. Respuesta: <b>semáforo y acción inmediata</b> — frenar o repartir la campaña, mover equipo a recogida, alargar la hora prometida con honestidad y revisar al cierre. Lo no planificado no cambia el objetivo del mes; cambia el plan del día.",
+  yearNote:"Regla del año: lo planificado se prepara con tiempo y lo no planificado se absorbe el mismo día sin romper la hora prometida ni quemar al equipo. Los objetivos por día de arriba ya cambian con el momento que toques.",
   goalTitle:"Objetivos por día",
   goalBody:"Cada día tiene su objetivo de pedidos y de parte de venta por internet. El sábado no se juzga como un martes; toca un día abajo para ver su carga.",
   goalOrders:"pedidos objetivo",
+  planTitle:"Inventario anual, horas y control del mes",
+  planSub:"Producto en tienda (stock), equipo por franja y revisión mensual, con la venta y la recogida protegidas. Toca un mes y todo el panel se recalcula con ese momento del año.",
+  planKpiStock:"Producto en tienda",planKpiStockSub:function(p){return fmtDec(p.cover)+" semanas de producto al ritmo previsto";},
+  planKpiOnline:"Visible en internet",planKpiOnlineSub:function(units){return fmtNum(units)+" uds. apartadas hoy para pedidos de recogida y envío desde tienda";},
+  planKpiHours:"Horas planificadas del mes",planKpiHoursSub:function(pct){return fmtPct(pct)+" de la plantilla del mes";},
+  planKpiProtected:"Horas protegidas: venta y recogida",planKpiProtectedSub:function(inv){return "Inventario contado: "+fmtNum(inv)+" h en el mes, solo en horas valle";},
+  planFocus:function(y,p){return "<b>"+y[0]+" · "+y[1]+".</b> "+y[2]+" Se entra en el mes con <b>"+fmtNum(p.units)+" uds.</b> en tienda ("+fmtDec(p.cover)+" semanas), conteo de <b>"+fmtNum(p.countRefs)+" referencias/semana</b> y <b>"+fmtNum(p.invHours)+" h/semana</b> de inventario contado. "+y[4];},
+  planYearTitle:"El inventario, mes a mes",
+  planYearSub:"Cuánto producto entra en cada mes, cuánto se cuenta y qué regla protege la venta y la recogida. Las semanas de producto dicen cuánto duraría lo que hay si no llegara nada más.",
+  planYearHead:["Mes","Momento","Producto en tienda","Semanas de producto","Conteo / semana","Inventario / semana","Regla que protege venta y recogida"],
+  planUnits:"uds.",planRefs:"referencias",
+  planRules:["Cambios y devoluciones separados de la venta nueva; conteo fuerte tras la campaña.",
+    "Limpiar lo último sin tapar las tallas que aún venden.",
+    "La entrada nueva se trabaja antes de abrir; escaparate completo el sábado.",
+    "Mover producto según el tiempo real, revisado cada mañana.",
+    "Dejar el producto muy bien contado antes del verano.",
+    "Precio, tallas y equipo listos antes de que empiece la rebaja.",
+    "Nada de conteos en el pico; reponer antes de abrir.",
+    "Vuelta a clases preparada con los turnos de vacaciones ya cerrados.",
+    "Recogida rápida entre semana; tienda protegida el sábado.",
+    "La entrada de frío llega por oleadas, no de golpe.",
+    "Conteo fuerte antes de Black Friday; en el pico, solo vender y entregar.",
+    "Inventario mínimo: vender, recoger y cumplir la hora prometida."],
+  planHoursTitle:"Las horas del día, franja a franja",
+  planHoursSub:function(day){return "Personas en cada franja el "+day+" de la semana simulada, con las horas-persona de cada franja. Toca otro día en «La semana por día» y este reparto se mueve con él.";},
+  planHoursHead:["Franja","Venta y probadores","Cajas tradicionales y autoservicio supervisado","Recogida y preparar pedidos","Inventario, recepción y reposición","Total franja"],
+  planBands:["Antes de abrir","Mañana","Pico de recogida","Valle de tarde","Pico de tienda y recogida","Cierre y reposición"],
+  planHoursTotal:"Total del día",
+  planHoursNote:function(dayH,monthH,invMonth){return "El día suma <b>"+fmtNum(dayH)+" h-persona</b> y el mes, <b>"+fmtNum(monthH)+" h</b> planificadas. Las <b>"+fmtNum(invMonth)+" h</b> de inventario contado del mes ya están dentro de recepción y reposición: no se añaden encima. <b>Mínimos que no se tocan:</b> recogida con al menos 2 personas en el pico, cajas tradicionales abiertas, autoservicio siempre supervisado y nadie contando inventario entre 12:00–14:00 ni 17:00–20:00. Si la hora prometida se pone en riesgo, las horas de inventario se mueven a recogida ese mismo día.";},
+  planControlTitle:"Control del mes: semáforo y corrección",
+  planControlSub:"Lo que se revisa cada mes, con el objetivo, cómo va la semana simulada ahora y qué se corrige si se desvía. Mueve los ajustes de arriba y el semáforo responde.",
+  planControlHead:["Qué se revisa","Objetivo","Ahora (simulado)","Semáforo","Corrección si se desvía"],
+  planInd:{accuracy:"Saber bien qué productos quedan",cancel:"Pedidos cancelados porque el producto no estaba",
+    promise:"Pedidos listos a la hora prometida",wait:"Espera en recogida en el pico",
+    cover:"Semanas de producto en tienda",hours:"Horas pedidas frente a plantilla",
+    aged:"Producto parado más de 8 semanas"},
+  planFix:{accuracy:"Conteo diario de las referencias que más se venden por internet y bloqueo de la última unidad dudosa.",
+    cancel:"Dejar de prometer producto dudoso: mejor una hora honesta que una cancelación.",
+    promise:"Mover horas de inventario a recogida y repartir la campaña fuera del pico.",
+    wait:"Reforzar el mostrador de recogida antes del pico, no cuando ya hay cola.",
+    cover:"Si falta, reponer antes del pico y limitar el envío desde tienda a producto confirmado; si sobra, frenar entradas y limpiar lo parado.",
+    hours:"Refuerzo temporal o derivar pedidos al almacén antes de quemar al equipo.",
+    aged:"Precio claro para limpiar, vuelta al almacén o salida en el siguiente momento planificado."},
+  planStatus:{ok:"Bien",warn:"Vigilar",bad:"Corregir ya"},
+  planCadence:[["Cada mañana","Hora prometida, pedidos apartados y producto dudoso antes de abrir."],
+    ["Cada lunes","Conteo de lo que más se vende, horas de la semana y semanas de producto."],
+    ["Mitad de mes","Si la venta va distinta a lo previsto, se ajustan entradas y horas sin esperar al cierre."],
+    ["Cierre del mes","Precisión, cancelaciones, horas usadas y qué se aprende para el mes siguiente."]],
+  planNote:"Cifras sintéticas de la tienda demo (64 personas): sirven para practicar la planificación, no son datos de ninguna empresa. Tienda e internet comparten el mismo producto: lo que se aparta para un pedido deja de estar disponible en sala, y por eso el conteo y los mínimos de recogida se planifican juntos.",
   footLeft:"Executive Retail Operations Dashboards · Tienda e internet, juntos",footRight:"Datos sintéticos · ES/EN · Claro/oscuro"
 },
 en:{
@@ -462,7 +640,7 @@ en:{
   modeLabel:"Week type",modeHint:"Each week type is judged differently: in sales people pay less, less money is left, and waits are longer.",
   modes:{normal:"Normal",weekend:"Weekend peak",discount:"Sale"},
   presetLabel:"Examples",presetHint:"One tap and everything recalculates: sales, money left, workload and promised time.",
-  presets:{base:"Base",stress:"Stress +68% orders",balanced:"Calm and well done",discount:"Sale week",accuracy:"We do not know what is left",postxmas:"After Christmas"},
+  presets:{base:"Base",stress:"Stress +68% orders",balanced:"Calm and well done",discount:"Sale week",accuracy:"We do not know what is left",postxmas:"After Christmas",season:"Season change",school:"Back to school",blackfriday:"Black Friday",xmas:"Christmas"},
   changeLabel:"What you can change",
   changes:{growth:"More online orders",cc:"Buy online, pick up in store",sfs:"Send home from the store",accuracy:"Knowing exactly what is left",staff:"People per day preparing orders",returns:"Returns of online purchases"},
   changeUnits:{growth:"%",cc:"% orders",sfs:"% orders",accuracy:"%",staff:"people",returns:"% orders"},
@@ -537,13 +715,83 @@ en:{
   campBig:function(r){return fmtNum(r.storePurchases)+" purchases/week";},
   campBody:function(r){return "Window, clear price and promotion signage, full size ranges, and fitting rooms and tills without long queues: <b>traditional tills and supervised self-checkout</b>. If the campaign fills the store but breaks order pickup, it is not working: move people before the peak, not after it.";},
   calTitle:"Planned discounts through the year",
-  calItems:[["After Christmas","Returns and exchanges kept separate from new sales; its own target and team, never judged like a normal week."],
-            ["Summer sale","Clear prices, sizes selling out and queues: prepare stock and people before opening."],
-            ["Back to routine","Store and social campaign together, only if there is stock and pickup capacity."],
+  calItems:[["After Christmas","Returns and exchanges kept separate from new sales; its own target and team."],
+            ["Sales","Winter and summer: clear prices, sizes selling out and queues; prepare before opening."],
+            ["Back to school","August-September: store and social campaign only with stock and capacity."],
             ["Black Friday / Christmas","Order peak: campaign by the hour, an honest promised time, reinforcement before the peak."]],
+  yearTitle:"The full year: each moment is prepared differently",
+  yearSub:"Tap a moment and the whole panel recalculates with that example. Each day's target changes with the moment: a sale Tuesday is not a Black Friday Saturday.",
+  yearItems:[
+    ["January","After Christmas","Returns and exchanges kept separate from new sales.","postxmas","Target by day: protect pickup and exchanges; Saturday, new sales without hiding returns."],
+    ["February","End of the winter sale","The last of it: clear prices and sizes selling out.","discount","Target by day: clear well on weekdays; short till queues at the weekend."],
+    ["March","Season change: spring","The new range arrives, winter leaves; window and full sizes.","season","Target by day: learn what sells before pushing social; Saturday belongs to the store."],
+    ["April","In-between weather and Easter","Weather rules: cold brings winter back, warmth brings light pieces.","season","Target by day: check the weather each morning and move stock and people that same day."],
+    ["May","Full spring","Steadier sales: a good moment for counts and knowing exactly what is left.","balanced","Target by day: deliver calmly and leave accuracy high for summer."],
+    ["June","Before the summer sale","Price, sizes and team prepared before the sale starts.","season","Target by day: get everything ready on weekdays; the weekend already sells."],
+    ["July","Summer sale","Clear prices, queues and sizes flying: people in place before opening.","discount","Target by day: Saturday is the store peak; online orders spread into off-peak hours."],
+    ["August","Back to school: getting ready","Families preparing for term and team on holiday: plan shifts early.","school","Target by day: fast weekday pickup; never promise what is not there."],
+    ["September","Back to school and autumn","Back-to-routine peak and season change at the same time.","school","Target by day: Monday to Friday pickup leads; Saturday, a full store that does not break it."],
+    ["October","Season change: autumn-winter","Cold-weather range arrives; in-between until the weather decides.","season","Target by day: move the window with the real weather, not the calendar."],
+    ["November","Black Friday","Order peak in a few days: campaign by the hour, honest promised time.","blackfriday","Target by day: each day has its order ceiling; reach it and the campaign pauses."],
+    ["December","Christmas","Full store and orders with a deadline: nobody wants to be late.","xmas","Target by day: in the last days, pickup before shipping; a realistic promised time."]
+  ],
+  plannedTitle:"Planned: prepared in advance",
+  plannedBody:"Sales, back to school, Black Friday, Christmas and season changes are <b>known months ahead</b>: stock, price, window, social campaign and team are ready <b>before</b> the peak, with a target for each day. Improvising in a planned moment means something was prepared late.",
+  unplannedTitle:"Unplanned: answered the same day",
+  unplannedBody:"Weather turning suddenly, a campaign going viral, a breakdown, team absence, a late supplier or a local event. Response: <b>traffic light and immediate action</b> — pause or spread the campaign, move people to pickup, lengthen the promised time honestly and review at close. The unplanned does not change the month's target; it changes the day's plan.",
+  yearNote:"Rule of the year: the planned is prepared in good time and the unplanned is absorbed the same day without breaking the promised time or burning out the team. The day targets above already change with the moment you tap.",
   goalTitle:"Targets by day",
   goalBody:"Each day has its own order target and online share target. Saturday is not judged like Tuesday; tap a day below to see its load.",
   goalOrders:"target orders",
+  planTitle:"Annual stock, hours and monthly control",
+  planSub:"Stock in store, people by time band and the monthly review, with selling and pickup protected. Tap a month and the whole panel recalculates for that moment of the year.",
+  planKpiStock:"Stock in store",planKpiStockSub:function(p){return fmtDec(p.cover)+" weeks of stock at the planned pace";},
+  planKpiOnline:"Visible online",planKpiOnlineSub:function(units){return fmtNum(units)+" units set aside today for pickup and ship-from-store orders";},
+  planKpiHours:"Planned hours for the month",planKpiHoursSub:function(pct){return fmtPct(pct)+" of the month's roster";},
+  planKpiProtected:"Protected hours: selling and pickup",planKpiProtectedSub:function(inv){return "Stock counted: "+fmtNum(inv)+" h in the month, off-peak only";},
+  planFocus:function(y,p){return "<b>"+y[0]+" · "+y[1]+".</b> "+y[2]+" The month starts with <b>"+fmtNum(p.units)+" units</b> in store ("+fmtDec(p.cover)+" weeks), counting <b>"+fmtNum(p.countRefs)+" lines/week</b> and <b>"+fmtNum(p.invHours)+" h/week</b> of stock counting. "+y[4];},
+  planYearTitle:"Stock, month by month",
+  planYearSub:"How much stock each month starts with, how much is counted and which rule protects selling and pickup. Weeks of stock say how long what is there would last if nothing else arrived.",
+  planYearHead:["Month","Moment","Stock in store","Weeks of stock","Counting / week","Stock counting / week","Rule that protects selling and pickup"],
+  planUnits:"units",planRefs:"lines",
+  planRules:["Exchanges and returns kept separate from new sales; a strong count after the campaign.",
+    "Clear the last of it without hiding the sizes that still sell.",
+    "New stock is worked before opening; a full window on Saturday.",
+    "Move stock with the real weather, checked each morning.",
+    "Leave stock very well counted before summer.",
+    "Price, sizes and team ready before the sale starts.",
+    "No counting at peak; replenish before opening.",
+    "Back to school prepared with holiday shifts already settled.",
+    "Fast pickup on weekdays; the store protected on Saturday.",
+    "Cold-weather stock arrives in waves, not all at once.",
+    "A strong count before Black Friday; at peak, only sell and hand over.",
+    "Minimum stock counting: sell, hand over pickups and keep the promised time."],
+  planHoursTitle:"The day's hours, band by band",
+  planHoursSub:function(day){return "People in each band on "+day+" of the simulated week, with the person-hours of each band. Tap another day in “The week by day” and this split moves with it.";},
+  planHoursHead:["Band","Selling and fitting rooms","Traditional tills and supervised self-checkout","Pickup and preparing orders","Stock counting, receiving and replenishment","Band total"],
+  planBands:["Before opening","Morning","Pickup peak","Afternoon valley","Store and pickup peak","Close and replenishment"],
+  planHoursTotal:"Day total",
+  planHoursNote:function(dayH,monthH,invMonth){return "The day adds up to <b>"+fmtNum(dayH)+" person-hours</b> and the month to <b>"+fmtNum(monthH)+" h</b> planned. The month's <b>"+fmtNum(invMonth)+" h</b> of stock counting already sit inside receiving and replenishment: they are not added on top. <b>Minimums that are never touched:</b> at least 2 people on pickup at peak, traditional tills open, self-checkout always supervised, and nobody counting stock between 12:00–14:00 or 17:00–20:00. If the promised time is at risk, stock-counting hours move to pickup that same day.";},
+  planControlTitle:"Monthly control: traffic light and correction",
+  planControlSub:"What is reviewed every month, with the target, where the simulated week stands now and what is corrected if it drifts. Move the settings above and the traffic light answers.",
+  planControlHead:["What is reviewed","Target","Now (simulated)","Traffic light","Correction if it drifts"],
+  planInd:{accuracy:"Knowing exactly what is left",cancel:"Orders cancelled because the stock was not there",
+    promise:"Orders ready at the promised time",wait:"Pickup wait at peak",
+    cover:"Weeks of stock in store",hours:"Hours needed against the roster",
+    aged:"Stock sitting for more than 8 weeks"},
+  planFix:{accuracy:"Count the lines that sell most online every day and block the doubtful last unit.",
+    cancel:"Stop promising doubtful stock: an honest time beats a cancellation.",
+    promise:"Move stock-counting hours to pickup and spread the campaign away from the peak.",
+    wait:"Reinforce the pickup desk before the peak, not once the queue is there.",
+    cover:"If short, replenish before the peak and limit ship-from-store to confirmed stock; if over, slow arrivals and clear what is sitting.",
+    hours:"Temporary reinforcement or route orders to the warehouse before burning out the team.",
+    aged:"Clear pricing to clear it, return to warehouse, or exit at the next planned moment."},
+  planStatus:{ok:"Good",warn:"Watch",bad:"Correct now"},
+  planCadence:[["Every morning","Promised time, orders set aside and doubtful stock before opening."],
+    ["Every Monday","Count of what sells most, the week's hours and weeks of stock."],
+    ["Mid-month","If sales run differently from plan, arrivals and hours adjust without waiting for month end."],
+    ["Month end","Accuracy, cancellations, hours used and what is learned for next month."]],
+  planNote:"Synthetic figures for the demo store (64 people): they are for practising the planning, not data from any company. Store and online share the same stock: what is set aside for an order is no longer available on the floor, which is why counting and the pickup minimums are planned together.",
   footLeft:"Executive Retail Operations Dashboards · Store and online, together",footRight:"Synthetic data · ES/EN · Light/dark"
 }};
 function L(){return I18N[state.lang];}
@@ -607,6 +855,110 @@ function rankedActions(r){
     var a=l.actions[c.key];
     return {rank:i+1,cause:a.cause(r),action:a.action(r),result:a.result(r,c.v)};});
 }
+function fmtPeople(v){return v%1===0?String(v):fmtDec(v);}
+function selectMonth(i){
+  state.month=i;
+  var k=L().yearItems[i][3],p=PRESETS[k];
+  if(p){for(var kk in p)state[kk]=p[kk];state.preset=k;}
+  render();
+}
+function renderPlan(r){
+  var l=L(),p=PLAN_MONTHS[state.month],y=l.yearItems[state.month];
+  var days=DAYS_IN_MONTH[state.month],weeksInMonth=days/7;
+  var monthHours=r.totalHours*weeksInMonth;
+  var rosterMonth=BASE.rosterHours*weeksInMonth;
+  var invMonth=p.invHours*weeksInMonth;
+  var protectedWeek=r.tasks.filter(function(t){
+    return ["selling","fitting","tills","selfco","omni"].indexOf(t.key)>=0;
+  }).reduce(function(a,t){return a+t.hours;},0);
+  var setAsideToday=(r.cc+r.sfs)*2.6/7*DAY_ONLINE[state.day];
+  el("planTitle").textContent=l.planTitle;el("planSub").textContent=l.planSub;
+  el("planMonths").innerHTML=l.yearItems.map(function(yy,i){
+    return '<button data-plan-month="'+i+'" aria-pressed="'+(state.month===i)+'">'+yy[0]+'</button>';}).join("");
+  var kpis=[
+    {lab:l.planKpiStock,val:fmtNum(p.units)+" "+l.planUnits,sub:l.planKpiStockSub(p)},
+    {lab:l.planKpiOnline,val:fmtPct(p.onlineRefs),sub:l.planKpiOnlineSub(setAsideToday)},
+    {lab:l.planKpiHours,val:fmtNum(monthHours)+" h",sub:l.planKpiHoursSub(monthHours/rosterMonth*100)},
+    {lab:l.planKpiProtected,val:fmtNum(protectedWeek*weeksInMonth)+" h",sub:l.planKpiProtectedSub(invMonth)}
+  ];
+  el("planKpis").innerHTML=kpis.map(function(k){
+    return '<div class="plan-kpi"><div class="k-label">'+k.lab+'</div><div class="k-value">'+k.val+'</div><div class="k-sub">'+k.sub+'</div></div>';}).join("");
+  el("planFocus").innerHTML=l.planFocus(y,p);
+  el("planYearTitle").textContent=l.planYearTitle;el("planYearSub").textContent=l.planYearSub;
+  el("planYear").innerHTML='<table class="plan-table"><thead><tr>'+l.planYearHead.map(function(h,i){
+      return '<th'+(i>=2&&i<=5?' class="num"':"")+'>'+h+'</th>';}).join("")+'</tr></thead><tbody>'+
+    PLAN_MONTHS.map(function(m,i){
+      return '<tr'+(state.month===i?' class="sel"':"")+'><td><button class="month-btn" data-plan-month="'+i+'" aria-pressed="'+(state.month===i)+'">'+l.yearItems[i][0]+'</button></td>'+
+        '<td><b>'+l.yearItems[i][1]+'</b></td><td class="num">'+fmtNum(m.units)+' '+l.planUnits+'</td>'+
+        '<td class="num">'+fmtDec(m.cover)+'</td><td class="num">'+fmtNum(m.countRefs)+' '+l.planRefs+'</td>'+
+        '<td class="num">'+fmtNum(m.invHours)+' h</td><td>'+l.planRules[i]+'</td></tr>';}).join("")+
+    '</tbody></table>';
+  /* Hours by band, scaled so the day reconciles with the workload section. */
+  el("planHoursTitle").textContent=l.planHoursTitle;
+  el("planHoursSub").textContent=l.planHoursSub(l.days[state.day]);
+  var baseDay=PLAN_BANDS.reduce(function(a,b){return a+b[1]*(b[2]+b[3]+b[4]+b[5]);},0);
+  var targetDay=r.totalHours/7*DAY_ONLINE[state.day];
+  var scale=targetDay/baseDay;
+  var bands=PLAN_BANDS.map(function(b,i){
+    var people=b.slice(2).map(function(v,j){
+      if(v===0)return 0;
+      var min=j===2&&(i===2||i===4)?2:1;
+      return Math.max(min,Math.round(v*scale*2)/2);
+    });
+    return {time:b[0],hours:b[1],people:people,
+      total:b[1]*people.reduce(function(a,v){return a+v;},0)};
+  });
+  var dayTotal=bands.reduce(function(a,b){return a+b.total;},0);
+  var adjust=Math.round((targetDay-dayTotal)/bands[4].hours*2)/2;
+  if(bands[4].people[0]+adjust>=4){
+    bands[4].people[0]+=adjust;bands[4].total+=adjust*bands[4].hours;dayTotal+=adjust*bands[4].hours;
+  }
+  var colTotals=[0,1,2,3].map(function(j){
+    return bands.reduce(function(a,b){return a+b.hours*b.people[j];},0);});
+  el("planHours").innerHTML='<table class="plan-table"><thead><tr>'+l.planHoursHead.map(function(h,i){
+      return '<th'+(i>0?' class="num"':"")+'>'+h+'</th>';}).join("")+'</tr></thead><tbody>'+
+    bands.map(function(b,i){
+      return '<tr><td><b>'+b.time+'</b><br>'+l.planBands[i]+'</td>'+
+        b.people.map(function(v){return '<td class="num">'+fmtPeople(v)+'</td>';}).join("")+
+        '<td class="num"><b>'+fmtDec(b.total)+' h</b></td></tr>';}).join("")+
+    '<tr class="total"><td>'+l.planHoursTotal+'</td>'+
+      colTotals.map(function(v){return '<td class="num">'+fmtDec(v)+' h</td>';}).join("")+
+      '<td class="num">'+fmtDec(dayTotal)+' h</td></tr></tbody></table>';
+  el("planHoursNote").innerHTML=l.planHoursNote(dayTotal,monthHours,invMonth);
+  /* Monthly control: target, simulated now, traffic light, correction. */
+  el("planControlTitle").textContent=l.planControlTitle;el("planControlSub").textContent=l.planControlSub;
+  var weeklyUnits=r.storePurchases*1.8+r.fulfilled*2.6;
+  var coverNow=p.units/weeklyUnits;
+  var cancelPct=r.onlineOrders?r.cancelled/r.onlineOrders*100:0;
+  function st(level){return '<span class="st '+level+'"><i></i>'+l.planStatus[level==="ok"?"ok":level==="warn"?"warn":"bad"]+'</span>';}
+  var rows=[
+    {key:"accuracy",target:"≥ "+fmtPct(98),now:fmtPct(state.accuracy),
+      level:state.accuracy>=98?"ok":state.accuracy>=96?"warn":"bad"},
+    {key:"cancel",target:"≤ "+fmtPct(0.5),now:fmtPct(cancelPct),
+      level:cancelPct<=0.5?"ok":cancelPct<=1.5?"warn":"bad"},
+    {key:"promise",target:"≥ "+fmtPct(r.mode.promiseTarget),now:fmtPct(r.promise),
+      level:r.promise>=r.mode.promiseTarget?"ok":r.promise>=r.mode.promiseTarget-3?"warn":"bad"},
+    {key:"wait",target:"≤ "+r.mode.waitTarget+" min",now:fmtDec(r.wait)+" min",
+      level:r.wait<=r.mode.waitTarget?"ok":r.wait<=r.mode.waitTarget+2?"warn":"bad"},
+    {key:"cover",target:fmtDec(p.cover)+" ± "+fmtDec(0.4),now:fmtDec(coverNow),
+      level:Math.abs(coverNow-p.cover)<=0.4?"ok":Math.abs(coverNow-p.cover)<=0.8?"warn":"bad"},
+    {key:"hours",target:"≤ "+fmtPct(100),now:fmtPct(r.rosterUtil*100),
+      level:r.rosterUtil<=0.97?"ok":r.rosterUtil<=1.03?"warn":"bad"},
+    {key:"aged",target:"≤ "+fmtPct(12),now:fmtPct(p.aged),
+      level:p.aged<=12?"ok":p.aged<=15?"warn":"bad"}
+  ];
+  el("planControl").innerHTML='<table class="plan-table"><thead><tr>'+l.planControlHead.map(function(h,i){
+      return '<th'+(i===1||i===2?' class="num"':"")+'>'+h+'</th>';}).join("")+'</tr></thead><tbody>'+
+    rows.map(function(x){
+      return '<tr><td><b>'+l.planInd[x.key]+'</b></td><td class="num">'+x.target+'</td>'+
+        '<td class="num">'+x.now+'</td><td>'+st(x.level)+'</td><td>'+l.planFix[x.key]+'</td></tr>';}).join("")+
+    '</tbody></table>';
+  el("planCadence").innerHTML=l.planCadence.map(function(c){
+    return '<div><b>'+c[0]+'</b>'+c[1]+'</div>';}).join("");
+  el("planNote").textContent=l.planNote;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-plan-month]"),function(b){
+    b.addEventListener("click",function(){selectMonth(parseInt(b.getAttribute("data-plan-month"),10));});});
+}
 function render(keepControls){
   var l=L(),r=simulate(state);
   document.documentElement.lang=state.lang;
@@ -654,6 +1006,15 @@ function render(keepControls){
       return '<div class="'+(i===calOn?"on":"")+'"><b>'+c[0]+'</b>'+c[1]+'</div>';}).join("")+'</div></article>'+
     '<article class="today-card"><h3>'+l.goalTitle+'</h3><p>'+l.goalBody+'</p>'+l.days.map(function(d,i){
       return '<div class="goal-row'+(state.day===i?" sel":"")+'"><span>'+d+'</span><span>'+fmtNum(r.onlineOrders*DAY_ONLINE[i]/7)+' '+l.goalOrders+'</span><span class="num">'+(r.mode.targetShare+DAY_SHARE_ADJ[i])+'%</span></div>';}).join("")+'</article>';
+  el("yearTitle").textContent=l.yearTitle;el("yearSub").textContent=l.yearSub;
+  el("yearGrid").innerHTML=l.yearItems.map(function(y,i){
+    return '<button class="year-card" data-year="'+y[3]+'" data-month="'+i+'" aria-pressed="'+(state.month===i)+'"><span class="y-month">'+y[0]+'</span><b>'+y[1]+'</b>'+y[2]+'<span class="y-day">'+y[4]+'</span></button>';}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-year]"),function(b){
+    b.addEventListener("click",function(){selectMonth(parseInt(b.getAttribute("data-month"),10));});});
+  el("plannedTitle").textContent=l.plannedTitle;el("plannedBody").innerHTML=l.plannedBody;
+  el("unplannedTitle").textContent=l.unplannedTitle;el("unplannedBody").innerHTML=l.unplannedBody;
+  el("yearNote").textContent=l.yearNote;
+  renderPlan(r);
   el("mixTitle").textContent=l.mixTitle;el("mixSub").textContent=l.mixSub;
   var onlinePurchase=r.mode.onlinePurchase,retShare=r.fulfilled?r.returns/r.fulfilled:0;
   var rows=[

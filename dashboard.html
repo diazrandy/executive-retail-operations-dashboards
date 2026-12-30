@@ -539,6 +539,18 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
   .obj-day .oval{font-size:.6rem}
   .obj-day .olab{font-size:.72rem}
 }
+.moment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.moment-grid .tramo .idx{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--teal);font-size:.86rem}
+.weight-row{display:grid;grid-template-columns:1fr 110px 44px;gap:10px;align-items:center;margin:10px 0;font-size:.93rem}
+.weight-row .track{height:16px}
+.weight-row .amt{font-family:"JetBrains Mono",monospace;font-weight:700;text-align:right}
+.alert-rows{display:grid;gap:0;margin-top:8px}
+.alert-row{display:grid;grid-template-columns:1.1fr 1.5fr 1.4fr;gap:12px;padding:11px 6px;border-bottom:1px solid var(--line);font-size:.93rem;line-height:1.5}
+.alert-row:last-child{border-bottom:0}
+.alert-row b{color:var(--ink)}
+.alert-row span{color:var(--muted)}
+@media (max-width:900px){.moment-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.moment-grid{grid-template-columns:1fr}.alert-row{grid-template-columns:1fr;gap:3px}.weight-row{grid-template-columns:1fr 70px 40px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
@@ -741,6 +753,60 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
     </div></details>
   </section>
 
+
+  <details class="layer" id="anoComercial"><summary><span data-i18n="layerYearCal">El año comercial, momento a momento</span><span class="sub" data-i18n="layerYearCalSub">calendario, objetivo según momento, redes, variabilidad y stock</span><span class="chev">›</span></summary><div class="layer-body">
+  <section class="panel" data-i18n-aria="ariaYearCal" aria-label="Calendario comercial anual y KPIs por momento">
+    <h2 data-i18n="yearCalH2">¿Qué toca mirar según el momento del año?</h2>
+    <p class="desc" data-i18n="yearCalDesc">El objetivo de cada día no es plano: <b>mismo día del año pasado (LY) + 3&nbsp;%</b>, ajustado por el <b>peso del día</b> (un sábado vale más que un lunes) y por el <b>momento comercial</b> (estaciones, rebajas, vuelta a clases, Black Friday, Navidad…). El índice orientativo sale del modelo sintético de esta página: día medio del año = 100.</p>
+    <div class="moment-grid">
+      <article class="tramo"><div class="idx" data-i18n="mom1when">Ene</div><h4 data-i18n="mom1h">Post Navidad y rebajas de invierno</h4><p data-i18n="mom1p">Devoluciones y cambios suben; entra gente buscando precio. Mira: <b>conversión</b> (de cada 100 que entran, cuántos compran) y <b>ticket</b> (cuánto gasta cada compra), que suele bajar.</p><p class="staff" data-i18n="mom1s">Objetivo del día: índice 92 (día medio = 100). Stock: salida de invierno; alerta si queda mucho producto parado tras rebajas.</p></article>
+      <article class="tramo"><div class="idx" data-i18n="mom2when">Feb–Mar</div><h4 data-i18n="mom2h">Nueva temporada de primavera</h4><p data-i18n="mom2p">Llega producto nuevo a precio completo. Mira: <b>UPT</b> (prendas por compra) y conversión en novedades.</p><p class="staff" data-i18n="mom2s">Objetivo: índice 80–95, días tranquilos para preparar. Stock: entrada de temporada; alerta si falta talla del producto héroe.</p></article>
+      <article class="tramo"><div class="idx" data-i18n="mom3when">Abr–May</div><h4 data-i18n="mom3h">Entretiempo</h4><p data-i18n="mom3p">El clima manda: una semana fría frena la primavera. Mira el <b>tráfico</b> (gente que entra) antes de juzgar al equipo.</p><p class="staff" data-i18n="mom3s">Objetivo: índice 98–102. Stock: cobertura justa, sin llenar de más; alerta si se acumula lo que no rota.</p></article>
+      <article class="tramo"><div class="idx" data-i18n="mom4when">Jun–Jul</div><h4 data-i18n="mom4h">Rebajas de verano</h4><p data-i18n="mom4p">Mucho tráfico, ticket más bajo, compra rápida. Mira conversión y <b>rotura</b> (quedarse sin talla o sin producto).</p><p class="staff" data-i18n="mom4s">Objetivo: índice 106–110. Stock: salida de verano; alerta si el héroe se agota la primera semana.</p></article>
+      <article class="tramo"><div class="idx" data-i18n="mom5when">Ago</div><h4 data-i18n="mom5h">Preparación de la vuelta</h4><p data-i18n="mom5p">Mes flojo en tienda, clave en almacén: se prepara otoño y vuelta a clases. Mira cobertura entrante, no solo ventas.</p><p class="staff" data-i18n="mom5s">Objetivo: índice 86. Stock: recepción y orden; alerta si septiembre llega sin tallas completas.</p></article>
+      <article class="tramo"><div class="idx" data-i18n="mom6when">Sep</div><h4 data-i18n="mom6h">Vuelta a clases y rutina</h4><p data-i18n="mom6p">Vuelve la rutina: familias y compras con lista. Mira UPT y conversión en básicos; el sábado recupera peso.</p><p class="staff" data-i18n="mom6s">Objetivo: índice 99 y subiendo. Stock: básicos completos; alerta si falta lo de la lista (talla, color, pack).</p></article>
+      <article class="tramo"><div class="idx" data-i18n="mom7when">Oct</div><h4 data-i18n="mom7h">Otoño pleno, antesala</h4><p data-i18n="mom7p">Temporada a precio completo y primeras compras anticipadas. Mira ticket y segunda prenda.</p><p class="staff" data-i18n="mom7s">Objetivo: índice 105. Stock: construir cobertura para noviembre; alerta si el héroe ya va justo.</p></article>
+      <article class="tramo"><div class="idx" data-i18n="mom8when">Nov</div><h4 data-i18n="mom8h">Black Friday</h4><p data-i18n="mom8p">El pico de pedidos y de tienda: tráfico alto, decisión rápida. Mira conversión por hora y pedidos atribuidos a campaña.</p><p class="staff" data-i18n="mom8s">Objetivo: índice 112, con días pico muy por encima. Stock: llenar antes; alerta roja si hay rotura en hora pico.</p></article>
+      <article class="tramo"><div class="idx" data-i18n="mom9when">Dic</div><h4 data-i18n="mom9h">Navidad (y post Navidad)</h4><p data-i18n="mom9p">Diciembre manda; tras el 25, cambios y devoluciones. Mira ritmo por hora y, luego, devoluciones sobre ventas.</p><p class="staff" data-i18n="mom9s">Objetivo: el más alto del año (ver meta de diciembre arriba). Stock: cobertura para el pico y plan de salida en enero.</p></article>
+    </div>
+    <p class="meaning" data-i18n="yearCalMeaning"><b>Qué significa esto:</b> un lunes de febrero y un sábado de Black Friday no se juzgan con la misma vara. Primero el momento, luego el día de la semana, y recién ahí el número: así el objetivo es exigente pero justo.</p>
+  </section>
+
+  <div class="grid2" style="margin-top:14px">
+    <section class="panel" data-i18n-aria="ariaSocial" aria-label="Marketing en redes medido por pedidos">
+      <h2 data-i18n="socialH2">Redes sociales: pesan los pedidos, no los likes</h2>
+      <p class="desc" data-i18n="socialDesc">Un like es un termómetro, no una venta. El KPI que manda es cuántos <b>pedidos</b> trae la campaña (online y recogida en tienda) y cuánta gente entra a tienda y compra tras verla. Ponderación de ejemplo para leer una campaña:</p>
+      <div class="weight-row"><span data-i18n="wOrders">Pedidos atribuidos a la campaña</span><span class="track"><span class="fill" style="display:block;width:100%;background:var(--teal)"></span></span><span class="amt">50&nbsp;%</span></div>
+      <div class="weight-row"><span data-i18n="wVisits">Visitas a tienda que terminan en compra</span><span class="track"><span class="fill" style="display:block;width:60%;background:var(--blue)"></span></span><span class="amt">30&nbsp;%</span></div>
+      <div class="weight-row"><span data-i18n="wTicket">Ticket del pedido (cuánto gasta)</span><span class="track"><span class="fill" style="display:block;width:24%;background:var(--green)"></span></span><span class="amt">12&nbsp;%</span></div>
+      <div class="weight-row"><span data-i18n="wLikes">Likes, guardados y comentarios</span><span class="track"><span class="fill" style="display:block;width:16%;background:var(--violet)"></span></span><span class="amt">8&nbsp;%</span></div>
+      <p class="meaning" data-i18n="socialMeaning"><b>Y en tienda física manda lo mismo:</b> escaparate que hace entrar, probadores sin espera, tallas disponibles y caja ágil (cajas tradicionales + autoservicio supervisado). Si la campaña trae pedidos pero la tienda no tiene stock o talla, el KPI se cae igual: redes y tienda se leen juntas.</p>
+    </section>
+
+    <section class="panel" data-i18n-aria="ariaVar" aria-label="Variabilidad planificada y no planificada">
+      <h2 data-i18n="varH2">Variabilidad: lo previsto y lo imprevisto</h2>
+      <p class="desc" data-i18n="varDesc">No toda desviación es un error del equipo. Se separa en dos:</p>
+      <div class="alert-rows">
+        <div class="alert-row"><b data-i18n="varPlanH">Planificada</b><span data-i18n="varPlanP">Calendario comercial, rebajas, campañas, cambio de temporada, festivos y puentes. Ya está dentro del objetivo ajustado, de los turnos y del stock.</span><span data-i18n="varPlanK">KPI: cumplir el objetivo ajustado del momento, no el de un día medio.</span></div>
+        <div class="alert-row"><b data-i18n="varUnplanH">No planificada</b><span data-i18n="varUnplanP">Clima extremo, obra en la calle, caída de sistemas, ausencia clave o un producto que se viraliza. No estaba en el objetivo.</span><span data-i18n="varUnplanK">KPI: desviación explicada + ritmo recalculado para las horas/días que quedan, con nota para el año que viene.</span></div>
+      </div>
+      <p class="meaning" data-i18n="varMeaning"><b>Regla práctica:</b> lo planificado se prepara antes (equipo, stock, escaparate); lo no planificado se gestiona en el día (recalcular ritmo, mover equipo a la hora pico) y se anota. Mezclarlos castiga o premia sin motivo.</p>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:14px" data-i18n-aria="ariaStock" aria-label="Planificación anual de inventario y alertas de stock por momento">
+    <h2 data-i18n="stockH2">Inventario anual: stock justo para cada momento</h2>
+    <p class="desc" data-i18n="stockDesc">Tres palabras en fácil: <b>cobertura</b> = semanas que dura el stock al ritmo actual; <b>rotura</b> = quedarse sin talla o sin producto héroe; <b>stock parado</b> = producto que no rota y ocupa sitio y dinero. La alerta cambia según el momento:</p>
+    <div class="alert-rows">
+      <div class="alert-row"><b data-i18n="st1h">Antes del pico</b><span data-i18n="st1p">Black Friday y Navidad: llenar cobertura del héroe y tallas completas con semanas de antelación.</span><span data-i18n="st1k">Alerta si la cobertura del héroe no cubre el pico previsto.</span></div>
+      <div class="alert-row"><b data-i18n="st2h">En rebajas</b><span data-i18n="st2p">Enero y julio: el objetivo es salir de la temporada, no guardar para después.</span><span data-i18n="st2k">Alerta si al cerrar rebajas queda stock parado de temporada.</span></div>
+      <div class="alert-row"><b data-i18n="st3h">Cambio de temporada</b><span data-i18n="st3p">Primavera y otoño/vuelta a clases: entra lo nuevo sin que lo anterior bloquee planta ni almacén.</span><span data-i18n="st3k">Alerta si falta talla de lo nuevo o sobra lo anterior en planta.</span></div>
+      <div class="alert-row"><b data-i18n="st4h">Post Navidad</b><span data-i18n="st4p">Devoluciones y cambios vuelven a planta el mismo día, listos para rebajas.</span><span data-i18n="st4k">Alerta si lo devuelto se acumula sin salir a planta.</span></div>
+    </div>
+    <p class="meaning" data-i18n="stockMeaning"><b>Qué significa esto:</b> el stock es un KPI comercial, no solo de almacén: sin talla no hay conversión, y con stock parado no hay sitio ni dinero para la temporada que vende.</p>
+  </section>
+  </div></details>
+
   <h2 class="section-title" id="resumen" data-i18n="resumenTitle">El trimestre en 4 números</h2>
   <p class="section-sub" data-i18n="resumenSub">Elige sección y periodo; todo se recalcula.</p>
   <nav class="filters" data-i18n-aria="ariaFilters" aria-label="Filtros del dashboard">
@@ -767,7 +833,7 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
     <div class="item"><span class="lab" data-i18n="stripTrans">Compras hechas</span><span class="val" id="sTrans">—</span></div>
     <div class="item"><span class="lab" data-i18n="stripUnits">Prendas/productos vendidos</span><span class="val" id="sUnits">—</span></div>
   </section>
-  <details class="layer"><summary><span data-i18n="layerGlossary">Glosario en fácil</span><span class="sub" data-i18n="layerGlossarySub">conversión, ticket, UPT, LY…</span><span class="chev">›</span></summary><div class="layer-body">
+  <details class="layer"><summary><span data-i18n="layerGlossary">Glosario en fácil</span><span class="sub" data-i18n="layerGlossarySub">conversión, ticket, UPT, LY, cobertura…</span><span class="chev">›</span></summary><div class="layer-body">
 
   <section class="glossary" data-i18n-aria="ariaGlossary" aria-label="Palabras de tienda, explicadas en fácil">
     <div data-i18n="gloss1"><b>Conversión</b> = de cada 100 personas que entran, cuántas compran.</div>
@@ -776,6 +842,9 @@ h1{font-size:clamp(1.5rem,3vw,2.05rem)}
     <div data-i18n="gloss4"><b>Tráfico</b> = cuánta gente entra en la tienda.</div>
     <div data-i18n="gloss5"><b>LY</b> = el mismo día del año pasado (<i>last year</i>).</div>
     <div data-i18n="gloss6"><b>Meta</b> = lo que hay que vender hoy: LY + 3&nbsp;%.</div>
+    <div data-i18n="gloss7"><b>Peso del día / momento</b> = cuánto vale ese día frente a un día medio (sábado y Black Friday pesan más).</div>
+    <div data-i18n="gloss8"><b>Cobertura</b> = semanas que dura el stock; <b>rotura</b> = quedarse sin talla o sin producto héroe.</div>
+    <div data-i18n="gloss9"><b>Pedido atribuido</b> = compra online o recogida en tienda que viene de una campaña; pesa más que un like.</div>
   </section></div></details>
   <details class="layer" id="graficos"><summary><span data-i18n="layerCharts">Gráficos y comparativa por sección</span><span class="sub" data-i18n="layerChartsSub">tendencia, días, secciones</span><span class="chev">›</span></summary><div class="layer-body">
   <div class="grid2">
@@ -1076,7 +1145,87 @@ var I18N_EN = {
   ariaGlossary:"Store words, explained simply",
   ariaTrend:"Daily sales trend chart",
   ariaScatter:"Scatter chart of conversion against average ticket by department",
-  ariaSim:"Trading simulator", ariaMethod:"Methodology"
+  ariaSim:"Trading simulator", ariaMethod:"Methodology",
+  layerYearCal:"The trading year, moment by moment",
+  layerYearCalSub:"calendar, target by moment, social, variability and stock",
+  ariaYearCal:"Annual trading calendar and KPIs by moment",
+  yearCalH2:"What should we watch at each moment of the year?",
+  yearCalDesc:"Each day's target is not flat: <b>same day last year (LY) + 3%</b>, adjusted by the <b>day's weight</b> (a Saturday is worth more than a Monday) and by the <b>trading moment</b> (seasons, sales, back-to-school, Black Friday, Christmas…). The indicative index comes from this page's synthetic model: average day of the year = 100.",
+  yearCalMeaning:"<b>What this means:</b> a February Monday and a Black Friday Saturday are not judged with the same ruler. Moment first, then day of the week, then the number: that keeps the target demanding but fair.",
+  ariaSocial:"Social marketing measured by orders",
+  socialH2:"Social media: orders carry the weight, not likes",
+  socialDesc:"A like is a thermometer, not a sale. The KPI that rules is how many <b>orders</b> the campaign brings (online and click-and-collect) and how many people come into store and buy after seeing it. Example weighting for reading a campaign:",
+  wOrders:"Orders attributed to the campaign",
+  wVisits:"Store visits that end in a purchase",
+  wTicket:"Order ticket (how much it spends)",
+  wLikes:"Likes, saves and comments",
+  socialMeaning:"<b>And in the physical store the same applies:</b> a window that pulls people in, no fitting-room queue, sizes available and a fast till (traditional tills + supervised self-service). If the campaign brings orders but the store has no stock or size, the KPI drops just the same: social and store are read together.",
+  ariaVar:"Planned and unplanned variability",
+  varH2:"Variability: the foreseen and the unforeseen",
+  varDesc:"Not every deviation is the team's fault. It splits in two:",
+  varPlanH:"Planned",
+  varPlanP:"Trading calendar, sales, campaigns, season change, holidays and long weekends. Already inside the adjusted target, the rota and the stock.",
+  varPlanK:"KPI: hit the moment's adjusted target, not an average day's.",
+  varUnplanH:"Unplanned",
+  varUnplanP:"Extreme weather, roadworks outside, system outage, a key absence, or a product going viral. It was not in the target.",
+  varUnplanK:"KPI: explained deviation + pace recalculated for the hours/days left, with a note for next year.",
+  varMeaning:"<b>Practical rule:</b> the planned is prepared beforehand (team, stock, window); the unplanned is managed on the day (recalculate pace, move the team to peak hour) and written down. Mixing them punishes or rewards for no reason.",
+  ariaStock:"Annual inventory planning and stock alerts by moment",
+  stockH2:"Annual inventory: the right stock for each moment",
+  stockDesc:"Three words in plain terms: <b>cover</b> = weeks the stock lasts at the current pace; <b>stock-out</b> = running out of a size or the hero product; <b>dead stock</b> = product that doesn't rotate and takes up space and money. The alert changes with the moment:",
+  st1h:"Before the peak",
+  st1p:"Black Friday and Christmas: build hero cover and full sizes weeks ahead.",
+  st1k:"Alert if hero cover doesn't cover the expected peak.",
+  st2h:"In the sales",
+  st2p:"January and July: the goal is exiting the season, not keeping it for later.",
+  st2k:"Alert if dead season stock remains when the sales close.",
+  st3h:"Season change",
+  st3p:"Spring and autumn/back-to-school: the new comes in without the old blocking shop floor or stockroom.",
+  st3k:"Alert if new lines lack sizes or old stock crowds the floor.",
+  st4h:"Post-Christmas",
+  st4p:"Returns and exchanges go back to the floor the same day, ready for the sales.",
+  st4k:"Alert if returns pile up without reaching the floor.",
+  stockMeaning:"<b>What this means:</b> stock is a trading KPI, not just a stockroom one: no size, no conversion; dead stock, no space or money for the season that sells.",
+  gloss7:"<b>Day / moment weight</b> = how much that day is worth vs. an average day (Saturday and Black Friday weigh more).",
+  gloss8:"<b>Cover</b> = weeks the stock lasts; <b>stock-out</b> = running out of a size or the hero product.",
+  gloss9:"<b>Attributed order</b> = online purchase or store collection coming from a campaign; it weighs more than a like.",
+  layerGlossarySub:"conversion, ticket, UPT, LY, cover…",
+  mom1when:"Jan",
+  mom1h:"Post-Christmas and winter sales",
+  mom1p:"Returns and exchanges rise; people come in hunting for price. Watch: <b>conversion</b> (out of every 100 who come in, how many buy) and <b>ticket</b> (how much each purchase spends), which usually drops.",
+  mom1s:"Day target: index 92 (average day = 100). Stock: winter exit; alert if lots of product is left sitting after the sales.",
+  mom2when:"Feb–Mar",
+  mom2h:"New spring season",
+  mom2p:"New full-price product lands. Watch: <b>UPT</b> (items per purchase) and conversion on new lines.",
+  mom2s:"Target: index 80–95, quiet days to prepare. Stock: season intake; alert if the hero product is missing sizes.",
+  mom3when:"Apr–May",
+  mom3h:"Mid-season",
+  mom3p:"Weather rules: a cold week stalls spring. Watch <b>footfall</b> (people coming in) before judging the team.",
+  mom3s:"Target: index 98–102. Stock: just-enough cover, don't overfill; alert if slow stock piles up.",
+  mom4when:"Jun–Jul",
+  mom4h:"Summer sales",
+  mom4p:"High footfall, lower ticket, fast decisions. Watch conversion and <b>stock-outs</b> (running out of a size or product).",
+  mom4s:"Target: index 106–110. Stock: summer exit; alert if the hero sells out in week one.",
+  mom5when:"Aug",
+  mom5h:"Getting ready for the return",
+  mom5p:"Quiet month in store, key month in the stockroom: autumn and back-to-school are prepared. Watch incoming cover, not just sales.",
+  mom5s:"Target: index 86. Stock: intake and order; alert if September arrives without full sizes.",
+  mom6when:"Sep",
+  mom6h:"Back to school and routine",
+  mom6p:"Routine returns: families and list-based shopping. Watch UPT and conversion on basics; Saturday regains weight.",
+  mom6s:"Target: index 99 and rising. Stock: basics complete; alert if list items are missing (size, colour, pack).",
+  mom7when:"Oct",
+  mom7h:"Full autumn, the run-up",
+  mom7p:"Full-price season and first early purchases. Watch ticket and the second item.",
+  mom7s:"Target: index 105. Stock: build cover for November; alert if the hero is already tight.",
+  mom8when:"Nov",
+  mom8h:"Black Friday",
+  mom8p:"The peak for orders and store alike: high footfall, fast decisions. Watch conversion by hour and campaign-attributed orders.",
+  mom8s:"Target: index 112, with peak days far above. Stock: fill up beforehand; red alert on a stock-out at peak hour.",
+  mom9when:"Dec",
+  mom9h:"Christmas (and post-Christmas)",
+  mom9p:"December rules; after the 25th, exchanges and returns. Watch pace by hour and, later, returns over sales.",
+  mom9s:"Target: the highest of the year (see December target above). Stock: cover for the peak and an exit plan in January."
 };
 /* Guardar el español original de cada texto fijo */
 document.querySelectorAll("[data-i18n]").forEach(function(elm){ elm.dataset.esText = elm.innerHTML; });
@@ -2440,8 +2589,8 @@ function renderYear(m){
       +'<div class="track2" style="height:'+h+'px"><div class="fill2" style="height:'+fillH+'px"></div></div>'
       +'<span class="ylab">'+(LANG==="es"?mo.es:mo.en)+'</span></div>';
   }).join("");
-  el("yearNote").innerHTML=L("<b>Meses clave:</b> diciembre manda (Navidad), seguido de noviembre (Black Friday) y julio (rebajas); enero también suma con rebajas. La barra clara es la meta del mes y el relleno, lo acumulado: en diciembre solo va hasta ayer, por eso se ve tan baja.",
-    "<b>Key months:</b> December rules (Christmas), followed by November (Black Friday) and July (sales); January also adds up with sales. The pale bar is the month target and the fill is what's accumulated: December only runs to yesterday, which is why it looks so low.");
+  el("yearNote").innerHTML=L("<b>Meses clave:</b> diciembre manda (Navidad), seguido de noviembre (Black Friday) y julio (rebajas); septiembre sube con la vuelta a clases y enero suma con rebajas y post Navidad. La barra clara es la meta del mes y el relleno, lo acumulado: en diciembre solo va hasta ayer, por eso se ve tan baja.",
+    "<b>Key months:</b> December rules (Christmas), followed by November (Black Friday) and July (sales); September lifts with back-to-school and January adds up with sales and post-Christmas. The pale bar is the month target and the fill is what's accumulated: December only runs to yesterday, which is why it looks so low.");
 }
 (function initGoals(){
   var box=el("goalScenChips");

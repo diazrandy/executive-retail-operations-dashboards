@@ -38,6 +38,8 @@ Un proyecto de aprendizaje, honesto y publicable: generar datos sintéticos de u
 4. ¿Cómo planificar turnos según demanda esperada por franja?
 5. ¿Dónde se fuga la conversión por día y hora y qué acción corrige cada causa?
 6. ¿Cómo afectan las campañas en redes, las campañas en tienda y los descuentos planificados a pedidos, espera, dinero que queda y carga del equipo, día a día?
+7. ¿Cómo cambia el año comercial completo —vuelta a clases, Black Friday, cambios de estación, rebajas, post Navidad— los objetivos por día, el peso del marketing y las necesidades de equipo?
+8. ¿Cuántas horas necesita la planificación anual del inventario y el control mensual del stock, sin dañar la venta ni la recogida?
 
 ## Estructura
 
@@ -66,6 +68,7 @@ python3 src/analyze.py
 - [x] Previsor de Stock y Reposición: referencias prioritarias, ventas en riesgo, unidades a reponer, exceso, origen y tiempos
 - [x] Detector de Fugas de Conversión: objetivos por día, semáforo por hora, grupos y modo descuentos
 - [x] Tienda e internet, juntos: objetivos por día, campañas en redes y en tienda, descuentos planificados (incluido post Navidad)
+- [x] Serie completa: calendario del año comercial, peso del marketing por pedidos, objetivos por día, variabilidad planificada/no planificada e inventario anual con control mensual
 - [ ] Versión con pandas: medias móviles, comparativa semana a semana
 - [ ] Gráficos con matplotlib
 - [ ] Previsión simple (media móvil / regresión lineal desde cero)

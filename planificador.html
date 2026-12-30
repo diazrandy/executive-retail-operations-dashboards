@@ -285,7 +285,7 @@ section{margin-top:18px}
     </div>
     <h1 style="margin-top:12px">Planificador de turnos <span class="hl">por demanda</span></h1>
     <p class="subtitle">¿Cuántas personas, dónde y a qué hora? La decisión, en 10 segundos.</p>
-    <p class="meta-line">10:00–22:00 · equipo 09:00–23:00 · datos sintéticos</p>
+    <p class="meta-line">10:00–22:00 · equipo 09:00–23:00 · coste laboral = coste de personal ÷ ventas netas · datos de ejemplo</p>
   </header>
 
   <div class="card controls">
@@ -298,10 +298,13 @@ section{margin-top:18px}
       <div class="size-row" id="sizeBtns" role="group" aria-label="Tamaño de tienda"></div>
     </div>
     <div class="ctl-row">
-      <span class="ctl-label">Escenario</span>
-      <div class="scenario-row" role="group" aria-label="Escenario del día elegido">
+      <span class="ctl-label">Momento del año</span>
+      <div class="scenario-row" role="group" aria-label="Momento del año para el día elegido">
         <button type="button" class="scen-btn" data-scenario="normal" aria-pressed="true">Normal</button>
-        <button type="button" class="scen-btn" data-scenario="descuentos" aria-pressed="false">Descuentos</button>
+        <button type="button" class="scen-btn" data-scenario="vuelta" aria-pressed="false">Vuelta a clases</button>
+        <button type="button" class="scen-btn" data-scenario="estacion" aria-pressed="false">Cambio de estación</button>
+        <button type="button" class="scen-btn" data-scenario="blackfriday" aria-pressed="false">Black Friday</button>
+        <button type="button" class="scen-btn" data-scenario="rebajas" aria-pressed="false">Rebajas</button>
         <button type="button" class="scen-btn" data-scenario="postnavidad" aria-pressed="false">Post-Navidad</button>
       </div>
     </div>
@@ -319,11 +322,37 @@ section{margin-top:18px}
         <label for="visual">Cambio visual el día elegido</label>
         <select id="visual">
           <option value="none" selected>Sin cambio: solo mantenimiento</option>
-          <option value="light">Cambio ligero en horario valle</option>
+          <option value="light">Cambio ligero en horas tranquilas</option>
           <option value="big">Cambio grande: equipo visual con tienda cerrada 08:00–10:00 y 22:00–23:00</option>
         </select>
       </div>
+      <div class="mini">
+        <label for="marketing">Marketing que empuja la demanda</label>
+        <select id="marketing">
+          <option value="none" selected>Sin campaña</option>
+          <option value="redes">Redes sociales: lanzamiento o producto viral</option>
+          <option value="tienda">En tienda: escaparate, cartelería o evento</option>
+          <option value="ambos">Redes sociales + tienda</option>
+        </select>
+      </div>
+      <div class="mini">
+        <label for="variability">Variabilidad del día</label>
+        <select id="variability">
+          <option value="planificada" selected>Planificada: refuerzo previsto en el pico</option>
+          <option value="noplanificada">No planificada: imprevisto sin refuerzo</option>
+        </select>
+      </div>
+      <div class="mini">
+        <label for="inventory">Control de inventario</label>
+        <select id="inventory">
+          <option value="mensual" selected>Mensual por secciones: reserva en horas tranquilas</option>
+          <option value="anual">General anual: reserva con tienda cerrada</option>
+          <option value="ninguno">Sin conteo este mes</option>
+        </select>
+      </div>
     </div>
+    <p class="scenario-note" id="contextNote" aria-live="polite"></p>
+    <p class="scenario-note" id="inventoryNote" aria-live="polite"></p>
   </div>
 
   <div class="card exec" id="execSummary" aria-live="polite"></div>
@@ -335,7 +364,7 @@ section{margin-top:18px}
       <div class="chart-head">
         <h2 id="curva" style="margin:0">La curva del día</h2>
         <div class="toggle" role="group" aria-label="Qué muestran las barras">
-          <button type="button" id="tglTraffic" aria-pressed="true">Tráfico</button>
+          <button type="button" id="tglTraffic" aria-pressed="true">Visitas</button>
           <button type="button" id="tglSales" aria-pressed="false">Ventas €</button>
         </div>
       </div>
@@ -368,7 +397,7 @@ section{margin-top:18px}
   </details>
 
   <details class="layer">
-    <summary>Tareas del día <span class="hint">venta vs. trabajo invisible, en horas</span></summary>
+    <summary>Tareas del día <span class="hint">venta frente a tareas de tienda, en horas</span></summary>
     <div class="layer-body">
       <div class="stack" id="taskStack" role="img" aria-label="Reparto de horas entre venta y tareas" style="margin-top:2px"></div>
       <p class="sub" style="margin:8px 0 0" id="taskLine"></p>
@@ -443,7 +472,7 @@ section{margin-top:18px}
 
   </div>
 
-  <footer class="foot">Retail KPI Lab · Proyecto 1 · Datos sintéticos.</footer>
+  <footer class="foot">Retail KPI Lab · Proyecto 1 · Datos de ejemplo.</footer>
 </main>
 
 <script>
@@ -460,33 +489,70 @@ var CONV=0.248, TICKET=36.23, UPT=1.86;
    ponderada por venta de los ajustes es ~0, así la semana sigue
    midiéndose contra el objetivo elegido. */
 var DAYS=[
-  {name:"Lunes",short:"Lun",traffic:2000,tipo:"Valle",delivery:1,targetAdj:1.1},
-  {name:"Martes",short:"Mar",traffic:2100,tipo:"Valle",delivery:1.1,targetAdj:0.9},
+  {name:"Lunes",short:"Lun",traffic:2000,tipo:"Tranquilo",delivery:1,targetAdj:1.1},
+  {name:"Martes",short:"Mar",traffic:2100,tipo:"Tranquilo",delivery:1.1,targetAdj:0.9},
   {name:"Miércoles",short:"Mié",traffic:2300,tipo:"Medio",delivery:1.1,targetAdj:0.5},
   {name:"Jueves",short:"Jue",traffic:2700,tipo:"Medio",delivery:1,targetAdj:0},
   {name:"Viernes",short:"Vie",traffic:3300,tipo:"Alto",delivery:0.85,targetAdj:-0.6},
   {name:"Sábado",short:"Sáb",traffic:3900,tipo:"Pico",delivery:0.35,targetAdj:-1.1},
   {name:"Domingo",short:"Dom",traffic:2500,tipo:"Medio",delivery:0,targetAdj:0.2}
 ];
-/* Escenarios del día elegido. Descuentos: más tráfico y conversión,
-   ticket menor. Post-Navidad: rebajas con devoluciones separadas —
-   se descuentan de la venta (coste sobre ventas netas) y se atienden
-   en mostrador propio, fuera de caja central. Datos sintéticos. */
+/* Calendario anual del día elegido: cada momento del año mueve visitas,
+   conversión, ticket, devoluciones y tareas (reposición, probadores,
+   etiquetado, presentación visual) y ajusta el objetivo de coste del
+   día. Post-Navidad separa las devoluciones de la venta y de caja
+   central. Datos de ejemplo. */
 var SCENARIOS={
   normal:{label:"Normal",trafficMult:1,conv:CONV,ticket:TICKET,upt:UPT,
-    returnsRate:0.025,returnValue:TICKET,returnsSplit:false,
-    note:"Día tipo: venta, tareas y devoluciones habituales dentro del plan."},
-  descuentos:{label:"Descuentos",trafficMult:1.35,conv:0.30,ticket:29.50,upt:2.10,
-    returnsRate:0.035,returnValue:29.50,returnsSplit:false,
-    note:"Descuentos: +35 % de tráfico, conversión 30,0 % y ticket 29,50 €; pico más largo, reposición y probadores reforzados."},
+    returnsRate:0.025,returnValue:TICKET,returnsSplit:false,targetAdj:0,
+    repoMult:1,probMult:1,tagMult:1,vmMult:1,
+    note:"Día tipo: venta, tareas y devoluciones habituales dentro del plan.",action:""},
+  vuelta:{label:"Vuelta a clases",trafficMult:1.18,conv:0.27,ticket:34,upt:2.00,
+    returnsRate:0.03,returnValue:32,returnsSplit:false,targetAdj:-0.3,
+    repoMult:1.4,probMult:1.5,tagMult:1.2,vmMult:1.2,
+    note:"Vuelta a clases: +18 % de visitas; niño/a, calzado y básicos tiran del día, con probadores y reposición de tallas reforzados.",
+    action:"tallas y probadores primero; tareas que se pueden aplazar, fuera del pico."},
+  estacion:{label:"Cambio de estación",trafficMult:1.08,conv:0.26,ticket:38,upt:1.80,
+    returnsRate:0.025,returnValue:38,returnsSplit:false,targetAdj:0.4,
+    repoMult:1.2,probMult:1,tagMult:1.7,vmMult:1.8,
+    note:"Cambio de estación: +8 % de visitas y nueva colección; más etiquetado, presentación visual y formación de producto.",
+    action:"nueva colección etiquetada y presentada en horas tranquilas, antes del pico."},
+  blackfriday:{label:"Black Friday",trafficMult:1.65,conv:0.32,ticket:31,upt:2.20,
+    returnsRate:0.04,returnValue:29,returnsSplit:false,targetAdj:-0.8,
+    repoMult:1.8,probMult:1.6,tagMult:0.8,vmMult:0.7,
+    note:"Black Friday: +65 % de visitas y pico largo; caja, probadores y reposición continua marcan el ritmo, con descansos escalonados.",
+    action:"cola de caja y reposición continua; nadie de descanso en el pico y relevos ya escalonados."},
+  rebajas:{label:"Rebajas",trafficMult:1.35,conv:0.30,ticket:29.50,upt:2.10,
+    returnsRate:0.05,returnValue:27,returnsSplit:false,targetAdj:-0.5,
+    repoMult:1.5,probMult:1.4,tagMult:1.3,vmMult:1.2,
+    note:"Rebajas: +35 % de visitas, conversión 30,0 % y ticket 29,50 €; pico más largo, señalización de precios y probadores reforzados.",
+    action:"tareas que se pueden aplazar fuera del pico; reposición continua de tallas y probadores reforzados."},
   postnavidad:{label:"Post-Navidad",trafficMult:1.20,conv:0.30,ticket:28.50,upt:2.00,
-    returnsRate:0.14,returnValue:26,returnsSplit:true,
-    note:"Post-Navidad: +20 % de tráfico y rebajas, con devoluciones separadas de la venta y de caja central; el coste se mide sobre ventas netas."}
+    returnsRate:0.14,returnValue:26,returnsSplit:true,targetAdj:0.7,
+    repoMult:1.3,probMult:1.2,tagMult:1,vmMult:1,
+    note:"Post-Navidad: +20 % de visitas y rebajas, con devoluciones separadas de la venta y de caja central; el coste se mide sobre ventas netas.",
+    action:""}
+};
+/* Marketing como presión de demanda: sube las visitas (y un poco la
+   conversión) y añade sus tareas propias; también ajusta el objetivo
+   del día. Se aplica solo al día elegido, como el momento del año. */
+var MARKETING={
+  none:{trafficMult:1,convAdd:0,ccMult:1,hours:0,targetAdj:0,taskName:"",
+    note:"Sin campaña: la demanda viene del momento del año y del día de semana."},
+  redes:{trafficMult:1.15,convAdd:0.01,ccMult:1.8,hours:3,targetAdj:-0.2,
+    taskName:"Campaña en redes: producto destacado y pedidos",
+    note:"Marketing en redes: +15 % de visitas, concentradas por la tarde; el producto destacado necesita reposición y recogida de pedidos reforzada."},
+  tienda:{trafficMult:1.10,convAdd:0.005,ccMult:1.1,hours:3.5,targetAdj:0.1,
+    taskName:"Campaña en tienda: escaparate, cartelería y evento",
+    note:"Marketing en tienda: +10 % de visitas por escaparate, cartelería o evento; presentación visual y atención en planta reforzadas."},
+  ambos:{trafficMult:1.25,convAdd:0.015,ccMult:1.9,hours:5.5,targetAdj:-0.2,
+    taskName:"Campaña en redes y tienda: producto, pedidos y presentación",
+    note:"Marketing en redes y en tienda: +25 % de visitas; es la mayor presión de demanda, con reposición, recogida de pedidos y presentación reforzadas."}
 };
 /* Escala de tienda grande a flagship: ninguna opción baja de 60 personas
    de plantilla. El tráfico base se multiplica por formato; los mínimos,
    cajas y ritmo de atención de cada tamaño son el punto de partida.
-   Datos sintéticos. */
+   Datos de ejemplo. */
 var SIZES={
   mediana:{label:"Grande",m2:"1.900 m²",factor:1.25,plantilla:62,sections:7,cajas:8,probadores:22,
     minStaff:10,perPerson:26,boxes:120},
@@ -531,22 +597,21 @@ function hrs(n){return fmt1.format(n)+" h";}
    El motor guarda el texto original en español de cada nodo y lo restaura
    antes de traducir, así cambiar de idioma nunca acumula traducciones. */
 var I18N_EXACT={
-"10:00–22:00 · equipo 09:00–23:00 · datos sintéticos":"10:00–22:00 · team 09:00–23:00 · synthetic data",
+"10:00–22:00 · equipo 09:00–23:00 · coste laboral = coste de personal ÷ ventas netas · datos de ejemplo":"10:00–22:00 · team 09:00–23:00 · labour cost = people cost ÷ net sales · sample data",
 "Tareas del día":"Tasks of the day",
-"venta vs. trabajo invisible, en horas":"selling vs. invisible work, in hours",
+"venta frente a tareas de tienda, en horas":"selling vs. store tasks, in hours",
 "Coste laboral por día":"Labour cost by day",
 "Teal intenso: pico":"Deep teal: peak",
 "Borde gris: tienda cerrada":"Grey border: store closed",
 "Coste laboral semana":"Weekly labour cost",
 "conversión 24,8 % · ticket 36,23 €":"conversion 24.8% · basket €36.23",
-"Muelle:":"Dock:",
+"Recepción:":"Goods in:",
 "Sin reparto:":"No delivery:",
-"Visual grande:":"Major visual:",
+"Presentación visual grande:":"Major visual presentation:",
 "Devoluciones separadas:":"Returns kept separate:",
-"Descuentos:":"Discounts:",
-"Visual ligero:":"Light visual:",
+"Presentación visual ligera:":"Light visual presentation:",
 "Cierre 22:00–23:00:":"Close 22:00–23:00:",
-"Retail KPI Lab · Proyecto 1 · Datos sintéticos.":"Retail KPI Lab · Project 1 · Synthetic data.",
+"Retail KPI Lab · Proyecto 1 · Datos de ejemplo.":"Retail KPI Lab · Project 1 · Sample data.",
 "Retail KPI Lab · Proyecto 1":"Retail KPI Lab · Project 1",
 "Claro":"Light",
 "Oscuro":"Dark",
@@ -559,17 +624,13 @@ var I18N_EXACT={
 "Máximo de horas por persona y día":"Maximum hours per person per day",
 "Demanda esperada":"Expected demand",
 "Objetivo de coste laboral (semana)":"Labour cost target (week)",
-"Escenario":"Scenario",
-"Escenario del día elegido":"Scenario for the selected day",
 "Normal":"Normal",
-"Descuentos":"Discounts",
 "Post-Navidad":"Post-Christmas",
 "Día tipo: venta, tareas y devoluciones habituales dentro del plan.":"Standard day: selling, tasks and usual returns within the plan.",
-"Descuentos: +35 % de tráfico, conversión 30,0 % y ticket 29,50 €; pico más largo, reposición y probadores reforzados.":"Discounts: +35% footfall, 30.0% conversion and €29.50 basket; longer peak, replenishment and fitting rooms reinforced.",
-"Post-Navidad: +20 % de tráfico y rebajas, con devoluciones separadas de la venta y de caja central; el coste se mide sobre ventas netas.":"Post-Christmas: +20% footfall and sale prices, with returns kept separate from sales and from the cash desk; cost is measured on net sales.",
-"obj.":"target",
+"Post-Navidad: +20 % de visitas y rebajas, con devoluciones separadas de la venta y de caja central; el coste se mide sobre ventas netas.":"Post-Christmas: +20% visits and sale prices, with returns kept separate from sales and from the cash desk; cost is measured on net sales.",
+"meta":"target",
 "Coste laboral vs. objetivo por día":"Labour cost vs. target by day",
-"Objetivo ajustado por día: en días valle pesan los mínimos de equipo; en pico es más exigente.":"Target adjusted by day: on quiet days minimum cover weighs more; at peak it is more demanding.",
+"Objetivo de cada día según el día de semana, el momento del año y el marketing: en días tranquilos pesan los mínimos de equipo; en pico es más exigente.":"Target for each day by weekday, time of year and marketing: on quiet days minimum cover weighs more; at peak it is more demanding.",
 "Coste laboral frente a objetivo por día":"Labour cost against target by day",
 "Ventas netas esperadas":"Expected net sales",
 "Devoluciones: mostrador separado":"Returns: separate desk",
@@ -588,13 +649,13 @@ var I18N_EXACT={
 "Alto: casi todo (nueva colección)":"High: almost everything (new collection)",
 "Cambio visual el día elegido":"Visual change on the selected day",
 "Sin cambio: solo mantenimiento":"No change: maintenance only",
-"Cambio ligero en horario valle":"Light change in quiet hours",
+"Cambio ligero en horas tranquilas":"Light change in quiet hours",
 "Cambio grande: equipo visual con tienda cerrada 08:00–10:00 y 22:00–23:00":"Major change: visual team with store closed 08:00–10:00 and 22:00–23:00",
 "Tamaño de tienda":"Store size",
 "Día de la semana":"Day of the week",
 "Qué muestran las barras":"What the bars show",
 "Reparto de horas entre venta y tareas":"Split of hours between selling and tasks",
-"Tráfico":"Footfall",
+"Visitas":"Visits",
 "Ventas €":"Sales €",
 "Barras: clientes que entran por hora":"Bars: customers entering per hour",
 "Barras: ventas netas por hora (€)":"Bars: net sales per hour (€)",
@@ -602,7 +663,7 @@ var I18N_EXACT={
 "Línea gris discontinua: solo venta, sin contar tareas":"Dashed grey line: selling only, tasks not counted",
 "Fondo gris: tienda cerrada":"Grey background: store closed",
 "En la hora pico, ¿dónde va cada persona?":"At peak, where does each person go?",
-"Trabajo invisible":"Invisible work",
+"Tareas de tienda":"Store tasks",
 "Lunes":"Monday",
 "Martes":"Tuesday",
 "Miércoles":"Wednesday",
@@ -617,7 +678,7 @@ var I18N_EXACT={
 "Vie":"Fri",
 "Sáb":"Sat",
 "Dom":"Sun",
-"Valle":"Quiet",
+"Tranquilo":"Quiet",
 "Medio":"Medium",
 "Alto":"High",
 "Pico":"Peak",
@@ -637,34 +698,34 @@ var I18N_EXACT={
 "horas-persona":"person-hours",
 "personas":"people",
 "persona":"person",
-"Briefing y preparación de apertura":"Opening briefing and preparation",
+"Reunión breve y preparación de apertura":"Short opening meeting and preparation",
 "Apertura de cajas":"Opening the tills",
 "Recepción de mercancía":"Goods receiving",
-"Visual merchandising":"Visual merchandising",
+"Presentación visual de la tienda":"Store visual presentation",
 "Reposición en planta":"Shop-floor replenishment",
 "Probadores: cola y devolución a planta":"Fitting rooms: queue and returns to floor",
-"Click & collect y pedidos online en tienda":"Click & collect and online orders in store",
+"Recogida de pedidos online en tienda":"Online order pickup in store",
 "Devoluciones y cambios":"Returns and exchanges",
-"Inventario cíclico por secciones":"Cycle counting by department",
+"Conteo mensual de existencias por secciones":"Monthly stock count by department",
 "Formación y reuniones de equipo":"Training and team meetings",
 "Atención al cliente en planta":"Customer service on the shop floor",
 "Caja central: cobro y cola":"Cash desk: payment and queue",
 "Cierre y recuperación de tienda":"Closing and store recovery",
-"Cierre de cajas (arqueos y Z)":"Cashing up the tills (reconciliation and Z-read)",
+"Cierre y comprobación de cajas":"Closing and checking the tills",
 "Las 3 acciones del día":"The 3 actions of the day",
 "visual tienda cerrada":"visual, store closed",
 "apertura y recepción":"opening and goods receiving",
-"valle: tareas y reposición":"quiet: tasks and replenishment",
+"hora tranquila: tareas y reposición":"quiet hour: tasks and replenishment",
 "pico: todo a vender":"peak: everyone selling",
-"cierre y arqueo":"closing and cashing up",
+"cierre y comprobación de cajas":"close and till check",
 "Relevo de descansos por bloques":"Break cover in blocks",
 "Equipo visual con tienda cerrada + apertura":"Visual team with store closed + opening",
-"Apertura: briefing, cajas, muelle y secciones":"Opening: briefing, tills, dock and departments",
-"Cierre: recuperación por secciones y arqueos":"Closing: recovery by department and cashing up",
+"Apertura: reunión breve, cajas, recepción y secciones":"Opening: short meeting, tills, goods in and departments",
+"Cierre: recuperación por secciones y comprobación de cajas":"Closing: recovery by department and till check",
 "Refuerzo de pico (caja, probadores, secciones)":"Peak reinforcement (tills, fitting rooms, departments)",
 "Turno de planta por secciones":"Shop-floor shift by department",
 "Jefe/a de turno":"Duty manager",
-"flota sin sección fija · cola, probadores y atascos":"floats with no fixed department · queue, fitting rooms and bottlenecks",
+"se mueve donde hace falta · cola, probadores y atascos":"moves to where needed · queue, fitting rooms and bottlenecks",
 "Curva de demanda y personas necesarias por hora, incluyendo antes de abrir y tras cerrar":"Demand curve and people needed per hour, including before opening and after closing",
 "¿Cuántas personas, dónde y a qué hora? La decisión, en 10 segundos.":"How many people, where and when? The decision, in 10 seconds.",
 "Día":"Day",
@@ -675,17 +736,56 @@ var I18N_EXACT={
 "Cuadrante y coste de la semana":"Weekly rota and cost",
 "personas por hora, lunes a domingo":"people per hour, Monday to Sunday",
 "Reglas avanzadas":"Advanced rules",
-"mínimos, ritmo, coste y descansos":"minimums, pace, cost and breaks"
+"mínimos, ritmo, coste y descansos":"minimums, pace, cost and breaks",
+"Momento del año":"Time of year",
+"Momento del año para el día elegido":"Time of year for the selected day",
+"Vuelta a clases":"Back to school",
+"Cambio de estación":"Season change",
+"Black Friday":"Black Friday",
+"Rebajas":"Sale",
+"Vuelta a clases:":"Back to school:",
+"Cambio de estación:":"Season change:",
+"Black Friday:":"Black Friday:",
+"Rebajas:":"Sale:",
+"Vuelta a clases: +18 % de visitas; niño/a, calzado y básicos tiran del día, con probadores y reposición de tallas reforzados.":"Back to school: +18% visits; kids, footwear and basics drive the day, with fitting rooms and size replenishment reinforced.",
+"Cambio de estación: +8 % de visitas y nueva colección; más etiquetado, presentación visual y formación de producto.":"Season change: +8% visits and new collection; more labelling, visual presentation and product training.",
+"Black Friday: +65 % de visitas y pico largo; caja, probadores y reposición continua marcan el ritmo, con descansos escalonados.":"Black Friday: +65% visits and a long peak; tills, fitting rooms and continuous replenishment set the pace, with staggered breaks.",
+"Rebajas: +35 % de visitas, conversión 30,0 % y ticket 29,50 €; pico más largo, señalización de precios y probadores reforzados.":"Sale: +35% visits, 30.0% conversion and €29.50 basket; longer peak, price signage and fitting rooms reinforced.",
+"tallas y probadores primero; tareas que se pueden aplazar, fuera del pico.":"sizes and fitting rooms first; tasks that can wait, out of the peak.",
+"nueva colección etiquetada y presentada en horas tranquilas, antes del pico.":"new collection labelled and presented in quiet hours, before the peak.",
+"cola de caja y reposición continua; nadie de descanso en el pico y relevos ya escalonados.":"till queue and continuous replenishment; nobody on a break at peak and cover already staggered.",
+"Marketing que empuja la demanda":"Marketing pushing demand",
+"Sin campaña":"No campaign",
+"Redes sociales: lanzamiento o producto viral":"Social media: launch or viral product",
+"En tienda: escaparate, cartelería o evento":"In store: window, signage or event",
+"Redes sociales + tienda":"Social media + in store",
+"Variabilidad del día":"Variability of the day",
+"Planificada: refuerzo previsto en el pico":"Planned: buffer ready for the peak",
+"No planificada: imprevisto sin refuerzo":"Unplanned: surprise with no buffer",
+"Sin campaña: la demanda viene del momento del año y del día de semana.":"No campaign: demand comes from the time of year and the weekday.",
+"Marketing en redes: +15 % de visitas, concentradas por la tarde; el producto destacado necesita reposición y recogida de pedidos reforzada.":"Social media marketing: +15% visits, concentrated in the afternoon; the featured product needs replenishment and reinforced order pickup.",
+"Marketing en tienda: +10 % de visitas por escaparate, cartelería o evento; presentación visual y atención en planta reforzadas.":"In-store marketing: +10% visits from window, signage or event; visual presentation and shop-floor service reinforced.",
+"Marketing en redes y en tienda: +25 % de visitas; es la mayor presión de demanda, con reposición, recogida de pedidos y presentación reforzadas.":"Social media and in-store marketing: +25% visits; the highest demand pressure, with replenishment, order pickup and presentation reinforced.",
+"Campaña en redes: producto destacado y pedidos":"Social media campaign: featured product and orders",
+"Campaña en tienda: escaparate, cartelería y evento":"In-store campaign: window, signage and event",
+"Campaña en redes y tienda: producto, pedidos y presentación":"Social media and in-store campaign: product, orders and presentation",
+"Control de inventario":"Inventory control",
+"Mensual por secciones: reserva en horas tranquilas":"Monthly by department: reserved in quiet hours",
+"General anual: reserva con tienda cerrada":"Annual full count: reserved with store closed",
+"Sin conteo este mes":"No count this month",
+"Conteo general anual de existencias":"Annual full stock count",
+"Revisión de diferencias de existencias":"Stock differences review",
+"Conteo anual con tienda cerrada + apertura":"Annual count with store closed + opening"
 };
 var I18N_PATTERNS=[
-[/^obj\. ([\d.]+%)$/,"target $1"],
+[/^meta ([\d.]+%)$/,"target $1"],
 [/^Coste real ([\d.]+%) · objetivo del día ([\d.]+%) · (.+)$/,function(m,a,b,c){
   var sem={"dentro del objetivo":"within target","justos: vigilar":"tight: keep an eye on it","por encima del objetivo":"above target"};
   return "Real cost "+a+" · target for the day "+b+" · "+(sem[c]||c);
 }],
-[/^Resumen en 10 segundos · ([^\s]+) · (Descuentos|Post-Navidad)$/,function(m,d,s){
+[/^Resumen en 10 segundos · ([^\s]+) · (.+)$/,function(m,d,s){
   var days={"Lunes":"Monday","Martes":"Tuesday","Miércoles":"Wednesday","Jueves":"Thursday","Viernes":"Friday","Sábado":"Saturday","Domingo":"Sunday"};
-  return "10-second summary · "+(days[d]||d)+" · "+(s==="Descuentos"?"Discounts":"Post-Christmas");
+  return "10-second summary · "+(days[d]||d)+" · "+(I18N_EXACT[s]||s);
 }],
 [/^brutas (€[\d,]+) · devoluciones −(€[\d,]+)$/,"gross $1 · returns −$2"],
 [/^conversión ([\d.]+%) · ticket (€[\d.,]+) · netas de devoluciones$/,"conversion $1 · basket $2 · net of returns"],
@@ -693,10 +793,10 @@ var I18N_PATTERNS=[
   "$1 people · $2 worked ($3 of tasks) · $4 net sales (gross $5, returns −$6) · $7 on people."],
 [/^(\d+) personas, tareas pausadas, caja y probadores reforzados y (\d+) en el mostrador de devoluciones, nadie de descanso\.$/,
   "$1 people, tasks paused, tills and fitting rooms reinforced and $2 on the returns desk, nobody on a break."],
-[/^([\d,]+) devoluciones \(−(€[\d,]+)\) en mostrador propio, fuera de caja central; revisión y vuelta a planta en valle\.$/,
-  "$1 returns (−$2) at their own desk, away from the cash desk; checking and back to floor in quiet periods."],
-[/^tareas aplazables fuera del pico; reposición continua de tallas y probadores reforzados\.$/,
-  "deferrable tasks out of the peak; continuous size replenishment and fitting rooms reinforced."],
+[/^([\d,]+) devoluciones \(−(€[\d,]+)\) en mostrador propio, fuera de caja central; revisión y vuelta a planta en horas tranquilas\.$/,
+  "$1 returns (−$2) at their own desk, away from the cash desk; checking and back to floor in quiet hours."],
+[/^tareas que se pueden aplazar fuera del pico; reposición continua de tallas y probadores reforzados\.$/,
+  "tasks that can wait, out of the peak; continuous size replenishment and fitting rooms reinforced."],
 [/^([\d,]+) clientes · pico (\d\d:\d\d) con (\d+) personas · jornada (\d\d:\d\d)–23:00, tareas incluidas\. Devoluciones separadas: ([\d,]+) \(−(€[\d,]+)\) fuera de la venta neta\.$/,
   "$1 customers · peak $2 with $3 people · team day $4–23:00, tasks included. Returns kept separate: $5 (−$6) outside net sales."],
 [/^A las (\d\d:\d\d): (\d+) en caja, (\d+) en devoluciones \(separado\), (\d+) en probadores, 1 jefe de turno y (\d+) en planta\.$/,
@@ -704,39 +804,38 @@ var I18N_PATTERNS=[
 [/^separado de caja central · ([\d,]+) devoluciones hoy$/,"separate from the cash desk · $1 returns today"],
 [/^Objetivo de semana ([\d.]+%) · semana real ([\d.]+%) \(solo venta: ([\d.]+%)\)\. Cada día se mide contra su objetivo ajustado\.$/,
   "Weekly target $1 · real week $2 (selling only: $3). Each day is measured against its adjusted target."],
-[/^Productividad hoy: (€[\d,]+)\/hora-persona · menor presión vs\. objetivo: ([^\s]+) \(([+-]?[\d.]+ pp)\) · mayor presión: ([^\s]+) \(([+-]?[\d.]+ pp)\)\.$/,
+[/^Productividad hoy: (€[\d,]+) por hora trabajada · menor presión vs\. objetivo: ([^\s]+) \(([+-]?[\d.]+) puntos\) · mayor presión: ([^\s]+) \(([+-]?[\d.]+) puntos\)\.$/,
   function(m,a,b,c,d,e){
     var days={lunes:"Monday",martes:"Tuesday","miércoles":"Wednesday",jueves:"Thursday",viernes:"Friday","sábado":"Saturday",domingo:"Sunday"};
-    return "Productivity today: "+a+"/person-hour · least pressure vs. target: "+(days[b]||b)+" ("+c+") · most pressure: "+(days[d]||d)+" ("+e+").";
+    return "Productivity today: "+a+" per hour worked · least pressure vs. target: "+(days[b]||b)+" ("+c+" points) · most pressure: "+(days[d]||d)+" ("+e+" points).";
   }],
-[/^([^\s]+): coste laboral ([\d.]+%), objetivo del día ([\d.]+%) \(([+-]?[\d.]+ pp)\)$/,
+[/^([^\s]+): coste laboral ([\d.]+%), objetivo del día ([\d.]+%) \(([+-]?[\d.]+) puntos\)$/,
   function(m,d,a,b,c){
     var days={"Lunes":"Monday","Martes":"Tuesday","Miércoles":"Wednesday","Jueves":"Thursday","Viernes":"Friday","Sábado":"Saturday","Domingo":"Sunday"};
-    return (days[d]||d)+": labour cost "+a+", target for the day "+b+" ("+c+")";
+    return (days[d]||d)+": labour cost "+a+", target for the day "+b+" ("+c+" points)";
   }],
-[/^(\d+) cajas \((\d+) palets\), ([\d,]+) prendas por etiquetar\. Recepción 09:00, etiquetado en valles, nunca en el pico\.$/,"$1 boxes ($2 pallets), $3 items to label. Goods receiving 09:00, labelling in quiet periods, never at peak."],
-[/^valle para reposición fuerte y visual; tienda perfecta antes de la tarde\.$/,"quiet period for heavy replenishment and visual; store perfect before the afternoon."],
+[/^(\d+) cajas \((\d+) palets\), ([\d,]+) prendas por etiquetar\. Recepción 09:00, etiquetado en horas tranquilas, nunca en el pico\.$/,"$1 boxes ($2 pallets), $3 items to label. Goods receiving 09:00, labelling in quiet hours, never at peak."],
+[/^horas tranquilas para reposición fuerte y presentación visual; tienda perfecta antes de la tarde\.$/,"quiet hours for heavy replenishment and visual presentation; store perfect before the afternoon."],
 [/^Pico (\d\d:\d\d):$/,"Peak $1:"],
 [/^(\d+) personas, tareas pausadas, caja y probadores reforzados, nadie de descanso\.$/,"$1 people, tasks paused, tills and fitting rooms reinforced, nobody on a break."],
 [/^equipo extra con tienda cerrada, 08:00–10:00 y 22:00–23:00\.$/,"extra team with store closed, 08:00–10:00 and 22:00–23:00."],
-[/^en valles, terminado antes de las 17:00\.$/,"in quiet periods, finished before 17:00."],
-[/^recuperación por secciones y arqueos, sin prisa\.$/,"recovery by department and cashing up, no rush."],
+[/^en horas tranquilas, terminada antes de las 17:00\.$/,"in quiet hours, finished before 17:00."],
+[/^recuperación por secciones y comprobación de cajas, sin prisa\.$/,"recovery by department and till check, no rush."],
 [/^Coste sobre objetivo \(([\d.]+%) vs ([\d.]+%)\):$/,"Cost over target ($1 vs $2):"],
 [/^revisa cajas y etiquetado aplazable antes de tocar pico o cierre\.$/,"review boxes and deferrable labelling before touching peak or close."],
 [/^a las (\d\d:\d\d) · ([\d,]+) clientes$/,"at $1 · $2 customers"],
-[/^el ([\d.]+%) de la carga del día$/,"$1 of the day’s workload"],
+[/^el ([\d.]+%) de la carga del día: reposición, probadores y mercancía$/,"$1 of the day’s workload: replenishment, fitting rooms and goods"],
 [/^(€[\d,]+) personal · (€[\d,]+) ventas · ([\d,]+) h$/,"$1 people · $2 sales · $3 h"],
-[/^Coste real ([\d.]+%) contando todo; solo venta parecería ([\d.]+%)\. En valles se absorben ([\d.]+ h) con el equipo en tienda; el resto se planifica\.$/,"Real cost $1 counting everything; selling only would look like $2. Quiet periods absorb $3 with the team in store; the rest gets planned."],
+[/^Coste real ([\d.]+%) contando todo; solo venta parecería ([\d.]+%)\. En horas tranquilas se absorben ([\d.]+ h) con el equipo en tienda; el resto se planifica\.$/,"Real cost $1 counting everything; selling only would look like $2. Quiet hours absorb $3 with the team in store; the rest gets planned."],
 [/^Venta: ([\d.]+ h) · ([\d.]+%)$/,"Selling: $1 · $2"],
 [/^Tareas: ([\d.]+ h) · ([\d.]+%)$/,"Tasks: $1 · $2"],
-[/^(\d+) personas · ([\d.]+ h) · turnos de máx\. (\d+) h(, descanso de (\d+) min con relevo)?\.$/,function(m,a,b,c,d,e){return a+" people · "+b+" · shifts up to "+c+" h"+(e?", "+e+" min break with cover":"")+".";}],
-[/^Colchón sobre el mínimo: ([\d.]+ h)\.$/,"Buffer over the minimum: $1."],
+[/^(\d+) personas · ([\d.]+ h) · turnos de máx\. (\d+) h(, descanso de (\d+) min con relevo)?\. (Refuerzo planificado en el pico 17:00–21:00\.|Sin refuerzo: si el pico sube un 15 %, faltarían unas (\d+) personas\.)$/,function(m,a,b,c,d,e,f,g){return a+" people · "+b+" · shifts up to "+c+" h"+(e?", "+e+" min break with cover":"")+". "+(g?"No buffer: if the peak rises 15%, about "+g+" more people would be needed.":"Planned buffer at the 17:00–21:00 peak.");}],
+[/^Horas de cobertura extra sobre el mínimo: ([\d.]+ h)\.$/,"Extra cover hours over the minimum: $1."],
 [/^A las (\d\d:\d\d): (\d+) en caja, (\d+) en probadores, 1 jefe de turno y (\d+) en planta\.$/,"At $1: $2 on tills, $3 in fitting rooms, 1 duty manager and $4 on the shop floor."],
 [/^Objetivo ([\d.]+%) · semana real ([\d.]+%) \(solo venta: ([\d.]+%)\)\.$/,"Target $1 · real week $2 (selling only: $3)."],
-[/^Productividad hoy: (€[\d,]+)\/hora-persona · mejor día ([^\s]+) \(([\d.]+%)\) · más caro ([^\s]+) \(([\d.]+%)\)\.$/,function(m,a,b,c,d,e){var days={lunes:"Monday",martes:"Tuesday","miércoles":"Wednesday",jueves:"Thursday",viernes:"Friday","sábado":"Saturday",domingo:"Sunday"};return "Productivity today: "+a+"/person-hour · best day "+(days[b]||b)+" ("+c+") · most expensive "+(days[d]||d)+" ("+e+").";}],
 [/^([\d,]+) clientes · pico (\d\d:\d\d) con (\d+) personas · jornada (\d\d:\d\d)–23:00, tareas incluidas\.$/,"$1 customers · peak $2 with $3 people · team day $4–23:00, tasks included."],
 [/^Tienda (muy grande|grande|flagship)$/,function(m,a){return a.charAt(0).toUpperCase()+a.slice(1)+" store";}],
-[/^([\d.]+ m²) · plantilla de (\d+) personas$/,"$1 · headcount of $2 people"],
+[/^([\d.]+ m²) · equipo total de (\d+) personas$/,"$1 · total team of $2 people"],
 [/^Resumen en 10 segundos · ([^\s]+)$/,"10-second summary · $1"],
 [/^Coste real ([\d.]+%) · (.+)$/,"Real cost $1 · $2"],
 [/^(\d+) personas · ([\d.]+ h) trabajadas \(([\d.]+ h) de tareas\) · (€[\d,]+) de ventas netas esperadas · (€[\d,]+) de personal\.$/,"$1 people · $2 worked ($3 of tasks) · $4 expected net sales · $5 on people."],
@@ -768,6 +867,21 @@ var I18N_PATTERNS=[
 [/^Venta ([\d.]+ h)$/,"Selling $1"],
 [/^Tareas ([\d.]+ h)$/,"Tasks $1"]
 ];
+var I18N_CONTEXT=[
+[/^(.+) Variabilidad planificada: refuerzo de (\d+) personas? en el pico 17:00–21:00 y tareas que se pueden aplazar ya identificadas\. Se aplica solo al día elegido\.$/,
+  function(m,a,n){return (I18N_EXACT[a]||a)+" Planned variability: buffer of "+n+(n==="1"?" person":" people")+" at the 17:00–21:00 peak and tasks that can wait already identified. Applies to the selected day only.";}],
+[/^(.+) Variabilidad no planificada: sin refuerzo; un pico sorpresa del 15 % pediría unas (\d+) personas más y las tareas se acumularían\. Se aplica solo al día elegido\.$/,
+  function(m,a,n){return (I18N_EXACT[a]||a)+" Unplanned variability: no buffer; a surprise 15% peak would need about "+n+" more people and tasks would pile up. Applies to the selected day only.";}]
+];
+I18N_CONTEXT.push(
+[/^Control de inventario mensual: ([\d.]+ h) reservadas hoy en horas tranquilas, con secciones y responsables cerrados de antemano y equipo separado de venta y recogida de pedidos; si sube el pico, el conteo se pausa y se retoma después\.$/,
+  "Monthly inventory control: $1 reserved today in quiet hours, with departments and owners agreed in advance and a team separate from selling and order pickup; if the peak rises, counting pauses and resumes later."],
+[/^Conteo general anual: ([\d.]+ h) reservadas hoy con tienda cerrada, 08:00–10:00 y 22:00–23:00, con secciones y responsables cerrados de antemano, sin tocar venta ni recogida de pedidos\.$/,
+  "Annual full count: $1 reserved today with the store closed, 08:00–10:00 and 22:00–23:00, with departments and owners agreed in advance, without touching selling or order pickup."],
+[/^Sin conteo este mes: solo ([\d.]+ h) para revisar diferencias; el control mensual queda pendiente de reservar sin tocar venta ni recogida de pedidos\.$/,
+  "No count this month: only $1 to review differences; the monthly control still needs reserving without touching selling or order pickup."]
+);
+I18N_PATTERNS=I18N_CONTEXT.concat(I18N_PATTERNS);
 var I18N_PHRASES=[
 ["Ver en español","View in Spanish"],["dentro del objetivo","within target"],["justos: vigilar","tight: keep an eye on it"],
 ["por encima del objetivo","above target"],["1.900 m²","1,900 m²"],["3.200 m²","3,200 m²"],
@@ -859,7 +973,10 @@ function rules(){
     breakMin:+$("breakMin").value,
     boxes:+$("boxes").value,
     tagPct:+$("tagLevel").value,
-    visual:$("visual").value
+    visual:$("visual").value,
+    marketing:$("marketing").value,
+    variability:$("variability").value,
+    inventory:$("inventory").value
   };
 }
 
@@ -871,11 +988,14 @@ function planDay(dayIdx,r,isSelectedDay){
   var day=DAYS[dayIdx];
   var size=SIZES[state.size], f=size.factor, sf=Math.pow(f,0.65);
   var scen=isSelectedDay?SCENARIOS[state.scenario]:SCENARIOS.normal;
-  var totalTraffic=day.traffic*f*(1+r.demand/100)*scen.trafficMult;
+  var mkt=isSelectedDay?MARKETING[r.marketing]:MARKETING.none;
+  var planned=isSelectedDay&&r.variability==="planificada";
+  var conv=scen.conv+mkt.convAdd;
+  var totalTraffic=day.traffic*f*(1+r.demand/100)*scen.trafficMult*mkt.trafficMult;
   var openData={};
   OPEN.forEach(function(h,i){
     var traffic=Math.round(totalTraffic*SHAPE[i]/SHAPE_SUM);
-    var trans=traffic*scen.conv;
+    var trans=traffic*conv;
     var gross=trans*scen.ticket;
     var returnsEur=trans*scen.returnsRate*scen.returnValue;
     openData[h]={traffic:traffic,trans:trans,gross:gross,returnsEur:returnsEur,
@@ -885,7 +1005,7 @@ function planDay(dayIdx,r,isSelectedDay){
   var returnsEurTotal=OPEN.reduce(function(a,h){return a+openData[h].returnsEur;},0);
   var sales=grossSales-returnsEurTotal;
   var traffic=OPEN.reduce(function(a,h){return a+openData[h].traffic;},0);
-  var transTotal=traffic*scen.conv;
+  var transTotal=traffic*conv;
   var returnsCount=Math.round(transTotal*scen.returnsRate);
   var unitsSold=transTotal*scen.upt;
 
@@ -908,37 +1028,49 @@ function planDay(dayIdx,r,isSelectedDay){
 
   var palets=Math.ceil(effBoxes/18);
   var recHours=effBoxes*3.2/60;
-  var tagHours=unitsTagged/100;
-  var repoHours=unitsSold/240;
-  var vmBase=3*sf;
+  var tagHours=unitsTagged/100*scen.tagMult;
+  var repoHours=unitsSold/240*scen.repoMult;
+  var vmBase=3*sf*scen.vmMult;
   var vmLight=7*sf, vmBig=20*sf;
   var orders=Math.round(traffic*0.007);
-  var ccHours=orders*5/60;
+  var ccHours=orders*5/60*mkt.ccMult;
   var devHours=returnsCount*6/60;
   var devDeskHours=returnsCount*5/60;
   var devProcessHours=returnsCount*4/60;
-  var probHours=transTotal*0.004;
+  var probHours=transTotal*0.004*scen.probMult;
   var weekday=dayIdx<5;
-  var invHours=(weekday?2.5:0.8)*sf;
+  /* Inventario: el conteo exige horas reservadas y planificación casi
+     al detalle (secciones y responsables cerrados de antemano). El
+     mensual va en horas tranquilas con equipo separado de venta y de
+     recogida de pedidos, y se pausa si sube el pico; el general anual
+     se reserva con tienda cerrada, sin tocar venta ni recogida. */
+  var invMode=isSelectedDay?r.inventory:"mensual";
+  var invHours=(invMode==="anual"?16*sf:invMode==="mensual"?(weekday?4.5:1.5)*sf:0.8*sf);
+  var invName=invMode==="anual"?"Conteo general anual de existencias":
+    invMode==="mensual"?"Conteo mensual de existencias por secciones":
+    "Revisión de diferencias de existencias";
+  var invWeights=invMode==="anual"?{8:0.35,9:0.35,22:0.3}:
+    invMode==="mensual"?{9:0.35,10:0.3,11:0.2,15:0.15}:{9:0.5,10:0.5};
+  var invTargetAdj=invMode==="anual"?1.2:invMode==="mensual"?0.3:0;
   var formHours=(weekday?1.5:0.5)*sf;
 
-  addTask("prep","Briefing y preparación de apertura","tarea",2.2*sf,{9:1});
+  addTask("prep","Reunión breve y preparación de apertura","tarea",2.2*sf,{9:1});
   addTask("apcaja","Apertura de cajas","tarea",1.1*sf,{9:1});
   addTask("recepcion","Recepción de mercancía","tarea",recHours,{9:0.35,10:0.35,11:0.2,12:0.1});
   addTask("etiquetado","Etiquetado y alarmado","tarea",tagHours,{10:0.2,11:0.25,12:0.2,15:0.2,16:0.15});
-  addTask("vm","Visual merchandising","tarea",vmBase,{10:0.3,11:0.3,15:0.2,16:0.2});
+  addTask("vm","Presentación visual de la tienda","tarea",vmBase,{10:0.3,11:0.3,15:0.2,16:0.2});
   if(visual==="light"){
-    addTask("vm","Visual merchandising","tarea",vmLight,{10:0.25,11:0.3,12:0.2,15:0.15,16:0.1});
+    addTask("vm","Presentación visual de la tienda","tarea",vmLight,{10:0.25,11:0.3,12:0.2,15:0.15,16:0.1});
   }
   if(visual==="big"){
-    addTask("vm","Visual merchandising","tarea",vmBig*0.55,{8:0.5,9:0.5});
-    addTask("vm","Visual merchandising","tarea",vmBig*0.3,{22:1});
-    addTask("vm","Visual merchandising","tarea",vmBig*0.15,{10:0.5,11:0.5});
+    addTask("vm","Presentación visual de la tienda","tarea",vmBig*0.55,{8:0.5,9:0.5});
+    addTask("vm","Presentación visual de la tienda","tarea",vmBig*0.3,{22:1});
+    addTask("vm","Presentación visual de la tienda","tarea",vmBig*0.15,{10:0.5,11:0.5});
   }
   addTask("reposicion","Reposición en planta","tarea",repoHours,{10:0.12,11:0.12,12:0.1,13:0.08,14:0.1,15:0.12,16:0.1,17:0.06,20:0.1,21:0.1});
 
   addTask("probadores","Probadores: cola y devolución a planta","venta",probHours,{12:0.08,13:0.08,17:0.14,18:0.22,19:0.24,20:0.16,21:0.08});
-  addTask("clickcollect","Click & collect y pedidos online en tienda","tarea",ccHours,{10:0.18,11:0.18,12:0.14,15:0.14,16:0.14,17:0.1,20:0.12});
+  addTask("clickcollect","Recogida de pedidos online en tienda","tarea",ccHours,{10:0.18,11:0.18,12:0.14,15:0.14,16:0.14,17:0.1,20:0.12});
   if(scen.returnsSplit){
     /* Devoluciones separadas: mostrador propio todo el día (también en
        el pico, para no mezclar su cola con caja central) y revisión con
@@ -950,7 +1082,9 @@ function planDay(dayIdx,r,isSelectedDay){
   }else{
     addTask("devoluciones","Devoluciones y cambios","venta",devHours,{10:0.15,11:0.15,12:0.12,13:0.1,16:0.12,17:0.12,18:0.12,20:0.12});
   }
-  addTask("inventario","Inventario cíclico por secciones","tarea",invHours,{9:0.4,10:0.35,11:0.25});
+  if(mkt.hours>0) addTask("marketing",mkt.taskName,"tarea",mkt.hours*sf,
+    {10:0.15,11:0.15,15:0.2,16:0.2,17:0.15,20:0.15});
+  addTask("inventario",invName,"tarea",invHours,invWeights);
   addTask("formacion","Formación y reuniones de equipo","tarea",formHours,{11:0.5,15:0.5});
 
   var salesNeededHours=0, cajaHours=0;
@@ -962,14 +1096,16 @@ function planDay(dayIdx,r,isSelectedDay){
   addTask("atencion","Atención al cliente en planta","venta",Math.max(0,salesNeededHours-cajaHours),{});
   addTask("caja","Caja central: cobro y cola","venta",cajaHours,{});
   addTask("cierre","Cierre y recuperación de tienda","tarea",5.5*sf,{22:1});
-  addTask("cierrecaja","Cierre de cajas (arqueos y Z)","tarea",1.1*sf,{22:1});
+  addTask("cierrecaja","Cierre y comprobación de cajas","tarea",1.1*sf,{22:1});
 
+  var bufferPeople=planned?Math.max(1,Math.round(sf)):0;
   var hours=HOURS.map(function(h){
     var open=h>=10&&h<=21;
     var tr=open?openData[h].traffic:0;
     var salesRaw=open?tr/r.perPerson:0;
     var salesNeeded=open?Math.max(r.minStaff,Math.ceil(salesRaw)):0;
     var needed=open?Math.max(r.minStaff,Math.ceil(salesRaw+taskFte[h]-1e-9)):Math.ceil(taskFte[h]-1e-9);
+    if(open&&h>=17&&h<=20) needed+=bufferPeople;
     return {hour:h,open:open,traffic:tr,sales:open?openData[h].sales:0,trans:open?openData[h].trans:0,
             salesNeeded:salesNeeded,taskFte:taskFte[h],needed:needed};
   });
@@ -994,10 +1130,12 @@ function planDay(dayIdx,r,isSelectedDay){
   var returnsDeskPeople=scen.returnsSplit?
     Math.max(2,Math.ceil(returnsCount*0.08/10)):0;
 
+  var gapPeople=Math.max(1,Math.ceil(peakOpen.traffic*0.15/r.perPerson));
   return {day:day,hours:hours,sales:sales,grossSales:grossSales,
+          mkt:mkt,conv:conv,invMode:invMode,invHours:invHours,planned:planned,bufferPeople:bufferPeople,gapPeople:gapPeople,
           returnsEur:returnsEurTotal,returnsCount:returnsCount,
           scenario:isSelectedDay?state.scenario:"normal",scen:scen,
-          targetDay:r.target+day.targetAdj,returnsDeskPeople:returnsDeskPeople,
+          targetDay:r.target+day.targetAdj+invTargetAdj+(isSelectedDay?scen.targetAdj+mkt.targetAdj:0),returnsDeskPeople:returnsDeskPeople,
           traffic:traffic,
           effBoxes:effBoxes,palets:palets,unitsTagged:unitsTagged,visual:visual,size:size,
           tasks:taskOrder.map(function(k){return taskMap[k];}),
@@ -1099,7 +1237,7 @@ function semText(p,target){
 }
 function ppText(delta){
   var d=Math.round(delta*10)/10;
-  return (d>0?"+":"")+fmt1.format(d)+" pp";
+  return (d>0?"+":"")+fmt1.format(d)+" puntos";
 }
 function kindOf(traffic,avg){
   if(traffic>=avg*1.25) return "pico";
@@ -1134,7 +1272,7 @@ function render(){
   $("sizeBtns").innerHTML=Object.keys(SIZES).map(function(k){
     var z=SIZES[k];
     return '<button type="button" class="size-btn" data-size="'+k+'" aria-pressed="'+(k===state.size)+'">'+
-      "Tienda "+z.label.toLowerCase()+'<small>'+z.m2+" · plantilla de "+z.plantilla+" personas</small></button>";
+      "Tienda "+z.label.toLowerCase()+'<small>'+z.m2+" · equipo total de "+z.plantilla+" personas</small></button>";
   }).join("");
   $("dayBtns").innerHTML=DAYS.map(function(d,i){
     return '<button type="button" class="day-btn" data-day="'+i+'" aria-pressed="'+(i===state.day)+'">'+
@@ -1145,17 +1283,27 @@ function render(){
     b.setAttribute("aria-pressed",b.getAttribute("data-scenario")===state.scenario?"true":"false");
   });
   $("scenarioNote").textContent=SCENARIOS[state.scenario].note;
+  $("inventoryNote").textContent=plan.invMode==="anual"?
+    "Conteo general anual: "+hrs(plan.invHours)+" reservadas hoy con tienda cerrada, 08:00–10:00 y 22:00–23:00, con secciones y responsables cerrados de antemano, sin tocar venta ni recogida de pedidos.":
+    plan.invMode==="mensual"?
+    "Control de inventario mensual: "+hrs(plan.invHours)+" reservadas hoy en horas tranquilas, con secciones y responsables cerrados de antemano y equipo separado de venta y recogida de pedidos; si sube el pico, el conteo se pausa y se retoma después.":
+    "Sin conteo este mes: solo "+hrs(plan.invHours)+" para revisar diferencias; el control mensual queda pendiente de reservar sin tocar venta ni recogida de pedidos.";
+  $("contextNote").textContent=plan.mkt.note+" "+(plan.planned?
+    "Variabilidad planificada: refuerzo de "+plan.bufferPeople+(plan.bufferPeople===1?" persona":" personas")+
+      " en el pico 17:00–21:00 y tareas que se pueden aplazar ya identificadas.":
+    "Variabilidad no planificada: sin refuerzo; un pico sorpresa del 15 % pediría unas "+plan.gapPeople+
+      " personas más y las tareas se acumularían.")+" Se aplica solo al día elegido.";
 
   var taskShare=plan.taskHours/(plan.taskHours+plan.salesNeededHours)*100;
   var salesKpi=plan.scen.returnsSplit?
     kpi("Ventas netas esperadas",eur(plan.sales),
         "brutas "+eur(plan.grossSales)+" · devoluciones −"+eur(plan.returnsEur),true):
     kpi("Ventas netas esperadas",eur(plan.sales),
-        "conversión "+pct(plan.scen.conv*100)+" · ticket "+eur2(plan.scen.ticket)+" · netas de devoluciones",true);
+        "conversión "+pct(plan.conv*100)+" · ticket "+eur2(plan.scen.ticket)+" · netas de devoluciones",true);
   $("kpis").innerHTML=
     salesKpi+
     kpi("Equipo en hora pico",peakHour.needed+" personas","a las "+hh(peakHour.hour)+" · "+fmt.format(peakHour.traffic)+" clientes")+
-    kpi("Trabajo invisible",hrs(plan.taskHours),"el "+pct(taskShare)+" de la carga del día")+
+    kpi("Tareas de tienda",hrs(plan.taskHours),"el "+pct(taskShare)+" de la carga del día: reposición, probadores y mercancía")+
     kpi("Coste laboral semana",pct(weekPct),eur(weekCost)+" personal · "+eur(weekSales)+" ventas · "+fmt.format(weekHours)+" h");
 
   renderExec(plan,r,peakHour,valle,week);
@@ -1176,20 +1324,20 @@ function renderExec(plan,r,peakHour,valle,week){
   var closing=plan.hours.filter(function(x){return x.hour===22;})[0];
   var firstHour=plan.hours.filter(function(x){return x.needed>0;})[0].hour;
   var a1=plan.effBoxes?
-    "<b>Muelle:</b> "+plan.effBoxes+" cajas ("+plan.palets+" palets), "+fmt.format(plan.unitsTagged)+" prendas por etiquetar. Recepción 09:00, etiquetado en valles, nunca en el pico.":
-    "<b>Sin reparto:</b> valle para reposición fuerte y visual; tienda perfecta antes de la tarde.";
+    "<b>Recepción:</b> "+plan.effBoxes+" cajas ("+plan.palets+" palets), "+fmt.format(plan.unitsTagged)+" prendas por etiquetar. Recepción 09:00, etiquetado en horas tranquilas, nunca en el pico.":
+    "<b>Sin reparto:</b> horas tranquilas para reposición fuerte y presentación visual; tienda perfecta antes de la tarde.";
   var a2=plan.scen.returnsSplit?
     "<b>Pico "+hh(peakHour.hour)+":</b> "+peakHour.needed+" personas, tareas pausadas, caja y probadores reforzados y "+plan.returnsDeskPeople+" en el mostrador de devoluciones, nadie de descanso.":
     "<b>Pico "+hh(peakHour.hour)+":</b> "+peakHour.needed+" personas, tareas pausadas, caja y probadores reforzados, nadie de descanso.";
   var a3=plan.scenario==="postnavidad"?
-    "<b>Devoluciones separadas:</b> "+fmt.format(plan.returnsCount)+" devoluciones (−"+eur(plan.returnsEur)+") en mostrador propio, fuera de caja central; revisión y vuelta a planta en valle.":
-    plan.scenario==="descuentos"?
-    "<b>Descuentos:</b> tareas aplazables fuera del pico; reposición continua de tallas y probadores reforzados.":
+    "<b>Devoluciones separadas:</b> "+fmt.format(plan.returnsCount)+" devoluciones (−"+eur(plan.returnsEur)+") en mostrador propio, fuera de caja central; revisión y vuelta a planta en horas tranquilas.":
+    plan.scen.action?
+    "<b>"+plan.scen.label+":</b> "+plan.scen.action:
     plan.visual==="big"?
-    "<b>Visual grande:</b> equipo extra con tienda cerrada, 08:00–10:00 y 22:00–23:00.":
+    "<b>Presentación visual grande:</b> equipo extra con tienda cerrada, 08:00–10:00 y 22:00–23:00.":
     plan.visual==="light"?
-    "<b>Visual ligero:</b> en valles, terminado antes de las 17:00.":
-    "<b>Cierre 22:00–23:00:</b> recuperación por secciones y arqueos, sin prisa.";
+    "<b>Presentación visual ligera:</b> en horas tranquilas, terminada antes de las 17:00.":
+    "<b>Cierre 22:00–23:00:</b> recuperación por secciones y comprobación de cajas, sin prisa.";
   if(plan.laborPct>plan.targetDay+2 && plan.scenario==="normal")
     a3="<b>Coste sobre objetivo ("+pct(plan.laborPct)+" vs "+pct(plan.targetDay)+"):</b> revisa cajas y etiquetado aplazable antes de tocar pico o cierre.";
   var title="Resumen en 10 segundos · "+plan.day.name+
@@ -1202,7 +1350,7 @@ function renderExec(plan,r,peakHour,valle,week){
       ' ('+ppText(delta)+')">'+
       '<span class="d">'+p.day.short+'</span>'+
       '<span class="p">'+pct(p.laborPct).replace(" %","%")+'</span>'+
-      '<span class="o"><span class="o-label">obj.</span> '+pct(p.targetDay).replace(" %","%")+'</span></button>';
+      '<span class="o"><span class="o-label">meta</span> '+pct(p.targetDay).replace(" %","%")+'</span></button>';
   }).join("");
   $("execSummary").innerHTML=
     '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">'+
@@ -1212,9 +1360,9 @@ function renderExec(plan,r,peakHour,valle,week){
     '<div class="exec-grid"><div>'+
       '<div class="exec-slots">'+
         slot(hh(firstHour),plan.hours.filter(function(x){return x.hour===firstHour;})[0].needed,firstHour===8?"visual tienda cerrada":"apertura y recepción")+
-        slot(hh(valle.hour),valle.needed,"valle: tareas y reposición")+
+        slot(hh(valle.hour),valle.needed,"hora tranquila: tareas y reposición")+
         slot(hh(peakHour.hour),peakHour.needed,"pico: todo a vender")+
-        slot("22:00",closing.needed,"cierre y arqueo")+
+        slot("22:00",closing.needed,"cierre y comprobación de cajas")+
       '</div>'+
       '<p class="sub" style="margin:10px 0 0">'+plan.people+' personas · '+hrs(plan.workedHours)+' trabajadas ('+hrs(plan.taskHours)+' de tareas) · '+
         (plan.scen.returnsSplit?
@@ -1224,7 +1372,7 @@ function renderExec(plan,r,peakHour,valle,week){
     '</div><div><h3 style="margin-bottom:8px">Las 3 acciones del día</h3><ol class="exec-actions">'+
       '<li>'+a1+'</li><li>'+a2+'</li><li>'+a3+'</li></ol></div></div>'+
     '<div class="cost-days-head"><h3>Coste laboral vs. objetivo por día</h3>'+
-      '<p>Objetivo ajustado por día: en días valle pesan los mínimos de equipo; en pico es más exigente.</p></div>'+
+      '<p>Objetivo de cada día según el día de semana, el momento del año y el marketing: en días tranquilos pesan los mínimos de equipo; en pico es más exigente.</p></div>'+
     '<div class="cost-days" role="group" aria-label="Coste laboral frente a objetivo por día">'+costDays+'</div>';
   function slot(t,n,d){
     return '<div class="exec-slot"><div class="t">'+t+'</div><div class="n">'+n+'</div><div class="d">personas<br>'+d+'</div></div>';
@@ -1243,7 +1391,7 @@ function renderTasks(plan,r,taskShare){
     '<div class="legend" id="taskStackLegend"><span><i class="sw" style="background:var(--teal2)"></i> Venta: '+hrs(plan.salesNeededHours)+' · '+pct(wV)+'</span>'+
     '<span><i class="sw" style="background:var(--task-fill)"></i> Tareas: '+hrs(plan.taskHours)+' · '+pct(wT)+'</span></div>');
   $("taskLine").textContent="Coste real "+pct(plan.laborPct)+" contando todo; solo venta parecería "+pct(plan.soPct)+
-    ". En valles se absorben "+hrs(plan.absorbed)+" con el equipo en tienda; el resto se planifica.";
+    ". En horas tranquilas se absorben "+hrs(plan.absorbed)+" con el equipo en tienda; el resto se planifica.";
   var sorted=plan.tasks.slice().sort(function(a,b){return b.hours-a.hours;});
   var maxH=sorted.length?sorted[0].hours:0;
   $("taskList").innerHTML=sorted.map(function(t){
@@ -1361,20 +1509,22 @@ function renderShifts(plan,r,peakHour){
     .sort(function(a,b){return a.s.start-b.s.start||a.s.end-b.s.end;});
   var over=plan.workedHours-plan.neededHours;
   $("shiftSub").textContent=plan.people+" personas · "+hrs(plan.workedHours)+" · turnos de máx. "+r.maxHours+" h"+
-    (r.breakMin?", descanso de "+r.breakMin+" min con relevo":"")+".";
+    (r.breakMin?", descanso de "+r.breakMin+" min con relevo":"")+". "+
+    (plan.planned?"Refuerzo planificado en el pico 17:00–21:00.":
+      "Sin refuerzo: si el pico sube un 15 %, faltarían unas "+plan.gapPeople+" personas.");
   $("shifts").innerHTML=groupList.map(function(g){
     var s=g.s, len=s.end-s.start;
     var startH=HOURS[s.start], endH=HOURS[s.end-1]+1;
     var role=s.relief?"Relevo de descansos por bloques":
-      startH===8?"Equipo visual con tienda cerrada + apertura":
-      startH===9?"Apertura: briefing, cajas, muelle y secciones":
-      endH===23?"Cierre: recuperación por secciones y arqueos":
+      startH===8?(plan.invMode==="anual"?"Conteo anual con tienda cerrada + apertura":"Equipo visual con tienda cerrada + apertura"):
+      startH===9?"Apertura: reunión breve, cajas, recepción y secciones":
+      endH===23?"Cierre: recuperación por secciones y comprobación de cajas":
       len<=4?"Refuerzo de pico (caja, probadores, secciones)":"Turno de planta por secciones";
     return '<div class="shift"><span class="when">'+hh(startH)+" – "+hh(endH)+'</span>'+
       '<span class="count">× '+g.n+(g.n===1?" persona":" personas")+'</span>'+
       '<span class="meta">'+role+' · '+len+' h'+(s.hasBreak?' · descanso '+r.breakMin+' min hacia las '+hh(s.breakAt):'')+'</span></div>';
   }).join("")+
-  '<p class="sub" style="margin:6px 0 0">Colchón sobre el mínimo: '+hrs(Math.max(0,over))+'.</p>';
+  '<p class="sub" style="margin:6px 0 0">Horas de cobertura extra sobre el mínimo: '+hrs(Math.max(0,over))+'.</p>';
 
   var size=plan.size;
   var cajaPeople=Math.min(size.cajas,Math.max(2,Math.ceil(peakHour.trans/32)));
@@ -1389,7 +1539,7 @@ function renderShifts(plan,r,peakHour){
     "A las "+hh(peakHour.hour)+": "+cajaPeople+" en caja, "+devPeople+" en devoluciones (separado), "+probPeople+" en probadores, 1 jefe de turno y "+plantaPeople+" en planta.":
     "A las "+hh(peakHour.hour)+": "+cajaPeople+" en caja, "+probPeople+" en probadores, 1 jefe de turno y "+plantaPeople+" en planta.";
   $("sections").innerHTML=
-    '<div class="sec-row"><div><strong>Jefe/a de turno</strong><div class="meta">flota sin sección fija · cola, probadores y atascos</div></div>'+
+    '<div class="sec-row"><div><strong>Jefe/a de turno</strong><div class="meta">se mueve donde hace falta · cola, probadores y atascos</div></div>'+
       '<div class="n">1<small>persona</small></div></div>'+
     '<div class="sec-row"><div><strong>Caja central</strong><div class="meta">'+cajaPeople+" de "+size.cajas+' cajas abiertas · relevo asegurado</div></div>'+
       '<div class="n">'+cajaPeople+'<small>personas</small></div></div>'+
@@ -1416,7 +1566,7 @@ function renderCost(week,plan,r,weekPct,weekSoPct){
   var worst=week.reduce(function(a,p){return delta(p)>delta(a)?p:a;},week[0]);
   var best=week.reduce(function(a,p){return delta(p)<delta(a)?p:a;},week[0]);
   var pp=function(p){return ppText(delta(p));};
-  $("costRead").textContent="Productividad hoy: "+eur(plan.sales/plan.workedHours)+"/hora-persona · menor presión vs. objetivo: "+best.day.name.toLowerCase()+" ("+pp(best)+") · mayor presión: "+worst.day.name.toLowerCase()+" ("+pp(worst)+").";
+  $("costRead").textContent="Productividad hoy: "+eur(plan.sales/plan.workedHours)+" por hora trabajada · menor presión vs. objetivo: "+best.day.name.toLowerCase()+" ("+pp(best)+") · mayor presión: "+worst.day.name.toLowerCase()+" ("+pp(worst)+").";
 }
 
 document.addEventListener("click",function(e){
@@ -1435,7 +1585,7 @@ document.addEventListener("click",function(e){
   var btn=e.target.closest("[data-day]");
   if(btn){ state.day=+btn.getAttribute("data-day"); render(); }
 });
-["minStaff","perPerson","costHour","maxHours","demand","target","breakMin","boxes","tagLevel","visual"].forEach(function(id){
+["minStaff","perPerson","costHour","maxHours","demand","target","breakMin","boxes","tagLevel","visual","marketing","variability","inventory"].forEach(function(id){
   $(id).addEventListener("input",render);
   $(id).addEventListener("change",render);
 });
