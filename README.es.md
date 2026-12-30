@@ -16,10 +16,6 @@ Serie de dashboards ejecutivos para la gestión de operaciones retail. Cada herr
 
 La serie está disponible en español e inglés, con selección de idioma independiente y modo claro u oscuro. El lenguaje es claro y preciso, con terminología operativa definida.
 
-## Gráficos con datos del manager y retorno en dinero
-
-Cada dashboard incorpora un módulo de gráficos con los datos que el manager necesite analizar: pegar datos por categoría y valor —o el comparativo objetivo frente a real, con desviación visible—, elegir barras, línea o área, y unidad en euros, porcentaje, unidades u horas, con descarga en SVG. El módulo cuantifica la inversión del negocio en dinero: inversión, retorno esperado, retorno de inversión, beneficio neto y plazo de recuperación. La inversión no consiste en crear dashboards, sino en el retorno económico de la decisión que cada dashboard sustenta.
-
 ## Secuencia de lectura de la serie
 
 1. **KPI Lab:** resultado del día frente al objetivo.
@@ -48,7 +44,6 @@ El proyecto genera datos sintéticos de tienda —tráfico, conversión, ticket 
 6. ¿Cómo afectan las campañas en redes sociales, las campañas en tienda y los descuentos planificados a los pedidos, el tiempo de espera, el margen de contribución y la carga operativa diaria?
 7. ¿Cómo modifican la vuelta a clases, Black Friday, los cambios de temporada, las rebajas y el periodo posterior a Navidad los objetivos diarios, el peso del marketing y la dotación requerida?
 8. ¿Cuántas horas requiere la planificación anual de inventario y el control mensual de existencias sin comprometer la venta ni el servicio de recogida?
-9. ¿Qué retorno en dinero genera cada decisión frente a la inversión requerida, y en qué plazo se recupera?
 
 ## Estructura
 
@@ -79,7 +74,6 @@ python3 src/analyze.py
 - [x] Operación integrada tienda y canal digital: objetivos diarios, campañas digitales y en tienda, y descuentos planificados
 - [x] Serie completa: calendario comercial anual, peso del marketing medido por pedidos, objetivos diarios, variabilidad planificada y no planificada, e inventario anual con control mensual
 - [x] Lenguaje ejecutivo claro y preciso en toda la serie, en español e inglés
-- [x] Gráficos con datos del manager en los cinco dashboards, con retorno de inversión cuantificado en dinero
 - [ ] Versión con pandas: medias móviles y comparación semanal
 - [ ] Gráficos con matplotlib
 - [ ] Previsión mediante media móvil y regresión lineal desarrollada desde cero

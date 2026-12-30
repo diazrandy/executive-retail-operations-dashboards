@@ -1839,213 +1839,34 @@ document.getElementById("recoverRange").addEventListener("input",function(){
 });
 render();
 </script>
-<!-- chart-builder module: cascade across the series -->
-<style>
-.cb{max-width:1180px;margin:18px auto;padding:0 18px;font-family:"IBM Plex Sans",system-ui,sans-serif}
-.cb details{background:var(--panel,#1b2325);border:1px solid var(--line,#2e3a3c);border-radius:14px;padding:14px 16px;color:var(--text,#e9efee)}
-.cb summary{cursor:pointer;font-weight:700;font-size:1rem}
-.cb .cb-sub{color:var(--muted,#9db0b1);font-size:.9rem;margin:6px 0 12px;max-width:720px}
-.cb .cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:760px){.cb .cb-grid{grid-template-columns:1fr}}
-.cb label{display:block;font-size:.82rem;font-weight:600;color:var(--muted,#9db0b1);margin:10px 0 4px}
-.cb textarea,.cb select,.cb input{width:100%;background:var(--panel2,#212b2d);color:var(--text,#e9efee);border:1px solid var(--line,#2e3a3c);border-radius:9px;padding:9px 10px;font:inherit;font-size:.92rem}
-.cb textarea{min-height:118px;font-family:"IBM Plex Mono",monospace;font-size:.85rem}
-.cb .cb-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.cb button{background:var(--teal,#0f766e);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:36px}
-.cb button.cb-ghost{background:transparent;color:var(--teal-text,#6fc7ba);border:1px solid var(--line,#2e3a3c)}
-.cb .cb-presets button{background:transparent;color:var(--muted,#9db0b1);border:1px solid var(--line,#2e3a3c);font-weight:500}
-.cb .cb-chart{background:var(--panel2,#212b2d);border:1px solid var(--line,#2e3a3c);border-radius:12px;padding:12px;min-height:260px}
-.cb .cb-roi{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:.92rem}
-.cb .cb-roi b{font-size:1.15rem;color:var(--teal-text,#6fc7ba)}
-.cb .cb-err{color:var(--red,#d97a70);font-size:.88rem;margin-top:8px}
-</style>
-<section class="cb" id="chartBuilder" aria-label="Chart builder">
-<details open>
-<summary id="cbTitle"></summary>
-<p class="cb-sub" id="cbSub"></p>
-<div class="cb-grid">
-<div>
-<div class="cb-row cb-presets" id="cbPresets"></div>
-<label id="cbDataLabel" for="cbData"></label>
-<textarea id="cbData" spellcheck="false"></textarea>
-<label id="cbTypeLabel" for="cbType"></label>
-<select id="cbType"></select>
-<label id="cbUnitLabel" for="cbUnit"></label>
-<select id="cbUnit"></select>
-<div class="cb-row">
-<button id="cbCreate" type="button"></button>
-<button id="cbDownload" type="button" class="cb-ghost"></button>
-</div>
-<p class="cb-err" id="cbErr" role="alert"></p>
-<label id="cbCostLabel" for="cbCost"></label>
-<input id="cbCost" type="number" min="0" step="any" value="1200">
-<label id="cbReturnLabel" for="cbReturn"></label>
-<input id="cbReturn" type="number" min="0" step="any" value="4850">
-<div class="cb-roi" id="cbRoi"></div>
-</div>
-<div class="cb-chart" id="cbChart" aria-live="polite"></div>
-</div>
-</details>
-</section>
 <script>
 (function(){
-var T={
-es:{title:"Gráficos con tus datos de manager",sub:"Pega tus datos (nombre, valor; o comparativo nombre; objetivo; real), elige el tipo de gráfico y crea la vista visual para decidir. El comparativo objetivo frente a real muestra la desviación de un vistazo. La inversión se juzga por el retorno en dinero, no por el número de dashboards.",
-data:"Datos — nombre, valor; comparativo: nombre; objetivo; real (admite pegar desde una hoja de cálculo)",type:"Tipo de gráfico",unit:"Unidad",
-bar:"Barras — comparar categorías",line:"Línea — evolución en el tiempo",area:"Área — evolución y volumen",
-eur:"Euros (€)",pct:"Porcentaje (%)",units:"Unidades",hours:"Horas",
-create:"Crear gráfico",download:"Descargar SVG",
-cost:"Inversión del negocio (€)",ret:"Retorno esperado (€)",roi:"Retorno de inversión",net:"Beneficio neto",payback:"Se recupera",
-target:"Objetivo",actual:"Real",err:"Revisa los datos: cada fila necesita un nombre y un número. Ejemplo: Lunes, 12400",
-presets:[["Venta por día (€)","Lunes, 12400\nMartes, 11800\nMiércoles, 13200\nJueves, 14900\nViernes, 18600\nSábado, 22400\nDomingo, 16700","bar","eur"],
-["Retorno por decisión (€)","Dotación en pico, 4850\nRecogida a tiempo, 3920\nMenos rotura, 3610\nMenos stock parado, 2740","bar","eur"],
-["Comparativo objetivo vs. real (€)","Semana 1; 95000; 98200\nSemana 2; 99000; 101400\nSemana 3; 102000; 99750\nSemana 4; 104000; 108300","bar","eur"]]},
-en:{title:"Charts with your manager data",sub:"Paste your data (name, value; or comparative name; target; actual), choose the chart type and create the visual view you need to decide. The target-versus-actual comparison shows the variance at a glance. Investment is judged by the return in money, not by the number of dashboards.",
-data:"Data — name, value; comparative: name; target; actual (pasting from a spreadsheet works)",type:"Chart type",unit:"Unit",
-bar:"Bars — compare categories",line:"Line — change over time",area:"Area — change and volume",
-eur:"Euros (€)",pct:"Percent (%)",units:"Units",hours:"Hours",
-create:"Create chart",download:"Download SVG",
-cost:"Business investment (€)",ret:"Expected return (€)",roi:"Return on investment",net:"Net benefit",payback:"Pays back",
-target:"Target",actual:"Actual",err:"Check the data: each row needs a name and a number. Example: Monday, 12400",
-presets:[["Sales by day (€)","Monday, 12400\nTuesday, 11800\nWednesday, 13200\nThursday, 14900\nFriday, 18600\nSaturday, 22400\nSunday, 16700","bar","eur"],
-["Return by decision (€)","Peak staffing, 4850\nOn-time pickup, 3920\nFewer stock-outs, 3610\nLess dead stock, 2740","bar","eur"],
-["Comparative target vs. actual (€)","Week 1; 95000; 98200\nWeek 2; 99000; 101400\nWeek 3; 102000; 99750\nWeek 4; 104000; 108300","bar","eur"]]}
-};
-function lang(){return (document.documentElement.lang||"es").slice(0,2)==="en"?"en":"es";}
-function el(id){return document.getElementById(id);}
-function fmt(v,unit){
- var s=new Intl.NumberFormat(lang()==="en"?"en-GB":"es-ES",{maximumFractionDigits:Math.abs(v)<100&&v%1?1:0}).format(v);
- return unit==="eur"?s+" €":unit==="pct"?s+" %":unit==="hours"?s+" h":s;
-}
-function num(raw){
- raw=raw.trim().replace(/\s*€\s*$/,"").replace(/\s*%\s*$/,"");
- if(!/^-?\d{1,3}(\.\d{3})*(,\d+)?$/.test(raw)&&!/^-?\d+([.,]\d+)?$/.test(raw))return NaN;
- if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(raw))raw=raw.replace(/\./g,"").replace(",",".");
- else raw=raw.replace(",",".");
- return parseFloat(raw);
-}
-function parse(){
- var rows=el("cbData").value.split(/\n+/).map(function(r){return r.trim();}).filter(Boolean);
- var out=[];
- for(var i=0;i<rows.length;i++){
-   var parts=rows[i].split(/[\t;]/).map(function(p){return p.trim();}).filter(Boolean);
-   if(parts.length>=3){
-     var v1=num(parts[parts.length-2]),v2=num(parts[parts.length-1]);
-     var name=parts.slice(0,parts.length-2).join(" ");
-     if(!name||isNaN(v1)||isNaN(v2))return null;
-     out.push({name:name,value:v2,target:v1});
-   }else{
-     var m=rows[i].match(/^(.*?)[\t;,]\s*(-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:[.,]\d+)?)\s*€?\s*%?$/);
-     if(!m)return null;
-     var v=num(m[2]);
-     if(!m[1].trim()||isNaN(v))return null;
-     out.push({name:m[1].trim(),value:v});
-   }
+ var CFG={"anchor": "priorityCard", "es": {"title": "Conversión objetivo frente a real · semana", "unit": "%", "labels": ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"], "target": [24, 24, 25, 25, 26, 27, 26], "real": [23, 23, 23, 24, 24, 23, 24], "where": "Mayor desviación: sábado, 23 % frente a 27 % objetivo, con más tráfico.", "money": "Dinero en juego: pérdida de conversión estimada 1.850 €/día en fin de semana.", "roi": "Acción prioritaria: probadores y caja en pico (inversión 300 €) → retorno esperado 2.400 € · neto +2.100 €."}, "en": {"title": "Target vs. actual conversion · week", "unit": "%", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "target": [24, 24, 25, 25, 26, 27, 26], "real": [23, 23, 23, 24, 24, 23, 24], "where": "Largest gap: Saturday, 23% vs. 27% target, on the highest traffic.", "money": "Money at stake: estimated €1,850/day of conversion loss at weekends.", "roi": "Priority action: fitting rooms and tills at peak (investment €300) → expected return €2,400 · net +€2,100."}};
+ function lang(){return (document.documentElement.lang||'es').toLowerCase().indexOf('en')===0?'en':'es';}
+ function render(){
+  var old=document.getElementById('execCompare'); if(old) old.remove();
+  var anchor=document.getElementById(CFG.anchor); if(!anchor) return;
+  var d=CFG[lang()], W=560,H=210,pad=34,max=Math.max.apply(null,d.target.concat(d.real))*1.12;
+  var bw=(W-pad*2)/d.labels.length, bars='';
+  d.labels.forEach(function(lab,i){
+   var x=pad+i*bw, th=(d.target[i]/max)*(H-56), rh=(d.real[i]/max)*(H-56), bad=d.real[i]<d.target[i];
+   bars+='<rect x="'+(x+4)+'" y="'+(H-28-th)+'" width="'+(bw/2-6)+'" height="'+th+'" rx="3" fill="none" stroke="#94a3ab" stroke-width="1.6"/>'
+        +'<rect x="'+(x+bw/2+2)+'" y="'+(H-28-rh)+'" width="'+(bw/2-6)+'" height="'+rh+'" rx="3" fill="'+(bad?'#c2410c':'#0f766e')+'"/>'
+        +'<text x="'+(x+bw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">'+lab+'</text>'
+        +'<text x="'+(x+bw/2+2+(bw/2-6)/2)+'" y="'+(H-34-rh)+'" text-anchor="middle" font-size="10.5" fill="currentColor">'+d.real[i]+'</text>';
+  });
+  var sec=document.createElement('section'); sec.className='exec-compare'; sec.id='execCompare';
+  sec.setAttribute('aria-label',d.title);
+  sec.innerHTML='<h3>'+d.title+' <span style="opacity:.6;font-weight:500">('+d.unit+')</span></h3>'
+   +'<div class="ec-legend">'+(lang()==='en'?'Outline: target · Solid: actual (orange = below target)':'Contorno: objetivo · Sólido: real (naranja = por debajo del objetivo)')+'</div>'
+   +'<div class="ec-grid"><svg viewBox="0 0 '+W+' '+H+'" role="img">'+bars+'</svg>'
+   +'<div class="ec-read"><div>'+d.where+'</div><div><b>'+d.money+'</b></div><div class="ec-roi">'+d.roi+'</div></div></div>';
+  anchor.insertAdjacentElement('afterend',sec);
  }
- return out.length?out:null;
-}
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function draw(){
- var t=T[lang()],data=parse();
- el("cbErr").textContent=data?"":t.err;
- if(!data){el("cbChart").innerHTML="";return;}
- var type=el("cbType").value,unit=el("cbUnit").value;
- var W=640,H=340,padL=14,padR=14,padT=34,padB=52;
- var vals=[];data.forEach(function(d){vals.push(d.value);if(d.target!==undefined)vals.push(d.target);});
- var max=Math.max.apply(null,vals.concat([0]));
- var min=Math.min.apply(null,vals.concat([0]));
- var comparative=data.some(function(d){return d.target!==undefined;});
- if(max===min)max=min+1;
- var iw=W-padL-padR,ih=H-padT-padB;
- function Y(v){return padT+ih-(v-min)/(max-min)*ih;}
- var zero=Y(0),svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+" "+H+'" width="100%" role="img" font-family="IBM Plex Sans,system-ui,sans-serif">';
- svg+='<line x1="'+padL+'" y1="'+zero+'" x2="'+(W-padR)+'" y2="'+zero+'" stroke="#5c6f6e" stroke-width="1"/>';
- var teal="#2a9d8f",amber="#d3a856";
- if(comparative){
-   svg+='<rect x="'+padL+'" y="6" width="14" height="10" rx="3" fill="'+amber+'"/><text x="'+(padL+20)+'" y="15" font-size="12" fill="currentColor">'+esc(t.target)+'</text>';
-   svg+='<rect x="'+(padL+110)+'" y="6" width="14" height="10" rx="3" fill="'+teal+'"/><text x="'+(padL+130)+'" y="15" font-size="12" fill="currentColor">'+esc(t.actual)+'</text>';
- }
- if(type==="bar"){
-   var bw=iw/data.length;
-   data.forEach(function(d,i){
-     if(d.target!==undefined){
-       var gw=bw*0.8,gx=padL+i*bw+bw*0.1,w2=gw/2-2;
-       [[d.target,amber,gx],[d.value,teal,gx+gw/2+2]].forEach(function(s){
-         var y=Math.min(Y(s[0]),zero),h=Math.abs(zero-Y(s[0]));
-         svg+='<rect x="'+s[2].toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w2.toFixed(1)+'" height="'+Math.max(h,2).toFixed(1)+'" rx="4" fill="'+(s[0]<0?"#c0564f":s[1])+'"/>';
-         svg+='<text x="'+(s[2]+w2/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">'+esc(fmt(s[0],unit))+"</text>";
-       });
-       var dev=d.target!==0?((d.value-d.target)/Math.abs(d.target)*100):0;
-       svg+='<text x="'+(gx+gw/2).toFixed(1)+'" y="'+(H-44)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+(dev>=0?teal:"#c0564f")+'">'+(dev>=0?"+":"")+esc(fmt(dev,"pct"))+"</text>";
-     }else{
-       var x=padL+i*bw+bw*0.16,w=bw*0.68,y=Math.min(Y(d.value),zero),h=Math.abs(zero-Y(d.value));
-       svg+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(h,2).toFixed(1)+'" rx="5" fill="'+(d.value<0?"#c0564f":teal)+'"/>';
-       svg+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(y-7).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">'+esc(fmt(d.value,unit))+"</text>";
-     }
-     svg+='<text x="'+(padL+i*bw+bw/2).toFixed(1)+'" y="'+(H-28)+'" text-anchor="middle" font-size="12" fill="currentColor">'+esc(d.name)+"</text>";
-   });
- }else{
-   var step=data.length>1?iw/(data.length-1):iw;
-   var pts=data.map(function(d,i){return [padL+i*step,Y(d.value)];});
-   if(type==="area"){
-     svg+='<path d="M'+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L")+" L"+pts[pts.length-1][0].toFixed(1)+" "+zero.toFixed(1)+" L"+pts[0][0].toFixed(1)+" "+zero.toFixed(1)+' Z" fill="'+teal+'" opacity="0.22"/>';
-   }
-   if(comparative){
-     var tpts=data.map(function(d,i){return [padL+i*step,Y(d.target!==undefined?d.target:d.value)];});
-     svg+='<path d="M'+tpts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L")+'" fill="none" stroke="'+amber+'" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/>';
-   }
-   svg+='<path d="M'+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L")+'" fill="none" stroke="'+teal+'" stroke-width="3" stroke-linejoin="round"/>';
-   data.forEach(function(d,i){
-     svg+='<circle cx="'+pts[i][0].toFixed(1)+'" cy="'+pts[i][1].toFixed(1)+'" r="4.5" fill="'+amber+'"/>';
-     svg+='<text x="'+pts[i][0].toFixed(1)+'" y="'+(pts[i][1]-11).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">'+esc(fmt(d.value,unit))+"</text>";
-     svg+='<text x="'+pts[i][0].toFixed(1)+'" y="'+(H-28)+'" text-anchor="middle" font-size="12" fill="currentColor">'+esc(d.name)+"</text>";
-   });
- }
- svg+="</svg>";
- el("cbChart").innerHTML=svg;
-}
-function roi(){
- var t=T[lang()],cost=parseFloat(el("cbCost").value)||0,ret=parseFloat(el("cbReturn").value)||0;
- var pct=cost>0?(ret-cost)/cost*100:0,net=ret-cost;
- var months=ret>0?cost/(ret/12):0;
- el("cbRoi").innerHTML="<span>"+t.roi+" <b>"+fmt(pct,"pct")+"</b></span><span>"+t.net+" <b>"+fmt(net,"eur")+"</b></span>"+
-  (cost>0&&ret>0?"<span>"+t.payback+" <b>"+fmt(months,"units")+" "+(lang()==="en"?"months":"meses")+"</b></span>":"");
-}
-function render(keepData){
- var t=T[lang()];
- el("cbTitle").textContent=t.title;el("cbSub").textContent=t.sub;
- el("cbDataLabel").textContent=t.data;el("cbTypeLabel").textContent=t.type;el("cbUnitLabel").textContent=t.unit;
- el("cbCreate").textContent=t.create;el("cbDownload").textContent=t.download;
- el("cbCostLabel").textContent=t.cost;el("cbReturnLabel").textContent=t.ret;
- var type=el("cbType").value||"bar",unit=el("cbUnit").value||"eur";
- el("cbType").innerHTML=["bar","line","area"].map(function(k){return '<option value="'+k+'"'+(k===type?" selected":"")+">"+t[k]+"</option>";}).join("");
- el("cbUnit").innerHTML=["eur","pct","units","hours"].map(function(k){return '<option value="'+k+'"'+(k===unit?" selected":"")+">"+t[k]+"</option>";}).join("");
- el("cbPresets").innerHTML=t.presets.map(function(p,i){return '<button type="button" data-preset="'+i+'">'+esc(p[0])+"</button>";}).join("");
- Array.prototype.forEach.call(el("cbPresets").querySelectorAll("button"),function(b){
-   b.addEventListener("click",function(){
-     var p=t.presets[+b.getAttribute("data-preset")];
-     el("cbData").value=p[1];el("cbType").value=p[2];el("cbUnit").value=p[3];draw();
-   });
- });
- if(!keepData||!el("cbData").value){el("cbData").value=t.presets[0][1];el("cbType").value=t.presets[0][2];el("cbUnit").value=t.presets[0][3];}
- draw();roi();
-}
-el("cbCreate").addEventListener("click",draw);
-el("cbData").addEventListener("input",draw);
-el("cbType").addEventListener("change",draw);
-el("cbUnit").addEventListener("change",draw);
-el("cbCost").addEventListener("input",roi);
-el("cbReturn").addEventListener("input",roi);
-el("cbDownload").addEventListener("click",function(){
- var svg=el("cbChart").querySelector("svg");if(!svg)return;
- var blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"});
- var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="grafico-manager.svg";a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-});
-new MutationObserver(function(){render(true);}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-render(false);
+ var st=document.createElement('style'); st.textContent="\n.exec-compare{margin:14px 0;padding:16px 18px;border:1px solid var(--border,#d8dee2);border-radius:14px;background:var(--card,var(--surface,#fff));color:inherit}\n.exec-compare h3{margin:0 0 2px;font-size:15px;letter-spacing:.01em}\n.exec-compare .ec-legend{font-size:12px;opacity:.75;margin-bottom:8px}\n.exec-compare .ec-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:18px;align-items:center}\n@media(max-width:720px){.exec-compare .ec-grid{grid-template-columns:1fr}}\n.exec-compare svg{width:100%;height:auto;display:block}\n.exec-compare .ec-read{font-size:13.5px;line-height:1.45;display:grid;gap:8px}\n.exec-compare .ec-read b{font-weight:650}\n.exec-compare .ec-roi{border-left:3px solid #0f766e;padding-left:10px}\n"; document.head.appendChild(st);
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
-
 </body>
 </html>

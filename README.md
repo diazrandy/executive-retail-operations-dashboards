@@ -16,10 +16,6 @@ A series of executive dashboards for retail operations management. Each tool pre
 
 The series is available in Spanish and English, with an independent language selector and light or dark mode. The language is clear and precise, with operational terminology defined where required.
 
-## Charts with manager data and return in money
-
-Each dashboard includes a chart module for the data a manager needs to analyse: paste category and value data — or the target-versus-actual comparison, with variance visible — choose bars, line or area, and a unit in euros, percentage, units or hours, with SVG download. The module quantifies the business investment in money: investment, expected return, return on investment, net benefit and payback period. The investment is not creating dashboards; it is the financial return on the decision each dashboard supports.
-
 ## How to read the series
 
 1. **KPI Lab:** daily result against target.
@@ -48,7 +44,6 @@ The project generates synthetic store data — traffic, conversion, average tran
 6. How do social-media campaigns, in-store campaigns and planned discounts affect orders, waiting time, contribution margin and daily operating workload?
 7. How do back to school, Black Friday, seasonal transitions, sales periods and the post-Christmas period change daily targets, marketing weight and required staffing?
 8. How many hours do annual inventory planning and monthly stock control require without compromising sales or the collection service?
-9. What return in money does each decision generate against the required investment, and over what payback period?
 
 ## Structure
 
@@ -79,7 +74,6 @@ python3 src/analyze.py
 - [x] Integrated Store and Digital Channel Operations: daily targets, digital and in-store campaigns, and planned discounts
 - [x] Full series: annual commercial calendar, marketing weight measured by orders, daily targets, planned and unplanned variability, and annual inventory with monthly control
 - [x] Clear, precise executive language across the full series, in Spanish and English
-- [x] Charts with manager data across all five dashboards, with return on investment quantified in money
 - [ ] Pandas version: moving averages and week-on-week comparison
 - [ ] Charts with matplotlib
 - [ ] Forecast using moving averages and linear regression developed from first principles
