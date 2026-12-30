@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Tienda e internet, juntos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12181a; --panel:#1b2325; --panel2:#212b2d; --line:#2e3a3c;
+    --text:#e9efee; --muted:#9db0b1; --faint:#718587;
+    --teal:#3aa99b; --teal-soft:rgba(58,169,155,.14); --teal-text:#6fc7ba;
+    --red:#d97a70; --red-bg:rgba(201,86,79,.15);
+    --amber:#d3a856; --amber-bg:rgba(201,154,60,.14);
+    --green:#6fb287; --green-bg:rgba(79,154,106,.14);
+    --shadow:0 10px 28px rgba(0,0,0,.28);
+  }
+  html[data-theme="light"]{
+    --bg:#f3f5f3; --panel:#ffffff; --panel2:#eef2f0; --line:#d9e1de;
+    --text:#1d2b2c; --muted:#5c6f6e; --faint:#849695;
+    --teal:#0f766e; --teal-soft:rgba(15,118,110,.09); --teal-text:#0b5f58;
+    --red:#b34a42; --red-bg:rgba(179,74,66,.09);
+    --amber:#9a741f; --amber-bg:rgba(154,116,31,.10);
+    --green:#357a4e; --green-bg:rgba(53,122,78,.10);
+    --shadow:0 8px 24px rgba(29,43,44,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.45;transition:background .2s,color .2s}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+  .wrap{max-width:1180px;margin:0 auto;padding:14px 18px 44px}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .meta{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.04em;
+    color:var(--teal-text);background:var(--teal-soft);border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px}
+  .meta .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
+  h1{font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.12;margin:8px 0 2px;font-weight:700;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0;font-size:.92rem;max-width:680px}
+  .toggles{display:flex;gap:8px;align-items:center;flex:none;padding-top:2px;flex-wrap:wrap}
+  .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{padding:6px 14px;border-radius:999px;font-size:.86rem;font-weight:600;color:var(--muted);min-height:34px}
+  .seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+  html[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0c1716}
+  .theme-btn{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;font-size:.86rem;font-weight:600;color:var(--muted)}
+  .theme-btn svg{width:15px;height:15px;flex:none}
+
+  .verdict{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;background:var(--panel);box-shadow:var(--shadow);margin-top:14px}
+  .lamp{flex:none;width:16px;height:16px;border-radius:50%;margin-top:5px;background:var(--red);box-shadow:0 0 0 5px var(--red-bg)}
+  .lamp.amber{background:var(--amber);box-shadow:0 0 0 5px var(--amber-bg)}
+  .lamp.green{background:var(--green);box-shadow:0 0 0 5px var(--green-bg)}
+  .verdict p{margin:0;font-size:clamp(1.08rem,2.4vw,1.32rem);font-weight:600;line-height:1.4}
+  .verdict .hl{color:var(--teal-text)} .verdict .bad{color:var(--red)}
+  .verdict .v-sub{font-size:.9rem;font-weight:400;color:var(--muted);margin-top:4px}
+  .anchor{margin-top:10px;font-size:.88rem;color:var(--muted);background:var(--panel2);
+    border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+  .anchor b{color:var(--teal-text)}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 2px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .kpi .k-label{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .kpi .k-value{font-family:"IBM Plex Mono",monospace;font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:600;line-height:1.15;margin:5px 0 3px}
+  .kpi .k-value small{font-size:.9rem;color:var(--muted);font-weight:500}
+  .kpi .k-sub{font-size:.84rem;color:var(--muted)}
+  .kpi.alert .k-value{color:var(--red)} .kpi.warn .k-value{color:var(--amber)}
+  .kpi.good .k-value{color:var(--teal-text)}
+
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 14px}
+  .ctl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .ctl.wide{grid-column:1/-1}
+  .ctl label{display:block;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .ctl .hint{font-size:.76rem;color:var(--faint);margin-top:6px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pills button{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted);background:var(--panel2)}
+  .pills button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  html[data-theme="dark"] .pills button[aria-pressed="true"]{color:#0c1716}
+  .pills button:hover{border-color:var(--teal)}
+  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}
+  .slider-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:5px 0}
+  .slider-row .s-lab{font-size:.9rem;font-weight:600}
+  .slider-row .s-val{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1rem;color:var(--teal-text);white-space:nowrap}
+  .slider-row input{grid-column:1/-1;width:100%;accent-color:var(--teal);min-height:30px;margin:0}
+
+
+  .today{margin:2px 0 12px}
+  .today h2{font-size:1.05rem;margin:0 0 2px}
+  .today .c-sub{font-size:.86rem;color:var(--muted);margin:0 0 10px}
+  .today-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .today-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .today-card h3{margin:0 0 6px;font-size:.98rem}
+  .today-card .big{font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:600;color:var(--teal-text);line-height:1.15}
+  .today-card p{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+  .today-card p b{color:var(--text)}
+  .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+  .cal div{border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--panel2);font-size:.82rem;color:var(--muted)}
+  .cal div b{display:block;color:var(--text);font-size:.86rem;margin-bottom:3px}
+  .cal div.on{border-color:var(--teal);background:var(--teal-soft)}
+  .goal-row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+  .goal-row:last-child{border-bottom:0}.goal-row.sel{color:var(--teal-text);font-weight:700}
+  .goal-row .num{font-family:"IBM Plex Mono",monospace}
+  @media (max-width:900px){.today-grid{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr}}
+  .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:12px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 18px}
+  .card h2{font-size:1.05rem;margin:0 0 2px;font-weight:700}
+  .card .c-sub{font-size:.86rem;color:var(--muted);margin:0 0 12px}
+  .mix-row{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;padding:7px 0}
+  .mix-row .m-lab{font-size:.88rem;font-weight:600}
+  .mix-row .m-lab small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+  .track{height:16px;background:var(--panel2);border-radius:6px;overflow:hidden;position:relative}
+  .fill{height:100%;border-radius:6px;background:var(--teal);transition:width .25s}
+  .fill.store{background:var(--faint)} .fill.cc{background:var(--teal)}
+  .fill.sfs{background:var(--amber)} .fill.wh{background:var(--muted)} .fill.attach{background:var(--green)}
+  .mix-row .m-val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;font-size:.95rem}
+  .mix-total{display:flex;justify-content:space-between;border-top:1px solid var(--line);
+    margin-top:10px;padding-top:10px;font-weight:700}
+  .mix-total .mono{font-family:"IBM Plex Mono",monospace}
+  .note{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+  .note b{color:var(--text)}
+
+  .improve-cols,.improve-row{display:grid;grid-template-columns:1.05fr 1.3fr 1fr;gap:18px;align-items:start}
+  .improve-cols{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding:4px 10px 8px}
+  .improve-list{list-style:none;margin:0;padding:0}
+  .improve-row{border-top:1px solid var(--line);padding:13px 10px}
+  .improve-row.top{background:var(--teal-soft);border-radius:12px;border-top-color:transparent}
+  .imp-cause{display:flex;gap:11px;align-items:flex-start}
+  .rank{width:24px;height:24px;border-radius:50%;background:var(--red-bg);color:var(--red);flex:none;
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .rank.amber{background:var(--amber-bg);color:var(--amber)}
+  .imp-cell{font-size:.93rem;line-height:1.5}
+  .imp-cell.result{color:var(--muted)} .imp-cell.result b{color:var(--teal-text)}
+  .cell-label{display:none}
+  .improve-check{margin:12px 0 0;font-size:.92rem;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:11px 13px}
+  .improve-check b{color:var(--teal-text)}
+
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:15px 18px;font-weight:700;font-size:1rem;min-height:52px}
+  summary::-webkit-details-marker{display:none}
+  summary .s-sub{font-weight:400;font-size:.85rem;color:var(--muted);display:block;margin-top:1px}
+  summary .chev{flex:none;width:18px;height:18px;color:var(--faint);transition:transform .18s}
+  details[open] summary .chev{transform:rotate(180deg)}
+  .d-body{padding:2px 18px 18px;border-top:1px solid var(--line)}
+  .day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0 12px}
+  .day-cell{border:1px solid var(--line);border-radius:10px;background:var(--panel2);
+    padding:9px 4px 8px;text-align:center;color:var(--muted)}
+  .day-cell .d-name{font-weight:700;font-size:.84rem;color:var(--text);display:block}
+  .day-cell .d-bar{height:52px;display:flex;align-items:flex-end;justify-content:center;margin:7px 0 5px}
+  .day-cell .d-fill{width:20px;border-radius:4px 4px 0 0;background:var(--teal);min-height:4px}
+  .day-cell.over .d-fill{background:var(--red)} .day-cell.near .d-fill{background:var(--amber)}
+  .day-cell .d-h{font-family:"IBM Plex Mono",monospace;font-size:.74rem;display:block}
+  .day-cell[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+  .day-focus{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.92rem}
+  .day-focus b{color:var(--teal-text)}
+  .t-head,.t-row{display:grid;grid-template-columns:1.6fr .8fr .8fr 1.2fr;gap:10px;align-items:center}
+  .t-head{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+    padding:12px 0 8px;border-bottom:1px solid var(--line)}
+  .t-row{padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .t-row:last-child{border-bottom:0}
+  .t-row .num,.t-head .num{font-family:"IBM Plex Mono",monospace;text-align:right}
+  .t-row.total{font-weight:700}
+  .t-row .bad{color:var(--red);font-weight:600} .t-row .good{color:var(--green);font-weight:600}
+  .sens-row{display:grid;grid-template-columns:190px 1fr 96px;gap:10px;align-items:center;padding:6px 0;font-size:.9rem}
+  .sens-row .m-val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px}
+  .flow .node{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.86rem;font-weight:600}
+  .flow .node small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+  .flow .arrow{color:var(--teal-text);font-weight:700}
+  footer{margin-top:18px;font-size:.8rem;color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.sliders{grid-template-columns:1fr}}
+  @media (max-width:640px){
+    .wrap{padding:14px 12px 36px}.kpis{grid-template-columns:1fr 1fr}
+    .improve-cols{display:none}.improve-row{grid-template-columns:1fr;gap:7px;padding:13px 8px}
+    .cell-label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+    .mix-row{grid-template-columns:104px 1fr 78px}.sens-row{grid-template-columns:118px 1fr 82px}
+    .day-grid{grid-template-columns:repeat(7,1fr);gap:4px}
+    .t-head,.t-row{grid-template-columns:1.4fr .7fr .7fr}.hide-m{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <span class="meta"><span class="dot"></span><span id="meta"></span></span>
+      <h1 id="title"></h1>
+      <p class="sub" id="subtitle"></p>
+    </div>
+    <div class="toggles">
+      <div class="seg" role="group" aria-label="Language / Idioma">
+        <button id="langEs" aria-pressed="true">ES</button>
+        <button id="langEn" aria-pressed="false">EN</button>
+      </div>
+      <button class="theme-btn" id="themeBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="themeLabel"></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="verdict" aria-live="polite">
+    <span class="lamp" id="lamp"></span>
+    <div><p id="verdict"></p><p class="v-sub" id="verdictSub"></p></div>
+  </section>
+  <p class="anchor" id="anchor"></p>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="controls">
+    <div class="ctl">
+      <label id="modeLabel"></label>
+      <div class="pills" id="modePills"></div>
+      <div class="hint" id="modeHint"></div>
+    </div>
+    <div class="ctl">
+      <label id="presetLabel"></label>
+      <div class="pills" id="presetPills"></div>
+      <div class="hint" id="presetHint"></div>
+    </div>
+    <div class="ctl wide">
+      <label id="changeLabel"></label>
+      <div class="sliders" id="sliders"></div>
+    </div>
+  </section>
+
+
+  <section class="today" aria-label="Day to day">
+    <h2 id="todayTitle"></h2><p class="c-sub" id="todaySub"></p>
+    <div class="today-grid" id="todayGrid"></div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2 id="mixTitle"></h2><p class="c-sub" id="mixSub"></p>
+      <div id="mix"></div>
+      <p class="note" id="mixNote"></p>
+    </article>
+    <article class="card">
+      <h2 id="actTitle"></h2><p class="c-sub" id="actSub"></p>
+      <div class="improve-cols"><span id="colCause"></span><span id="colAction"></span><span id="colResult"></span></div>
+      <ul class="improve-list" id="actions"></ul>
+      <p class="improve-check" id="actCheck"></p>
+    </article>
+  </section>
+
+  <details id="weekDetails">
+    <summary><span><span id="weekTitle"></span><span class="s-sub" id="weekSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <div class="day-grid" id="dayGrid"></div>
+      <p class="day-focus" id="dayFocus"></p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span><span id="workTitle"></span><span class="s-sub" id="workSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body"><div id="workload"></div><p class="note" id="workNote"></p></div>
+  </details>
+
+  <details>
+    <summary><span><span id="sensTitle"></span><span class="s-sub" id="sensSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body"><div id="sens"></div><p class="note" id="sensNote"></p></div>
+  </details>
+
+  <details>
+    <summary><span><span id="sysTitle"></span><span class="s-sub" id="sysSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body"><div class="flow" id="flow"></div><p class="note" id="sysNote"></p><p class="note" id="method"></p></div>
+  </details>
+
+  <footer><span id="footLeft"></span><span id="footRight"></span></footer>
+</div>
+<script>
+"use strict";
+/* ===== Synthetic model: one medium-large store, 64-person team, one week ===== */
+var MODES={
+  normal:  {storeOrders:1,    onlineOrders:1,    storePurchase:56, onlinePurchase:72, marginAdj:0,   targetShare:24, marginFloor:38,   waitTarget:8,  promiseTarget:95, returnAdj:0},
+  weekend: {storeOrders:1.22, onlineOrders:1.10, storePurchase:62, onlinePurchase:78, marginAdj:0.5, targetShare:22, marginFloor:38.5, waitTarget:10, promiseTarget:94, returnAdj:0},
+  discount:{storeOrders:1.35, onlineOrders:1.45, storePurchase:49, onlinePurchase:61, marginAdj:-7,  targetShare:28, marginFloor:32,   waitTarget:12, promiseTarget:92, returnAdj:6}
+};
+var BASE={storePurchases:7800, onlineOrders:1650, team:64, rosterHours:64*32};
+var DAY_ONLINE=[0.82,0.85,0.92,1.00,1.12,1.28,1.01];
+var DAY_SHARE_ADJ=[2,2,1,0,-1,-3,-2];
+
+function simulate(s){
+  var m=MODES[s.mode];
+  var g=s.growth/100;
+  var storePurchases=BASE.storePurchases*m.storeOrders*(1-0.12*Math.max(g,0));
+  var storeRevenue=storePurchases*m.storePurchase;
+  var onlineOrders=BASE.onlineOrders*m.onlineOrders*(1+g);
+  var cancelRate=Math.max(0,(100-s.accuracy))*0.0055;
+  var cancelled=onlineOrders*cancelRate;
+  var fulfilled=onlineOrders-cancelled;
+  var cc=fulfilled*s.cc/100, sfs=fulfilled*s.sfs/100;
+  var wh=Math.max(0,fulfilled-cc-sfs);
+  var returnRate=Math.min(45,Math.max(0,s.returns+m.returnAdj))/100;
+  var returns=fulfilled*returnRate;
+  var onlineGross=fulfilled*m.onlinePurchase;
+  var returnsValue=returns*m.onlinePurchase;
+  var attachOrders=cc*0.18, attachRevenue=attachOrders*24;
+  var netRevenue=storeRevenue+onlineGross-returnsValue+attachRevenue;
+  var onlineNet=onlineGross-returnsValue+attachRevenue;
+  var grossMargin=storeRevenue*(42+m.marginAdj)/100
+    +(onlineGross-returnsValue)*(41+m.marginAdj)/100
+    +attachRevenue*(42+m.marginAdj)/100;
+  var inStore=cc+sfs, units=inStore*2.6;
+  var pickH=units/36, packH=inStore*2/60, deskH=cc*2.5/60+returns*0.7*3/60;
+  var returnH=returns*6/60, replH=units/110;
+  var omniHours=pickH+packH+deskH+returnH+replH;
+  var capacity=s.staff*7*7;
+  var util=omniHours/capacity;
+  var labourCost=Math.min(capacity,omniHours)*15.5+Math.max(0,omniHours-capacity)*15.5*1.5
+    +Math.max(0,capacity-omniHours)*15.5;
+  var fulfilCost=labourCost+inStore*0.9+sfs*4.2+wh*5.2+returns*4.5+cancelled*2;
+  var contribution=grossMargin-fulfilCost;
+  var marginPct=contribution/netRevenue*100;
+  var share=onlineNet/netRevenue*100;
+  var wait=Math.min(30,4+Math.max(0,util-0.75)*38);
+  var promise=Math.max(60,Math.min(99.5,99-(100-s.accuracy)*0.9-Math.max(0,util-0.85)*28));
+  var needed=Math.round((omniHours/(7*7*0.85))*2)/2;
+  var tasks=[
+    {key:"selling",hours:620*m.storeOrders*(storePurchases/(BASE.storePurchases*m.storeOrders))},
+    {key:"fitting",hours:180*m.storeOrders},
+    {key:"tills",hours:210*m.storeOrders},
+    {key:"selfco",hours:105*m.storeOrders},
+    {key:"receiving",hours:160*(0.7+0.3*m.onlineOrders*(1+g))},
+    {key:"replenish",hours:240*m.storeOrders+replH},
+    {key:"visual",hours:90},
+    {key:"cash",hours:35},
+    {key:"omni",hours:omniHours-replH}
+  ];
+  var totalHours=tasks.reduce(function(a,t){return a+t.hours;},0);
+  return {mode:m,storePurchases:storePurchases,storeRevenue:storeRevenue,onlineOrders:onlineOrders,
+    cancelled:cancelled,fulfilled:fulfilled,cc:cc,sfs:sfs,wh:wh,returns:returns,
+    onlineGross:onlineGross,returnsValue:returnsValue,attachRevenue:attachRevenue,
+    netRevenue:netRevenue,onlineNet:onlineNet,share:share,contribution:contribution,
+    marginPct:marginPct,omniHours:omniHours,capacity:capacity,util:util,wait:wait,
+    promise:promise,needed:needed,tasks:tasks,totalHours:totalHours,
+    rosterUtil:totalHours/BASE.rosterHours,pickH:pickH,packH:packH,deskH:deskH,returnH:returnH};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={simulate:simulate,MODES:MODES};}
+
+/* ===== Interface ===== */
+var state={lang:"es",theme:"dark",mode:"normal",growth:25,cc:55,sfs:25,accuracy:96,staff:6,returns:14,day:5,preset:"custom"};
+var PRESETS={
+  base:{mode:"normal",growth:0,cc:55,sfs:25,accuracy:96,staff:6,returns:14},
+  stress:{mode:"normal",growth:68,cc:55,sfs:25,accuracy:96,staff:6,returns:14},
+  balanced:{mode:"normal",growth:35,cc:65,sfs:20,accuracy:98,staff:8,returns:11},
+  discount:{mode:"discount",growth:20,cc:55,sfs:15,accuracy:97,staff:10,returns:18},
+  accuracy:{mode:"normal",growth:25,cc:55,sfs:30,accuracy:91,staff:6,returns:16},
+  postxmas:{mode:"discount",growth:10,cc:60,sfs:10,accuracy:97,staff:10,returns:24}
+};
+var I18N={
+es:{
+  title:"Tienda e internet, juntos",docTitle:"Tienda e internet, juntos",
+  meta:"Serie Executive Retail · 5 · Datos sintéticos (demo)",
+  subtitle:"Qué cambiar esta semana para vender más por internet sin dañar la tienda, sin hacer esperar a la gente y sin cargar de más al equipo. Tienda grande, 64 personas, todo el trabajo contado.",
+  light:"Claro",dark:"Oscuro",
+  anchor:"<b>Contexto real que inspira el simulador:</b> en IKEA, el trabajo de Randy uniendo tienda e internet acompañó un <b>+68% en ventas online</b> y un <b>+46% en dinero que queda</b>. Este simulador usa datos sintéticos de una tienda demo; no reproduce aquella tienda ni promete ese resultado.",
+  modeLabel:"Tipo de semana",modeHint:"Cada tipo de semana se juzga distinto: en rebajas la gente compra más barato, queda menos dinero y se espera más.",
+  modes:{normal:"Normal",weekend:"Pico fin de semana",discount:"Rebajas"},
+  presetLabel:"Ejemplos",presetHint:"Un toque y todo se recalcula: venta, dinero que queda, carga y hora prometida.",
+  presets:{base:"Base",stress:"Estrés +68% pedidos",balanced:"Con calma y bien hecho",discount:"Rebajas",accuracy:"No sabemos bien qué queda",postxmas:"Post Navidad"},
+  changeLabel:"Qué puedes cambiar",
+  changes:{growth:"Más pedidos por internet",cc:"Comprar por internet y recoger en tienda",sfs:"Enviar a casa desde la tienda",accuracy:"Saber bien qué productos quedan",staff:"Personas al día preparando pedidos",returns:"Devoluciones de compras por internet"},
+  changeUnits:{growth:"%",cc:"% pedidos",sfs:"% pedidos",accuracy:"%",staff:"pers.",returns:"% pedidos"},
+  kpiShare:"Parte de la venta por internet",kpiMargin:"Dinero que queda tras preparar y entregar",kpiPromise:"Pedidos listos a la hora prometida",kpiLoad:"Trabajo de preparar y entregar pedidos",
+  shareSub:function(r){return "Objetivo "+r.mode.targetShare+"% · neto tras devoluciones";},
+  marginSub:function(r){return "Suelo "+fmtPct(r.mode.marginFloor)+" · "+fmtEUR(r.contribution)+"/semana";},
+  promiseSub:function(r){return "Objetivo "+r.mode.promiseTarget+"% · espera recogida "+fmtDec(r.wait)+" min (máx. "+r.mode.waitTarget+")";},
+  loadSub:function(r){return fmtNum(r.omniHours)+" h/semana · hacen falta "+fmtDec(r.needed)+" pers./día al 85%";},
+  verdictGreen:function(r){return "Crece online sin romper la tienda: peso <span class='hl'>"+fmtPct(r.share)+"</span>, dinero que queda <span class='hl'>"+fmtPct(r.marginPct)+"</span> y hora prometida <span class='hl'>"+fmtPct(r.promise)+"</span>.";},
+  verdictAmber:function(r){return "La venta aguanta, pero la hora prometida está en riesgo: <span class='bad'>"+fmtPct(r.promise)+" cumplida</span> y espera de "+fmtDec(r.wait)+" min con el equipo tienda e internet al "+fmtPct(r.util*100)+".";},
+  verdictRed:function(r){return "Así no: hora prometida <span class='bad'>"+fmtPct(r.promise)+"</span>, espera de "+fmtDec(r.wait)+" min y carga al "+fmtPct(r.util*100)+". Primero capacidad y precisión; después, más pedidos.";},
+  verdictSub:function(r,act){return "Decisión ahora: "+act+" Revisa mañana a primera hora hora prometida, espera y cancelaciones ("+fmtNum(r.cancelled)+" pedidos/semana por producto que no estaba).";},
+  mixTitle:"De dónde sale la venta neta",mixSub:"Semana simulada, tras devoluciones. La recogida trae compra adicional en tienda.",
+  mix:{store:"Tienda",cc:"Recogida en tienda",sfs:"Enviar a casa desde la tienda",wh:"Envío desde almacén",attach:"Compra adicional al recoger"},
+  mixOrders:"pedidos",mixPurchases:"compras",
+  mixTotal:"Venta neta semana",
+  mixNote:function(r){return "Online neto <b>"+fmtEUR(r.onlineNet)+"</b> ("+fmtPct(r.share)+") · devoluciones <b>"+fmtEUR(r.returnsValue)+"</b> ya restadas · "+fmtNum(r.cancelled)+" pedidos cancelados porque el producto no estaba.";},
+  actTitle:"Qué hacer, en orden",actSub:"Causa, acción y resultado esperado por semana. Primero lo que protege la hora prometida; después, el dinero.",
+  colCause:"Causa",colAction:"Acción",colResult:"Resultado esperado",
+  actCheck:function(r){return "<b>Comprueba:</b> hora prometida y espera en el pico de mañana, y cancelaciones al cierre. Si la hora prometida no vuelve a ≥"+r.mode.promiseTarget+"%, no subas pedidos: sube capacidad o precisión.";},
+  actions:{
+    staff:{cause:function(r){return "Carga tienda e internet al "+fmtPct(r.util*100)+" ("+fmtNum(r.omniHours)+" h vs "+fmtNum(r.capacity)+" h de capacidad).";},
+      action:function(r){return "Pasa a "+fmtDec(r.needed)+" personas/día en tienda e internet, reforzando preparar pedidos 10:00–14:00 y mostrador de recogida en el pico.";},
+      result:function(r,v){return "Hora prometida <b>"+fmtPct(r.promise)+" → "+fmtPct(v.promise)+"</b>, espera "+fmtDec(r.wait)+" → "+fmtDec(v.wait)+" min. Coste "+fmtEUR(Math.abs(v.contribution-r.contribution))+"/semana.";}},
+    accuracy:{cause:function(r){return "Precisión "+fmtPct(state.accuracy)+": "+fmtNum(r.cancelled)+" pedidos cancelados/semana.";},
+      action:function(){return "Conteo cíclico diario del top 100 online y bloqueo de venta de la última unidad dudosa.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/semana</b> y hora prometida "+fmtPct(r.promise)+" → "+fmtPct(v.promise)+".";}},
+    cc:{cause:function(){return "Parte de los pedidos sale del almacén sin traer al cliente a tienda.";},
+      action:function(){return "Empuja recogida en tienda +10 pp: hora prometida clara de 2 h en referencias con producto confirmado.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/semana</b> entre compra adicional y menor coste de envío.";}},
+    returns:{cause:function(r){return "Devoluciones del "+fmtPct(state.returns+r.mode.returnAdj)+": "+fmtEUR(r.returnsValue)+"/semana de venta que vuelve.";},
+      action:function(){return "Guía de tallas/medidas y fotos reales en el top devuelto; cambio en tienda guiado a caja tradicional o autoservicio supervisado.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/semana</b> si bajan 3 pp, y menos cola en recogida.";}},
+    sfs:{cause:function(){return "Hay holgura de preparar pedidos y producto en tienda que el almacén no tiene.";},
+      action:function(){return "Sube envío desde tienda +10 pp solo en referencias con precisión confirmada.";},
+      result:function(r,v){return "<b>"+(v.contribution>=r.contribution?"+":"")+fmtEUR(v.contribution-r.contribution)+"/semana</b> y menos rotura online.";}}
+  },
+  weekTitle:"La semana por día",weekSub:"Objetivo y carga propios por día: el sábado no se juzga como un martes. Toca un día.",
+  days:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],hoursShort:"h preparar pedidos",
+  dayFocus:function(r,d,orders,hours,cap,shareT){
+    var verdict=hours>cap?"<b>Por encima de capacidad:</b> refuerza preparar pedidos antes de abrir o deriva a almacén."
+      :hours>cap*0.85?"<b>Justo:</b> preparar pedidos adelantado a primera hora y recogida reforzada en el pico."
+      :"<b>Con holgura:</b> usa el dinero que queda para conteos cíclicos y reposición.";
+    return "<b>"+d+":</b> ~"+fmtNum(orders)+" pedidos online, "+fmtDec(hours)+" h de trabajo tienda e internet vs "+fmtDec(cap)+" h de capacidad. Objetivo de peso online del día: "+shareT+"%. "+verdict;},
+  workTitle:"Carga total del equipo (64 personas)",workSub:"Todas las tareas cuentan, no solo vender. Horas por semana vs plantilla disponible.",
+  workHead:["Tarea","Horas","% plantilla","Nota"],
+  tasks:{selling:"Venta y atención",fitting:"Probadores",tills:"Cajas tradicionales",selfco:"Autoservicio supervisado",
+    receiving:"Recepción, etiquetado y alarmado",replenish:"Reposición (sala + tienda e internet)",visual:"Visual y escaparate",
+    cash:"Apertura y cierre de caja",omni:"Tienda e internet: preparar pedidos, empaquetar, recogida, devoluciones"},
+  taskNotes:{tills:"Sin atajos: caja tradicional",selfco:"Siempre con persona supervisando",omni:"El cambio que mueve este simulador"},
+  workTotal:"Total requerido",workRoster:"Plantilla disponible (64 × 32 h)",
+  workNote:function(r){return r.rosterUtil>1
+    ?"La semana pide <b>"+fmtPct(r.rosterUtil*100)+"</b> de la plantilla: sin refuerzo temporal o derivando pedidos al almacén, algo se cae — normalmente la hora prometida o la reposición."
+    :"La semana pide <b>"+fmtPct(r.rosterUtil*100)+"</b> de la plantilla. El colchón protege picos, bajas y la hora prometida para recoger.";},
+  sensTitle:"Qué cambio mueve más el dinero que queda",sensSub:"Efecto de un paso de cada cambio sobre el dinero que queda semanal, desde donde estás ahora.",
+  sens:{growth:"Pedidos online +10 pp",cc:"Recogida en tienda +10 pp",sfs:"Enviar a casa desde la tienda +10 pp",
+    accuracy:"Saber bien qué productos quedan +1 pp",returns:"Devoluciones −3 pp",staff:"Una persona/día más"},
+  sensNote:"La persona extra cuesta dinero que queda directo y compra hora prometida: se juzga por espera y cumplimiento, no solo por euros.",
+  sysTitle:"Los sistemas se hablan solos",sysSub:"Cada cambio recalcula venta, dinero que queda, carga y hora prometida al instante.",
+  flow:[["Web y app","pedidos y hora prometida"],["Gestor de pedidos","asigna cada pedido"],["Qué productos quedan, en un solo sitio","tienda + almacén"],["Tienda","preparar pedidos y recogida"],["Caja tradicional y autoservicio supervisado","cambios y devoluciones"],["Equipo","capacidad y turnos"]],
+  sysNote:"El pedido nace en internet; el sistema sabe qué productos quedan en cada sitio y decide desde dónde sale, la tienda lo prepara y la recogida o el cambio se resuelven en tienda con persona delante. Nadie recalcula a mano: al mover un ajuste, todo lo demás se mueve con él.",
+  method:"Cómo se calculan los números (ejemplo inventado): tienda con 7.800 compras a la semana y 1.650 pedidos por internet; compra media de 56 € en tienda y 72 € por internet en una semana normal; de cada venta quedan 42 € de cada 100 en tienda y 41 de cada 100 por internet, antes de contar el trabajo de preparar y entregar; recogida con 18% de compra adicional de 24 €; se preparan 36 productos por hora. Son cifras inventadas para practicar decisiones, no datos de ninguna empresa.",
+  todayTitle:"El día a día: qué mirar hoy",
+  todaySub:"Marketing, campaña en tienda y calendario de descuentos con un mismo criterio: traer pedidos que la tienda puede cumplir bien, sin hacer esperar a la gente ni quemar al equipo.",
+  socialTitle:"Marketing en redes: peso por pedidos, no por likes",
+  socialBig:function(r,orders,share){return fmtNum(orders)+" pedidos/semana";},
+  socialBody:function(r,orders,share,decision){return "Las redes traen cerca del <b>"+fmtPct(share*100)+"</b> de los pedidos por internet de esta semana simulada. Su peso se mide en <b>pedidos y dinero que queda</b>, no en likes. <b>Hoy:</b> "+decision;},
+  socialStop:"frena o reparte la campaña por horas valle: la tienda ya va justa para cumplir la hora prometida.",
+  socialHold:"mantén la campaña y empuja recogida en horas valle, no en el pico.",
+  socialPush:"puedes empujar un poco más, hay capacidad para cumplir lo que prometas.",
+  campTitle:"Campaña física en tienda",
+  campBig:function(r){return fmtNum(r.storePurchases)+" compras/semana";},
+  campBody:function(r){return "Escaparate, cartelería clara de precio y promoción, tallas completas y probadores y cajas sin cola larga: <b>cajas tradicionales y autoservicio supervisado</b>. Si la campaña llena la tienda pero rompe la recogida de pedidos, no está funcionando: se reparte personal antes del pico, no después.";},
+  calTitle:"Descuentos del año, planificados",
+  calItems:[["Post Navidad","Devoluciones y cambios separados de la venta nueva; objetivo y equipo propios, no se juzga como semana normal."],
+            ["Rebajas de verano","Precio claro, tallas que se acaban y colas: preparar stock y personal antes de abrir."],
+            ["Vuelta a la rutina","Campaña en tienda y redes a la vez, solo si hay producto y capacidad de recogida."],
+            ["Black Friday / Navidad","Pico de pedidos: campaña por horas, hora prometida honesta y refuerzo antes del pico."]],
+  goalTitle:"Objetivos por día",
+  goalBody:"Cada día tiene su objetivo de pedidos y de parte de venta por internet. El sábado no se juzga como un martes; toca un día abajo para ver su carga.",
+  goalOrders:"pedidos objetivo",
+  footLeft:"Executive Retail Operations Dashboards · Tienda e internet, juntos",footRight:"Datos sintéticos · ES/EN · Claro/oscuro"
+},
+en:{
+  title:"Store and online, together",docTitle:"Store and online, together",
+  meta:"Executive Retail series · 5 · Synthetic data (demo)",
+  subtitle:"What to change this week to sell more online without hurting the store, making people wait, or overloading the team. Large store, 64 people, all the work counted.",
+  light:"Light",dark:"Dark",
+  anchor:"<b>Real context behind this simulator:</b> at IKEA, Randy's work joining store and online accompanied <b>+68% online sales</b> and <b>+46% money left</b>. This simulator uses synthetic data from a demo store; it does not reproduce that store or promise that result.",
+  modeLabel:"Week type",modeHint:"Each week type is judged differently: in sales people pay less, less money is left, and waits are longer.",
+  modes:{normal:"Normal",weekend:"Weekend peak",discount:"Sale"},
+  presetLabel:"Examples",presetHint:"One tap and everything recalculates: sales, money left, workload and promised time.",
+  presets:{base:"Base",stress:"Stress +68% orders",balanced:"Calm and well done",discount:"Sale week",accuracy:"We do not know what is left",postxmas:"After Christmas"},
+  changeLabel:"What you can change",
+  changes:{growth:"More online orders",cc:"Buy online, pick up in store",sfs:"Send home from the store",accuracy:"Knowing exactly what is left",staff:"People per day preparing orders",returns:"Returns of online purchases"},
+  changeUnits:{growth:"%",cc:"% orders",sfs:"% orders",accuracy:"%",staff:"people",returns:"% orders"},
+  kpiShare:"Share of sales online",kpiMargin:"Money left after preparing and delivering",kpiPromise:"Orders ready at the promised time",kpiLoad:"Work of preparing and handing over orders",
+  shareSub:function(r){return "Target "+r.mode.targetShare+"% · net of returns";},
+  marginSub:function(r){return "Floor "+fmtPct(r.mode.marginFloor)+" · "+fmtEUR(r.contribution)+"/week";},
+  promiseSub:function(r){return "Target "+r.mode.promiseTarget+"% · pickup wait "+fmtDec(r.wait)+" min (max "+r.mode.waitTarget+")";},
+  loadSub:function(r){return fmtNum(r.omniHours)+" h/week · needs "+fmtDec(r.needed)+" people/day at 85%";},
+  verdictGreen:function(r){return "Grow online without breaking the store: share <span class='hl'>"+fmtPct(r.share)+"</span>, money left <span class='hl'>"+fmtPct(r.marginPct)+"</span>, promised time <span class='hl'>"+fmtPct(r.promise)+"</span>.";},
+  verdictAmber:function(r){return "Sales hold, but the promised time is at risk: <span class='bad'>"+fmtPct(r.promise)+" kept</span> and a "+fmtDec(r.wait)+" min wait with the store and online team at "+fmtPct(r.util*100)+".";},
+  verdictRed:function(r){return "Not like this: promised time <span class='bad'>"+fmtPct(r.promise)+"</span>, "+fmtDec(r.wait)+" min wait, load at "+fmtPct(r.util*100)+". Capacity and accuracy first; more orders after.";},
+  verdictSub:function(r,act){return "Decision now: "+act+" Check promised time, wait and cancellations first thing tomorrow ("+fmtNum(r.cancelled)+" orders/week lost to stock that was not there).";},
+  mixTitle:"Where net sales come from",mixSub:"Simulated week, net of returns. Pickup brings an extra in-store purchase with it.",
+  mix:{store:"Store",cc:"Store pickup",sfs:"Send home from the store",wh:"Ship from warehouse",attach:"Extra purchase at pickup"},
+  mixOrders:"orders",mixPurchases:"purchases",
+  mixTotal:"Net sales, week",
+  mixNote:function(r){return "Net online <b>"+fmtEUR(r.onlineNet)+"</b> ("+fmtPct(r.share)+") · returns <b>"+fmtEUR(r.returnsValue)+"</b> already deducted · "+fmtNum(r.cancelled)+" orders cancelled through stock accuracy.";},
+  actTitle:"What to do, in order",actSub:"Cause, action and expected result per week. Protecting the promised time first; money after.",
+  colCause:"Cause",colAction:"Action",colResult:"Expected result",
+  actCheck:function(r){return "<b>Check:</b> promised time and wait at tomorrow's peak, cancellations at close. If the promised time is not back to ≥"+r.mode.promiseTarget+"%, do not add orders: add capacity or accuracy.";},
+  actions:{
+    staff:{cause:function(r){return "Order-preparation load at "+fmtPct(r.util*100)+" ("+fmtNum(r.omniHours)+" h vs "+fmtNum(r.capacity)+" h capacity).";},
+      action:function(r){return "Move to "+fmtDec(r.needed)+" people/day on store and online, reinforcing order preparation 10:00–14:00 and the pickup desk at peak.";},
+      result:function(r,v){return "Promised time <b>"+fmtPct(r.promise)+" → "+fmtPct(v.promise)+"</b>, wait "+fmtDec(r.wait)+" → "+fmtDec(v.wait)+" min. Cost "+fmtEUR(Math.abs(v.contribution-r.contribution))+"/week.";}},
+    accuracy:{cause:function(r){return "Accuracy "+fmtPct(state.accuracy)+": "+fmtNum(r.cancelled)+" cancelled orders/week.";},
+      action:function(){return "Daily cycle count of the online top 100 and block sale of the doubtful last unit.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/week</b> and promised time "+fmtPct(r.promise)+" → "+fmtPct(v.promise)+".";}},
+    cc:{cause:function(){return "Part of orders ships from the warehouse without bringing the customer into store.";},
+      action:function(){return "Push store pickup +10 pp: a clear 2-hour promised time on lines with confirmed stock.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/week</b> from extra purchases and lower shipping cost.";}},
+    returns:{cause:function(r){return "Returns at "+fmtPct(state.returns+r.mode.returnAdj)+": "+fmtEUR(r.returnsValue)+"/week of sales coming back.";},
+      action:function(){return "Size guides and real photos on the most-returned lines; in-store exchanges guided to a traditional till or supervised self-checkout.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/week</b> if returns fall 3 pp, plus a shorter pickup queue.";}},
+    sfs:{cause:function(){return "Preparing orders has headroom and the store holds stock the warehouse does not.";},
+      action:function(){return "Raise ship-from-store +10 pp, only on lines with confirmed accuracy.";},
+      result:function(r,v){return "<b>"+(v.contribution>=r.contribution?"+":"")+fmtEUR(v.contribution-r.contribution)+"/week</b> and fewer online stock-outs.";}}
+  },
+  weekTitle:"The week by day",weekSub:"Each day has its own target and load: Saturday is not judged like Tuesday. Tap a day.",
+  days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],hoursShort:"order-prep h",
+  dayFocus:function(r,d,orders,hours,cap,shareT){
+    var verdict=hours>cap?"<b>Over capacity:</b> reinforce order preparation before opening or route orders to the warehouse."
+      :hours>cap*0.85?"<b>Tight:</b> pick early and reinforce pickup at peak."
+      :"<b>Headroom:</b> use the slack for cycle counts and replenishment.";
+    return "<b>"+d+":</b> ~"+fmtNum(orders)+" online orders, "+fmtDec(hours)+" h of store and online work vs "+fmtDec(cap)+" h capacity. Online-share target for the day: "+shareT+"%. "+verdict;},
+  workTitle:"Total team workload (64 people)",workSub:"Every task counts, not only selling. Hours per week vs roster available.",
+  workHead:["Task","Hours","% roster","Note"],
+  tasks:{selling:"Selling & service",fitting:"Fitting rooms",tills:"Traditional tills",selfco:"Supervised self-checkout",
+    receiving:"Receiving, tagging & alarming",replenish:"Replenishment (floor + store and online)",visual:"Visual & windows",
+    cash:"Till opening & closing",omni:"Store and online: preparing orders, packing, pickup, returns"},
+  taskNotes:{tills:"No shortcuts: traditional till",selfco:"Always with a person supervising",omni:"The change this simulator moves"},
+  workTotal:"Total required",workRoster:"Roster available (64 × 32 h)",
+  workNote:function(r){return r.rosterUtil>1
+    ?"The week needs <b>"+fmtPct(r.rosterUtil*100)+"</b> of the roster: without temporary reinforcement or routing orders to the warehouse, something gives — usually the promised time or replenishment."
+    :"The week needs <b>"+fmtPct(r.rosterUtil*100)+"</b> of the roster. The buffer protects peaks, absence and the promised pickup time.";},
+  sensTitle:"Which change moves money left most",sensSub:"Effect of one step of each change on weekly money left, from where you are now.",
+  sens:{growth:"Online orders +10 pp",cc:"Store pickup +10 pp",sfs:"Send home from the store +10 pp",
+    accuracy:"Knowing exactly what is left +1 pp",returns:"Returns −3 pp",staff:"One more person/day"},
+  sensNote:"The extra person costs direct money left and buys promised time: judge it by wait and preparing and handing over, not only by euros.",
+  sysTitle:"The systems talk to each other",sysSub:"Every change recalculates sales, money left, workload and promised time instantly.",
+  flow:[["Web & app","orders and promised time"],["Order manager","assigns each order"],["One shared stock pool","store + warehouse"],["Store","order preparation and pickup"],["Traditional till & supervised self-checkout","exchanges and returns"],["Team","capacity and shifts"]],
+  sysNote:"The order is born online, the one shared stock pool decides where it ships from, the store prepares it, and pickup or exchange is resolved in store with a person in front of you. Nobody recalculates by hand: move one setting and everything else moves with it.",
+  method:"Method (synthetic demo): a store with 7,800 purchases/week and 1,650 base online orders; store purchase €56 and online €72 in a normal week; product money left 42% store / 41% online before preparing and handing over; pickup with an 18% extra purchase of €24; order preparation at 36 units/h. Invented figures for deciding, not data from any company.",
+  todayTitle:"Day to day: what to look at today",
+  todaySub:"Marketing, the in-store campaign and the discount calendar under one rule: bring in orders the store can fulfil well, without making people wait or burning out the team.",
+  socialTitle:"Social marketing: weight by orders, not likes",
+  socialBig:function(r,orders,share){return fmtNum(orders)+" orders/week";},
+  socialBody:function(r,orders,share,decision){return "Social channels bring in about <b>"+fmtPct(share*100)+"</b> of online orders in this simulated week. Their weight is measured in <b>orders and money left</b>, not likes. <b>Today:</b> "+decision;},
+  socialStop:"pause the campaign or spread it into off-peak hours: the store is already tight on keeping the promised time.",
+  socialHold:"keep the campaign running and push pickup in off-peak hours, not at the peak.",
+  socialPush:"you can push a little harder; there is capacity to keep what you promise.",
+  campTitle:"Physical campaign in store",
+  campBig:function(r){return fmtNum(r.storePurchases)+" purchases/week";},
+  campBody:function(r){return "Window, clear price and promotion signage, full size ranges, and fitting rooms and tills without long queues: <b>traditional tills and supervised self-checkout</b>. If the campaign fills the store but breaks order pickup, it is not working: move people before the peak, not after it.";},
+  calTitle:"Planned discounts through the year",
+  calItems:[["After Christmas","Returns and exchanges kept separate from new sales; its own target and team, never judged like a normal week."],
+            ["Summer sale","Clear prices, sizes selling out and queues: prepare stock and people before opening."],
+            ["Back to routine","Store and social campaign together, only if there is stock and pickup capacity."],
+            ["Black Friday / Christmas","Order peak: campaign by the hour, an honest promised time, reinforcement before the peak."]],
+  goalTitle:"Targets by day",
+  goalBody:"Each day has its own order target and online share target. Saturday is not judged like Tuesday; tap a day below to see its load.",
+  goalOrders:"target orders",
+  footLeft:"Executive Retail Operations Dashboards · Store and online, together",footRight:"Synthetic data · ES/EN · Light/dark"
+}};
+function L(){return I18N[state.lang];}
+function fmtEUR(v){return new Intl.NumberFormat(state.lang==="es"?"es-ES":"en-GB",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(v);}
+function fmtNum(v){return new Intl.NumberFormat(state.lang==="es"?"es-ES":"en-GB").format(Math.round(v));}
+function fmtPct(v){return (state.lang==="es"?v.toFixed(1).replace(".",","):v.toFixed(1))+"%";}
+function fmtDec(v){return state.lang==="es"?v.toFixed(1).replace(".",","):v.toFixed(1);}
+function el(id){return document.getElementById(id);}
+function variant(patch){var s={mode:state.mode,growth:state.growth,cc:state.cc,sfs:state.sfs,accuracy:state.accuracy,staff:state.staff,returns:state.returns};
+  for(var k in patch)s[k]=patch[k];
+  if(s.cc+s.sfs>95)s.sfs=95-s.cc;
+  return simulate(s);}
+
+var LEVERS=[
+  {key:"growth",min:-10,max:80,step:1},
+  {key:"cc",min:20,max:85,step:1},
+  {key:"sfs",min:0,max:60,step:1},
+  {key:"accuracy",min:88,max:99.5,step:0.5},
+  {key:"staff",min:3,max:12,step:1},
+  {key:"returns",min:4,max:30,step:1}
+];
+function buildControls(){
+  var l=L();
+  el("modePills").innerHTML=Object.keys(MODES).map(function(k){
+    return '<button data-mode="'+k+'" aria-pressed="'+(state.mode===k)+'">'+l.modes[k]+'</button>';}).join("");
+  el("presetPills").innerHTML=Object.keys(PRESETS).map(function(k){
+    return '<button data-preset="'+k+'" aria-pressed="'+(state.preset===k)+'">'+l.presets[k]+'</button>';}).join("");
+  el("sliders").innerHTML=LEVERS.map(function(lv){
+    return '<div class="slider-row"><span class="s-lab">'+l.changes[lv.key]+'</span>'+
+      '<span class="s-val">'+fmtDec(state[lv.key])+' '+l.changeUnits[lv.key]+'</span>'+
+      '<input type="range" data-change="'+lv.key+'" min="'+lv.min+'" max="'+lv.max+'" step="'+lv.step+'" value="'+state[lv.key]+'" aria-label="'+l.changes[lv.key]+'"></div>';}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"),function(b){
+    b.addEventListener("click",function(){state.mode=b.getAttribute("data-mode");state.preset="custom";render();});});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(b){
+    b.addEventListener("click",function(){var p=PRESETS[b.getAttribute("data-preset")];
+      for(var k in p)state[k]=p[k];state.preset=b.getAttribute("data-preset");render();});});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-change]"),function(inp){
+    inp.addEventListener("input",function(){state[inp.getAttribute("data-change")]=parseFloat(inp.value);
+      if(state.cc+state.sfs>95){if(inp.getAttribute("data-change")==="cc")state.sfs=95-state.cc;else state.cc=95-state.sfs;}
+      state.preset="custom";render(true);});});
+}
+function rankedActions(r){
+  var l=L(),list=[];
+  var staffV=variant({staff:Math.max(state.staff+1,Math.round(r.needed))});
+  var accV=variant({accuracy:Math.min(99.5,state.accuracy+2)});
+  var ccV=variant({cc:Math.min(85,state.cc+10),sfs:Math.max(0,Math.min(state.sfs,95-Math.min(85,state.cc+10)))});
+  var retV=variant({returns:Math.max(4,state.returns-3)});
+  var sfsV=variant({sfs:Math.min(60,state.sfs+10),cc:Math.max(20,Math.min(state.cc,95-Math.min(60,state.sfs+10)))});
+  var cand=[
+    {key:"accuracy",v:accV,eur:accV.contribution-r.contribution},
+    {key:"cc",v:ccV,eur:ccV.contribution-r.contribution},
+    {key:"returns",v:retV,eur:retV.contribution-r.contribution}
+  ];
+  if(r.util<0.9)cand.push({key:"sfs",v:sfsV,eur:sfsV.contribution-r.contribution});
+  cand.sort(function(a,b){return b.eur-a.eur;});
+  var serviceAtRisk=r.util>0.92||r.promise<r.mode.promiseTarget-1||r.wait>r.mode.waitTarget;
+  if(serviceAtRisk)list.push({key:"staff",v:staffV,eur:staffV.contribution-r.contribution});
+  cand.forEach(function(c){if(list.length<3)list.push(c);});
+  if(!serviceAtRisk&&list.length<3)list.push({key:"staff",v:staffV,eur:staffV.contribution-r.contribution});
+  return list.slice(0,3).map(function(c,i){
+    var a=l.actions[c.key];
+    return {rank:i+1,cause:a.cause(r),action:a.action(r),result:a.result(r,c.v)};});
+}
+function render(keepControls){
+  var l=L(),r=simulate(state);
+  document.documentElement.lang=state.lang;
+  document.title=l.docTitle;
+  el("meta").textContent=l.meta;el("title").textContent=l.title;el("subtitle").textContent=l.subtitle;
+  el("anchor").innerHTML=l.anchor;
+  el("themeLabel").textContent=state.theme==="dark"?l.light:l.dark;
+  el("langEs").setAttribute("aria-pressed",state.lang==="es");
+  el("langEn").setAttribute("aria-pressed",state.lang==="en");
+  el("modeLabel").textContent=l.modeLabel;el("modeHint").textContent=l.modeHint;
+  el("presetLabel").textContent=l.presetLabel;el("presetHint").textContent=l.presetHint;
+  el("changeLabel").textContent=l.changeLabel;
+  if(!keepControls)buildControls();
+  else{ /* refresh slider value labels + pill states without rebuilding inputs */
+    Array.prototype.forEach.call(document.querySelectorAll(".slider-row"),function(row,i){
+      var lv=LEVERS[i];row.querySelector(".s-val").textContent=fmtDec(state[lv.key])+" "+l.changeUnits[lv.key];
+      var inp=row.querySelector("input");if(parseFloat(inp.value)!==state[lv.key])inp.value=state[lv.key];});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(b){
+      b.setAttribute("aria-pressed",state.preset===b.getAttribute("data-preset"));});
+  }
+  var actions=rankedActions(r);
+  var status=(r.promise>=r.mode.promiseTarget&&r.wait<=r.mode.waitTarget&&r.marginPct>=r.mode.marginFloor&&r.util<=0.95)?"green"
+    :(r.promise<r.mode.promiseTarget-5||r.util>1.15||r.marginPct<r.mode.marginFloor-1)?"red":"amber";
+  el("lamp").className="lamp "+(status==="green"?"green":status==="amber"?"amber":"");
+  el("verdict").innerHTML=status==="green"?l.verdictGreen(r):status==="amber"?l.verdictAmber(r):l.verdictRed(r);
+  el("verdictSub").textContent=l.verdictSub(r,actions[0].action);
+  var kpis=[
+    {lab:l.kpiShare,val:fmtPct(r.share),sub:l.shareSub(r),cls:r.share>=r.mode.targetShare?"good":""},
+    {lab:l.kpiMargin,val:fmtPct(r.marginPct),sub:l.marginSub(r),cls:r.marginPct>=r.mode.marginFloor?"good":"alert"},
+    {lab:l.kpiPromise,val:fmtPct(r.promise),sub:l.promiseSub(r),cls:r.promise>=r.mode.promiseTarget?"good":r.promise>=r.mode.promiseTarget-3?"warn":"alert"},
+    {lab:l.kpiLoad,val:fmtPct(r.util*100),sub:l.loadSub(r),cls:r.util<=0.9?"good":r.util<=1?"warn":"alert"}
+  ];
+  el("kpis").innerHTML=kpis.map(function(k){
+    return '<div class="kpi '+k.cls+'"><div class="k-label">'+k.lab+'</div><div class="k-value">'+k.val+'</div><div class="k-sub">'+k.sub+'</div></div>';}).join("");
+  /* day to day: social weight, in-store campaign, discount calendar, daily targets */
+  el("todayTitle").textContent=l.todayTitle;el("todaySub").textContent=l.todaySub;
+  var socialShare=state.mode==="discount"?0.26:state.mode==="weekend"?0.22:0.18;
+  var socialOrders=r.onlineOrders*socialShare;
+  var socialDecision=(r.util>0.95||r.promise<r.mode.promiseTarget)?l.socialStop:(r.util>0.85?l.socialHold:l.socialPush);
+  var calOn=state.mode==="discount"?0:-1;
+  el("todayGrid").innerHTML=
+    '<article class="today-card"><h3>'+l.socialTitle+'</h3><div class="big">'+l.socialBig(r,socialOrders,socialShare)+'</div><p>'+l.socialBody(r,socialOrders,socialShare,socialDecision)+'</p></article>'+
+    '<article class="today-card"><h3>'+l.campTitle+'</h3><div class="big">'+l.campBig(r)+'</div><p>'+l.campBody(r)+'</p></article>'+
+    '<article class="today-card"><h3>'+l.calTitle+'</h3><div class="cal">'+l.calItems.map(function(c,i){
+      return '<div class="'+(i===calOn?"on":"")+'"><b>'+c[0]+'</b>'+c[1]+'</div>';}).join("")+'</div></article>'+
+    '<article class="today-card"><h3>'+l.goalTitle+'</h3><p>'+l.goalBody+'</p>'+l.days.map(function(d,i){
+      return '<div class="goal-row'+(state.day===i?" sel":"")+'"><span>'+d+'</span><span>'+fmtNum(r.onlineOrders*DAY_ONLINE[i]/7)+' '+l.goalOrders+'</span><span class="num">'+(r.mode.targetShare+DAY_SHARE_ADJ[i])+'%</span></div>';}).join("")+'</article>';
+  el("mixTitle").textContent=l.mixTitle;el("mixSub").textContent=l.mixSub;
+  var onlinePurchase=r.mode.onlinePurchase,retShare=r.fulfilled?r.returns/r.fulfilled:0;
+  var rows=[
+    {key:"store",val:r.storeRevenue,meta:fmtNum(r.storePurchases)+" "+l.mixPurchases},
+    {key:"cc",val:r.cc*onlinePurchase*(1-retShare),meta:fmtNum(r.cc)+" "+l.mixOrders},
+    {key:"sfs",val:r.sfs*onlinePurchase*(1-retShare),meta:fmtNum(r.sfs)+" "+l.mixOrders},
+    {key:"wh",val:r.wh*onlinePurchase*(1-retShare),meta:fmtNum(r.wh)+" "+l.mixOrders},
+    {key:"attach",val:r.attachRevenue,meta:fmtNum(r.cc*0.18)+" "+l.mixPurchases}
+  ];
+  var max=Math.max.apply(null,rows.map(function(x){return x.val;}));
+  el("mix").innerHTML=rows.map(function(x){
+    return '<div class="mix-row"><span class="m-lab">'+l.mix[x.key]+'<small>'+x.meta+'</small></span>'+
+      '<span class="track"><span class="fill '+(x.key==="store"?"store":x.key)+'" style="display:block;width:'+(x.val/max*100).toFixed(1)+'%"></span></span>'+
+      '<span class="m-val">'+fmtEUR(x.val)+'</span></div>';}).join("")+
+    '<div class="mix-total"><span>'+l.mixTotal+'</span><span class="mono">'+fmtEUR(r.netRevenue)+'</span></div>';
+  el("mixNote").innerHTML=l.mixNote(r);
+  el("actTitle").textContent=l.actTitle;el("actSub").textContent=l.actSub;
+  el("colCause").textContent=l.colCause;el("colAction").textContent=l.colAction;el("colResult").textContent=l.colResult;
+  el("actions").innerHTML=actions.map(function(a,i){
+    return '<li class="improve-row'+(i===0?" top":"")+'">'+
+      '<div class="imp-cause"><span class="rank'+(i>0?" amber":"")+'">'+a.rank+'</span><div class="imp-cell"><span class="cell-label">'+l.colCause+'</span>'+a.cause+'</div></div>'+
+      '<div class="imp-cell"><span class="cell-label">'+l.colAction+'</span>'+a.action+'</div>'+
+      '<div class="imp-cell result"><span class="cell-label">'+l.colResult+'</span>'+a.result+'</div></li>';}).join("");
+  el("actCheck").innerHTML=l.actCheck(r);
+  /* week by day */
+  el("weekTitle").textContent=l.weekTitle;el("weekSub").textContent=l.weekSub;
+  var dayCap=state.staff*7;
+  var dayHours=DAY_ONLINE.map(function(f){return r.omniHours*f/7;});
+  var maxH=Math.max(dayCap*1.15,Math.max.apply(null,dayHours));
+  el("dayGrid").innerHTML=l.days.map(function(d,i){
+    var h=dayHours[i],cls=h>dayCap?"over":h>dayCap*0.85?"near":"";
+    return '<button class="day-cell '+cls+'" data-day="'+i+'" aria-pressed="'+(state.day===i)+'">'+
+      '<span class="d-name">'+d+'</span><span class="d-bar"><span class="d-fill" style="height:'+Math.max(6,h/maxH*52).toFixed(0)+'px"></span></span>'+
+      '<span class="d-h">'+fmtDec(h)+' '+l.hoursShort+'</span></button>';}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-day]"),function(b){
+    b.addEventListener("click",function(){state.day=parseInt(b.getAttribute("data-day"),10);render(true);});});
+  el("dayFocus").innerHTML=l.dayFocus(r,l.days[state.day],r.onlineOrders*DAY_ONLINE[state.day]/7,
+    dayHours[state.day],dayCap,r.mode.targetShare+DAY_SHARE_ADJ[state.day]);
+  /* workload */
+  el("workTitle").textContent=l.workTitle;el("workSub").textContent=l.workSub;
+  el("workload").innerHTML='<div class="t-head"><span>'+l.workHead[0]+'</span><span class="num">'+l.workHead[1]+
+    '</span><span class="num">'+l.workHead[2]+'</span><span class="hide-m">'+l.workHead[3]+'</span></div>'+
+    r.tasks.map(function(t){
+      return '<div class="t-row"><span>'+l.tasks[t.key]+'</span><span class="num">'+fmtNum(t.hours)+' h</span>'+
+        '<span class="num">'+fmtPct(t.hours/BASE.rosterHours*100)+'</span><span class="hide-m" style="color:var(--muted)">'+(l.taskNotes[t.key]||"")+'</span></div>';}).join("")+
+    '<div class="t-row total"><span>'+l.workTotal+'</span><span class="num">'+fmtNum(r.totalHours)+' h</span>'+
+    '<span class="num '+(r.rosterUtil>1?"bad":"good")+'">'+fmtPct(r.rosterUtil*100)+'</span><span class="hide-m" style="color:var(--muted)">'+l.workRoster+': '+fmtNum(BASE.rosterHours)+' h</span></div>';
+  el("workNote").innerHTML=l.workNote(r);
+  /* sensitivity */
+  el("sensTitle").textContent=l.sensTitle;el("sensSub").textContent=l.sensSub;
+  var sens=[
+    {key:"growth",eur:variant({growth:Math.min(80,state.growth+10)}).contribution-r.contribution},
+    {key:"cc",eur:variant({cc:Math.min(85,state.cc+10)}).contribution-r.contribution},
+    {key:"sfs",eur:variant({sfs:Math.min(60,state.sfs+10)}).contribution-r.contribution},
+    {key:"accuracy",eur:variant({accuracy:Math.min(99.5,state.accuracy+1)}).contribution-r.contribution},
+    {key:"returns",eur:variant({returns:Math.max(4,state.returns-3)}).contribution-r.contribution},
+    {key:"staff",eur:variant({staff:Math.min(12,state.staff+1)}).contribution-r.contribution}
+  ].sort(function(a,b){return Math.abs(b.eur)-Math.abs(a.eur);});
+  var maxS=Math.max.apply(null,sens.map(function(x){return Math.abs(x.eur);}))||1;
+  el("sens").innerHTML=sens.map(function(x){
+    return '<div class="sens-row"><span>'+l.sens[x.key]+'</span>'+
+      '<span class="track"><span class="fill" style="display:block;width:'+(Math.abs(x.eur)/maxS*100).toFixed(1)+'%;background:'+(x.eur<0?"var(--red)":"var(--teal)")+'"></span></span>'+
+      '<span class="m-val">'+(x.eur>=0?"+":"")+fmtEUR(x.eur)+'</span></div>';}).join("");
+  el("sensNote").textContent=l.sensNote;
+  /* systems */
+  el("sysTitle").textContent=l.sysTitle;el("sysSub").textContent=l.sysSub;
+  el("flow").innerHTML=l.flow.map(function(n,i){
+    return (i?'<span class="arrow">→</span>':"")+'<span class="node">'+n[0]+'<small>'+n[1]+'</small></span>';}).join("");
+  el("sysNote").textContent=l.sysNote;el("method").textContent=l.method;
+  el("footLeft").textContent=l.footLeft;el("footRight").textContent=l.footRight;
+}
+if(typeof document!=="undefined"){
+el("langEs").addEventListener("click",function(){state.lang="es";render();});
+el("langEn").addEventListener("click",function(){state.lang="en";render();});
+el("themeBtn").addEventListener("click",function(){
+  state.theme=state.theme==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",state.theme);
+  this.setAttribute("aria-pressed",state.theme==="light");render(true);});
+render();
+}
+</script>
+</body>
+</html>

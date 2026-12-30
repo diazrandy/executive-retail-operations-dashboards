@@ -12,12 +12,13 @@ Executive dashboards for retail managers: the decision first, in seconds. A pers
 | [Shift Planner](https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html) | How to staff a large/flagship store (60+ team) counting every task, not just selling |
 | [Stock Forecaster](https://diazrandy.github.io/executive-retail-operations-dashboards/previsor.html) | What to replenish today to avoid lost sales: priorities, units, excess, lead times |
 | [Conversion Leak Detector](https://diazrandy.github.io/executive-retail-operations-dashboards/detector.html) | Where conversion leaks by day and hour, in euros, and which action fixes each cause |
+| [Store and online, together](https://diazrandy.github.io/executive-retail-operations-dashboards/omnicanal.html) | What to change this week to sell more online without harming the store, making people wait, or overloading the team |
 
 All bilingual ES/EN, light/dark mode, precise and concise for acting in seconds.
 
 ## How to read this series in 30 seconds
 
-1. KPI Lab — where the day stands. 2. Shift Planner — who covers it. 3. Stock Forecaster — what to replenish. 4. Conversion Leak Detector — where sales leak and how to fix it.
+1. KPI Lab — where the day stands. 2. Shift Planner — who covers it. 3. Stock Forecaster — what to replenish. 4. Conversion Leak Detector — where sales leak and how to fix it. 5. Store and online, together — what to change so store and online help each other.
 
 ## What it is
 
@@ -36,6 +37,7 @@ An honest, publishable learning project: generating synthetic store data (traffi
 3. What would a simple stock/sales forecast for next week look like?
 4. How to plan shifts around expected demand by time slot?
 5. Where does conversion leak by day and hour, and which action fixes each cause?
+6. How do social campaigns, in-store campaigns and planned discounts affect orders, waiting time, money left and team load, day by day?
 
 ## Structure
 
@@ -43,6 +45,7 @@ An honest, publishable learning project: generating synthetic store data (traffi
 - `planificador.html` — Shift Planner
 - `previsor.html` — Stock Forecaster
 - `detector.html` — Conversion Leak Detector
+- `omnicanal.html` — Store and online, together
 - `src/generate_data.py` — reproducible synthetic data (fixed seed) into `data/`
 - `src/analyze.py` — daily and weekly KPIs with a printed summary
 - `data/` — generated CSVs (synthetic)
@@ -62,6 +65,7 @@ python3 src/analyze.py
 - [x] Shift planner by demand (large/flagship store, every task counted)
 - [x] Stock Forecaster: priorities, sales at risk, units to replenish, excess, lead times
 - [x] Conversion Leak Detector: day-adjusted targets, hourly traffic light, groups and discount mode
+- [x] Store and online, together: day-by-day targets, social and in-store campaigns, planned discounts (including post-Christmas)
 - [ ] Pandas version: moving averages, week-over-week comparison
 - [ ] Charts with matplotlib
 - [ ] Simple forecast (moving average / linear regression from scratch)

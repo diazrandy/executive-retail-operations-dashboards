@@ -12,12 +12,13 @@ Dashboards ejecutivos para managers de retail: la decisión primero, en segundos
 | [Planificador de Turnos](https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html) | Cómo cubrir una tienda grande/flagship (equipo 60+) contando todas las tareas, no solo vender |
 | [Previsor de Stock y Reposición](https://diazrandy.github.io/executive-retail-operations-dashboards/previsor.html) | Qué reponer hoy para no perder ventas: prioridades, unidades, exceso, tiempos |
 | [Detector de Fugas de Conversión](https://diazrandy.github.io/executive-retail-operations-dashboards/detector.html) | Dónde se fuga la conversión por día y hora, en euros, y qué acción corrige cada causa |
+| [Tienda e internet, juntos](https://diazrandy.github.io/executive-retail-operations-dashboards/omnicanal.html) | Qué cambiar esta semana para vender más por internet sin dañar la tienda, sin hacer esperar a la gente y sin cargar de más al equipo |
 
 Todos bilingües ES/EN, con modo claro/oscuro, precisos y concisos para tomar acción en segundos.
 
 ## Cómo leer esta serie en 30 segundos
 
-1. KPI Lab — cómo va el día. 2. Planificador — quién lo cubre. 3. Previsor — qué reponer. 4. Detector — dónde se fuga la venta y cómo corregirla.
+1. KPI Lab — cómo va el día. 2. Planificador — quién lo cubre. 3. Previsor — qué reponer. 4. Detector — dónde se fuga la venta y cómo corregirla. 5. Tienda e internet, juntos — qué cambiar para que tienda e internet se ayuden.
 
 ## Qué es
 
@@ -36,6 +37,7 @@ Un proyecto de aprendizaje, honesto y publicable: generar datos sintéticos de u
 3. ¿Cómo se vería una previsión simple de stock/ventas para la semana siguiente?
 4. ¿Cómo planificar turnos según demanda esperada por franja?
 5. ¿Dónde se fuga la conversión por día y hora y qué acción corrige cada causa?
+6. ¿Cómo afectan las campañas en redes, las campañas en tienda y los descuentos planificados a pedidos, espera, dinero que queda y carga del equipo, día a día?
 
 ## Estructura
 
@@ -43,6 +45,7 @@ Un proyecto de aprendizaje, honesto y publicable: generar datos sintéticos de u
 - `planificador.html` — Planificador de Turnos
 - `previsor.html` — Previsor de Stock y Reposición
 - `detector.html` — Detector de Fugas de Conversión
+- `omnicanal.html` — Tienda e internet, juntos
 - `src/generate_data.py` — genera datos sintéticos reproducibles (semilla fija) en `data/`
 - `src/analyze.py` — calcula KPIs diarios y semanales e imprime un resumen
 - `data/` — CSV generados (sintéticos)
@@ -62,6 +65,7 @@ python3 src/analyze.py
 - [x] Planificador de turnos por demanda (tienda grande/flagship, todas las tareas)
 - [x] Previsor de Stock y Reposición: referencias prioritarias, ventas en riesgo, unidades a reponer, exceso, origen y tiempos
 - [x] Detector de Fugas de Conversión: objetivos por día, semáforo por hora, grupos y modo descuentos
+- [x] Tienda e internet, juntos: objetivos por día, campañas en redes y en tienda, descuentos planificados (incluido post Navidad)
 - [ ] Versión con pandas: medias móviles, comparativa semana a semana
 - [ ] Gráficos con matplotlib
 - [ ] Previsión simple (media móvil / regresión lineal desde cero)
