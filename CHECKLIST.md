@@ -10,5 +10,5 @@
 - [x] Annual inventory planning with allocated hours and monthly control
 - [x] Traditional tills and supervised self-service only
 - [x] Synthetic data labelled; no internal, draft or review blocks
-- [x] Charts with manager data across all five dashboards: paste category/value data, bars/line/area, €/%/units/hours, SVG download
+- [x] Charts with manager data across all five dashboards: paste category/value data or target-versus-actual comparison with variance, bars/line/area, €/%/units/hours, SVG download
 - [x] Return on investment quantified in money: investment, expected return, ROI, net benefit and payback period

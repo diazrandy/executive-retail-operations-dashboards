@@ -18,7 +18,7 @@ La serie está disponible en español e inglés, con selección de idioma indepe
 
 ## Gráficos con datos del manager y retorno en dinero
 
-Cada dashboard incorpora un módulo de gráficos con los datos que el manager necesite analizar: pegar datos por categoría y valor, elegir barras, línea o área, y unidad en euros, porcentaje, unidades u horas, con descarga en SVG. El módulo cuantifica la inversión del negocio en dinero: inversión, retorno esperado, retorno de inversión, beneficio neto y plazo de recuperación. La inversión no consiste en crear dashboards, sino en el retorno económico de la decisión que cada dashboard sustenta.
+Cada dashboard incorpora un módulo de gráficos con los datos que el manager necesite analizar: pegar datos por categoría y valor —o el comparativo objetivo frente a real, con desviación visible—, elegir barras, línea o área, y unidad en euros, porcentaje, unidades u horas, con descarga en SVG. El módulo cuantifica la inversión del negocio en dinero: inversión, retorno esperado, retorno de inversión, beneficio neto y plazo de recuperación. La inversión no consiste en crear dashboards, sino en el retorno económico de la decisión que cada dashboard sustenta.
 
 ## Secuencia de lectura de la serie
 

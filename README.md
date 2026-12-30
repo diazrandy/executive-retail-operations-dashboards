@@ -18,7 +18,7 @@ The series is available in Spanish and English, with an independent language sel
 
 ## Charts with manager data and return in money
 
-Each dashboard includes a chart module for the data a manager needs to analyse: paste category and value data, choose bars, line or area, and a unit in euros, percentage, units or hours, with SVG download. The module quantifies the business investment in money: investment, expected return, return on investment, net benefit and payback period. The investment is not creating dashboards; it is the financial return on the decision each dashboard supports.
+Each dashboard includes a chart module for the data a manager needs to analyse: paste category and value data — or the target-versus-actual comparison, with variance visible — choose bars, line or area, and a unit in euros, percentage, units or hours, with SVG download. The module quantifies the business investment in money: investment, expected return, return on investment, net benefit and payback period. The investment is not creating dashboards; it is the financial return on the decision each dashboard supports.
 
 ## How to read the series
 
