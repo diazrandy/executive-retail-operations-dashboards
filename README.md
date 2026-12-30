@@ -2,7 +2,7 @@
 
 **English** · [Español](README.es.md)
 
-A series of executive dashboards for retail operations management. Each tool presents only the required decision, up to four key indicators and the priority action on its first screen; supporting detail remains folded. A personal project by Randy Díaz focused on learning Python and data analysis applied to commercial operations.
+A series of executive dashboards for retail operations management. Each tool presents only the required decision, up to four key indicators and the priority action on its first screen; supporting detail remains folded. Each dashboard carries one decision-specific chart on its first screen — deviation contribution by lever (KPI Lab), staffing-deficit heat map by day and time band (Staffing Plan), availability versus coverage by department (Stock Forecast), Pareto of conversion loss by cause (Conversion Loss Analysis) and digital demand versus preparation capacity (Integrated Operations) — with the priority action quantified as investment, expected return and net benefit in euros: the investment is not building dashboards, it is the financial return on the decision. A personal project by Randy Díaz focused on learning Python and data analysis applied to commercial operations.
 
 ## Published dashboards
 

@@ -1,5 +1,6 @@
 # Pre-publication checklist
 
+- [x] One decision-specific chart per dashboard on the first screen (deviation contribution, staffing-deficit heat map, availability vs coverage, loss Pareto, demand vs capacity), with investment, expected return and net benefit in euros
 - [x] Decision first on every dashboard: first screen limited to the decision, up to four key indicators and the priority action; all supporting detail folded and closed by default
 - [x] Clear, precise executive language; understandable without colloquial wording
 - [x] Spanish and English cleanly separated, with a clear selector

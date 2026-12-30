@@ -1124,29 +1124,82 @@ render();
 </script>
 <script>
 (function(){
- var CFG={"anchor": "kpis", "es": {"title": "Pedidos a la hora prometida · objetivo frente a real", "unit": "%", "labels": ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"], "target": [96, 96, 96, 96, 96, 96, 96], "real": [95, 94, 93, 92, 90, 87, 89], "where": "Mayor desviación: sábado, 87 % frente a 96 % objetivo.", "money": "Dinero en juego: margen tras preparación y entrega en riesgo, 2.700 €/semana.", "roi": "Acción prioritaria: equipo de recogida sábado (inversión 320 €) → retorno esperado 2.100 € · neto +1.780 €."}, "en": {"title": "Orders ready on time · target vs. actual", "unit": "%", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "target": [96, 96, 96, 96, 96, 96, 96], "real": [95, 94, 93, 92, 90, 87, 89], "where": "Largest gap: Saturday, 87% vs. 96% target.", "money": "Money at stake: €2,700/week of margin after picking and delivery at risk.", "roi": "Priority action: Saturday collection team (investment €320) → expected return €2,100 · net +€1,780."}};
+ var CFG={"anchor": "kpis", "type": "capacity", "es": {"title": "¿Cuándo la demanda supera la capacidad?", "sub": "Pedidos por día frente a capacidad de preparación", "labels": ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"], "demand": [180, 190, 205, 220, 260, 340, 298], "capacity": [200, 200, 210, 225, 250, 298, 280], "read": "Viernes a domingo se supera la capacidad; el sábado, +42 pedidos. De lunes a jueves sobra margen.", "act": "Equipo de recogida sábado: inversión 320 € → retorno esperado 2.100 € · neto +1.780 €."}, "en": {"title": "When does demand exceed capacity?", "sub": "Orders per day vs. picking capacity", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "demand": [180, 190, 205, 220, 260, 340, 298], "capacity": [200, 200, 210, 225, 250, 298, 280], "read": "Friday to Sunday exceed capacity; Saturday by +42 orders. Monday to Thursday have headroom.", "act": "Saturday collection team: investment €320 → expected return €2,100 · net +€1,780."}};
  function lang(){return (document.documentElement.lang||'es').toLowerCase().indexOf('en')===0?'en':'es';}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+ function hbar(d){
+  var W=560,rowH=42,H=d.labels.length*rowH+16,max=Math.max.apply(null,d.values.map(Math.abs)),s='';
+  d.labels.forEach(function(l,i){var y=8+i*rowH,w=(Math.abs(d.values[i])/max)*300;
+   s+='<text x="0" y="'+(y+17)+'">'+esc(l)+'</text>'
+     +'<rect x="150" y="'+y+'" width="'+w+'" height="22" rx="4" fill="var(--ec-bad)" opacity="'+(1-i*0.16)+'"/>'
+     +'<text class="ec-val" x="'+(158+w)+'" y="'+(y+16)+'">'+d.values[i]+'</text>';});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img">'+s+'</svg>';
+ }
+ function heat(d){
+  var W=560,labW=44,cw=(W-labW)/d.cols.length,rh=30,H=26+d.rows.length*rh,s='';
+  d.cols.forEach(function(c,j){s+='<text x="'+(labW+j*cw+cw/2)+'" y="14" text-anchor="middle">'+c+'</text>';});
+  d.rows.forEach(function(r,i){var y=22+i*rh;
+   s+='<text x="0" y="'+(y+19)+'">'+r+'</text>';
+   d.values[i].forEach(function(v,j){var x=labW+j*cw;
+    var fill=v===0?'var(--ec-soft)':'var(--ec-bad)',op=v===0?1:0.28+Math.abs(v)*0.15;
+    var ink=(v<=-5)?'var(--ec-heat-strong)':'var(--ec-ink)';
+    s+='<rect x="'+(x+2)+'" y="'+y+'" width="'+(cw-4)+'" height="'+(rh-4)+'" rx="5" fill="'+fill+'" opacity="'+op+'"/>'
+      +'<text x="'+(x+cw/2)+'" y="'+(y+18)+'" text-anchor="middle" font-weight="650" style="fill:'+ink+'">'+(v===0?'0':v)+'</text>';});});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img">'+s+'</svg>';
+ }
+ function scatter(d){
+  var W=560,H=250,padL=44,padB=34,padT=14,xMax=14,yMin=84,yMax=97,s='';
+  function X(v){return padL+(v/xMax)*(W-padL-16);} function Y(v){return padT+(yMax-v)/(yMax-yMin)*(H-padT-padB);}
+  s+='<line x1="'+X(7)+'" y1="'+padT+'" x2="'+X(7)+'" y2="'+(H-padB)+'" stroke="var(--ec-line)" stroke-dasharray="4 4"/>'
+    +'<line x1="'+padL+'" y1="'+Y(95)+'" x2="'+(W-16)+'" y2="'+Y(95)+'" stroke="var(--ec-line)" stroke-dasharray="4 4"/>'
+    +'<text x="'+(W-16)+'" y="'+(Y(95)-5)+'" text-anchor="end">95%</text>'
+    +'<text x="'+padL+'" y="'+(H-8)+'">'+esc(d.xlab)+'</text>'
+    +'<text x="2" y="'+padT+'">'+esc(d.ylab)+'</text>';
+  d.points.forEach(function(p){
+   var bad=p[1]<=7&&p[2]<95, rel=p[1]>9;
+   var fill=bad?'var(--ec-bad)':(rel?'var(--ec-amber)':'var(--ec-teal)');
+   var dx=(p[0]==='Mujer'||p[0]==='Women')?-26:((p[0]==='Hombre'||p[0]==='Men')?30:((p[0]==='Accesorios'||p[0]==='Accessories')?-30:0));
+   s+='<circle cx="'+X(p[1])+'" cy="'+Y(p[2])+'" r="'+p[3]/1.6+'" fill="'+fill+'" opacity="0.82"/>'
+     +'<text class="ec-val" x="'+(X(p[1])+dx)+'" y="'+(Y(p[2])-p[3]/1.6-4)+'" text-anchor="middle">'+esc(p[0])+' '+p[2]+'%</text>';});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img">'+s+'</svg>';
+ }
+ function pareto(d){
+  var W=560,H=250,padB=52,padT=20,total=d.values.reduce(function(a,b){return a+b;},0);
+  var max=d.values[0]*1.15,bw=(W-40)/d.values.length,s='',cum=0,pts=[];
+  d.labels.forEach(function(l,i){var h=(d.values[i]/max)*(H-padT-padB),x=20+i*bw,y=H-padB-h;cum+=d.values[i];
+   var cy=padT+(1-cum/total)*(H-padT-padB);pts.push((x+bw/2)+','+cy);
+   s+='<rect x="'+(x+8)+'" y="'+y+'" width="'+(bw-16)+'" height="'+h+'" rx="4" fill="'+(i<2?'var(--ec-bad)':'var(--ec-teal)')+'" opacity="'+(1-i*0.1)+'"/>'
+     +'<text class="ec-val" x="'+(x+bw/2)+'" y="'+(y-6)+'" text-anchor="middle">'+d.values[i]+' €</text>'
+     +'<text x="'+(x+bw/2)+'" y="'+(H-padB+16)+'" text-anchor="middle">'+esc(l.split(' ')[0])+'</text>'
+     +'<text x="'+(x+bw/2)+'" y="'+(H-padB+30)+'" text-anchor="middle">'+esc(l.split(' ').slice(1).join(' '))+'</text>'
+     +'<text class="ec-val" x="'+(x+bw/2)+'" y="'+(cy-14)+'" text-anchor="middle">'+Math.round(cum/total*100)+'%</text>';});
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--ec-amber)" stroke-width="2.4"/>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img">'+s+'</svg>';
+ }
+ function capacity(d){
+  var W=560,H=250,padB=34,padT=26,max=Math.max.apply(null,d.demand.concat(d.capacity))*1.14,bw=(W-40)/d.labels.length,s='',pts=[];
+  d.labels.forEach(function(l,i){var h=(d.demand[i]/max)*(H-padT-padB),x=20+i*bw,y=H-padB-h,over=d.demand[i]-d.capacity[i];
+   var cy=H-padB-(d.capacity[i]/max)*(H-padT-padB);pts.push((x+bw/2)+','+cy);
+   s+='<rect x="'+(x+10)+'" y="'+y+'" width="'+(bw-20)+'" height="'+h+'" rx="4" fill="'+(over>0?'var(--ec-bad)':'var(--ec-teal)')+'" opacity="'+(over>0?0.95:0.75)+'"/>'
+     +'<text x="'+(x+bw/2)+'" y="'+(H-12)+'" text-anchor="middle">'+l+'</text>'
+     +(over>0?'<text class="ec-val" x="'+(x+bw/2)+'" y="'+(y-7)+'" text-anchor="middle">+'+over+'</text>':'');});
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--ec-amber)" stroke-width="2.6"/>'
+    +'<text x="'+(W-20)+'" y="14" text-anchor="end" style="fill:var(--ec-amber);font-weight:650">'+(lang()==='en'?'— capacity':'— capacidad')+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img">'+s+'</svg>';
+ }
+ var R={hbar:hbar,heat:heat,scatter:scatter,pareto:pareto,capacity:capacity};
  function render(){
-  var old=document.getElementById('execCompare'); if(old) old.remove();
+  var old=document.getElementById('execChart'); if(old) old.remove();
   var anchor=document.getElementById(CFG.anchor); if(!anchor) return;
-  var d=CFG[lang()], W=560,H=210,pad=34,max=Math.max.apply(null,d.target.concat(d.real))*1.12;
-  var bw=(W-pad*2)/d.labels.length, bars='';
-  d.labels.forEach(function(lab,i){
-   var x=pad+i*bw, th=(d.target[i]/max)*(H-56), rh=(d.real[i]/max)*(H-56), bad=d.real[i]<d.target[i];
-   bars+='<rect x="'+(x+4)+'" y="'+(H-28-th)+'" width="'+(bw/2-6)+'" height="'+th+'" rx="3" class="ec-target"/>'
-        +'<rect x="'+(x+bw/2+2)+'" y="'+(H-28-rh)+'" width="'+(bw/2-6)+'" height="'+rh+'" rx="3" class="'+(bad?'ec-bad':'ec-good')+'"/>'
-        +'<text x="'+(x+bw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" class="ec-lab">'+lab+'</text>'
-        +'<text x="'+(x+bw/2+2+(bw/2-6)/2)+'" y="'+(H-34-rh)+'" text-anchor="middle" font-size="10.5" class="ec-val">'+d.real[i]+'</text>';
-  });
-  var sec=document.createElement('section'); sec.className='exec-compare'; sec.id='execCompare';
+  var d=CFG[lang()];
+  var sec=document.createElement('section'); sec.className='exec-chart'; sec.id='execChart';
   sec.setAttribute('aria-label',d.title);
-  sec.innerHTML='<h3>'+d.title+' <span style="opacity:.6;font-weight:500">('+d.unit+')</span></h3>'
-   +'<div class="ec-legend">'+(lang()==='en'?'Outline: target · Solid: actual (orange = below target)':'Contorno: objetivo · Sólido: real (naranja = por debajo del objetivo)')+'</div>'
-   +'<div class="ec-grid"><svg viewBox="0 0 '+W+' '+H+'" role="img">'+bars+'</svg>'
-   +'<div class="ec-read"><div>'+d.where+'</div><div><b>'+d.money+'</b></div><div class="ec-roi">'+d.roi+'</div></div></div>';
+  sec.innerHTML='<h3>'+esc(d.title)+'</h3><div class="ec-sub">'+esc(d.sub)+'</div>'
+   +'<div class="ec-grid">'+R[CFG.type](d)
+   +'<div class="ec-read"><div>'+esc(d.read)+'</div><div class="ec-act">'+esc(d.act)+'</div></div></div>';
   anchor.insertAdjacentElement('afterend',sec);
  }
- var st=document.createElement('style'); st.textContent="\n.exec-compare{margin:14px 0;padding:16px 18px;border:1px solid var(--line,#d8dee2);border-radius:14px;background:var(--panel,var(--card,#fff));color:var(--text,var(--ink,inherit))}\n.exec-compare h3{margin:0 0 2px;font-size:15px;letter-spacing:.01em;color:var(--text,var(--ink,inherit))}\n.exec-compare .ec-legend{font-size:12px;color:var(--muted,inherit);margin-bottom:8px}\n.exec-compare .ec-target{fill:none;stroke:var(--muted,#7d8b90);stroke-width:1.6}\n.exec-compare .ec-bad{fill:#c2410c}\nhtml[data-theme=\"dark\"] .exec-compare .ec-bad{fill:#e0653a}\n.exec-compare .ec-good{fill:var(--teal,#0f766e)}\n.exec-compare .ec-lab{fill:var(--muted,currentColor)}\n.exec-compare .ec-val{fill:var(--text,var(--ink,currentColor))}\n.exec-compare .ec-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:18px;align-items:center}\n@media(max-width:720px){.exec-compare .ec-grid{grid-template-columns:1fr}}\n.exec-compare svg{width:100%;height:auto;display:block}\n.exec-compare .ec-read{font-size:13.5px;line-height:1.45;display:grid;gap:8px}\n.exec-compare .ec-read b{font-weight:650}\n.exec-compare .ec-roi{border-left:3px solid var(--teal,#0f766e);padding-left:10px}\n"; document.head.appendChild(st);
+ var st=document.createElement('style'); st.textContent="\n.exec-chart{--ec-bg:var(--panel,var(--card,#fff));--ec-ink:#17201e;--ec-muted:#4e5f5a;--ec-line:#cfd9d6;--ec-teal:#0f766e;--ec-bad:#b33a12;--ec-amber:#8a5a10;--ec-soft:#e3eeeb;--ec-heat-strong:#ffffff;\nmargin:14px 0;padding:16px 18px;border:1px solid var(--ec-line);border-radius:14px;background:var(--ec-bg);color:var(--ec-ink)}\nhtml[data-theme=\"dark\"] .exec-chart{--ec-ink:#eef3f1;--ec-muted:#b9c7c2;--ec-line:#3a4643;--ec-teal:#45b8a6;--ec-bad:#f07a4e;--ec-amber:#e0aa4e;--ec-soft:#26332f;--ec-heat-strong:#17201e}\n.exec-chart h3{margin:0 0 2px;font-size:15.5px;color:var(--ec-ink)}\n.exec-chart .ec-sub{font-size:12px;color:var(--ec-muted);margin-bottom:6px}\n.exec-chart svg{width:100%;height:auto;display:block}\n.exec-chart text{fill:var(--ec-muted);font-size:11px}\n.exec-chart .ec-val{fill:var(--ec-ink);font-weight:650}\n.exec-chart .ec-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(210px,1fr);gap:18px;align-items:center}\n@media(max-width:720px){.exec-chart .ec-grid{grid-template-columns:1fr}}\n.exec-chart .ec-read{font-size:13.5px;line-height:1.5;display:grid;gap:10px;color:var(--ec-ink)}\n.exec-chart .ec-act{border-left:3px solid var(--ec-teal);padding-left:10px}\n"; document.head.appendChild(st);
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español**
 
-Serie de dashboards ejecutivos para la gestión de operaciones retail. Cada herramienta presenta en la primera pantalla únicamente la decisión requerida, hasta cuatro indicadores clave y la acción prioritaria; el detalle de soporte permanece plegado. Proyecto personal de Randy Díaz orientado al aprendizaje de Python y análisis de datos aplicado a operaciones comerciales.
+Serie de dashboards ejecutivos para la gestión de operaciones retail. Cada herramienta presenta en la primera pantalla únicamente la decisión requerida, hasta cuatro indicadores clave y la acción prioritaria; el detalle de soporte permanece plegado. Cada dashboard lleva en su primera pantalla un único gráfico específico de su decisión —contribución a la desviación por palanca (KPI Lab), mapa de calor del déficit de dotación por día y franja (Planificación de Dotación), disponibilidad frente a cobertura por sección (Previsión de Stock), Pareto de la pérdida de conversión por causa (Análisis de Pérdida de Conversión) y demanda digital frente a capacidad de preparación (Operación integrada)—, con la acción prioritaria cuantificada como inversión, retorno esperado y beneficio neto en euros: la inversión no es crear dashboards, es el retorno económico de la decisión. Proyecto personal de Randy Díaz orientado al aprendizaje de Python y análisis de datos aplicado a operaciones comerciales.
 
 ## Dashboards publicados
 
