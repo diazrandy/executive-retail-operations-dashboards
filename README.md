@@ -2,57 +2,61 @@
 
 **English** · [Español](README.es.md)
 
-Executive dashboards for retail managers: the decision first, in seconds. A personal lab by Randy Díaz to learn Python and data analysis applied to retail operations.
+A series of executive dashboards for retail operations management. Each tool presents only the required decision, up to four key indicators and the priority action on its first screen; supporting detail remains folded. A personal project by Randy Díaz focused on learning Python and data analysis applied to commercial operations.
 
-## Live dashboards
+## Published dashboards
 
-| Dashboard | Decision it supports |
+| Dashboard | Decision supported |
 |---|---|
-| [KPI Lab](https://diazrandy.github.io/executive-retail-operations-dashboards/) | Where the trading day stands vs target, and what to do next by time slot |
-| [Shift Planner](https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html) | How to staff a large/flagship store (60+ team) counting every task, not just selling |
-| [Stock Forecaster](https://diazrandy.github.io/executive-retail-operations-dashboards/previsor.html) | What to replenish today to avoid lost sales: priorities, units, excess, lead times |
-| [Conversion Leak Detector](https://diazrandy.github.io/executive-retail-operations-dashboards/detector.html) | Where conversion leaks by day and hour, in euros, and which action fixes each cause |
-| [Store and online, together](https://diazrandy.github.io/executive-retail-operations-dashboards/omnicanal.html) | What to change this week to sell more online without harming the store, making people wait, or overloading the team |
+| [KPI Lab](https://diazrandy.github.io/executive-retail-operations-dashboards/) | Trading-day performance against target and actions by time period |
+| [Demand-Based Staffing Plan](https://diazrandy.github.io/executive-retail-operations-dashboards/planificador.html) | Required staffing in a large-format store (team of more than 60), including every operational function |
+| [Stock and Replenishment Forecast](https://diazrandy.github.io/executive-retail-operations-dashboards/previsor.html) | Replenishment priorities, required units, excess inventory and supply lead times |
+| [Conversion Loss Analysis](https://diazrandy.github.io/executive-retail-operations-dashboards/detector.html) | Estimated conversion loss by day and hour, financial impact and corrective action by cause |
+| [Integrated Store and Digital Channel Operations](https://diazrandy.github.io/executive-retail-operations-dashboards/omnicanal.html) | Weekly adjustments to grow digital sales while protecting contribution margin, the collection commitment and team capacity |
 
-All bilingual ES/EN, light/dark mode, precise and concise for acting in seconds.
+The series is available in Spanish and English, with an independent language selector and light or dark mode. The language is clear and precise, with operational terminology defined where required.
 
-## How to read this series in 30 seconds
+## How to read the series
 
-1. KPI Lab — where the day stands. 2. Shift Planner — who covers it. 3. Stock Forecaster — what to replenish. 4. Conversion Leak Detector — where sales leak and how to fix it. 5. Store and online, together — what to change so store and online help each other.
+1. **KPI Lab:** daily result against target.
+2. **Demand-Based Staffing Plan:** staffing levels and allocation by function.
+3. **Stock and Replenishment Forecast:** product availability and replenishment priorities.
+4. **Conversion Loss Analysis:** causes of lost sales and corrective actions.
+5. **Integrated Store and Digital Channel Operations:** balance across digital sales, margin, service and operating capacity.
 
-## What it is
+## Scope
 
-An honest, publishable learning project: generating synthetic store data (traffic, conversion, average ticket, UPT, sales by department and weekday) and analyzing it with Python to practice the questions a department manager asks every morning. The KPI Lab adds hourly tracking of the trading day: target from last year (+3%), cumulative vs target, required pace and applicable actions by time slot.
+The project generates synthetic store data — traffic, conversion, average transaction value, units per transaction (UPT), and sales by department and weekday — and analyses it with Python. KPI Lab includes hourly tracking of the trading day: a target set at the same day last year plus 3%, cumulative result against target, required pace and actions by time period.
 
-## What it is NOT
+## Limitations and transparency
 
-- No real company data. **All data is synthetic.**
-- No 42 Madrid project code.
-- Not data work experience: training in progress, aligned with 42 Madrid (Common Core, Rank 01 done) and Python.
+- No real company data is used. **All data is synthetic.**
+- The repository contains no 42 Madrid project code.
+- The project represents training in progress at 42 Madrid (Common Core, Rank 01 completed) and in Python; it is not presented as professional data experience.
 
-## Questions it explores
+## Analytical questions
 
-1. How do traffic, conversion, average ticket and UPT move by weekday?
-2. Which departments drive sales, and which need team reinforcement?
-3. What would a simple stock/sales forecast for next week look like?
-4. How to plan shifts around expected demand by time slot?
-5. Where does conversion leak by day and hour, and which action fixes each cause?
-6. How do social campaigns, in-store campaigns and planned discounts affect orders, waiting time, money left and team load, day by day?
-7. How does the full commercial year — back to school, Black Friday, season changes, sales, post-Christmas — change targets by day, marketing weight and team needs?
-8. How many hours does annual inventory planning and monthly stock control need, scheduled without harming selling or pickup?
+1. How do traffic, conversion, average transaction value and UPT vary by weekday?
+2. Which departments contribute most to sales, and which require additional staffing?
+3. What inventory and sales forecast applies to the following week?
+4. What staffing level does each time period require under forecast demand?
+5. On which days and at which hours is conversion loss concentrated, and which action addresses each cause?
+6. How do social-media campaigns, in-store campaigns and planned discounts affect orders, waiting time, contribution margin and daily operating workload?
+7. How do back to school, Black Friday, seasonal transitions, sales periods and the post-Christmas period change daily targets, marketing weight and required staffing?
+8. How many hours do annual inventory planning and monthly stock control require without compromising sales or the collection service?
 
 ## Structure
 
-- `index.html` / `dashboard.html` — KPI Lab (embedded synthetic data)
-- `planificador.html` — Shift Planner
-- `previsor.html` — Stock Forecaster
-- `detector.html` — Conversion Leak Detector
-- `omnicanal.html` — Store and online, together
-- `src/generate_data.py` — reproducible synthetic data (fixed seed) into `data/`
-- `src/analyze.py` — daily and weekly KPIs with a printed summary
-- `data/` — generated CSVs (synthetic)
+- `index.html` / `dashboard.html` — KPI Lab, with embedded synthetic data
+- `planificador.html` — Demand-Based Staffing Plan
+- `previsor.html` — Stock and Replenishment Forecast
+- `detector.html` — Conversion Loss Analysis
+- `omnicanal.html` — Integrated Store and Digital Channel Operations
+- `src/generate_data.py` — reproducible synthetic-data generation with a fixed seed into `data/`
+- `src/analyze.py` — daily and weekly indicator calculations
+- `data/` — generated synthetic CSV files
 
-## Usage
+## Running the project
 
 ```bash
 python3 src/generate_data.py
@@ -61,14 +65,15 @@ python3 src/analyze.py
 
 ## Roadmap
 
-- [x] Synthetic data + basic KPIs in pure Python
+- [x] Synthetic data and core indicators in Python
 - [x] Interactive visual dashboard
-- [x] Hourly tracking vs last-year target, with actions by time slot
-- [x] Shift planner by demand (large/flagship store, every task counted)
-- [x] Stock Forecaster: priorities, sales at risk, units to replenish, excess, lead times
-- [x] Conversion Leak Detector: day-adjusted targets, hourly traffic light, groups and discount mode
-- [x] Store and online, together: day-by-day targets, social and in-store campaigns, planned discounts (including post-Christmas)
-- [x] Full series: commercial-year calendar, marketing weight by orders, day-by-day targets, planned/unplanned variability and annual inventory with monthly control
-- [ ] Pandas version: moving averages, week-over-week comparison
+- [x] Hourly tracking against the prior-year target, with actions by time period
+- [x] Demand-based shift planner for a large-format store, including every function
+- [x] Stock and Replenishment Forecast: priorities, sales at risk, units, excess, source and lead times
+- [x] Conversion Loss Analysis: daily targets, hourly status, purchasing units and discount periods
+- [x] Integrated Store and Digital Channel Operations: daily targets, digital and in-store campaigns, and planned discounts
+- [x] Full series: annual commercial calendar, marketing weight measured by orders, daily targets, planned and unplanned variability, and annual inventory with monthly control
+- [x] Clear, precise executive language across the full series, in Spanish and English
+- [ ] Pandas version: moving averages and week-on-week comparison
 - [ ] Charts with matplotlib
-- [ ] Simple forecast (moving average / linear regression from scratch)
+- [ ] Forecast using moving averages and linear regression developed from first principles

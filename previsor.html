@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Previsor de Stock y Reposición</title>
+<title>Previsión de stock y reposición</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
     transition:background .2s,color .2s;
   }
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
-  .wrap{max-width:1180px;margin:0 auto;padding:18px 18px 44px}
+  .wrap{max-width:1180px;margin:0 auto;padding:14px 18px 36px}
   .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 
   /* ---------- top ---------- */
@@ -47,8 +47,8 @@
     color:var(--teal-text);background:var(--teal-soft);border:1px solid var(--line);
     padding:5px 11px;border-radius:999px}
   .meta .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
-  h1{font-size:clamp(1.55rem,3.4vw,2.15rem);line-height:1.12;margin:10px 0 4px;font-weight:700;letter-spacing:-.01em}
-  .sub{color:var(--muted);margin:0;font-size:.98rem}
+  h1{font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.12;margin:8px 0 2px;font-weight:700;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0;font-size:.92rem}
   .toggles{display:flex;gap:8px;align-items:center;flex:none;padding-top:2px}
   .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
   .seg button{padding:6px 14px;border-radius:999px;font-size:.86rem;font-weight:600;color:var(--muted);min-height:34px}
@@ -59,8 +59,9 @@
   .theme-btn svg{width:15px;height:15px;flex:none}
 
   /* ---------- controls ---------- */
-  .controls{display:grid;grid-template-columns:1.25fr 1.75fr .85fr;gap:12px;margin:20px 0 12px}
-  .controls2{display:grid;grid-template-columns:1.55fr 1.15fr 1.15fr;gap:12px;margin:0 0 14px}
+  .controls{display:grid;grid-template-columns:1.1fr 2fr .65fr;gap:10px;margin:14px 0 10px}
+  .controls .hint{display:none}
+  .controls2{display:grid;grid-template-columns:1.55fr 1.15fr 1.15fr;gap:10px;margin:0}
   .pressure{font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:600;line-height:1.15;color:var(--teal-text)}
   .pressure small{font-size:.82rem;color:var(--muted);font-family:"IBM Plex Sans",sans-serif;font-weight:500}
   .ctl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -74,19 +75,27 @@
 
   /* ---------- verdict ---------- */
   .verdict{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;
-    padding:16px 18px;background:var(--panel);box-shadow:var(--shadow)}
+    padding:14px 16px;background:var(--panel);box-shadow:var(--shadow)}
+  .verdict>div{flex:1;min-width:0}
   .lamp{flex:none;width:16px;height:16px;border-radius:50%;margin-top:5px}
   .lamp.red{background:var(--red);box-shadow:0 0 0 5px var(--red-bg)}
   .lamp.amber{background:var(--amber);box-shadow:0 0 0 5px var(--amber-bg)}
   .lamp.green{background:var(--green);box-shadow:0 0 0 5px var(--green-bg)}
-  .verdict p{margin:0;font-size:clamp(1.02rem,2.2vw,1.22rem);font-weight:600;line-height:1.4}
+  .verdict p{margin:0;font-size:clamp(1rem,2vw,1.15rem);font-weight:600;line-height:1.4}
   .verdict p .hl{color:var(--teal-text)}
   .verdict .v-sub{font-size:.9rem;font-weight:400;color:var(--muted);margin-top:4px}
   .verdict .v-obj{font-size:.92rem;font-weight:400;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
   .verdict .v-obj b{color:var(--teal-text)}
 
-  /* ---------- section semaphore (first screen) ---------- */
-  .sem{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .dec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .dec-grid dt{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+  .dec-grid dd{margin:0;font-size:.9rem;color:var(--muted);line-height:1.4}
+  .dec-grid dd b{color:var(--teal-text)}
+  @media (max-width:900px){.dec-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.dec-grid{grid-template-columns:1fr}}
+
+  /* ---------- section status (folded detail) ---------- */
+  .sem{margin:0 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
   .sem-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px 4px}
   .sem-head h2{font-size:1.05rem;margin:0;font-weight:700}
   .sem-head p{margin:0;font-size:.84rem;color:var(--muted)}
@@ -106,10 +115,10 @@
   .sem-meta{font-size:.83rem;color:var(--muted);margin-top:6px}
 
   /* ---------- KPIs ---------- */
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .kpi .k-label{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
-  .kpi .k-value{font-family:"IBM Plex Mono",monospace;font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:600;line-height:1.15;margin:5px 0 3px}
+  .kpi .k-value{font-family:"IBM Plex Mono",monospace;font-size:clamp(1.45rem,3vw,1.9rem);font-weight:600;line-height:1.15;margin:5px 0 3px}
   .kpi .k-value small{font-size:.95rem;color:var(--muted);font-weight:500}
   .kpi .k-sub{font-size:.84rem;color:var(--muted)}
   .kpi.alert .k-value{color:var(--red)}
@@ -154,10 +163,11 @@
   .badge.red{background:var(--red-bg);color:var(--red)}
   .badge.amber{background:var(--amber-bg);color:var(--amber)}
   .badge.green{background:var(--green-bg);color:var(--green)}
-  .star{color:var(--amber);font-size:.85em}
+  .prio{color:var(--amber);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 
   /* ---------- annual calendar + inventory plan ---------- */
-  .year{margin-top:12px}
+  .year{margin-top:0}
+  .d-body>.card.year{border:0;padding:0;background:none}
   .year-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
   .month{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;min-height:0}
   .month:hover{border-color:var(--teal)}
@@ -173,8 +183,8 @@
   .year .plan-h + .c-sub{margin-bottom:0}
 
   /* ---------- actions ---------- */
-  .actions{margin-top:12px}
-  .act{display:grid;grid-template-columns:74px 1fr auto;gap:13px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+  .actions{margin-top:0}
+  .act{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
   .act:first-of-type{border-top:0}
   .act .when{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal-text);font-size:.95rem;padding-top:1px}
   .act .what{font-weight:600}
@@ -183,9 +193,9 @@
     padding:4px 10px;border-radius:999px;white-space:nowrap}
 
   /* ---------- details ---------- */
-  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
   summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:15px 18px;font-weight:700;font-size:1rem;min-height:52px}
+    padding:12px 16px;font-weight:700;font-size:1rem;min-height:44px}
   summary::-webkit-details-marker{display:none}
   summary .s-sub{font-weight:400;font-size:.85rem;color:var(--muted);display:block;margin-top:1px}
   summary .chev{flex:none;width:18px;height:18px;color:var(--faint);transition:transform .18s}
@@ -304,7 +314,7 @@
     </div>
   </header>
 
-  <section class="controls" aria-label="Controls">
+  <section class="controls" aria-label="Forecast controls">
     <div class="ctl">
       <label data-i="ctlDay"></label>
       <div class="pills" id="day-pills"></div>
@@ -321,57 +331,20 @@
     </div>
   </section>
 
-  <section class="controls2" aria-label="Context">
-    <div class="ctl">
-      <label data-i="ctlMarketing"></label>
-      <div class="pills" id="mkt-pills"></div>
-      <div class="hint" id="mkt-hint"></div>
-    </div>
-    <div class="ctl">
-      <label data-i="ctlVariability"></label>
-      <div class="pills" id="var-pills"></div>
-      <div class="hint" id="var-hint"></div>
-    </div>
-    <div class="ctl">
-      <label data-i="ctlPressure"></label>
-      <div class="pressure" id="pressure"></div>
-      <div class="hint" data-i="pressureHint"></div>
-    </div>
-  </section>
-
   <section class="verdict" aria-live="polite">
     <span class="lamp red" id="lamp"></span>
     <div>
       <p id="verdict"></p>
-      <p class="v-sub" id="verdict-sub"></p>
-      <p class="v-obj" id="day-objective"></p>
+      <dl class="dec-grid">
+        <div><dt data-i="decDeviation"></dt><dd id="verdict-sub"></dd></div>
+        <div><dt data-i="decCauseLabel"></dt><dd id="dec-cause"></dd></div>
+        <div><dt data-i="decResultLabel"></dt><dd id="dec-result"></dd></div>
+        <div><dt data-i="decObjectiveLabel"></dt><dd id="day-objective"></dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="sem" aria-label="Section semaphore">
-    <div class="sem-head"><h2 data-i="semTitle"></h2><p data-i="semSub"></p></div>
-    <div class="sem-grid" id="sec-sem"></div>
-  </section>
-
   <section class="kpis" id="kpis"></section>
-
-  <div class="grid">
-    <section class="card">
-      <h2 data-i="chartTitle"></h2>
-      <p class="c-sub" data-i="chartSub"></p>
-      <div class="chart-box" id="chart-box">
-        <div id="chart"></div>
-        <div class="tooltip" id="tooltip" role="status"></div>
-      </div>
-      <div class="legend" id="chart-legend"></div>
-    </section>
-
-    <section class="card">
-      <h2 data-i="repTitle"></h2>
-      <p class="c-sub" data-i="repSub"></p>
-      <ol class="rep" id="rep-list"></ol>
-    </section>
-  </div>
 
   <section class="card actions">
     <h2 data-i="actTitle"></h2>
@@ -379,20 +352,61 @@
     <div id="act-list"></div>
   </section>
 
-  <section class="card year">
-    <h2 data-i="yearTitle"></h2>
-    <p class="c-sub" data-i="yearSub"></p>
-    <div class="year-grid" id="year-grid"></div>
-    <dl class="plan" id="year-plan"></dl>
-    <h3 class="plan-h" data-i="controlTitle"></h3>
-    <p class="c-sub" data-i="controlSub"></p>
-    <dl class="plan" id="year-control"></dl>
-  </section>
+  <details id="d-context">
+    <summary><span><span data-i="ctxTitle"></span><span class="s-sub" data-i="ctxSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <section class="controls2" aria-label="Commercial context">
+        <div class="ctl">
+          <label data-i="ctlMarketing"></label>
+          <div class="pills" id="mkt-pills"></div>
+          <div class="hint" id="mkt-hint"></div>
+        </div>
+        <div class="ctl">
+          <label data-i="ctlVariability"></label>
+          <div class="pills" id="var-pills"></div>
+          <div class="hint" id="var-hint"></div>
+        </div>
+        <div class="ctl">
+          <label data-i="ctlPressure"></label>
+          <div class="pressure" id="pressure"></div>
+          <div class="hint" data-i="pressureHint"></div>
+        </div>
+      </section>
+    </div>
+  </details>
+
+  <details id="d-chart">
+    <summary><span><span data-i="chartTitle"></span><span class="s-sub" data-i="chartSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <div class="grid">
+        <section class="card">
+          <div class="chart-box" id="chart-box">
+            <div id="chart"></div>
+            <div class="tooltip" id="tooltip" role="status"></div>
+          </div>
+          <div class="legend" id="chart-legend"></div>
+        </section>
+        <section class="card">
+          <h2 data-i="repTitle"></h2>
+          <p class="c-sub" data-i="repSub"></p>
+          <ol class="rep" id="rep-list"></ol>
+        </section>
+      </div>
+    </div>
+  </details>
 
   <details id="d-sections">
     <summary><span><span data-i="secTitle"></span><span class="s-sub" data-i="secSub"></span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-    <div class="d-body" id="sec-body"></div>
+    <div class="d-body">
+      <section class="sem" aria-label="Section status">
+        <div class="sem-head"><h2 data-i="semTitle"></h2><p data-i="semSub"></p></div>
+        <div class="sem-grid" id="sec-sem"></div>
+      </section>
+      <div id="sec-body"></div>
+    </div>
   </details>
 
   <details id="d-table">
@@ -407,6 +421,20 @@
     <div class="d-body" id="exc-body"></div>
   </details>
 
+  <details id="d-year">
+    <summary><span><span data-i="yearTitle"></span><span class="s-sub" data-i="yearSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <section class="card year">
+        <div class="year-grid" id="year-grid"></div>
+        <dl class="plan" id="year-plan"></dl>
+        <h3 class="plan-h" data-i="controlTitle"></h3>
+        <p class="c-sub" data-i="controlSub"></p>
+        <dl class="plan" id="year-control"></dl>
+      </section>
+    </div>
+  </details>
+
   <details id="d-method">
     <summary><span><span data-i="metTitle"></span><span class="s-sub" data-i="metSub"></span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -418,25 +446,25 @@
 
 <script>
 "use strict";
-/* ================= data (example) ================= */
+/* ================= synthetic data ================= */
 var DAY_F = [0.82,0.88,0.95,1.06,1.30,1.55,1.14]; /* Mon..Sun */
-/* Moment of the year: demand factor vs a normal week. */
+/* Trading period: demand factor relative to an ordinary week. */
 var MOMENT_F = { normal:1, postxmas:0.90, sale:1.35, spring:1.12, school:1.22,
                  autumn:1.15, blackfriday:1.65, xmas:1.50 };
 var MOMENTS = ["normal","postxmas","sale","spring","school","autumn","blackfriday","xmas"];
-/* Marketing pressure lands unevenly: social pushes beauty/accessories first,
-   in-store display pushes what people can touch and try. */
+/* Commercial pressure is unevenly distributed: social media affects
+   beauty/accessories first; in-store display affects display and fitting lines. */
 function marketingFactor(it){
   if(state.marketing==="social") return (it.sec==="beauty"||it.sec==="acc") ? 1.28 : (it.sec==="women" ? 1.18 : 1.06);
   if(state.marketing==="store")  return (it.sec==="beauty"||it.sec==="acc") ? 1.08 : 1.15;
   if(state.marketing==="both")   return (it.sec==="beauty"||it.sec==="acc") ? 1.38 : (it.sec==="women" ? 1.32 : 1.22);
   return 1;
 }
-/* Planned variability is already in the calendar/marketing factors, so it only
-   needs a small cushion. Unplanned (weather, a viral post, a late delivery)
-   needs a bigger safety cushion on what we replenish. */
+/* Planned variability is already reflected in trading-period and commercial
+   factors and requires a small safety margin. Unplanned variability (weather,
+   viral exposure, late delivery) requires a larger safety margin. */
 function bufferRate(){ return state.variability==="unplanned" ? 0.15 : 0.05; }
-/* floor = units on shop floor · base = units/day at factor 1.0
+/* floor = units in store · base = units/day at factor 1.0
    back = units in stockroom · transfer = units available from nearby stores
    space = m² per unit on the floor */
 var ITEMS = [
@@ -464,384 +492,392 @@ var ITEMS = [
 
 var T = {
  es:{
-  meta:"Datos de ejemplo · Tienda grande · Equipo de 60+",
-  title:"Stock y reposición",
-  subtitle:"Qué se acaba, cuándo, y qué reponer hoy para no perder la venta.",
-  light:"Claro", dark:"Oscuro",
-  ctlDay:"Día de la semana", ctlMoment:"Momento del año", ctlCoverage:"Cobertura objetivo",
-  covHint:"Días de venta que debe cubrir la sala.",
-  ctlMarketing:"Impulso comercial", ctlVariability:"Variabilidad", ctlPressure:"Presión sobre la venta prevista",
-  pressureHint:"Momento del año × impulso comercial. El colchón se suma a lo que repones.",
-  pressureSub:function(buf){return "· colchón +"+buf+"%"},
+  meta:"Datos sintéticos · Gran formato · +60 personas",
+  title:"Previsión de stock y reposición",
+  subtitle:"Decisión de reposición: riesgo, causa, acción y resultado esperado.",
+  light:"Claro", dark:"Oscuro", prio:"Prioritario",
+  ctlDay:"Día de la semana", ctlMoment:"Periodo comercial", ctlCoverage:"Cobertura objetivo",
+  covHint:"Días de venta que debe cubrir el stock en tienda.",
+  ctlMarketing:"Acción comercial", ctlVariability:"Tipo de variabilidad", ctlPressure:"Índice de presión sobre la demanda prevista",
+  pressureHint:"Periodo × acción comercial; seguridad aplicada a la reposición.",
+  pressureSub:function(buf){return "· margen de seguridad +"+buf+"%"},
   days:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],
   daysLong:["lunes","martes","miércoles","jueves","viernes","sábado","domingo"],
-  moments:{normal:"Semana normal",postxmas:"Post Navidad",sale:"Rebajas",spring:"Primavera",
-           school:"Vuelta a clases",autumn:"Otoño",blackfriday:"Black Friday",xmas:"Navidad"},
-  momentHint:{normal:"Ritmo habitual: básicos completos y exceso bajo control.",
-    postxmas:"Devoluciones y cambios arriba, venta nueva abajo: no reponer lo de regalo.",
-    sale:"Precio manda: lo que no rota en rebajas, sobra después.",
-    spring:"Cambio de estación: entra lo ligero, sale lo de frío.",
-    school:"Agosto-septiembre: básicos, accesorios y hogar para la vuelta a la rutina.",
-    autumn:"Cambio de estación: entra abrigo y punto; el entretiempo decide el ritmo.",
-    blackfriday:"Pico corto y fuerte: sala llena antes, sin prometer lo que no hay.",
-    xmas:"Regalo manda: belleza, accesorios y hogar rotan primero."},
-  marketing:{none:"Sin impulso",social:"Redes sociales",store:"Escaparate y tienda",both:"Redes + tienda"},
-  marketingHint:{none:"Sin campaña: la venta sigue el calendario y el día de la semana.",
-    social:"Presión concentrada en belleza y accesorios: comprueba la estrella antes de publicar.",
-    store:"Presión en lo que se toca y se prueba: cabecera y escaparate llenos de lo que rota.",
-    both:"Presión máxima y repartida: si la estrella está en rojo, frena el impulso, no la venta."},
+  moments:{normal:"Semana ordinaria",postxmas:"Periodo posterior a Navidad",sale:"Rebajas",spring:"Primavera",
+           school:"Vuelta a la actividad escolar",autumn:"Otoño",blackfriday:"Black Friday",xmas:"Navidad"},
+  momentHint:{normal:"Demanda ordinaria: prioridad a la disponibilidad de básicos y al control del exceso de inventario.",
+    postxmas:"Aumento de devoluciones y cambios con menor demanda de nueva colección: la reposición de referencias de regalo requiere validación previa.",
+    sale:"La demanda responde principalmente al precio: las referencias con baja rotación durante las rebajas presentan riesgo de exceso posterior.",
+    spring:"Transición de temporada: incorporación progresiva de referencias ligeras y retirada planificada de referencias de abrigo.",
+    school:"Agosto y septiembre: mayor demanda de básicos, accesorios y hogar asociada al retorno a la rutina.",
+    autumn:"Transición de temporada: incorporación de abrigo y punto, con ritmo condicionado por la evolución meteorológica.",
+    blackfriday:"Pico de demanda breve e intenso: disponibilidad completa previa y comunicación ajustada al stock confirmado.",
+    xmas:"Demanda concentrada en regalo: belleza, accesorios y hogar registran la rotación inicial más elevada."},
+  marketing:{none:"Sin acción comercial",social:"Redes sociales",store:"Escaparate y tienda",both:"Redes sociales y tienda"},
+  marketingHint:{none:"Sin campaña activa: la demanda se estima según el periodo comercial y el día de la semana.",
+    social:"Presión concentrada en belleza y accesorios: la disponibilidad del producto prioritario debe verificarse antes de la publicación.",
+    store:"Presión concentrada en referencias de exposición y prueba: escaparate y cabeceras deben priorizar referencias de alta rotación.",
+    both:"Presión máxima y distribuida: ante riesgo de rotura del producto prioritario, la acción requerida es moderar la activación comercial."},
   variability:{planned:"Planificada",unplanned:"No planificada"},
-  variabilityHint:{planned:"Calendario y campaña se saben con meses: colchón pequeño, +5% al reponer.",
-    unplanned:"Clima, un vídeo viral o un retraso de entrega: colchón de seguridad +15% al reponer."},
-  dayObjectiveLabel:function(day){return "Objetivo del "+day+": "},
-  dayObjectives:["dejar los básicos completos y revisar lo que el fin de semana dejó en rojo.",
-    "cerrar traspasos y pedidos antes de que se conviertan en rotura.",
-    "revisar el exceso y liberar espacio para lo que sí rota.",
-    "dejar sala y almacén listos para el fin de semana.",
-    "sala llena antes del pico: estrella completa en tallas y colores.",
-    "proteger la estrella con reposición continua, sin vaciar la sala.",
-    "cerrar la semana con la sala ordenada y el lunes sin roturas."],
-  momentObjective:{normal:"",postxmas:" Separar devoluciones de la venta nueva.",
-    sale:" Cada día de rebajas tiene su salida: lo que no sale hoy, baja mañana.",
-    spring:" Mover escaparate según el tiempo real, no según el calendario.",
-    school:" Básicos sin rotura entre semana; el sábado manda la tienda llena.",
-    autumn:" Mover escaparate según el tiempo real, no según el calendario.",
-    blackfriday:" Si la estrella baja de 3 días, se frena el impulso ese mismo día.",
-    xmas:" Regalo completo en sala; lo que se acaba no vuelve antes de Reyes."},
+  variabilityHint:{planned:"Periodo y campaña definidos con antelación: margen de seguridad del 5 % en la reposición.",
+    unplanned:"Meteorología, difusión viral o retraso de entrega: margen de seguridad del 15 % en la reposición."},
+  dayObjectiveLabel:function(day){return "Objetivo de la jornada ("+day+"): "},
+  dayObjectives:["garantizar la disponibilidad completa de básicos y revisar las referencias con riesgo alto tras el fin de semana.",
+    "confirmar traspasos y pedidos antes de que deriven en rotura de stock.",
+    "revisar el exceso de inventario y liberar espacio para referencias de alta rotación.",
+    "dejar tienda y almacén preparados para el fin de semana.",
+    "completar la disponibilidad previa al pico de demanda, con tallas y colores del producto prioritario.",
+    "proteger la disponibilidad del producto prioritario mediante reposición continua.",
+    "cerrar la semana con la tienda ordenada y sin riesgo de rotura para el lunes."],
+  momentObjective:{normal:"",postxmas:" Las devoluciones deben gestionarse separadas de la venta de nueva colección.",
+    sale:" Cada jornada de rebajas requiere una acción de salida definida para las referencias de baja rotación.",
+    spring:" El escaparate debe ajustarse a la evolución meteorológica real.",
+    school:" La disponibilidad de básicos debe mantenerse sin interrupciones entre semana.",
+    autumn:" El escaparate debe ajustarse a la evolución meteorológica real.",
+    blackfriday:" Si la cobertura del producto prioritario desciende por debajo de 3 días, la acción requerida es moderar la activación comercial en la misma jornada.",
+    xmas:" La disponibilidad de referencias de regalo debe mantenerse completa durante todo el periodo."},
   covUnit:function(n){return n+" días"},
   sections:{women:"Mujer",men:"Hombre",beauty:"Belleza",home:"Hogar",acc:"Accesorios"},
-  verdictRed:function(day,reds,eur,units,cov){return "Este "+day+", <span class='hl'>"+reds+" referencias</span> rompen en menos de 3 días: <span class='hl'>"+eur+" €/día</span> en riesgo. Decidir hoy la reposición de <span class='hl'>"+units+" uds.</span> asegura "+cov+" días de cobertura."},
-  verdictAmber:function(day,reds,eur,units,cov){return "Este "+day+" hay <span class='hl'>"+reds+" referencia en rojo</span>: <span class='hl'>"+eur+" €/día</span> en riesgo. Decidir hoy la reposición de <span class='hl'>"+units+" uds.</span> asegura "+cov+" días de cobertura."},
-  verdictGreen:function(day,cov){return "Este "+day+" ninguna referencia rompe en menos de 3 días. Sala cubierta: vigila el exceso y prepara la cobertura de "+cov+" días."},
-  verdictSub:function(amber,star){return amber+" referencias en ámbar (3 a <7 días)"+(star?". Estrella en riesgo: "+star+".":".")},
-  semTitle:"Semáforo por sección",
-  semSub:"Ordenado por ventas en riesgo (€/día) · rojo: rotura en <3 días · ámbar: 3 a <7 · verde: ≥7",
-  semLabel:"en riesgo",
-  semMeta:function(red,amber,days){return (red?red+" en rojo":"sin rojo")+(amber?" · "+amber+" en ámbar":"")+" · "+days+" días de cobertura"},
+  verdictRed:function(day,reds,eur,units,cov){return "Este "+day+": <span class='hl'>"+reds+" referencias</span> con rotura en &lt;3 días; <span class='hl'>"+eur+" €/día</span> en riesgo. Aprobar hoy reposición de <span class='hl'>"+units+" uds.</span> (cobertura "+cov+" días)."},
+  verdictAmber:function(day,reds,eur,units,cov){return "Este "+day+": <span class='hl'>"+reds+" referencia</span> con rotura en &lt;3 días; <span class='hl'>"+eur+" €/día</span> en riesgo. Aprobar hoy reposición de <span class='hl'>"+units+" uds.</span> (cobertura "+cov+" días)."},
+  verdictGreen:function(day,cov){return "Este "+day+": sin rotura en &lt;3 días. Mantener cobertura de "+cov+" días y controlar el exceso."},
+  verdictSub:function(reds,amber,priority,cov){return "<b>"+reds+"</b> en riesgo alto (&lt;3 días) · <b>"+amber+"</b> medio (3–&lt;7) · objetivo: "+cov+" días"+(priority?" · prioritario: "+priority:".")},
+  decDeviation:"Desviación", decCauseLabel:"Causa principal", decResultLabel:"Resultado esperado", decObjectiveLabel:"Objetivo de la jornada",
+  decCause:function(p,sec,eur,days){return "Presión de demanda <b>×"+p+"</b>; mayor exposición en <b>"+sec+"</b>: "+fmt(eur)+" €/día, cobertura mínima "+fmt1(days)+" días."},
+  decResult:function(units,cov,eur){return units>0?"Reposición de <b>"+fmt(units)+" uds.</b>: cobertura de "+cov+" días y "+fmt(eur)+" €/día protegidos.":"Cobertura de "+cov+" días sin reposición urgente; foco en exceso de inventario."},
+  ctxTitle:"Contexto comercial", ctxSub:"Acción comercial, variabilidad e índice de presión de demanda.",
+  semTitle:"Estado por sección",
+  semSub:"Por venta en riesgo (€/día) · Alto <3 días · Medio 3–<7 · Adecuada ≥7",
+  semLabel:"venta en riesgo",
+  semMeta:function(red,amber,days){return (red?red+" con riesgo alto":"sin riesgo alto")+(amber?" · "+amber+" con riesgo medio":"")+" · "+days+" días de cobertura media"},
   eurDay:function(n){return n+" €/día"},
-  kRed:"En rojo", kRedSub:"rotura en menos de 3 días",
-  kRisk:"Venta en riesgo", kRiskSub:"€/día si no se repone hoy",
-  kRep:"A reponer", kRepSub:function(cov,buf){return "uds. para "+cov+" días con colchón +"+buf+"% · almacén hoy, resto 48 h–5 días"},
-  kExc:"Exceso de stock", kExcSub:function(m2,n){return "€ inmovilizados · "+m2+" m² liberables · "+n+" ref. >21 días"},
-  chartTitle:"Días hasta rotura — lo más urgente",
-  chartSub:"Días simulados con la curva semanal: tras el pico de hoy el ritmo baja, por eso dura más que stock ÷ ritmo de hoy. La raya marca tu cobertura objetivo.",
-  legRed:"Rojo · <3 días", legAmber:"Ámbar · 3 a <7 días", legGreen:"Verde · ≥7 días", legTarget:"Cobertura objetivo",
+  kRed:"Referencias con riesgo alto", kRedSub:"Rotura en &lt;3 días · objetivo: 0",
+  kRisk:"Venta en riesgo", kRiskSub:"€/día si no se repone hoy · objetivo: 0",
+  kRep:"Reposición requerida", kRepSub:function(cov,buf){return "uds. · cobertura "+cov+" días · seguridad +"+buf+"%"},
+  kExc:"Exceso de inventario", kExcSub:function(m2,n){return "€ inmovilizado · "+m2+" m² liberables · "+n+" refs. &gt;21 días"},
+  chartTitle:"Días hasta la rotura de stock: referencias prioritarias",
+  chartSub:"Días hasta rotura (simulación diaria) · línea discontinua = cobertura objetivo.",
+  legRed:"Riesgo alto · menos de 3 días", legAmber:"Riesgo medio · de 3 a menos de 7 días", legGreen:"Cobertura adecuada · 7 días o más", legTarget:"Cobertura objetivo",
   axisDays:"días",
   repTitle:"Reposición prioritaria",
-  repSub:"Ordenada por venta protegida (€/día). Qué, cuánto y desde dónde.",
-  units:"uds.", perDay:"€/día protegidos",
-  srcBack:"Almacén · hoy", srcTransfer:"Traspaso · 48 h", srcOrder:"Pedido central · 5 días",
-  inDays:function(d){return d+" días"},
-  floorRate:function(f,r){return f+" en sala · hoy vende "+r+"/día"},
-  noRep:"Nada urgente que reponer en este momento del año. Revisa el exceso abajo.",
-  actTitle:"Acciones de hoy", actSub:"Tres movimientos. Qué, quién y cuándo.",
-  act1What:function(n,units){return "Subir a sala "+units+" uds. de "+n},
-  act1Detail:"Antes de abrir: tallas y colores completos en la estrella en rojo. Etiquetado y alarmado en almacén, no en sala.",
+  repSub:"Por venta protegida (€/día), cantidad y origen.",
+  units:"uds.", perDay:"€/día de venta protegida",
+  srcBack:"Almacén · disponibilidad hoy", srcTransfer:"Traspaso · 48 h", srcOrder:"Pedido central · 5 días",
+  inDays:function(d){return d+" días de cobertura"},
+  floorRate:function(f,r){return f+" uds. en tienda · demanda prevista hoy: "+r+" uds./día"},
+  noRep:"No se requiere reposición urgente en el periodo seleccionado. La acción requerida es revisar el exceso de inventario.",
+  actTitle:"Acción prioritaria hoy", actSub:"Responsable y plazo de cada acción.",
+  act1What:function(n,units){return "Trasladar a tienda "+units+" uds. de "+n},
+  act1Detail:"Antes de la apertura; tallas y colores completos del producto prioritario.",
   act1Who:"Equipo de almacén",
-  act2What:function(units,eur){return "Confirmar traspasos: "+units+" uds. ("+eur+" €/día en juego)"},
-  act2Detail:"Llamar a las tiendas donantes antes del pico. Lo que no llegue en 48 h, escalar a pedido central hoy mismo.",
+  act2What:function(units,eur){return "Confirmar traspasos por "+units+" uds. ("+eur+" €/día de venta en riesgo)"},
+  act2Detail:"Confirmar antes del pico; lo no disponible en 48 h se escala hoy a pedido central.",
   act2Who:"Responsable de turno",
-  act3What:function(n,m2){return "Liberar "+m2+" m² de exceso ("+n+")"},
-  act3Detail:"Mover a cabecera de salida o traspaso saliente. Ese espacio es para lo que sí rota este fin de semana.",
-  act3Who:"Resp. de sección + visual",
-  secTitle:"Stock por sección", secSub:"Días de cobertura media de la sala, ponderados por ritmo de venta.",
-  secMeta:function(refs,units,red){return refs+" familias · "+units+" uds. en sala"+(red?" · "+red+" en rojo":"")},
+  act3What:function(n,m2){return "Liberar "+m2+" m² ocupados por exceso de inventario ("+n+")"},
+  act3Detail:"Salida comercial o traspaso; espacio reasignado a alta rotación.",
+  act3Who:"Responsable de sección y visual merchandising",
+  secTitle:"Cobertura por sección", secSub:"Estado y cobertura media por sección (días, ponderada por venta).",
+  secMeta:function(refs,units,red){return refs+" referencias · "+units+" uds. en tienda"+(red?" · "+red+" con riesgo alto":"")},
   secDays:"días de cobertura",
-  tblTitle:"Todas las familias", tblSub:"★ = producto estrella por venta diaria. Ordenado por urgencia.",
-  thRef:"Referencia", thFloor:"En sala", thRate:"Ritmo hoy/día", thDays:"Días", thRep:"Reponer", thFrom:"Desde dónde",
-  lFloor:"sala", lRate:"/día", lDays:"días", lRep:"reponer",
-  fromNone:"—", fromBack:function(n){return n+" almacén"}, fromTransfer:function(n){return n+" traspaso"}, fromOrder:function(n){return n+" pedido"},
-  excTitle:"Exceso que ocupa espacio", excSub:"Más de 21 días de stock: no reponer, dar salida.",
-  excMeta:function(days,units){return days+" días de stock · "+units+" uds. por encima de 14 días"},
-  excValSub:function(m2){return "€ inmovilizados · "+m2+" m²"},
-  excAct:"Salida: cabecera / traspaso",
-  noExc:"Sin exceso en este momento del año.",
-  yearTitle:"Calendario comercial e inventario del año",
-  yearSub:"Toca un mes y todo el panel se recalcula con ese momento. Debajo, cómo se planifica el inventario: qué entra, qué se cuenta, qué rota y qué sobra.",
-  planLabels:["Compra y entrada","Conteo y control","Rotación en sala","Sobrante y salida"],
-  months:[["Enero","postxmas","Post Navidad y rebajas","Devoluciones y cambios; dar salida al sobrante de regalo."],
-    ["Febrero","normal","Entretiempo","Básicos completos; preparar la entrada de primavera."],
-    ["Marzo","spring","Primavera","Entra lo ligero; el frío empieza a sobrar."],
-    ["Abril","spring","Primavera plena","Rotación alta en mujer y accesorios."],
-    ["Mayo","normal","Regalo y buen tiempo","Belleza y accesorios suben; vigilar la estrella."],
-    ["Junio","normal","Antes de rebajas","No cargar stock: dejar espacio y salida a primavera."],
-    ["Julio","sale","Rebajas de verano","Precio manda; lo que no rota ahora, sobra en agosto."],
-    ["Agosto","school","Vuelta a clases: preparación","Básicos y hogar entran con el equipo de vacaciones."],
-    ["Septiembre","school","Vuelta a clases y otoño","Pico de rutina y cambio de estación a la vez."],
-    ["Octubre","autumn","Otoño-invierno","Entra abrigo y punto; el entretiempo decide."],
-    ["Noviembre","blackfriday","Black Friday","Pico corto: sala llena antes, sin prometer de más."],
-    ["Diciembre","xmas","Navidad","Regalo manda: belleza, accesorios y hogar primero."]],
+  tblTitle:"Detalle por referencia", tblSub:"Por urgencia · «Prioritario»: venta ≥1.200 €/día.",
+  thRef:"Referencia", thFloor:"Stock en tienda", thRate:"Demanda hoy (uds./día)", thDays:"Cobertura (días)", thRep:"Reposición (uds.)", thFrom:"Origen de suministro",
+  lFloor:"tienda", lRate:"uds./día", lDays:"días", lRep:"reposición",
+  fromNone:"—", fromBack:function(n){return n+" almacén"}, fromTransfer:function(n){return n+" traspaso"}, fromOrder:function(n){return n+" pedido central"},
+  excTitle:"Exceso de inventario y espacio ocupado", excSub:"Cobertura >21 días: sin reposición; acción de salida comercial.",
+  excMeta:function(days,units){return days+" días de cobertura · "+units+" uds. por encima de la cobertura de 14 días"},
+  excValSub:function(m2){return "€ de capital inmovilizado · "+m2+" m²"},
+  excAct:"Acción requerida: salida comercial / traspaso",
+  noExc:"No se identifica exceso de inventario en el periodo seleccionado.",
+  yearTitle:"Calendario comercial e inventario anual",
+  yearSub:"Seleccionar un mes recalcula el panel · entradas, conteos, rotación y salida del exceso.",
+  planLabels:["Compra y entrada","Conteo y control","Rotación en tienda","Exceso y salida comercial"],
+  months:[["Enero","postxmas","Periodo posterior a Navidad y rebajas","Devoluciones y cambios; salida comercial del exceso de referencias de regalo."],
+    ["Febrero","normal","Transición de temporada","Disponibilidad completa de básicos; preparación de la entrada de primavera."],
+    ["Marzo","spring","Primavera","Incorporación de referencias ligeras; inicio de la retirada de referencias de abrigo."],
+    ["Abril","spring","Primavera avanzada","Rotación elevada en mujer y accesorios."],
+    ["Mayo","normal","Regalo y mejora meteorológica","Aumento de demanda en belleza y accesorios; seguimiento del producto prioritario."],
+    ["Junio","normal","Periodo previo a rebajas","Contención de entradas; reserva de espacio y salida comercial para la colección de primavera."],
+    ["Julio","sale","Rebajas de verano","Demanda condicionada por el precio; las referencias de baja rotación presentan riesgo de exceso en agosto."],
+    ["Agosto","school","Vuelta a la actividad escolar: preparación","Entrada de básicos y hogar con cobertura de vacaciones planificada."],
+    ["Septiembre","school","Vuelta a la actividad escolar y otoño","Coincidencia del pico de rutina y la transición de temporada."],
+    ["Octubre","autumn","Otoño e invierno","Incorporación de abrigo y punto; ritmo condicionado por la meteorología."],
+    ["Noviembre","blackfriday","Black Friday","Pico breve de demanda: disponibilidad completa previa y comunicación ajustada al stock confirmado."],
+    ["Diciembre","xmas","Navidad","Demanda concentrada en regalo: prioridad inicial para belleza, accesorios y hogar."]],
   yearPlan:{
-    normal:["Compra de básicos y reposición corta; nada de cargar la tienda sin fecha de salida.",
-      "Conteo por secciones cada semana: corregir diferencias antes de que sean rotura.",
-      "Estrella completa en tallas y colores; el resto, cobertura según ritmo.",
-      "Lo que pasa de 21 días sale a cabecera o traspaso, no espera a rebajas."],
-    postxmas:["Compra mínima de lo estacional; solo básicos y lo que la rebaja sí mueve.",
-      "Conteo completo tras Reyes: devoluciones y cambios separados de la venta nueva.",
-      "Devolución revisada y a sala el mismo día si está vendible; si no, a salida.",
-      "Sobrante de regalo con precio y sitio propios: que no tape la colección nueva."],
-    sale:["Entrada solo de lo que la rebaja rota seguro; el resto es sobrante futuro.",
-      "Conteo antes de abrir rebajas y a mitad: el precio bajo no perdona el error.",
-      "Cabeceras por precio y talla completa; reponer a diario lo que sí sale.",
-      "Última semana: bajar precio o traspasar. Sobrante de rebajas, fuera antes del cambio de estación."],
-    spring:["Entrada escalonada de lo ligero según el tiempo real, no de golpe.",
-      "Conteo de lo de frío al retirarlo: saber qué sobra antes de guardarlo.",
-      "Escaparate y cabecera con lo nuevo; entretiempo a mano por si refresca.",
-      "Abrigo y punto que sobran: salida en rebaja corta o traspaso, no almacén eterno."],
-    school:["Compra anticipada de básicos, accesorios y hogar; entrada completa en agosto.",
-      "Conteo de básicos antes de septiembre: la rotura aquí se nota en caja.",
-      "Básicos sin huecos entre semana; fin de semana, tienda llena y reposición continua.",
-      "Lo de verano que sobra sale antes de que la vuelta a clases ocupe su sitio."],
-    autumn:["Entrada de abrigo y punto por capas; compra fuerte solo con frío confirmado.",
-      "Conteo al cambiar la sala: lo de verano que queda, contado y con destino.",
-      "Escaparate según el tiempo real; la estrella de frío, completa en tallas.",
-      "Sobrante de verano fuera en octubre: en noviembre ya compite con Black Friday."],
-    blackfriday:["Compra y entrada cerradas la semana anterior; el día del pico no entra nada.",
-      "Conteo de la estrella la víspera: prometer solo lo que de verdad hay.",
-      "Sala llena antes de abrir y reposición por horas desde almacén, sin vaciar pasillos.",
-      "Lo que no salió en el pico pasa a Navidad o a rebajas con precio pensado, no a la deriva."],
-    xmas:["Entrada de regalo completa a principios de diciembre; después, solo reposición corta.",
-      "Conteo semanal de belleza, accesorios y hogar: son lo primero que se acaba.",
-      "Regalo completo y fácil de coger; estrella protegida hasta el último fin de semana.",
-      "Sobrante de regalo identificado antes de Reyes para salir en post Navidad sin improvisar."]},
-  controlTitle:"Control mensual de inventario",
-  controlSub:"El inventario no se improvisa: horas reservadas en el turno, conteo casi milimétrico y diferencias con causa. Nunca en hora pico.",
-  controlLabels:["Horas necesarias","Cuándo, sin romper la venta","Responsable y turno","Diferencias: qué hacer"],
+    normal:["Compra de básicos y reposición de ciclo corto; toda entrada requiere fecha de salida comercial definida.",
+      "Conteo semanal por secciones y corrección de diferencias antes de que deriven en rotura de stock.",
+      "Disponibilidad completa de tallas y colores del producto prioritario; cobertura del resto según ritmo de venta.",
+      "Las referencias con cobertura superior a 21 días se asignan a salida comercial o traspaso, sin esperar al periodo de rebajas."],
+    postxmas:["Compra estacional mínima; prioridad para básicos y referencias con rotación verificada en rebajas.",
+      "Conteo completo tras el periodo de Reyes, con devoluciones y cambios separados de la venta de nueva colección.",
+      "Revisión de devoluciones y retorno a tienda en la misma jornada cuando el producto es vendible; en caso contrario, asignación a salida comercial.",
+      "Exceso de referencias de regalo con precio y ubicación diferenciados, sin interferir con la nueva colección."],
+    sale:["Entrada limitada a referencias con rotación verificada durante las rebajas; el resto incrementa el riesgo de exceso posterior.",
+      "Conteo previo a la apertura de rebajas y revisión intermedia del periodo.",
+      "Cabeceras organizadas por precio y disponibilidad completa de tallas; reposición diaria de referencias con venta efectiva.",
+      "En la semana final procede reducción adicional de precio o traspaso. El exceso de rebajas debe resolverse antes de la transición de temporada."],
+    spring:["Entrada escalonada de referencias ligeras según la evolución meteorológica real.",
+      "Conteo de referencias de abrigo durante su retirada, con identificación del exceso antes del almacenamiento.",
+      "Escaparate y cabeceras con la nueva colección; referencias de transición disponibles ante descensos de temperatura.",
+      "Exceso de abrigo y punto asignado a salida comercial breve o traspaso, sin almacenamiento prolongado."],
+    school:["Compra anticipada de básicos, accesorios y hogar, con entrada completa durante agosto.",
+      "Conteo de básicos antes de septiembre, dada la visibilidad inmediata de una rotura en este periodo.",
+      "Disponibilidad continua de básicos entre semana y reposición reforzada durante el fin de semana.",
+      "Salida comercial del exceso de verano antes de la ocupación del espacio por la vuelta a la actividad escolar."],
+    autumn:["Entrada progresiva de abrigo y punto; compras de mayor volumen condicionadas a la confirmación de bajas temperaturas.",
+      "Conteo durante la reconfiguración de tienda, con destino definido para el stock de verano restante.",
+      "Escaparate ajustado a la meteorología real y disponibilidad completa de tallas del producto prioritario de abrigo.",
+      "Salida comercial del exceso de verano durante octubre, antes de la competencia por espacio con Black Friday."],
+    blackfriday:["Compra y entrada cerradas en la semana previa; no se programan entradas durante la jornada de máxima demanda.",
+      "Conteo del producto prioritario en la jornada previa y comunicación limitada al stock confirmado.",
+      "Disponibilidad completa antes de la apertura y reposición por franjas horarias desde almacén, manteniendo la circulación en tienda.",
+      "Las referencias sin venta durante el pico se reasignan a Navidad o rebajas con precio planificado."],
+    xmas:["Entrada completa de referencias de regalo a principios de diciembre; posteriormente, reposición de ciclo corto.",
+      "Conteo semanal de belleza, accesorios y hogar, por registrar la rotación inicial más elevada.",
+      "Disponibilidad completa y acceso directo a referencias de regalo; protección del producto prioritario hasta el último fin de semana.",
+      "Identificación del exceso de referencias de regalo antes del periodo de Reyes para planificar su salida comercial posterior."]},
+  controlTitle:"Control mensual de inventario: horas y responsabilidades",
+  controlSub:"Horas planificadas en turno, fuera del pico; diferencias analizadas por causa.",
+  controlLabels:["Horas necesarias","Programación sin afectar a la venta","Responsable y turno","Gestión de diferencias"],
   yearControl:{
-    normal:["24 h/mes: una sección por semana, tienda completa cada mes.",
-      "Antes de abrir (7:00–9:00) o valle de tarde; nunca sábado en pico.",
-      "Responsable de inventario + 2 personas del turno de mañana, por parejas que se revisan.",
-      "Diferencia mayor del 0,5% de unidades: recontar el mismo día y buscar causa antes de ajustar."],
-    postxmas:["40 h en enero: conteo completo tras Reyes, devoluciones aparte.",
-      "Mañanas antes de abrir la primera semana; venta nueva con su propio equipo.",
-      "Responsable de inventario + 3 personas; una solo para devoluciones y cambios.",
-      "Devolución mal registrada es la causa típica: cruzar con caja antes de ajustar nada."],
-    sale:["32 h: conteo antes de abrir rebajas y repaso a mitad de periodo.",
-      "Víspera antes de abrir y valle entre semana; en pico solo reponer.",
-      "Responsable de sección cuenta su zona; inventario valida una muestra al azar.",
-      "Error de precio o talla cuenta como diferencia: corregir etiqueta y sistema a la vez."],
-    spring:["32 h: conteo de lo de frío al retirarlo y de lo nuevo al entrar.",
-      "Cambio de sala en mañanas valle, por secciones, sin cerrar pasillos en pico.",
-      "Responsable de inventario con visual: lo que se mueve, se cuenta al moverlo.",
-      "Lo guardado sin contar reaparece como diferencia en otoño: destino escrito por caja."],
-    school:["28 h: básicos contados antes de septiembre y repaso semanal en el pico.",
-      "Agosto antes de abrir; septiembre solo conteos cortos en valle.",
-      "Responsable de inventario + turno de mañana; vacaciones cubiertas con antelación.",
-      "Básico que falta en sistema y sobra en sala: revisar traspasos sin confirmar."],
-    autumn:["32 h: conteo de verano al salir y de abrigo/punto al entrar.",
-      "Mañanas valle por secciones; escaparate se cambia con la tienda tranquila.",
-      "Responsable de inventario con visual; cada sección firma su conteo.",
-      "Diferencia en abrigo es dinero: recontar unidad a unidad antes de ajustar."],
-    blackfriday:["20 h concentradas: estrella contada la víspera y conteos cortos cada mañana.",
-      "Víspera tras el cierre y antes de abrir; durante el pico, cero conteo, solo venta y reposición.",
-      "Responsable de inventario en turno de apertura; responsable de turno valida la estrella.",
-      "Si la estrella no cuadra, se frena el impulso ese día: no se vende lo que no se sabe si hay."],
-    xmas:["30 h: conteo semanal de regalo y cierre completo tras Navidad.",
-      "Antes de abrir entre semana; fines de semana solo reposición.",
-      "Responsable de inventario + 2 personas; belleza y accesorios con doble revisión.",
-      "Diferencia en regalo pequeño suele ser hurto o error de caja: registrar causa, no solo ajustar."]},
-  metTitle:"Cómo se calcula · sistemas conectados", metSub:"Los sistemas se comunican entre sí y el cálculo se rehace solo.",
-  flow:[["Caja","ventas por hora"],["Inventario de sala","unidades disponibles"],["Almacén de tienda","reserva y preparación"],["Traspasos","stock entre tiendas"],["Pedido central","reposición en 5 días"]],
-  metP1:"<b>Días hasta rotura</b> = stock en sala ÷ ritmo de venta previsto, simulando día a día. El ritmo combina tres cosas: el <b>día de la semana</b> (el sábado vende 1,55× un día medio; el lunes, 0,82×), el <b>momento del año</b> (Black Friday ×1,65; post Navidad ×0,90) y el <b>impulso comercial</b>, que en redes presiona primero belleza y accesorios y en tienda, lo que se toca y se prueba.",
-  metP2:"<b>Cuánto reponer</b> = venta prevista durante tu cobertura objetivo, más el <b>colchón de seguridad</b>, menos el stock en sala. Se cubre en orden de velocidad: primero el <b>almacén de la tienda</b> (hoy), después <b>traspaso</b> de tiendas cercanas (48 h) y por último <b>pedido central</b> (5 días). Si la rotura llega antes que el pedido, la prioridad manda subir traspaso.",
-  metP3:"<b>Variabilidad planificada</b> —rebajas, vuelta a clases, Black Friday, Navidad y cambios de estación se saben con meses— ya está en el cálculo y solo pide un colchón del 5%. <b>Variabilidad no planificada</b> —clima, un vídeo viral, un retraso de entrega— pide un colchón del 15%: es el precio de no romper cuando algo se sale del plan.",
-  metP4:"<b>Prioridad</b> = impacto en €: la lista se ordena por venta diaria protegida (€/día), de mayor a menor. El distintivo de días marca la urgencia de cada referencia. El semáforo por sección usa el mismo criterio en €/día en riesgo que el resto de la serie: las secciones se ordenan por ese importe, de mayor a menor, para atacar primero donde más venta se pierde.",
+    normal:["24 h mensuales: una sección por semana y tienda completa cada mes.",
+      "Antes de la apertura (7:00–9:00) o en valle de tarde; exclusión del pico del sábado.",
+      "Responsable de inventario y dos personas del turno de mañana, con revisión cruzada por parejas.",
+      "Diferencia superior al 0,5 % de las unidades: reconteo en la misma jornada y determinación de la causa antes del ajuste."],
+    postxmas:["40 h en enero: conteo completo tras el periodo de Reyes, con devoluciones gestionadas por separado.",
+      "Mañanas previas a la apertura durante la primera semana; equipo independiente para la venta de nueva colección.",
+      "Responsable de inventario y tres personas, con una asignación exclusiva a devoluciones y cambios.",
+      "La causa habitual es el registro incorrecto de devoluciones: conciliación con caja previa a cualquier ajuste."],
+    sale:["32 h: conteo previo a la apertura de rebajas y revisión intermedia del periodo.",
+      "Jornada previa antes de la apertura y valles entre semana; durante el pico, prioridad exclusiva a la reposición.",
+      "Conteo por el responsable de cada sección y validación aleatoria por inventario.",
+      "El error de precio o talla se trata como diferencia: corrección simultánea de etiqueta y sistema."],
+    spring:["32 h: conteo de referencias de abrigo durante la retirada y de nuevas referencias durante la entrada.",
+      "Reconfiguración en mañanas de baja demanda, por secciones y sin cierre de pasillos en horas pico.",
+      "Responsable de inventario y visual merchandising: conteo simultáneo a cada traslado.",
+      "El almacenamiento sin conteo genera diferencias en otoño: destino documentado por caja."],
+    school:["28 h: conteo de básicos antes de septiembre y revisión semanal durante el pico.",
+      "Agosto antes de la apertura; en septiembre, conteos breves en valle de demanda.",
+      "Responsable de inventario y turno de mañana, con cobertura de vacaciones planificada con antelación.",
+      "Ante discrepancia entre sistema y tienda en básicos, revisión de traspasos pendientes de confirmación."],
+    autumn:["32 h: conteo del stock de verano durante la salida y de abrigo y punto durante la entrada.",
+      "Mañanas de baja demanda por secciones; cambio de escaparate en periodos de baja afluencia.",
+      "Responsable de inventario y visual merchandising; validación del conteo por cada sección.",
+      "La diferencia en abrigo tiene impacto económico elevado: reconteo unidad a unidad antes del ajuste."],
+    blackfriday:["20 h concentradas: conteo del producto prioritario en la jornada previa y conteos breves cada mañana.",
+      "Jornada previa tras el cierre y antes de la apertura; durante el pico no se realizan conteos.",
+      "Responsable de inventario en turno de apertura y validación del producto prioritario por el responsable de turno.",
+      "Ante una diferencia no resuelta en el producto prioritario, la acción requerida es moderar la activación comercial en la misma jornada."],
+    xmas:["30 h: conteo semanal de referencias de regalo y cierre completo tras Navidad.",
+      "Antes de la apertura entre semana; durante el fin de semana, prioridad a la reposición.",
+      "Responsable de inventario y dos personas; doble revisión en belleza y accesorios.",
+      "La diferencia en regalo de pequeño formato suele responder a hurto o error de caja: registro de la causa antes del ajuste."]},
+  metTitle:"Metodología y sistemas conectados", metSub:"Sistemas conectados y recálculo automático de cobertura y reposición.",
+  flow:[["Caja","ventas por hora"],["Inventario en tienda","unidades disponibles"],["Almacén de tienda","reserva y preparación"],["Traspasos","stock entre tiendas"],["Pedido central","reposición en 5 días"]],
+  metP1:"<b>Días hasta la rotura de stock</b>: stock en tienda dividido por el ritmo de venta previsto, con simulación diaria. El ritmo integra el <b>día de la semana</b> (sábado: 1,55× un día medio; lunes: 0,82×), el <b>periodo comercial</b> (Black Friday: ×1,65; periodo posterior a Navidad: ×0,90) y la <b>acción comercial</b>, con mayor presión inicial sobre belleza y accesorios en redes sociales y sobre referencias de exposición y prueba en tienda.",
+  metP2:"<b>Cantidad de reposición requerida</b>: venta prevista durante la cobertura objetivo, más el <b>margen de seguridad</b>, menos el stock en tienda. La cobertura se asigna por velocidad de suministro: <b>almacén de tienda</b> (disponibilidad hoy), <b>traspaso</b> desde tiendas cercanas (48 h) y <b>pedido central</b> (5 días). Cuando la rotura prevista precede a la llegada del pedido, la acción requerida es priorizar el traspaso.",
+  metP3:"La <b>variabilidad planificada</b> —rebajas, vuelta a la actividad escolar, Black Friday, Navidad y transiciones de temporada— se incorpora al cálculo con un margen de seguridad del 5 %. La <b>variabilidad no planificada</b> —meteorología, difusión viral o retraso de entrega— requiere un margen de seguridad del 15 % para reducir el riesgo de rotura ante desviaciones del plan.",
+  metP4:"La <b>prioridad de reposición</b> se determina por impacto económico: ordenación descendente por venta diaria protegida (€/día). La etiqueta de cobertura indica la urgencia de cada referencia. El estado por sección aplica el mismo criterio de venta en riesgo (€/día) que el resto de la serie, con ordenación descendente para priorizar las secciones con mayor venta expuesta.",
   gloss:[["Cobertura","Días de venta que el stock actual puede sostener al ritmo previsto."],
-         ["Rotura","Momento en que la sala se queda sin unidades vendibles de una referencia."],
-         ["Ritmo de venta","Unidades/día previstas según día de la semana, momento del año e impulso comercial."],
-         ["Colchón de seguridad","Unidades extra al reponer para absorber lo no planificado sin romper."]],
-  footer:"Proyecto 2 de la serie Retail Ops · Datos de ejemplo de una tienda grande (equipo de 60+) · Randy Díaz",
-  tt:function(name,sec,floor,rate,days,eur){return "<b>"+name+" · "+sec+"</b>"+floor+" uds. en sala · vende "+rate+"/día<br>Rotura en "+days+" días · "+eur+" €/día"}
+         ["Rotura de stock","Momento en el que dejan de existir unidades vendibles de una referencia en tienda."],
+         ["Ritmo de venta","Unidades diarias previstas según día de la semana, periodo comercial y acción comercial."],
+         ["Margen de seguridad","Unidades adicionales incorporadas a la reposición para absorber variabilidad no planificada."]],
+  footer:"Proyecto 2 de la serie Retail Ops · Datos sintéticos de una tienda de gran formato (plantilla superior a 60 personas) · Randy Díaz",
+  tt:function(name,sec,floor,rate,days,eur){return "<b>"+name+" · "+sec+"</b>"+floor+" uds. en tienda · demanda prevista: "+rate+" uds./día<br>Riesgo de rotura en "+days+" días · "+eur+" €/día de venta en riesgo"}
  },
  en:{
-  meta:"Example data · Large store · 60+ team",
-  title:"Stock & replenishment",
-  subtitle:"What runs out, when, and what to replenish today to protect sales.",
-  light:"Light", dark:"Dark",
-  ctlDay:"Day of week", ctlMoment:"Moment of the year", ctlCoverage:"Target coverage",
-  covHint:"Days of sales the shop floor must cover.",
-  ctlMarketing:"Commercial push", ctlVariability:"Variability", ctlPressure:"Pressure on forecast sales",
-  pressureHint:"Moment of the year × commercial push. The cushion is added to what you replenish.",
-  pressureSub:function(buf){return "· cushion +"+buf+"%"},
+  meta:"Synthetic data · Large format · 60+ team",
+  title:"Stock forecast and replenishment",
+  subtitle:"Replenishment decision: risk, cause, action and expected result.",
+  light:"Light", dark:"Dark", prio:"Priority",
+  ctlDay:"Day of week", ctlMoment:"Trading period", ctlCoverage:"Target coverage",
+  covHint:"Days of sales to be covered by stock in store.",
+  ctlMarketing:"Commercial activity", ctlVariability:"Variability type", ctlPressure:"Pressure index on forecast demand",
+  pressureHint:"Trading period × commercial activity; safety margin applied to replenishment.",
+  pressureSub:function(buf){return "· safety margin +"+buf+"%"},
   days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
   daysLong:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-  moments:{normal:"Normal week",postxmas:"After Christmas",sale:"Sale",spring:"Spring",
-           school:"Back to school",autumn:"Autumn",blackfriday:"Black Friday",xmas:"Christmas"},
-  momentHint:{normal:"Usual pace: basics complete and excess under control.",
-    postxmas:"Returns and exchanges up, new sales down: don't replenish gift lines.",
-    sale:"Price rules: what doesn't turn in the sale is surplus afterwards.",
-    spring:"Season change: light lines in, cold-weather lines out.",
-    school:"August–September: basics, accessories and home for the return to routine.",
-    autumn:"Season change: coats and knitwear in; in-between weather sets the pace.",
-    blackfriday:"Short, sharp peak: floor full beforehand, no promising what isn't there.",
-    xmas:"Gifting rules: beauty, accessories and home turn first."},
-  marketing:{none:"No push",social:"Social media",store:"Window & in store",both:"Social + in store"},
-  marketingHint:{none:"No campaign: sales follow the calendar and the weekday.",
-    social:"Pressure concentrated on beauty and accessories: check the star line before posting.",
-    store:"Pressure on what people touch and try: end displays and window full of what turns.",
-    both:"Maximum, spread-out pressure: if the star line is in the red, ease the push, not the sale."},
+  moments:{normal:"Ordinary week",postxmas:"Post-Christmas period",sale:"Sale",spring:"Spring",
+           school:"Return to school activity",autumn:"Autumn",blackfriday:"Black Friday",xmas:"Christmas"},
+  momentHint:{normal:"Ordinary demand: priority is given to core-line availability and excess-inventory control.",
+    postxmas:"Higher returns and exchanges with lower demand for the new collection: replenishment of gift lines requires prior validation.",
+    sale:"Demand is driven primarily by price: lines with low sell-through during the sale carry a risk of subsequent excess inventory.",
+    spring:"Seasonal transition: phased introduction of lighter lines and planned withdrawal of outerwear.",
+    school:"August and September: higher demand for core lines, accessories and home associated with the return to routine.",
+    autumn:"Seasonal transition: introduction of coats and knitwear, with pace determined by weather conditions.",
+    blackfriday:"Short and intensive demand peak: full availability in advance and customer communication aligned with confirmed stock.",
+    xmas:"Demand concentrated in gifting: beauty, accessories and home record the highest initial sell-through."},
+  marketing:{none:"No commercial activity",social:"Social media",store:"Window and in store",both:"Social media and in store"},
+  marketingHint:{none:"No active campaign: demand is estimated from the trading period and day of week.",
+    social:"Pressure concentrated in beauty and accessories: priority-product availability must be verified before publication.",
+    store:"Pressure concentrated in display and fitting lines: window and end displays must prioritise high-rotation lines.",
+    both:"Maximum and distributed pressure: where the priority product faces stockout risk, the required action is to moderate commercial activation."},
   variability:{planned:"Planned",unplanned:"Unplanned"},
-  variabilityHint:{planned:"Calendar and campaign are known months ahead: small cushion, +5% on replenishment.",
-    unplanned:"Weather, a viral video or a late delivery: +15% safety cushion on replenishment."},
-  dayObjectiveLabel:function(day){return day+" objective: "},
-  dayObjectives:["leave basics complete and review what the weekend left in the red.",
-    "close transfers and orders before they become stockouts.",
-    "review the excess and free space for what actually turns.",
-    "leave floor and stockroom ready for the weekend.",
-    "floor full before the peak: star line complete in sizes and colours.",
-    "protect the star line with continuous replenishment, without emptying the floor.",
-    "close the week with an ordered floor and a Monday with no stockouts."],
-  momentObjective:{normal:"",postxmas:" Keep returns separate from new sales.",
-    sale:" Every sale day has its exit: what doesn't sell today drops tomorrow.",
-    spring:" Move the window with the real weather, not the calendar.",
-    school:" Basics with no gaps on weekdays; Saturday belongs to the full store.",
-    autumn:" Move the window with the real weather, not the calendar.",
-    blackfriday:" If the star line drops under 3 days, ease the push that same day.",
-    xmas:" Gifting complete on the floor; what sells out won't return before the holidays end."},
+  variabilityHint:{planned:"Trading period and campaign defined in advance: 5% safety margin on replenishment.",
+    unplanned:"Weather, viral exposure or delivery delay: 15% safety margin on replenishment."},
+  dayObjectiveLabel:function(day){return "Objective for "+day+": "},
+  dayObjectives:["ensure full availability of core lines and review lines at high risk after the weekend.",
+    "confirm transfers and orders before they result in stockouts.",
+    "review excess inventory and release space for high-rotation lines.",
+    "prepare the store and stockroom for the weekend.",
+    "complete availability before the demand peak, including sizes and colours of the priority product.",
+    "protect priority-product availability through continuous replenishment.",
+    "close the week with the store in order and no stockout risk for Monday."],
+  momentObjective:{normal:"",postxmas:" Returns must be managed separately from new-collection sales.",
+    sale:" Each sale day requires a defined exit action for low-rotation lines.",
+    spring:" The window must be adjusted to actual weather conditions.",
+    school:" Core-line availability must be maintained without interruption on weekdays.",
+    autumn:" The window must be adjusted to actual weather conditions.",
+    blackfriday:" If priority-product coverage falls below 3 days, the required action is to moderate commercial activation on the same day.",
+    xmas:" Gift-line availability must remain complete throughout the period."},
   covUnit:function(n){return n+" days"},
   sections:{women:"Women",men:"Men",beauty:"Beauty",home:"Home",acc:"Accessories"},
-  verdictRed:function(day,reds,eur,units,cov){return "This "+day+", <span class='hl'>"+reds+" lines</span> break in under 3 days: <span class='hl'>€"+eur+"/day</span> at risk. Deciding today's replenishment of <span class='hl'>"+units+" units</span> secures "+cov+"-day coverage."},
-  verdictAmber:function(day,reds,eur,units,cov){return "This "+day+" there is <span class='hl'>"+reds+" line in the red</span>: <span class='hl'>€"+eur+"/day</span> at risk. Deciding today's replenishment of <span class='hl'>"+units+" units</span> secures "+cov+"-day coverage."},
-  verdictGreen:function(day,cov){return "This "+day+" no line breaks within 3 days. Floor covered: watch the excess and prep for "+cov+"-day coverage."},
-  verdictSub:function(amber,star){return amber+" lines in amber (3 to <7 days)"+(star?". Star at risk: "+star+".":".")},
-  semTitle:"Section semaphore",
-  semSub:"Ranked by sales at risk (€/day) · red: stockout in <3 days · amber: 3 to <7 · green: ≥7",
-  semLabel:"at risk",
-  semMeta:function(red,amber,days){return (red?red+" in the red":"none in the red")+(amber?" · "+amber+" in amber":"")+" · "+days+" days of coverage"},
+  verdictRed:function(day,reds,eur,units,cov){return "This "+day+": <span class='hl'>"+reds+" lines</span> stock out within &lt;3 days; <span class='hl'>€"+eur+"/day</span> at risk. Approve replenishment of <span class='hl'>"+units+" units</span> today ("+cov+"-day coverage)."},
+  verdictAmber:function(day,reds,eur,units,cov){return "This "+day+": <span class='hl'>"+reds+" line</span> stocks out within &lt;3 days; <span class='hl'>€"+eur+"/day</span> at risk. Approve replenishment of <span class='hl'>"+units+" units</span> today ("+cov+"-day coverage)."},
+  verdictGreen:function(day,cov){return "This "+day+": no stockout within &lt;3 days. Maintain "+cov+"-day coverage and control excess inventory."},
+  verdictSub:function(reds,amber,priority,cov){return "<b>"+reds+"</b> at high risk (&lt;3 days) · <b>"+amber+"</b> medium (3–&lt;7) · target: "+cov+" days"+(priority?" · priority: "+priority:".")},
+  decDeviation:"Deviation", decCauseLabel:"Main cause", decResultLabel:"Expected result", decObjectiveLabel:"Objective for the day",
+  decCause:function(p,sec,eur,days){return "Demand pressure <b>×"+p+"</b>; highest exposure in <b>"+sec+"</b>: €"+fmt(eur)+"/day, minimum coverage "+fmt1(days)+" days."},
+  decResult:function(units,cov,eur){return units>0?"Replenishment of <b>"+fmt(units)+" units</b>: "+cov+"-day coverage and €"+fmt(eur)+"/day protected.":cov+"-day coverage with no urgent replenishment; focus on excess inventory."},
+  ctxTitle:"Commercial context", ctxSub:"Commercial activity, variability and demand pressure index.",
+  semTitle:"Status by section",
+  semSub:"By sales at risk (€/day) · High <3 days · Medium 3–<7 · Adequate ≥7",
+  semLabel:"sales at risk",
+  semMeta:function(red,amber,days){return (red?red+" at high risk":"no high risk")+(amber?" · "+amber+" at medium risk":"")+" · "+days+" days of average coverage"},
   eurDay:function(n){return "€"+n+"/day"},
-  kRed:"In the red", kRedSub:"stockout in under 3 days",
-  kRisk:"Sales at risk", kRiskSub:"€/day if not replenished today",
-  kRep:"To replenish", kRepSub:function(cov,buf){return "units for "+cov+" days with +"+buf+"% cushion · stockroom today, rest 48 h–5 days"},
-  kExc:"Excess stock", kExcSub:function(m2,n){return "€ tied up · "+m2+" m² to free · "+n+" lines >21 days"},
-  chartTitle:"Days to stockout — most urgent",
-  chartSub:"Days simulated on the weekly curve: after today\u2019s peak the rate drops, so stock lasts longer than stock ÷ today\u2019s rate. The line marks your target coverage.",
-  legRed:"Red · <3 days", legAmber:"Amber · 3 to <7 days", legGreen:"Green · ≥7 days", legTarget:"Target coverage",
+  kRed:"Lines at high risk", kRedSub:"Stockout within &lt;3 days · target: 0",
+  kRisk:"Sales at risk", kRiskSub:"€/day if not replenished today · target: 0",
+  kRep:"Required replenishment", kRepSub:function(cov,buf){return "units · "+cov+"-day coverage · safety +"+buf+"%"},
+  kExc:"Excess inventory", kExcSub:function(m2,n){return "€ tied up · "+m2+" m² releasable · "+n+" lines &gt;21 days"},
+  chartTitle:"Days to stockout: priority lines",
+  chartSub:"Days to stockout (daily simulation) · dashed line = target coverage.",
+  legRed:"High risk · fewer than 3 days", legAmber:"Medium risk · 3 to fewer than 7 days", legGreen:"Adequate coverage · 7 days or more", legTarget:"Target coverage",
   axisDays:"days",
   repTitle:"Priority replenishment",
-  repSub:"Ranked by sales protected (€/day). What, how much, and from where.",
-  units:"units", perDay:"€/day protected",
-  srcBack:"Stockroom · today", srcTransfer:"Transfer · 48 h", srcOrder:"Central order · 5 days",
-  inDays:function(d){return d+" days"},
-  floorRate:function(f,r){return f+" on floor · sells "+r+"/day today"},
-  noRep:"Nothing urgent to replenish at this moment of the year. Check the excess below.",
-  actTitle:"Today's actions", actSub:"Three moves. What, who, and when.",
-  act1What:function(n,units){return "Move "+units+" units of "+n+" to the floor"},
-  act1Detail:"Before opening: full sizes and colours on the red star line. Tagging and alarming in the stockroom, not on the floor.",
+  repSub:"By sales protected (€/day), quantity and supply source.",
+  units:"units", perDay:"€/day of sales protected",
+  srcBack:"Stockroom · available today", srcTransfer:"Transfer · 48 hours", srcOrder:"Central order · 5 days",
+  inDays:function(d){return d+" days of coverage"},
+  floorRate:function(f,r){return f+" units in store · forecast demand today: "+r+" units/day"},
+  noRep:"No urgent replenishment is required in the selected period. The required action is to review excess inventory.",
+  actTitle:"Priority action today", actSub:"Owner and deadline for each action.",
+  act1What:function(n,units){return "Transfer "+units+" units of "+n+" to the store"},
+  act1Detail:"Before opening; full sizes and colours of the priority product.",
   act1Who:"Stockroom team",
-  act2What:function(units,eur){return "Confirm transfers: "+units+" units (€"+eur+"/day at stake)"},
-  act2Detail:"Call donor stores before the peak. Anything that won't land in 48 h goes to a central order today.",
+  act2What:function(units,eur){return "Confirm transfers totalling "+units+" units (€"+eur+"/day of sales at risk)"},
+  act2Detail:"Confirm before the peak; anything unavailable within 48 hours is escalated to a central order today.",
   act2Who:"Shift lead",
-  act3What:function(n,m2){return "Free up "+m2+" m² of excess ("+n+")"},
-  act3Detail:"Move to an exit display or outbound transfer. That space belongs to what actually turns this weekend.",
-  act3Who:"Section lead + visual",
-  secTitle:"Stock by section", secSub:"Average floor coverage in days, weighted by sales rate.",
-  secMeta:function(refs,units,red){return refs+" families · "+units+" units on floor"+(red?" · "+red+" in the red":"")},
+  act3What:function(n,m2){return "Release "+m2+" m² occupied by excess inventory ("+n+")"},
+  act3Detail:"Commercial exit or transfer; space reallocated to high-rotation lines.",
+  act3Who:"Section lead and visual merchandising",
+  secTitle:"Coverage by section", secSub:"Status and average coverage by section (days, sales-weighted).",
+  secMeta:function(refs,units,red){return refs+" lines · "+units+" units in store"+(red?" · "+red+" at high risk":"")},
   secDays:"days of coverage",
-  tblTitle:"All families", tblSub:"★ = star line by daily sales. Sorted by urgency.",
-  thRef:"Line", thFloor:"On floor", thRate:"Today rate/day", thDays:"Days", thRep:"Replenish", thFrom:"From where",
-  lFloor:"floor", lRate:"/day", lDays:"days", lRep:"replenish",
-  fromNone:"—", fromBack:function(n){return n+" stockroom"}, fromTransfer:function(n){return n+" transfer"}, fromOrder:function(n){return n+" order"},
-  excTitle:"Excess taking up space", excSub:"Over 21 days of stock: don't replenish, move it out.",
-  excMeta:function(days,units){return days+" days of stock · "+units+" units above 14 days"},
-  excValSub:function(m2){return "€ tied up · "+m2+" m²"},
-  excAct:"Exit: display / transfer out",
-  noExc:"No excess at this moment of the year.",
-  yearTitle:"Commercial calendar & inventory for the year",
-  yearSub:"Tap a month and the whole panel recalculates for that moment. Below it, how inventory is planned: what comes in, what gets counted, what turns and what's left over.",
-  planLabels:["Buying & intake","Counting & control","Rotation on the floor","Surplus & exit"],
-  months:[["January","postxmas","After Christmas & sale","Returns and exchanges; move gift surplus out."],
-    ["February","normal","In-between season","Basics complete; prepare spring intake."],
-    ["March","spring","Spring","Light lines in; cold-weather lines start to be surplus."],
-    ["April","spring","Full spring","High rotation in women and accessories."],
-    ["May","normal","Gifting & good weather","Beauty and accessories rise; watch the star line."],
-    ["June","normal","Before the sale","Don't load stock: leave space and an exit for spring."],
-    ["July","sale","Summer sale","Price rules; what doesn't turn now is surplus in August."],
-    ["August","school","Back to school: preparation","Basics and home arrive with the team on holiday."],
-    ["September","school","Back to school & autumn","Routine peak and season change at once."],
-    ["October","autumn","Autumn–winter","Coats and knitwear in; in-between weather decides."],
-    ["November","blackfriday","Black Friday","Short peak: floor full beforehand, no overpromising."],
-    ["December","xmas","Christmas","Gifting rules: beauty, accessories and home first."]],
+  tblTitle:"Detail by line", tblSub:"By urgency · “Priority”: sales ≥€1,200/day.",
+  thRef:"Line", thFloor:"Stock in store", thRate:"Demand today (units/day)", thDays:"Coverage (days)", thRep:"Replenishment (units)", thFrom:"Supply source",
+  lFloor:"in store", lRate:"units/day", lDays:"days", lRep:"replenishment",
+  fromNone:"—", fromBack:function(n){return n+" stockroom"}, fromTransfer:function(n){return n+" transfer"}, fromOrder:function(n){return n+" central order"},
+  excTitle:"Excess inventory and occupied space", excSub:"Coverage >21 days: no replenishment; commercial exit action required.",
+  excMeta:function(days,units){return days+" days of coverage · "+units+" units above 14 days of coverage"},
+  excValSub:function(m2){return "€ of capital tied up in inventory · "+m2+" m²"},
+  excAct:"Required action: commercial exit / transfer",
+  noExc:"No excess inventory is identified in the selected period.",
+  yearTitle:"Annual trading calendar and inventory plan",
+  yearSub:"Selecting a month recalculates the dashboard · intake, counting, rotation and excess exit.",
+  planLabels:["Buying and intake","Counting and control","In-store rotation","Excess and commercial exit"],
+  months:[["January","postxmas","Post-Christmas period and sale","Returns and exchanges; commercial exit of excess gift lines."],
+    ["February","normal","Seasonal transition","Full core-line availability; preparation for spring intake."],
+    ["March","spring","Spring","Introduction of lighter lines; start of outerwear withdrawal."],
+    ["April","spring","Advanced spring","High rotation in women and accessories."],
+    ["May","normal","Gifting and improving weather","Higher demand in beauty and accessories; priority-product monitoring."],
+    ["June","normal","Pre-sale period","Intake restraint; space reservation and commercial exit for the spring collection."],
+    ["July","sale","Summer sale","Price-led demand; low-rotation lines carry a risk of excess inventory in August."],
+    ["August","school","Return to school activity: preparation","Core-line and home intake with planned holiday cover."],
+    ["September","school","Return to school activity and autumn","Coincidence of the routine peak and seasonal transition."],
+    ["October","autumn","Autumn and winter","Introduction of coats and knitwear; pace determined by weather conditions."],
+    ["November","blackfriday","Black Friday","Short demand peak: full availability in advance and communication aligned with confirmed stock."],
+    ["December","xmas","Christmas","Demand concentrated in gifting: initial priority for beauty, accessories and home."]],
   yearPlan:{
-    normal:["Buy basics and short replenishment; never load the store with no exit date.",
-      "Count one section a week: fix differences before they become stockouts.",
-      "Star line complete in sizes and colours; the rest, coverage by sales rate.",
-      "Anything over 21 days goes to an exit display or transfer; it doesn't wait for the sale."],
-    postxmas:["Minimal seasonal buying; only basics and what the sale genuinely moves.",
-      "Full count after the holidays: returns and exchanges kept apart from new sales.",
-      "Returned items checked and back on the floor the same day if sellable; if not, to exit.",
-      "Gift surplus with its own price and place, so it doesn't bury the new collection."],
-    sale:["Intake only of what the sale reliably turns; the rest is future surplus.",
-      "Count before the sale opens and halfway through: low prices don't forgive errors.",
-      "Displays by price with full sizes; replenish daily what actually sells.",
-      "Final week: drop the price or transfer out. Sale surplus leaves before the season change."],
-    spring:["Stagger light-line intake with the real weather, not all at once.",
-      "Count cold-weather lines as they come off: know the surplus before storing it.",
-      "Window and displays with the new lines; in-between pieces at hand if it turns cold.",
-      "Surplus coats and knitwear: short sale or transfer out, not eternal storage."],
-    school:["Buy basics, accessories and home early; full intake in August.",
-      "Count basics before September: a stockout here shows up at the till.",
-      "Basics with no gaps on weekdays; full store and continuous replenishment at weekends.",
-      "Summer surplus leaves before back-to-school needs its space."],
-    autumn:["Bring coats and knitwear in layers; buy heavily only once cold is confirmed.",
-      "Count as the floor changes: remaining summer stock counted, with a destination.",
-      "Window follows the real weather; the cold-weather star complete in sizes.",
-      "Summer surplus out in October: by November it competes with Black Friday."],
-    blackfriday:["Buying and intake closed the week before; nothing arrives on peak day.",
-      "Count the star line the day before: promise only what is truly there.",
-      "Floor full before opening, hourly replenishment from the stockroom, aisles kept clear.",
-      "What didn't sell in the peak moves to Christmas or the sale at a planned price, not adrift."],
-    xmas:["Gift intake complete by early December; after that, short replenishment only.",
-      "Weekly count of beauty, accessories and home: they sell out first.",
-      "Gifting complete and easy to pick up; star line protected to the last weekend.",
-      "Gift surplus identified before the holidays end, ready to exit afterwards without improvising."]},
-  controlTitle:"Monthly inventory control",
-  controlSub:"Inventory is never improvised: hours booked into the rota, near-millimetric counting and differences with a cause. Never at peak time.",
-  controlLabels:["Hours needed","When, without breaking sales","Owner & shift","Differences: what to do"],
+    normal:["Core-line buying and short-cycle replenishment; every intake requires a defined commercial exit date.",
+      "Weekly section counts and correction of differences before they result in stockouts.",
+      "Full size and colour availability for the priority product; coverage for remaining lines based on sales rate.",
+      "Lines with coverage above 21 days are allocated to commercial exit or transfer without waiting for the sale period."],
+    postxmas:["Minimal seasonal buying; priority for core lines and lines with verified sale sell-through.",
+      "Full count after the holiday period, with returns and exchanges separated from new-collection sales.",
+      "Returns reviewed and returned to the store on the same day where saleable; otherwise allocated to commercial exit.",
+      "Excess gift lines assigned differentiated pricing and placement without interfering with the new collection."],
+    sale:["Intake limited to lines with verified sell-through during the sale; additional intake increases the risk of subsequent excess inventory.",
+      "Count before the sale opens and intermediate review during the period.",
+      "End displays organised by price with full size availability; daily replenishment of lines with confirmed sales.",
+      "In the final week, further price reduction or transfer is required. Sale excess must be resolved before the seasonal transition."],
+    spring:["Phased intake of lighter lines based on actual weather conditions.",
+      "Outerwear counted during withdrawal, with excess identified before storage.",
+      "Window and end displays allocated to the new collection; transitional lines remain available for temperature decreases.",
+      "Excess coats and knitwear allocated to a short commercial exit or transfer, without prolonged storage."],
+    school:["Early buying of core lines, accessories and home, with full intake during August.",
+      "Core lines counted before September, given the immediate visibility of a stockout in this period.",
+      "Continuous core-line availability on weekdays and reinforced replenishment at weekends.",
+      "Commercial exit of summer excess before space is required for the return to school activity."],
+    autumn:["Phased introduction of coats and knitwear; higher-volume buying conditional on confirmed colder temperatures.",
+      "Counting during store reconfiguration, with a defined destination for remaining summer stock.",
+      "Window adjusted to actual weather conditions and full size availability for the priority outerwear product.",
+      "Commercial exit of summer excess during October, before space competition with Black Friday."],
+    blackfriday:["Buying and intake closed during the preceding week; no intake is scheduled on the peak trading day.",
+      "Priority product counted on the preceding day, with communication limited to confirmed stock.",
+      "Full availability before opening and replenishment by time interval from the stockroom, maintaining in-store circulation.",
+      "Lines without sales during the peak are reassigned to Christmas or the sale at a planned price."],
+    xmas:["Full gift-line intake by early December; short-cycle replenishment thereafter.",
+      "Weekly counting of beauty, accessories and home, which record the highest initial sell-through.",
+      "Full availability and direct access to gift lines; priority-product protection through the final weekend.",
+      "Excess gift lines identified before the end of the holiday period to plan the subsequent commercial exit."]},
+  controlTitle:"Monthly inventory control: hours and responsibilities",
+  controlSub:"Hours planned within the rota, outside peak demand; differences analysed by cause.",
+  controlLabels:["Hours required","Scheduling without affecting sales","Owner and shift","Difference management"],
   yearControl:{
-    normal:["24 h/month: one section a week, whole store every month.",
-      "Before opening (7:00–9:00) or the afternoon lull; never Saturday peak.",
-      "Inventory lead + 2 people from the morning shift, in pairs who check each other.",
-      "Difference over 0.5% of units: recount the same day and find the cause before adjusting."],
-    postxmas:["40 h in January: full count after the holidays, returns kept apart.",
-      "Mornings before opening in the first week; new sales keep their own team.",
-      "Inventory lead + 3 people; one solely for returns and exchanges.",
-      "A badly recorded return is the usual cause: cross-check with the till before adjusting anything."],
-    sale:["32 h: count before the sale opens and a review halfway through.",
-      "The day before, before opening, and weekday lulls; at peak, replenish only.",
-      "Section lead counts their area; inventory validates a random sample.",
-      "A price or size error counts as a difference: fix label and system together."],
-    spring:["32 h: count cold-weather lines out and new lines in.",
-      "Floor change on quiet mornings, section by section, aisles never closed at peak.",
-      "Inventory lead with visual: whatever moves gets counted as it moves.",
-      "Stored uncounted, it returns as an autumn difference: destination written on every box."],
-    school:["28 h: basics counted before September, weekly review through the peak.",
-      "August before opening; September, short counts in the lull only.",
-      "Inventory lead + morning shift; holiday cover arranged well ahead.",
-      "A basic missing in the system but present on the floor: check unconfirmed transfers."],
-    autumn:["32 h: count summer out and coats/knitwear in.",
-      "Quiet mornings by section; window changed while the store is calm.",
-      "Inventory lead with visual; each section signs off its own count.",
-      "A coat difference is real money: recount unit by unit before adjusting."],
-    blackfriday:["20 h concentrated: star line counted the day before, short counts each morning.",
-      "Day before after closing and before opening; during the peak, no counting, only sales and replenishment.",
-      "Inventory lead on the opening shift; shift lead validates the star line.",
-      "If the star line doesn't add up, ease the push that day: don't sell what you can't confirm exists."],
-    xmas:["30 h: weekly gift count and a full close after Christmas.",
-      "Before opening on weekdays; weekends, replenishment only.",
-      "Inventory lead + 2 people; beauty and accessories double-checked.",
-      "A small-gift difference is usually theft or a till error: record the cause, don't just adjust."]},
-  metTitle:"How it's calculated · connected systems", metSub:"Systems talk to each other and the maths redoes itself.",
-  flow:[["Till","hourly sales"],["Floor inventory","units available"],["Store stockroom","reserve & preparation"],["Transfers","stock between stores"],["Central order","5-day replenishment"]],
-  metP1:"<b>Days to stockout</b> = floor stock ÷ forecast sales rate, simulated day by day. The rate combines three things: the <b>weekday</b> (Saturday sells 1.55× an average day; Monday, 0.82×), the <b>moment of the year</b> (Black Friday ×1.65; after Christmas ×0.90) and the <b>commercial push</b>, which on social media pressures beauty and accessories first and in store, what people touch and try.",
-  metP2:"<b>How much to replenish</b> = forecast sales over your target coverage, plus the <b>safety cushion</b>, minus floor stock. Covered in speed order: first the <b>store stockroom</b> (today), then <b>transfer</b> from nearby stores (48 h), finally <b>central order</b> (5 days). If stockout lands before the order does, priority pushes the transfer up.",
-  metP3:"<b>Planned variability</b> —sales, back to school, Black Friday, Christmas and season changes are known months ahead— is already in the maths and needs only a 5% cushion. <b>Unplanned variability</b> —weather, a viral video, a late delivery— needs a 15% cushion: the price of not breaking when something leaves the plan.",
-  metP4:"<b>Priority</b> = € impact: the list is ranked by daily sales protected (€/day), highest first. The days badge marks each line\u2019s urgency. The section semaphore uses the same €/day-at-risk criterion as the rest of the series: sections are ranked by that amount, highest first, so you act first where the most sales are lost.",
-  gloss:[["Coverage","Days of sales current stock can sustain at the forecast rate."],
-         ["Stockout","The moment the floor runs out of sellable units of a line."],
-         ["Sales rate","Forecast units/day by weekday, moment of the year and commercial push."],
-         ["Safety cushion","Extra units on replenishment to absorb the unplanned without breaking."]],
-  footer:"Project 2 of the Retail Ops series · Example large-store data (60+ team) · Randy Díaz",
-  tt:function(name,sec,floor,rate,days,eur){return "<b>"+name+" · "+sec+"</b>"+floor+" units on floor · sells "+rate+"/day<br>Stockout in "+days+" days · €"+eur+"/day"}
+    normal:["24 hours per month: one section per week and the full store each month.",
+      "Before opening (7:00–9:00) or during the afternoon trough; Saturday peak excluded.",
+      "Inventory lead and two members of the morning shift, with paired cross-checking.",
+      "Difference above 0.5% of units: recount on the same day and cause determination before adjustment."],
+    postxmas:["40 hours in January: full count after the holiday period, with returns managed separately.",
+      "Mornings before opening during the first week; separate team for new-collection sales.",
+      "Inventory lead and three people, with one person assigned exclusively to returns and exchanges.",
+      "The usual cause is incorrect returns recording: reconciliation with the till is required before any adjustment."],
+    sale:["32 hours: count before the sale opens and intermediate review during the period.",
+      "Preceding day before opening and weekday troughs; replenishment is the sole priority during peak demand.",
+      "Section leads count their respective areas, with random validation by inventory.",
+      "Price or size errors are treated as differences: simultaneous correction of label and system."],
+    spring:["32 hours: outerwear counted during withdrawal and new lines counted during intake.",
+      "Reconfiguration on low-demand mornings, by section and without aisle closure during peak hours.",
+      "Inventory lead and visual merchandising: counting at the point of each transfer.",
+      "Storage without counting creates autumn differences: destination documented for every box."],
+    school:["28 hours: core lines counted before September and weekly review during the peak.",
+      "August before opening; short counts during demand troughs in September.",
+      "Inventory lead and morning shift, with holiday cover planned in advance.",
+      "Where system and store records differ for core lines, unconfirmed transfers must be reviewed."],
+    autumn:["32 hours: summer stock counted during exit and coats and knitwear counted during intake.",
+      "Low-demand mornings by section; window changes during low-footfall periods.",
+      "Inventory lead and visual merchandising; count validation by each section.",
+      "Coat differences have a high financial impact: unit-by-unit recount before adjustment."],
+    blackfriday:["20 concentrated hours: priority product counted on the preceding day and short counts each morning.",
+      "Preceding day after closing and before opening; no counting during the demand peak.",
+      "Inventory lead on the opening shift and priority-product validation by the shift lead.",
+      "Where a priority-product difference remains unresolved, the required action is to moderate commercial activation on the same day."],
+    xmas:["30 hours: weekly gift-line counting and full close after Christmas.",
+      "Before opening on weekdays; replenishment prioritised at weekends.",
+      "Inventory lead and two people; double checking in beauty and accessories.",
+      "Differences in small-format gift lines usually result from theft or till error: cause recording is required before adjustment."]},
+  metTitle:"Methodology and connected systems", metSub:"Connected systems and automatic recalculation of coverage and replenishment.",
+  flow:[["Till","hourly sales"],["In-store inventory","available units"],["Store stockroom","reserve and preparation"],["Transfers","stock between stores"],["Central order","5-day replenishment"]],
+  metP1:"<b>Days to stockout</b>: stock in store divided by the forecast sales rate, simulated daily. The rate integrates the <b>day of week</b> (Saturday: 1.55× an average day; Monday: 0.82×), the <b>trading period</b> (Black Friday: ×1.65; post-Christmas period: ×0.90) and <b>commercial activity</b>, with higher initial pressure on beauty and accessories in social media and on display and fitting lines in store.",
+  metP2:"<b>Required replenishment quantity</b>: forecast sales during target coverage, plus the <b>safety margin</b>, less stock in store. Coverage is allocated by supply speed: <b>store stockroom</b> (available today), <b>transfer</b> from nearby stores (48 hours) and <b>central order</b> (5 days). Where forecast stockout precedes order arrival, the required action is to prioritise transfer.",
+  metP3:"<b>Planned variability</b> —sale periods, return to school activity, Black Friday, Christmas and seasonal transitions— is incorporated into the calculation with a 5% safety margin. <b>Unplanned variability</b> —weather, viral exposure or delivery delay— requires a 15% safety margin to reduce stockout risk under deviations from plan.",
+  metP4:"<b>Replenishment priority</b> is determined by financial impact: descending ranking by daily sales protected (€/day). The coverage label indicates the urgency of each line. Section status applies the same sales-at-risk criterion (€/day) as the rest of the series, ranked in descending order to prioritise sections with the highest exposed sales.",
+  gloss:[["Coverage","Days of sales that current stock can sustain at the forecast rate."],
+         ["Stockout","Point at which no saleable units of a line remain in store."],
+         ["Sales rate","Forecast units per day based on day of week, trading period and commercial activity."],
+         ["Safety margin","Additional units included in replenishment to absorb unplanned variability."]],
+  footer:"Project 2 of the Retail Ops series · Synthetic data for a large-format store (team of more than 60 people) · Randy Díaz",
+  tt:function(name,sec,floor,rate,days,eur){return "<b>"+name+" · "+sec+"</b>"+floor+" units in store · forecast demand: "+rate+" units/day<br>Stockout risk in "+days+" days · €"+eur+"/day of sales at risk"}
  }
 };
 
@@ -879,13 +915,18 @@ function compute(it){
   var fromOrder=qty-fromBack-fromTransfer;
   var eurDay=it.price*rate;
   var urgency = days<3 ? 1 : (days<7 ? 0.65 : 0.3);
-  var surplus=Math.max(0, Math.round(it.floor-demandNext(it,14)));
+  var excessUnits=Math.max(0, Math.round(it.floor-demandNext(it,14)));
   return {it:it, rate:rate, days:days, risk:riskOf(days), qty:qty,
     fromBack:fromBack, fromTransfer:fromTransfer, fromOrder:fromOrder,
-    eurDay:eurDay, score:eurDay*urgency, surplus:surplus,
-    surplusEur:surplus*it.price, surplusM2:surplus*it.space};
+    eurDay:eurDay, score:eurDay*urgency, excessUnits:excessUnits,
+    excessEur:excessUnits*it.price, excessM2:excessUnits*it.space};
 }
 function allComputed(){ return ITEMS.map(compute); }
+function pressureIndex(){
+  var baseSum=0, pressSum=0;
+  ITEMS.forEach(function(it){ baseSum+=it.base; pressSum+=it.base*marketingFactor(it); });
+  return MOMENT_F[state.moment]*(pressSum/baseSum);
+}
 
 /* ================= render ================= */
 function pills(id, keys, label, isOn, pick){
@@ -921,10 +962,7 @@ function renderControls(){
   document.getElementById("moment-hint").textContent=t().momentHint[state.moment];
   document.getElementById("mkt-hint").textContent=t().marketingHint[state.marketing];
   document.getElementById("var-hint").textContent=t().variabilityHint[state.variability];
-  /* Average pressure across the assortment, weighted by base sales rate. */
-  var baseSum=0, pressSum=0;
-  ITEMS.forEach(function(it){ baseSum+=it.base; pressSum+=it.base*marketingFactor(it); });
-  var pressure=MOMENT_F[state.moment]*(pressSum/baseSum);
+  var pressure=pressureIndex();
   document.getElementById("pressure").innerHTML=
     "×"+pressure.toLocaleString(locale(),{minimumFractionDigits:2,maximumFractionDigits:2})
     +" <small>"+t().pressureSub(Math.round(bufferRate()*100))+"</small>";
@@ -952,11 +990,19 @@ function renderVerdict(rows){
   if(reds.length>=2){ lamp.className="lamp red"; v.innerHTML=t().verdictRed(day,reds.length,fmt(eurRisk),fmt(topUnits),state.cov); }
   else if(reds.length===1){ lamp.className="lamp amber"; v.innerHTML=t().verdictAmber(day,1,fmt(eurRisk),fmt(topUnits),state.cov); }
   else { lamp.className="lamp green"; v.innerHTML=t().verdictGreen(day,state.cov); }
-  var star=reds.slice().sort(function(a,b){return b.eurDay-a.eurDay})[0];
-  document.getElementById("verdict-sub").textContent =
-    t().verdictSub(ambers.length, star ? name(star.it)+" ("+(state.lang==="es"?fmt(star.eurDay)+" €/día":"€"+fmt(star.eurDay)+"/day")+")" : null);
-  document.getElementById("day-objective").innerHTML=
-    "<b>"+t().dayObjectiveLabel(day)+"</b>"+t().dayObjectives[state.day]+t().momentObjective[state.moment];
+  var priorityRow=reds.slice().sort(function(a,b){return b.eurDay-a.eurDay})[0];
+  document.getElementById("verdict-sub").innerHTML =
+    t().verdictSub(reds.length, ambers.length, priorityRow ? name(priorityRow.it)+" ("+(state.lang==="es"?fmt(priorityRow.eurDay)+" €/día":"€"+fmt(priorityRow.eurDay)+"/day")+")" : null, state.cov);
+  var topSec=sectionStats(rows).sort(function(a,b){return b.riskEur-a.riskEur || a.days-b.days})[0];
+  var minDays=Math.min.apply(null, topSec.rs.map(function(r){return r.days}));
+  var pStr=pressureIndex().toLocaleString(locale(),{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById("dec-cause").innerHTML=
+    t().decCause(pStr, t().sections[topSec.sec], topSec.riskEur, minDays);
+  var protectedEur=rows.filter(function(r){return r.days<7}).reduce(function(s,r){return s+r.eurDay},0);
+  document.getElementById("dec-result").innerHTML=t().decResult(topUnits, state.cov, protectedEur);
+  var objective=t().dayObjectives[state.day]+t().momentObjective[state.moment];
+  document.getElementById("day-objective").textContent=
+    objective.charAt(0).toUpperCase()+objective.slice(1);
 }
 
 function sectionStats(rows){
@@ -972,7 +1018,7 @@ function sectionStats(rows){
       status:reds.length?"red":(ambers.length?"amber":"green")};
   });
 }
-function renderSemaphore(rows){
+function renderSectionStatus(rows){
   var stats=sectionStats(rows).sort(function(a,b){return b.riskEur-a.riskEur || a.days-b.days});
   document.getElementById("sec-sem").innerHTML=stats.map(function(st){
     return '<div class="sem-cell '+st.status+'">'
@@ -988,8 +1034,8 @@ function renderKpis(rows){
   var eurRisk=reds.reduce(function(s,r){return s+r.eurDay},0);
   var repUnits=rows.reduce(function(s,r){return s+(r.days<state.cov?r.qty:0)},0);
   var exc=rows.filter(function(r){return r.days>21});
-  var excEur=exc.reduce(function(s,r){return s+r.surplusEur},0);
-  var excM2=exc.reduce(function(s,r){return s+r.surplusM2},0);
+  var excEur=exc.reduce(function(s,r){return s+r.excessEur},0);
+  var excM2=exc.reduce(function(s,r){return s+r.excessM2},0);
   var html=""
    +'<div class="kpi'+(reds.length?' alert':'')+'"><div class="k-label">'+t().kRed+'</div>'
    +'<div class="k-value">'+reds.length+'</div><div class="k-sub">'+t().kRedSub+'</div></div>'
@@ -1069,7 +1115,7 @@ function srcChips(r){
   if(r.fromOrder) h+='<span class="chip"><b>'+fmt(r.fromOrder)+'</b> '+t().srcOrder+'</span>';
   return h;
 }
-function isStar(r){ return r.eurDay>=1200; }
+function isPriority(r){ return r.eurDay>=1200; }
 
 function renderRep(rows){
   var top=rows.filter(function(r){return r.qty>0 && r.days<state.cov})
@@ -1078,7 +1124,7 @@ function renderRep(rows){
   if(!top.length){ el.innerHTML='<li style="grid-template-columns:1fr"><span class="r-meta">'+t().noRep+'</span></li>'; return; }
   el.innerHTML=top.map(function(r,i){
     return '<li><span class="rank">'+(i+1)+'</span><div>'
-      +'<div class="r-name">'+(isStar(r)?'<span class="star">★</span> ':'')+name(r.it)
+      +'<div class="r-name">'+(isPriority(r)?'<span class="prio">'+t().prio+'</span> ':'')+name(r.it)
       +'<span class="badge '+r.risk+'">'+t().inDays(fmt1(r.days))+'</span></div>'
       +'<div class="r-meta">'+t().sections[r.it.sec]+' · '+t().floorRate(fmt(r.it.floor),fmt(r.rate))+'</div>'
       +'<div class="src">'+srcChips(r)+'</div></div>'
@@ -1089,16 +1135,16 @@ function renderRep(rows){
 
 function renderActions(rows){
   var reds=rows.filter(function(r){return r.risk==="red"}).sort(function(a,b){return b.eurDay-a.eurDay});
-  var star=reds[0]||rows.slice().sort(function(a,b){return a.days-b.days})[0];
+  var priorityRow=reds[0]||rows.slice().sort(function(a,b){return a.days-b.days})[0];
   var transferUnits=rows.reduce(function(s,r){return s+(r.days<state.cov?r.fromTransfer:0)},0);
   var transferEur=rows.filter(function(r){return r.days<state.cov && r.fromTransfer>0})
     .reduce(function(s,r){return s+r.eurDay},0);
-  var exc=rows.filter(function(r){return r.days>21}).sort(function(a,b){return b.surplusEur-a.surplusEur});
-  var excM2=exc.reduce(function(s,r){return s+r.surplusM2},0);
+  var exc=rows.filter(function(r){return r.days>21}).sort(function(a,b){return b.excessEur-a.excessEur});
+  var excM2=exc.reduce(function(s,r){return s+r.excessM2},0);
   var excName=exc.length?name(exc[0].it):"—";
-  var upUnits=star?Math.max(star.fromBack,Math.min(star.qty,star.it.back)):0;
+  var upUnits=priorityRow?Math.max(priorityRow.fromBack,Math.min(priorityRow.qty,priorityRow.it.back)):0;
   var html=""
-   +'<div class="act"><span class="when">09:00</span><div><div class="what">'+t().act1What(name(star.it),fmt(upUnits||star.qty))+'</div>'
+   +'<div class="act"><span class="when">09:00</span><div><div class="what">'+t().act1What(name(priorityRow.it),fmt(upUnits||priorityRow.qty))+'</div>'
    +'<div class="detail">'+t().act1Detail+'</div></div><span class="who">'+t().act1Who+'</span></div>'
    +'<div class="act"><span class="when">11:00</span><div><div class="what">'+t().act2What(fmt(transferUnits),fmt(transferEur))+'</div>'
    +'<div class="detail">'+t().act2Detail+'</div></div><span class="who">'+t().act2Who+'</span></div>'
@@ -1140,7 +1186,7 @@ function renderTable(rows){
     +'<span class="num">'+t().thRate+'</span><span class="num">'+t().thDays+'</span>'
     +'<span></span><span class="num">'+t().thRep+'</span><span>'+t().thFrom+'</span></div>';
   html+=sorted.map(function(r){
-    return '<div class="t-row"><div class="nm">'+(isStar(r)?'<span class="star">★</span> ':'')+name(r.it)
+    return '<div class="t-row"><div class="nm">'+(isPriority(r)?'<span class="prio">'+t().prio+'</span> ':'')+name(r.it)
       +'<small>'+t().sections[r.it.sec]+' · '+(state.lang==="es"?fmt(r.eurDay)+' €/día':'€'+fmt(r.eurDay)+'/day')+'</small></div>'
       +'<span class="num" data-l="'+t().lFloor+'">'+fmt(r.it.floor)+'</span>'
       +'<span class="num" data-l="'+t().lRate+'">'+fmt(r.rate)+'</span>'
@@ -1153,13 +1199,13 @@ function renderTable(rows){
 }
 
 function renderExcess(rows){
-  var exc=rows.filter(function(r){return r.days>21}).sort(function(a,b){return b.surplusEur-a.surplusEur});
+  var exc=rows.filter(function(r){return r.days>21}).sort(function(a,b){return b.excessEur-a.excessEur});
   var el=document.getElementById("exc-body");
   if(!exc.length){ el.innerHTML='<p style="color:var(--muted)">'+t().noExc+'</p>'; return; }
   el.innerHTML=exc.map(function(r){
     return '<div class="exc"><div><div class="e-name">'+name(r.it)+' <span style="color:var(--muted);font-weight:400">· '+t().sections[r.it.sec]+'</span></div>'
-      +'<div class="e-meta">'+t().excMeta(fmt1(r.days),fmt(r.surplus))+'</div></div>'
-      +'<div class="e-val">'+fmt(r.surplusEur)+' €<small>'+t().excValSub(fmt1(r.surplusM2))+'</small></div>'
+      +'<div class="e-meta">'+t().excMeta(fmt1(r.days),fmt(r.excessUnits))+'</div></div>'
+      +'<div class="e-val">'+fmt(r.excessEur)+' €<small>'+t().excValSub(fmt1(r.excessM2))+'</small></div>'
       +'<span class="who" style="font-size:.8rem;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:4px 10px;border-radius:999px;white-space:nowrap">'+t().excAct+'</span></div>';
   }).join("");
 }
@@ -1201,7 +1247,7 @@ function renderMethod(){
 function render(){
   renderStatic(); renderControls();
   var rows=allComputed();
-  renderVerdict(rows); renderSemaphore(rows); renderKpis(rows); renderChart(rows);
+  renderVerdict(rows); renderSectionStatus(rows); renderKpis(rows); renderChart(rows);
   renderRep(rows); renderActions(rows); renderYear();
   renderSections(rows); renderTable(rows); renderExcess(rows); renderMethod();
 }

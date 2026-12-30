@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Tienda e internet, juntos</title>
+<title>Operación integrada tienda y canal digital</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
     font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     font-size:16px;line-height:1.45;transition:background .2s,color .2s}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
-  .wrap{max-width:1180px;margin:0 auto;padding:14px 18px 44px}
+  .wrap{max-width:1180px;margin:0 auto;padding:12px 18px 40px}
   .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .meta{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.04em;
     color:var(--teal-text);background:var(--teal-soft);border:1px solid var(--line);
@@ -51,7 +51,7 @@
   .theme-btn svg{width:15px;height:15px;flex:none}
 
   .verdict{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;
-    padding:16px 18px;background:var(--panel);box-shadow:var(--shadow);margin-top:14px}
+    padding:14px 16px;background:var(--panel);box-shadow:var(--shadow);margin-top:12px}
   .lamp{flex:none;width:16px;height:16px;border-radius:50%;margin-top:5px;background:var(--red);box-shadow:0 0 0 5px var(--red-bg)}
   .lamp.amber{background:var(--amber);box-shadow:0 0 0 5px var(--amber-bg)}
   .lamp.green{background:var(--green);box-shadow:0 0 0 5px var(--green-bg)}
@@ -63,9 +63,9 @@
   .anchor b{color:var(--teal-text)}
 
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 2px}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
   .kpi .k-label{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
-  .kpi .k-value{font-family:"IBM Plex Mono",monospace;font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:600;line-height:1.15;margin:5px 0 3px}
+  .kpi .k-value{font-family:"IBM Plex Mono",monospace;font-size:clamp(1.55rem,3.2vw,2.05rem);font-weight:600;line-height:1.15;margin:5px 0 3px}
   .kpi .k-value small{font-size:.9rem;color:var(--muted);font-weight:500}
   .kpi .k-sub{font-size:.84rem;color:var(--muted)}
   .kpi.alert .k-value{color:var(--red)} .kpi.warn .k-value{color:var(--amber)}
@@ -226,6 +226,16 @@
     .t-head,.t-row{grid-template-columns:1.4fr .7fr .7fr}.hide-m{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .priority{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--teal);border-radius:14px;
+    padding:14px 16px;background:var(--teal-soft);margin-top:12px}
+  .priority .p-label{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-text);white-space:nowrap;padding-top:3px}
+  .priority p{margin:0;font-size:1rem;font-weight:600;line-height:1.4}
+  .priority .p-result{font-size:.88rem;font-weight:400;color:var(--muted);margin-top:3px}
+  .priority .p-result b{color:var(--teal-text)}
+  .essential{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .essential label{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .essential .hint{font-size:.78rem;color:var(--faint)}
+  @media (max-width:640px){.priority{flex-direction:column;gap:5px}}
 </style>
 </head>
 <body>
@@ -256,30 +266,60 @@
 
   <section class="kpis" id="kpis"></section>
 
-  <section class="controls">
-    <div class="ctl">
-      <label id="modeLabel"></label>
-      <div class="pills" id="modePills"></div>
-      <div class="hint" id="modeHint"></div>
-    </div>
-    <div class="ctl">
-      <label id="presetLabel"></label>
-      <div class="pills" id="presetPills"></div>
-      <div class="hint" id="presetHint"></div>
-    </div>
-    <div class="ctl wide">
-      <label id="changeLabel"></label>
-      <div class="sliders" id="sliders"></div>
-    </div>
+  <section class="priority" aria-live="polite">
+    <span class="p-label" id="priorityTitle"></span>
+    <div><p id="priorityAction"></p><p class="p-result" id="priorityResult"></p></div>
   </section>
 
-
-  <section class="today" aria-label="Day to day">
-    <h2 id="todayTitle"></h2><p class="c-sub" id="todaySub"></p>
-    <div class="today-grid" id="todayGrid"></div>
+  <section class="essential">
+    <label id="modeLabel"></label>
+    <div class="pills" id="modePills"></div>
+    <span class="hint" id="modeHint"></span>
   </section>
 
-  <details open id="yearDetails">
+  <details>
+    <summary><span><span id="advTitle"></span><span class="s-sub" id="advSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <section class="controls">
+        <div class="ctl wide">
+          <label id="presetLabel"></label>
+          <div class="pills" id="presetPills"></div>
+          <div class="hint" id="presetHint"></div>
+        </div>
+        <div class="ctl wide">
+          <label id="changeLabel"></label>
+          <div class="sliders" id="sliders"></div>
+        </div>
+      </section>
+    </div>
+  </details>
+  <details>
+    <summary><span><span id="mixTitle"></span><span class="s-sub" id="mixSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <div id="mix"></div>
+      <p class="note" id="mixNote"></p>
+    </div>
+  </details>
+  <details>
+    <summary><span><span id="actTitle"></span><span class="s-sub" id="actSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <div class="improve-cols"><span id="colCause"></span><span id="colAction"></span><span id="colResult"></span></div>
+      <ul class="improve-list" id="actions"></ul>
+      <p class="improve-check" id="actCheck"></p>
+    </div>
+  </details>
+  <details id="weekDetails">
+    <summary><span><span id="weekTitle"></span><span class="s-sub" id="weekSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <div class="day-grid" id="dayGrid"></div>
+      <p class="day-focus" id="dayFocus"></p>
+    </div>
+  </details>
+  <details id="yearDetails">
     <summary><span><span id="yearTitle"></span><span class="s-sub" id="yearSub"></span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="d-body">
@@ -291,8 +331,14 @@
       <p class="note" id="yearNote"></p>
     </div>
   </details>
-
-  <details open id="planDetails">
+  <details>
+    <summary><span><span id="todayTitle"></span><span class="s-sub" id="todaySub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="d-body">
+      <div class="today-grid" id="todayGrid"></div>
+    </div>
+  </details>
+  <details id="planDetails">
     <summary><span><span id="planTitle"></span><span class="s-sub" id="planSub"></span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="d-body">
@@ -310,42 +356,16 @@
       <p class="note" id="planNote"></p>
     </div>
   </details>
-
-  <section class="grid">
-    <article class="card">
-      <h2 id="mixTitle"></h2><p class="c-sub" id="mixSub"></p>
-      <div id="mix"></div>
-      <p class="note" id="mixNote"></p>
-    </article>
-    <article class="card">
-      <h2 id="actTitle"></h2><p class="c-sub" id="actSub"></p>
-      <div class="improve-cols"><span id="colCause"></span><span id="colAction"></span><span id="colResult"></span></div>
-      <ul class="improve-list" id="actions"></ul>
-      <p class="improve-check" id="actCheck"></p>
-    </article>
-  </section>
-
-  <details id="weekDetails">
-    <summary><span><span id="weekTitle"></span><span class="s-sub" id="weekSub"></span></span>
-      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-    <div class="d-body">
-      <div class="day-grid" id="dayGrid"></div>
-      <p class="day-focus" id="dayFocus"></p>
-    </div>
-  </details>
-
   <details>
     <summary><span><span id="workTitle"></span><span class="s-sub" id="workSub"></span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="d-body"><div id="workload"></div><p class="note" id="workNote"></p></div>
   </details>
-
   <details>
     <summary><span><span id="sensTitle"></span><span class="s-sub" id="sensSub"></span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="d-body"><div id="sens"></div><p class="note" id="sensNote"></p></div>
   </details>
-
   <details>
     <summary><span><span id="sysTitle"></span><span class="s-sub" id="sysSub"></span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -365,7 +385,7 @@ var MODES={
 var BASE={storePurchases:7800, onlineOrders:1650, team:64, rosterHours:64*32};
 var DAY_ONLINE=[0.82,0.85,0.92,1.00,1.12,1.28,1.01];
 var DAY_SHARE_ADJ=[2,2,1,0,-1,-3,-2];
-/* Annual stock plan for the demo store: cover = weeks of stock at the planned
+/* Annual stock plan for the reference store: cover = weeks of stock at the planned
    pace, onlineRefs = % of lines shown online with confirmed stock,
    invHours = stock-counting hours/week inside receiving + replenishment. */
 var PLAN_MONTHS=[
@@ -469,330 +489,332 @@ var PRESETS={
 };
 var I18N={
 es:{
-  title:"Tienda e internet, juntos",docTitle:"Tienda e internet, juntos",
-  meta:"Serie Executive Retail · 5 · Datos sintéticos (demo)",
-  subtitle:"Qué cambiar esta semana para vender más por internet sin dañar la tienda, sin hacer esperar a la gente y sin cargar de más al equipo. Tienda grande, 64 personas, todo el trabajo contado.",
-  light:"Claro",dark:"Oscuro",
-  anchor:"<b>Contexto real que inspira el simulador:</b> en IKEA, el trabajo de Randy uniendo tienda e internet acompañó un <b>+68% en ventas online</b> y un <b>+46% en dinero que queda</b>. Este simulador usa datos sintéticos de una tienda demo; no reproduce aquella tienda ni promete ese resultado.",
-  modeLabel:"Tipo de semana",modeHint:"Cada tipo de semana se juzga distinto: en rebajas la gente compra más barato, queda menos dinero y se espera más.",
-  modes:{normal:"Normal",weekend:"Pico fin de semana",discount:"Rebajas"},
-  presetLabel:"Ejemplos",presetHint:"Un toque y todo se recalcula: venta, dinero que queda, carga y hora prometida.",
-  presets:{base:"Base",stress:"Estrés +68% pedidos",balanced:"Con calma y bien hecho",discount:"Rebajas",accuracy:"No sabemos bien qué queda",postxmas:"Post Navidad",season:"Cambio de estación",school:"Vuelta a clases",blackfriday:"Black Friday",xmas:"Navidad"},
-  changeLabel:"Qué puedes cambiar",
-  changes:{growth:"Más pedidos por internet",cc:"Comprar por internet y recoger en tienda",sfs:"Enviar a casa desde la tienda",accuracy:"Saber bien qué productos quedan",staff:"Personas al día preparando pedidos",returns:"Devoluciones de compras por internet"},
-  changeUnits:{growth:"%",cc:"% pedidos",sfs:"% pedidos",accuracy:"%",staff:"pers.",returns:"% pedidos"},
-  kpiShare:"Parte de la venta por internet",kpiMargin:"Dinero que queda tras preparar y entregar",kpiPromise:"Pedidos listos a la hora prometida",kpiLoad:"Trabajo de preparar y entregar pedidos",
-  shareSub:function(r){return "Objetivo "+r.mode.targetShare+"% · neto tras devoluciones";},
-  marginSub:function(r){return "Suelo "+fmtPct(r.mode.marginFloor)+" · "+fmtEUR(r.contribution)+"/semana";},
-  promiseSub:function(r){return "Objetivo "+r.mode.promiseTarget+"% · espera recogida "+fmtDec(r.wait)+" min (máx. "+r.mode.waitTarget+")";},
-  loadSub:function(r){return fmtNum(r.omniHours)+" h/semana · hacen falta "+fmtDec(r.needed)+" pers./día al 85%";},
-  verdictGreen:function(r){return "Crece online sin romper la tienda: peso <span class='hl'>"+fmtPct(r.share)+"</span>, dinero que queda <span class='hl'>"+fmtPct(r.marginPct)+"</span> y hora prometida <span class='hl'>"+fmtPct(r.promise)+"</span>.";},
-  verdictAmber:function(r){return "La venta aguanta, pero la hora prometida está en riesgo: <span class='bad'>"+fmtPct(r.promise)+" cumplida</span> y espera de "+fmtDec(r.wait)+" min con el equipo tienda e internet al "+fmtPct(r.util*100)+".";},
-  verdictRed:function(r){return "Así no: hora prometida <span class='bad'>"+fmtPct(r.promise)+"</span>, espera de "+fmtDec(r.wait)+" min y carga al "+fmtPct(r.util*100)+". Primero capacidad y precisión; después, más pedidos.";},
-  verdictSub:function(r,act){return "Decisión ahora: "+act+" Revisa mañana a primera hora hora prometida, espera y cancelaciones ("+fmtNum(r.cancelled)+" pedidos/semana por producto que no estaba).";},
-  mixTitle:"De dónde sale la venta neta",mixSub:"Semana simulada, tras devoluciones. La recogida trae compra adicional en tienda.",
-  mix:{store:"Tienda",cc:"Recogida en tienda",sfs:"Enviar a casa desde la tienda",wh:"Envío desde almacén",attach:"Compra adicional al recoger"},
+  title:"Operación integrada tienda y canal digital",docTitle:"Operación integrada tienda y canal digital",
+  meta:"Serie Executive Retail · 5 · Datos sintéticos",
+  subtitle:"Decisión semanal: crecer en el canal digital sin deteriorar tienda, recogida ni capacidad del equipo. Gran formato, 64 personas, todas las tareas.",
+  light:"Claro",dark:"Oscuro",priorityTitle:"Acción prioritaria",
+  advTitle:"Controles avanzados",advSub:"Escenarios de referencia y variables de decisión. Cada ajuste recalcula decisión, indicadores y acción prioritaria.",
+  anchor:"<b>Referencia IKEA (Randy):</b> integración tienda y canal digital asociada a <b>+68% en ventas del canal digital</b> y <b>+46% en margen de contribución</b>. Datos sintéticos; no reproduce aquella operación ni es una previsión.",
+  modeLabel:"Tipo de semana",modeHint:"Los criterios de evaluación varían según el tipo de semana: durante el periodo de rebajas disminuyen el ticket medio y el margen de contribución, y aumentan los tiempos de espera.",
+  modes:{normal:"Semana ordinaria",weekend:"Pico de fin de semana",discount:"Periodo de rebajas"},
+  presetLabel:"Escenarios de referencia",presetHint:"La selección de un escenario recalcula venta neta, margen de contribución, carga operativa y cumplimiento del compromiso de recogida/entrega.",
+  presets:{base:"Escenario base",stress:"Escenario de tensión: +68% pedidos",balanced:"Operación equilibrada",discount:"Periodo de rebajas",accuracy:"Precisión de inventario reducida",postxmas:"Periodo posterior a Navidad",season:"Cambio de temporada",school:"Regreso a clases",blackfriday:"Black Friday",xmas:"Campaña de Navidad"},
+  changeLabel:"Variables de decisión",
+  changes:{growth:"Variación de pedidos del canal digital",cc:"Pedidos con recogida en tienda",sfs:"Pedidos enviados desde tienda",accuracy:"Precisión del inventario disponible",staff:"Personas diarias en preparación de pedidos",returns:"Tasa de devolución del canal digital"},
+  changeUnits:{growth:"%",cc:"% pedidos",sfs:"% pedidos",accuracy:"%",staff:"personas",returns:"% pedidos"},
+  kpiShare:"Participación del canal digital en la venta neta",kpiMargin:"Margen de contribución tras preparación y entrega",kpiPromise:"Cumplimiento del compromiso de recogida/entrega",kpiLoad:"Utilización de la capacidad de preparación y entrega",
+  shareSub:function(r){return "Objetivo "+r.mode.targetShare+"% · venta neta tras devoluciones";},
+  marginSub:function(r){return "Umbral mínimo "+fmtPct(r.mode.marginFloor)+" · "+fmtEUR(r.contribution)+"/semana";},
+  promiseSub:function(r){return "Objetivo "+r.mode.promiseTarget+"% · espera en recogida "+fmtDec(r.wait)+" min (máximo "+r.mode.waitTarget+")";},
+  loadSub:function(r){return fmtNum(r.omniHours)+" h/semana · dotación requerida "+fmtDec(r.needed)+" personas/día al 85% de utilización";},
+  verdictGreen:function(r){return "El canal digital crece con la operación en tienda protegida: participación <span class='hl'>"+fmtPct(r.share)+"</span>, margen de contribución <span class='hl'>"+fmtPct(r.marginPct)+"</span> y cumplimiento del compromiso de recogida/entrega <span class='hl'>"+fmtPct(r.promise)+"</span>.";},
+  verdictAmber:function(r){return "La venta se mantiene, con riesgo para el compromiso de recogida/entrega: cumplimiento de <span class='bad'>"+fmtPct(r.promise)+"</span>, espera de "+fmtDec(r.wait)+" min y utilización del equipo integrado del "+fmtPct(r.util*100)+".";},
+  verdictRed:function(r){return "Escenario no viable en las condiciones actuales: cumplimiento del compromiso de recogida/entrega de <span class='bad'>"+fmtPct(r.promise)+"</span>, espera de "+fmtDec(r.wait)+" min y utilización del "+fmtPct(r.util*100)+". La prioridad es reforzar capacidad y precisión del inventario antes de incrementar el volumen de pedidos.";},
+  verdictSub:function(r){return "Revisión al inicio de la jornada siguiente: cumplimiento del compromiso de recogida/entrega, espera y cancelaciones ("+fmtNum(r.cancelled)+" pedidos/semana por indisponibilidad).";},
+  mixTitle:"Composición de la venta neta",mixSub:"Semana simulada, tras devoluciones. La recogida en tienda genera compra adicional en el punto de venta.",
+  mix:{store:"Venta en tienda",cc:"Recogida en tienda",sfs:"Envío desde tienda",wh:"Envío desde almacén",attach:"Compra adicional asociada a la recogida"},
   mixOrders:"pedidos",mixPurchases:"compras",
-  mixTotal:"Venta neta semana",
-  mixNote:function(r){return "Online neto <b>"+fmtEUR(r.onlineNet)+"</b> ("+fmtPct(r.share)+") · devoluciones <b>"+fmtEUR(r.returnsValue)+"</b> ya restadas · "+fmtNum(r.cancelled)+" pedidos cancelados porque el producto no estaba.";},
-  actTitle:"Qué hacer, en orden",actSub:"Causa, acción y resultado esperado por semana. Primero lo que protege la hora prometida; después, el dinero.",
+  mixTotal:"Venta neta semanal",
+  mixNote:function(r){return "Venta neta del canal digital <b>"+fmtEUR(r.onlineNet)+"</b> ("+fmtPct(r.share)+") · devoluciones <b>"+fmtEUR(r.returnsValue)+"</b> deducidas · "+fmtNum(r.cancelled)+" pedidos cancelados por indisponibilidad de producto.";},
+  actTitle:"Plan de acción priorizado",actSub:"Causa, acción y resultado semanal esperado. La primera prioridad es proteger el cumplimiento del compromiso de recogida/entrega; la segunda, el margen de contribución.",
   colCause:"Causa",colAction:"Acción",colResult:"Resultado esperado",
-  actCheck:function(r){return "<b>Comprueba:</b> hora prometida y espera en el pico de mañana, y cancelaciones al cierre. Si la hora prometida no vuelve a ≥"+r.mode.promiseTarget+"%, no subas pedidos: sube capacidad o precisión.";},
+  actCheck:function(r){return "<b>Verificación:</b> cumplimiento del compromiso de recogida/entrega y tiempo de espera durante el pico de la jornada siguiente, y cancelaciones al cierre. Mientras el cumplimiento permanezca por debajo del "+r.mode.promiseTarget+"%, corresponde priorizar capacidad y precisión del inventario frente a un mayor volumen de pedidos.";},
   actions:{
-    staff:{cause:function(r){return "Carga tienda e internet al "+fmtPct(r.util*100)+" ("+fmtNum(r.omniHours)+" h vs "+fmtNum(r.capacity)+" h de capacidad).";},
-      action:function(r){return "Pasa a "+fmtDec(r.needed)+" personas/día en tienda e internet, reforzando preparar pedidos 10:00–14:00 y mostrador de recogida en el pico.";},
-      result:function(r,v){return "Hora prometida <b>"+fmtPct(r.promise)+" → "+fmtPct(v.promise)+"</b>, espera "+fmtDec(r.wait)+" → "+fmtDec(v.wait)+" min. Coste "+fmtEUR(Math.abs(v.contribution-r.contribution))+"/semana.";}},
-    accuracy:{cause:function(r){return "Precisión "+fmtPct(state.accuracy)+": "+fmtNum(r.cancelled)+" pedidos cancelados/semana.";},
-      action:function(){return "Conteo cíclico diario del top 100 online y bloqueo de venta de la última unidad dudosa.";},
-      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/semana</b> y hora prometida "+fmtPct(r.promise)+" → "+fmtPct(v.promise)+".";}},
-    cc:{cause:function(){return "Parte de los pedidos sale del almacén sin traer al cliente a tienda.";},
-      action:function(){return "Empuja recogida en tienda +10 pp: hora prometida clara de 2 h en referencias con producto confirmado.";},
-      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/semana</b> entre compra adicional y menor coste de envío.";}},
-    returns:{cause:function(r){return "Devoluciones del "+fmtPct(state.returns+r.mode.returnAdj)+": "+fmtEUR(r.returnsValue)+"/semana de venta que vuelve.";},
-      action:function(){return "Guía de tallas/medidas y fotos reales en el top devuelto; cambio en tienda guiado a caja tradicional o autoservicio supervisado.";},
-      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/semana</b> si bajan 3 pp, y menos cola en recogida.";}},
-    sfs:{cause:function(){return "Hay holgura de preparar pedidos y producto en tienda que el almacén no tiene.";},
-      action:function(){return "Sube envío desde tienda +10 pp solo en referencias con precisión confirmada.";},
-      result:function(r,v){return "<b>"+(v.contribution>=r.contribution?"+":"")+fmtEUR(v.contribution-r.contribution)+"/semana</b> y menos rotura online.";}}
+    staff:{cause:function(r){return "Utilización de la capacidad integrada del "+fmtPct(r.util*100)+" ("+fmtNum(r.omniHours)+" h requeridas frente a "+fmtNum(r.capacity)+" h disponibles).";},
+      action:function(r){return "Ajustar la dotación a "+fmtDec(r.needed)+" personas/día en la operación integrada, con refuerzo de preparación de pedidos entre las 10:00 y las 14:00 y del mostrador de recogida durante el pico.";},
+      result:function(r,v){return "Cumplimiento del compromiso de recogida/entrega <b>"+fmtPct(r.promise)+" → "+fmtPct(v.promise)+"</b>; espera de "+fmtDec(r.wait)+" → "+fmtDec(v.wait)+" min. Variación del margen de contribución: "+fmtEUR(Math.abs(v.contribution-r.contribution))+"/semana.";}},
+    accuracy:{cause:function(r){return "Precisión del inventario disponible del "+fmtPct(state.accuracy)+", con "+fmtNum(r.cancelled)+" pedidos cancelados por semana.";},
+      action:function(){return "Realizar conteo cíclico diario de las 100 referencias de mayor venta en el canal digital y bloquear la venta de la última unidad con disponibilidad no confirmada.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/semana</b> de margen de contribución y cumplimiento del compromiso de recogida/entrega de "+fmtPct(r.promise)+" → "+fmtPct(v.promise)+".";}},
+    cc:{cause:function(){return "Una parte de los pedidos se atiende desde el almacén, sin visita del cliente a la tienda.";},
+      action:function(){return "Incrementar la recogida en tienda en 10 puntos porcentuales, con compromiso de recogida en 2 horas para referencias con disponibilidad confirmada.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/semana</b>, por compra adicional asociada y menor coste de envío.";}},
+    returns:{cause:function(r){return "Tasa de devolución del "+fmtPct(state.returns+r.mode.returnAdj)+", equivalente a "+fmtEUR(r.returnsValue)+"/semana de venta revertida.";},
+      action:function(){return "Reforzar guías de tallas y medidas e imágenes de producto en las referencias con mayor devolución; gestionar cambios en caja tradicional o autoservicio supervisado.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/semana</b> ante una reducción de 3 puntos porcentuales, con menor presión sobre el mostrador de recogida.";}},
+    sfs:{cause:function(){return "Existe capacidad disponible de preparación y producto en tienda no disponible en el almacén.";},
+      action:function(){return "Incrementar el envío desde tienda en 10 puntos porcentuales, exclusivamente en referencias con precisión de inventario confirmada.";},
+      result:function(r,v){return "<b>"+(v.contribution>=r.contribution?"+":"")+fmtEUR(v.contribution-r.contribution)+"/semana</b> y menor indisponibilidad en el canal digital.";}}
   },
-  weekTitle:"La semana por día",weekSub:"Objetivo y carga propios por día: el sábado no se juzga como un martes. Toca un día.",
-  days:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],hoursShort:"h preparar pedidos",
+  weekTitle:"Distribución semanal por día",weekSub:"Cada día dispone de objetivo y carga operativa propios; los criterios del sábado difieren de los de un día laborable. La selección de un día muestra su detalle.",
+  days:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],hoursShort:"h de preparación",
   dayFocus:function(r,d,orders,hours,cap,shareT){
-    var verdict=hours>cap?"<b>Por encima de capacidad:</b> refuerza preparar pedidos antes de abrir o deriva a almacén."
-      :hours>cap*0.85?"<b>Justo:</b> preparar pedidos adelantado a primera hora y recogida reforzada en el pico."
-      :"<b>Con holgura:</b> usa el dinero que queda para conteos cíclicos y reposición.";
-    return "<b>"+d+":</b> ~"+fmtNum(orders)+" pedidos online, "+fmtDec(hours)+" h de trabajo tienda e internet vs "+fmtDec(cap)+" h de capacidad. Objetivo de peso online del día: "+shareT+"%. "+verdict;},
-  workTitle:"Carga total del equipo (64 personas)",workSub:"Todas las tareas cuentan, no solo vender. Horas por semana vs plantilla disponible.",
-  workHead:["Tarea","Horas","% plantilla","Nota"],
-  tasks:{selling:"Venta y atención",fitting:"Probadores",tills:"Cajas tradicionales",selfco:"Autoservicio supervisado",
-    receiving:"Recepción, etiquetado y alarmado",replenish:"Reposición (sala + tienda e internet)",visual:"Visual y escaparate",
-    cash:"Apertura y cierre de caja",omni:"Tienda e internet: preparar pedidos, empaquetar, recogida, devoluciones"},
-  taskNotes:{tills:"Sin atajos: caja tradicional",selfco:"Siempre con persona supervisando",omni:"El cambio que mueve este simulador"},
+    var verdict=hours>cap?"<b>Capacidad superada:</b> reforzar la preparación de pedidos antes de la apertura o derivar pedidos al almacén."
+      :hours>cap*0.85?"<b>Capacidad ajustada:</b> adelantar la preparación de pedidos al inicio de la jornada y reforzar la recogida durante el pico."
+      :"<b>Capacidad disponible:</b> asignar el margen de capacidad a conteos cíclicos y reposición.";
+    return "<b>"+d+":</b> aproximadamente "+fmtNum(orders)+" pedidos del canal digital y "+fmtDec(hours)+" h de operación integrada, frente a "+fmtDec(cap)+" h de capacidad. Objetivo diario de participación del canal digital: "+shareT+"%. "+verdict;},
+  workTitle:"Carga operativa total del equipo (64 personas)",workSub:"Se consideran todas las tareas, no únicamente la venta. Horas semanales frente a plantilla disponible.",
+  workHead:["Tarea","Horas","% plantilla","Observación"],
+  tasks:{selling:"Venta y atención al cliente",fitting:"Probadores",tills:"Cajas tradicionales",selfco:"Autoservicio supervisado",
+    receiving:"Recepción, etiquetado y alarmado",replenish:"Reposición (sala y operación integrada)",visual:"Presentación visual y escaparate",
+    cash:"Apertura y cierre de caja",omni:"Operación integrada: preparación, embalaje, recogida y devoluciones"},
+  taskNotes:{tills:"Atención en caja tradicional",selfco:"Supervisión permanente por personal de tienda",omni:"Variable central del simulador"},
   workTotal:"Total requerido",workRoster:"Plantilla disponible (64 × 32 h)",
   workNote:function(r){return r.rosterUtil>1
-    ?"La semana pide <b>"+fmtPct(r.rosterUtil*100)+"</b> de la plantilla: sin refuerzo temporal o derivando pedidos al almacén, algo se cae — normalmente la hora prometida o la reposición."
-    :"La semana pide <b>"+fmtPct(r.rosterUtil*100)+"</b> de la plantilla. El colchón protege picos, bajas y la hora prometida para recoger.";},
-  sensTitle:"Qué cambio mueve más el dinero que queda",sensSub:"Efecto de un paso de cada cambio sobre el dinero que queda semanal, desde donde estás ahora.",
-  sens:{growth:"Pedidos online +10 pp",cc:"Recogida en tienda +10 pp",sfs:"Enviar a casa desde la tienda +10 pp",
-    accuracy:"Saber bien qué productos quedan +1 pp",returns:"Devoluciones −3 pp",staff:"Una persona/día más"},
-  sensNote:"La persona extra cuesta dinero que queda directo y compra hora prometida: se juzga por espera y cumplimiento, no solo por euros.",
-  sysTitle:"Los sistemas se hablan solos",sysSub:"Cada cambio recalcula venta, dinero que queda, carga y hora prometida al instante.",
-  flow:[["Web y app","pedidos y hora prometida"],["Gestor de pedidos","asigna cada pedido"],["Qué productos quedan, en un solo sitio","tienda + almacén"],["Tienda","preparar pedidos y recogida"],["Caja tradicional y autoservicio supervisado","cambios y devoluciones"],["Equipo","capacidad y turnos"]],
-  sysNote:"El pedido nace en internet; el sistema sabe qué productos quedan en cada sitio y decide desde dónde sale, la tienda lo prepara y la recogida o el cambio se resuelven en tienda con persona delante. Nadie recalcula a mano: al mover un ajuste, todo lo demás se mueve con él.",
-  method:"Cómo se calculan los números (ejemplo inventado): tienda con 7.800 compras a la semana y 1.650 pedidos por internet; compra media de 56 € en tienda y 72 € por internet en una semana normal; de cada venta quedan 42 € de cada 100 en tienda y 41 de cada 100 por internet, antes de contar el trabajo de preparar y entregar; recogida con 18% de compra adicional de 24 €; se preparan 36 productos por hora. Son cifras inventadas para practicar decisiones, no datos de ninguna empresa.",
-  todayTitle:"El día a día: qué mirar hoy",
-  todaySub:"Marketing, campaña en tienda y calendario de descuentos con un mismo criterio: traer pedidos que la tienda puede cumplir bien, sin hacer esperar a la gente ni quemar al equipo.",
-  socialTitle:"Marketing en redes: peso por pedidos, no por likes",
+    ?"La semana requiere el <b>"+fmtPct(r.rosterUtil*100)+"</b> de la plantilla. Sin refuerzo temporal o derivación de pedidos al almacén, se deterioran el cumplimiento del compromiso de recogida/entrega y la reposición."
+    :"La semana requiere el <b>"+fmtPct(r.rosterUtil*100)+"</b> de la plantilla. El margen de capacidad protege frente a picos de demanda, ausencias y desviaciones del compromiso de recogida.";},
+  sensTitle:"Sensibilidad del margen de contribución",sensSub:"Efecto de una variación unitaria de cada variable sobre el margen de contribución semanal, desde el escenario actual.",
+  sens:{growth:"Pedidos del canal digital +10 puntos porcentuales",cc:"Recogida en tienda +10 puntos porcentuales",sfs:"Envío desde tienda +10 puntos porcentuales",
+    accuracy:"Precisión del inventario disponible +1 punto porcentual",returns:"Tasa de devolución −3 puntos porcentuales",staff:"Dotación adicional de una persona/día"},
+  sensNote:"La dotación adicional reduce el margen de contribución directo y mejora el cumplimiento del compromiso de recogida/entrega; su evaluación requiere considerar tiempo de espera y nivel de servicio, además del efecto económico.",
+  sysTitle:"Integración de sistemas",sysSub:"Cada ajuste recalcula venta neta, margen de contribución, carga operativa y cumplimiento del compromiso de recogida/entrega.",
+  flow:[["Web y aplicación","pedidos y compromiso de entrega"],["Gestor de pedidos","asignación de cada pedido"],["Inventario unificado","tienda y almacén"],["Tienda","preparación y recogida de pedidos"],["Caja tradicional y autoservicio supervisado","cambios y devoluciones"],["Equipo","capacidad y planificación de turnos"]],
+  sysNote:"El pedido se genera en el canal digital; el inventario unificado determina el origen de preparación, la tienda ejecuta la preparación y la recogida o el cambio se resuelve en tienda con atención personal. Cada ajuste actualiza automáticamente el conjunto de indicadores.",
+  method:"Metodología (datos sintéticos): tienda con 7.800 compras semanales y 1.650 pedidos base del canal digital; ticket medio de 56 € en tienda y 72 € en canal digital en semana ordinaria; margen bruto del 42% en tienda y del 41% en canal digital, antes de preparación y entrega; compra adicional asociada a la recogida en el 18% de los casos, por 24 €; productividad de preparación de 36 unidades por hora. El margen de contribución tras preparación y entrega equivale al margen bruto menos los costes de preparación, embalaje, recogida, envío y gestión de devoluciones, expresado sobre la venta neta. Las cifras son sintéticas y no corresponden a ninguna empresa.",
+  todayTitle:"Gestión diaria: indicadores prioritarios",
+  todaySub:"Marketing en redes sociales, campaña comercial en tienda y calendario de descuentos bajo un criterio común: generar pedidos atendibles con el nivel de servicio comprometido y dentro de la capacidad del equipo.",
+  socialTitle:"Marketing en redes sociales: contribución por pedidos",
   socialBig:function(r,orders,share){return fmtNum(orders)+" pedidos/semana";},
-  socialBody:function(r,orders,share,decision){return "Las redes traen cerca del <b>"+fmtPct(share*100)+"</b> de los pedidos por internet de esta semana simulada. Su peso se mide en <b>pedidos y dinero que queda</b>, no en likes. <b>Hoy:</b> "+decision;},
-  socialStop:"frena o reparte la campaña por horas valle: la tienda ya va justa para cumplir la hora prometida.",
-  socialHold:"mantén la campaña y empuja recogida en horas valle, no en el pico.",
-  socialPush:"puedes empujar un poco más, hay capacidad para cumplir lo que prometas.",
-  campTitle:"Campaña física en tienda",
+  socialBody:function(r,orders,share,decision){return "Las redes sociales generan aproximadamente el <b>"+fmtPct(share*100)+"</b> de los pedidos del canal digital en la semana simulada. Su contribución se evalúa por <b>pedidos y margen de contribución</b>, no por interacciones. <b>Decisión del día:</b> "+decision;},
+  socialStop:"reducir la intensidad de la campaña o redistribuirla hacia franjas de menor demanda, dado que la capacidad disponible no garantiza el cumplimiento del compromiso de recogida/entrega.",
+  socialHold:"mantener la campaña y orientar la recogida hacia franjas de menor demanda, fuera del pico operativo.",
+  socialPush:"incrementar moderadamente la actividad, al existir capacidad para atender el compromiso de recogida/entrega.",
+  campTitle:"Campaña comercial en tienda física",
   campBig:function(r){return fmtNum(r.storePurchases)+" compras/semana";},
-  campBody:function(r){return "Escaparate, cartelería clara de precio y promoción, tallas completas y probadores y cajas sin cola larga: <b>cajas tradicionales y autoservicio supervisado</b>. Si la campaña llena la tienda pero rompe la recogida de pedidos, no está funcionando: se reparte personal antes del pico, no después.";},
-  calTitle:"Descuentos del año, planificados",
-  calItems:[["Post Navidad","Devoluciones y cambios separados de la venta nueva; objetivo y equipo propios."],
-            ["Rebajas","Invierno y verano: precio claro, tallas que se acaban y colas; preparar antes de abrir."],
-            ["Vuelta a clases","Agosto-septiembre: campaña en tienda y redes solo si hay producto y capacidad."],
-            ["Black Friday / Navidad","Pico de pedidos: campaña por horas, hora prometida honesta y refuerzo antes del pico."]],
-  yearTitle:"El año completo: cada momento se prepara distinto",
-  yearSub:"Toca un momento y todo el panel se recalcula con ese ejemplo. El objetivo de cada día cambia con el momento: no es lo mismo un martes de rebajas que un sábado de Black Friday.",
+  campBody:function(r){return "Escaparate, señalización clara de precios y promociones, disponibilidad de tallas y tiempos de espera controlados en probadores y cajas: <b>cajas tradicionales y autoservicio supervisado</b>. Una campaña que incrementa el tráfico y deteriora la recogida de pedidos requiere redistribución de personal previa al pico operativo.";},
+  calTitle:"Calendario comercial anual de descuentos",
+  calItems:[["Periodo posterior a Navidad","Devoluciones y cambios separados de la venta nueva, con objetivo y dotación propios."],
+            ["Rebajas","Invierno y verano: precios claros, gestión de tallas con disponibilidad limitada y control de esperas; preparación previa a la apertura."],
+            ["Regreso a clases","Agosto y septiembre: campaña en tienda y redes sociales condicionada a disponibilidad de producto y capacidad operativa."],
+            ["Black Friday / Navidad","Pico de pedidos: campaña distribuida por franjas, compromiso de recogida/entrega realista y refuerzo previo al pico."]],
+  yearTitle:"Calendario anual: preparación por periodo comercial",
+  yearSub:"La selección de un periodo recalcula el panel con el escenario correspondiente. Los objetivos diarios varían según el periodo: un martes de rebajas y un sábado de Black Friday requieren criterios distintos.",
   yearItems:[
-    ["Enero","Post Navidad","Devoluciones y cambios separados de la venta nueva.","postxmas","Objetivo por día: proteger recogida y cambios; sábado, venta nueva sin tapar devoluciones."],
-    ["Febrero","Final de rebajas de invierno","Queda lo último: precio claro y tallas que se acaban.","discount","Objetivo por día: entre semana limpiar bien; fin de semana, colas cortas en cajas."],
-    ["Marzo","Cambio de estación: primavera","Entra lo nuevo y sale lo de invierno; escaparate y tallas completas.","season","Objetivo por día: probar qué se vende antes de empujar redes; sábado manda la tienda."],
-    ["Abril","Entretiempo y Semana Santa","El clima manda: si hace frío vuelve lo de invierno, si calienta, lo ligero.","season","Objetivo por día: revisar el tiempo cada mañana y mover producto y equipo ese mismo día."],
-    ["Mayo","Primavera plena","Venta más estable: buen momento para conteos y dejar el producto bien contado.","balanced","Objetivo por día: cumplir sin prisa y dejar precisión alta para el verano."],
-    ["Junio","Antes de rebajas de verano","Se prepara precio, tallas y equipo antes de que empiece la rebaja.","season","Objetivo por día: dejar todo listo entre semana; el fin de semana ya vende."],
-    ["Julio","Rebajas de verano","Precio claro, colas y tallas que vuelan: personal antes de abrir.","discount","Objetivo por día: sábado pico de tienda; pedidos por internet repartidos por horas valle."],
-    ["Agosto","Vuelta a clases: preparación","Familias preparando el curso y equipo de vacaciones: planificar turnos con tiempo.","school","Objetivo por día: recogida rápida entre semana; no prometer lo que no hay."],
-    ["Septiembre","Vuelta a clases y otoño","Pico de vuelta a la rutina y cambio de estación a la vez.","school","Objetivo por día: lunes a viernes manda la recogida; sábado, tienda llena sin romperla."],
-    ["Octubre","Cambio de estación: otoño-invierno","Entra lo de frío; entretiempo hasta que el clima se decide.","season","Objetivo por día: mover escaparate según el tiempo real, no según el calendario."],
-    ["Noviembre","Black Friday","Pico de pedidos en pocos días: campaña por horas y hora prometida honesta.","blackfriday","Objetivo por día: cada día tiene su techo de pedidos; si se llega, se frena la campaña."],
-    ["Diciembre","Navidad","Tienda llena y pedidos con fecha límite: nadie quiere llegar tarde.","xmas","Objetivo por día: últimos días, recoger en tienda antes que enviar; hora prometida realista."]
+    ["Enero","Periodo posterior a Navidad","Devoluciones y cambios separados de la venta nueva.","postxmas","Objetivo diario: proteger recogida y cambios; el sábado, priorizar venta nueva sin desplazar la gestión de devoluciones."],
+    ["Febrero","Cierre de rebajas de invierno","Liquidación de existencias residuales, con precios claros y disponibilidad de tallas limitada.","discount","Objetivo diario: liquidación ordenada entre semana y tiempos de espera controlados en caja durante el fin de semana."],
+    ["Marzo","Cambio de temporada: primavera","Incorporación de la nueva colección y retirada de la de invierno; escaparate y disponibilidad de tallas completas.","season","Objetivo diario: validar la respuesta comercial antes de incrementar la inversión en redes sociales; el sábado prioriza la tienda."],
+    ["Abril","Temporada intermedia y Semana Santa","La demanda depende de las condiciones meteorológicas: el frío reactiva la colección de invierno y las temperaturas altas, las prendas ligeras.","season","Objetivo diario: revisar la previsión meteorológica cada mañana y ajustar producto y dotación en la misma jornada."],
+    ["Mayo","Primavera consolidada","Venta más estable y periodo adecuado para conteos y mejora de la precisión del inventario.","balanced","Objetivo diario: cumplir el compromiso de recogida/entrega y elevar la precisión del inventario antes del verano."],
+    ["Junio","Preparación de rebajas de verano","Precios, tallas y dotación definidos antes del inicio del periodo de rebajas.","season","Objetivo diario: completar la preparación entre semana, antes del incremento comercial del fin de semana."],
+    ["Julio","Rebajas de verano","Precios claros, esperas en caja y rotación acelerada de tallas; dotación reforzada antes de la apertura.","discount","Objetivo diario: pico de tienda el sábado y distribución de pedidos del canal digital hacia franjas de menor demanda."],
+    ["Agosto","Regreso a clases: preparación","Demanda familiar previa al curso y vacaciones del equipo; planificación anticipada de turnos.","school","Objetivo diario: recogida eficiente entre semana y compromisos limitados a la disponibilidad confirmada."],
+    ["Septiembre","Regreso a clases y otoño","Coincidencia del pico de regreso a la rutina con el cambio de temporada.","school","Objetivo diario: prioridad a la recogida de lunes a viernes y protección de la operación en tienda el sábado."],
+    ["Octubre","Cambio de temporada: otoño-invierno","Incorporación progresiva de la colección de frío, sujeta a la evolución meteorológica.","season","Objetivo diario: ajustar escaparate y surtido según la demanda real, no exclusivamente según el calendario."],
+    ["Noviembre","Black Friday","Concentración de pedidos en pocos días: campaña distribuida por franjas y compromiso de recogida/entrega realista.","blackfriday","Objetivo diario: límite de pedidos por capacidad; al alcanzarlo, reducir la intensidad de la campaña."],
+    ["Diciembre","Campaña de Navidad","Alta afluencia en tienda y pedidos con fecha límite de entrega.","xmas","Objetivo diario: en los últimos días, priorizar recogida en tienda frente a envío, con compromiso de recogida/entrega realista."]
   ],
-  plannedTitle:"Lo planificado: se prepara antes",
-  plannedBody:"Rebajas, vuelta a clases, Black Friday, Navidad y cambios de estación <b>se saben con meses</b>: producto, precio, escaparate, campaña en redes y equipo se dejan listos <b>antes</b> del pico, con objetivo propio por día. Si hay que improvisar en un momento planificado, algo se preparó tarde.",
-  unplannedTitle:"Lo no planificado: se responde el mismo día",
-  unplannedBody:"Clima que cambia de golpe, una campaña que se hace viral, una avería, bajas en el equipo, un proveedor que llega tarde o un evento en la zona. Respuesta: <b>semáforo y acción inmediata</b> — frenar o repartir la campaña, mover equipo a recogida, alargar la hora prometida con honestidad y revisar al cierre. Lo no planificado no cambia el objetivo del mes; cambia el plan del día.",
-  yearNote:"Regla del año: lo planificado se prepara con tiempo y lo no planificado se absorbe el mismo día sin romper la hora prometida ni quemar al equipo. Los objetivos por día de arriba ya cambian con el momento que toques.",
+  plannedTitle:"Actividad planificada: preparación anticipada",
+  plannedBody:"Rebajas, regreso a clases, Black Friday, Navidad y cambios de temporada <b>se conocen con meses de antelación</b>: producto, precio, escaparate, campaña en redes sociales y dotación se definen <b>antes</b> del pico, con objetivos diarios específicos. La improvisación en un periodo planificado indica una preparación insuficiente.",
+  unplannedTitle:"Actividad no planificada: respuesta en la jornada",
+  unplannedBody:"Cambios meteorológicos, difusión extraordinaria de una campaña, incidencias técnicas, ausencias del equipo, retrasos de proveedores o eventos en la zona. Respuesta: <b>indicador de estado y acción inmediata</b>: reducir o redistribuir la campaña, reasignar personal a recogida, ampliar el compromiso de recogida/entrega de forma transparente y revisar el resultado al cierre. La actividad no planificada modifica el plan diario, no el objetivo mensual.",
+  yearNote:"Criterio anual: la actividad planificada se prepara con antelación y la no planificada se gestiona en la jornada, protegiendo el compromiso de recogida/entrega y la capacidad del equipo. Los objetivos diarios se actualizan según el periodo seleccionado.",
   goalTitle:"Objetivos por día",
-  goalBody:"Cada día tiene su objetivo de pedidos y de parte de venta por internet. El sábado no se juzga como un martes; toca un día abajo para ver su carga.",
+  goalBody:"Cada día dispone de objetivos propios de pedidos y participación del canal digital. Los criterios del sábado difieren de los de un día laborable; la selección de un día en la distribución semanal muestra su carga operativa.",
   goalOrders:"pedidos objetivo",
-  planTitle:"Inventario anual, horas y control del mes",
-  planSub:"Producto en tienda (stock), equipo por franja y revisión mensual, con la venta y la recogida protegidas. Toca un mes y todo el panel se recalcula con ese momento del año.",
-  planKpiStock:"Producto en tienda",planKpiStockSub:function(p){return fmtDec(p.cover)+" semanas de producto al ritmo previsto";},
-  planKpiOnline:"Visible en internet",planKpiOnlineSub:function(units){return fmtNum(units)+" uds. apartadas hoy para pedidos de recogida y envío desde tienda";},
-  planKpiHours:"Horas planificadas del mes",planKpiHoursSub:function(pct){return fmtPct(pct)+" de la plantilla del mes";},
-  planKpiProtected:"Horas protegidas: venta y recogida",planKpiProtectedSub:function(inv){return "Inventario contado: "+fmtNum(inv)+" h en el mes, solo en horas valle";},
-  planFocus:function(y,p){return "<b>"+y[0]+" · "+y[1]+".</b> "+y[2]+" Se entra en el mes con <b>"+fmtNum(p.units)+" uds.</b> en tienda ("+fmtDec(p.cover)+" semanas), conteo de <b>"+fmtNum(p.countRefs)+" referencias/semana</b> y <b>"+fmtNum(p.invHours)+" h/semana</b> de inventario contado. "+y[4];},
-  planYearTitle:"El inventario, mes a mes",
-  planYearSub:"Cuánto producto entra en cada mes, cuánto se cuenta y qué regla protege la venta y la recogida. Las semanas de producto dicen cuánto duraría lo que hay si no llegara nada más.",
-  planYearHead:["Mes","Momento","Producto en tienda","Semanas de producto","Conteo / semana","Inventario / semana","Regla que protege venta y recogida"],
-  planUnits:"uds.",planRefs:"referencias",
-  planRules:["Cambios y devoluciones separados de la venta nueva; conteo fuerte tras la campaña.",
-    "Limpiar lo último sin tapar las tallas que aún venden.",
-    "La entrada nueva se trabaja antes de abrir; escaparate completo el sábado.",
-    "Mover producto según el tiempo real, revisado cada mañana.",
-    "Dejar el producto muy bien contado antes del verano.",
-    "Precio, tallas y equipo listos antes de que empiece la rebaja.",
-    "Nada de conteos en el pico; reponer antes de abrir.",
-    "Vuelta a clases preparada con los turnos de vacaciones ya cerrados.",
-    "Recogida rápida entre semana; tienda protegida el sábado.",
-    "La entrada de frío llega por oleadas, no de golpe.",
-    "Conteo fuerte antes de Black Friday; en el pico, solo vender y entregar.",
-    "Inventario mínimo: vender, recoger y cumplir la hora prometida."],
-  planHoursTitle:"Las horas del día, franja a franja",
-  planHoursSub:function(day){return "Personas en cada franja el "+day+" de la semana simulada, con las horas-persona de cada franja. Toca otro día en «La semana por día» y este reparto se mueve con él.";},
-  planHoursHead:["Franja","Venta y probadores","Cajas tradicionales y autoservicio supervisado","Recogida y preparar pedidos","Inventario, recepción y reposición","Total franja"],
-  planBands:["Antes de abrir","Mañana","Pico de recogida","Valle de tarde","Pico de tienda y recogida","Cierre y reposición"],
-  planHoursTotal:"Total del día",
-  planHoursNote:function(dayH,monthH,invMonth){return "El día suma <b>"+fmtNum(dayH)+" h-persona</b> y el mes, <b>"+fmtNum(monthH)+" h</b> planificadas. Las <b>"+fmtNum(invMonth)+" h</b> de inventario contado del mes ya están dentro de recepción y reposición: no se añaden encima. <b>Mínimos que no se tocan:</b> recogida con al menos 2 personas en el pico, cajas tradicionales abiertas, autoservicio siempre supervisado y nadie contando inventario entre 12:00–14:00 ni 17:00–20:00. Si la hora prometida se pone en riesgo, las horas de inventario se mueven a recogida ese mismo día.";},
-  planControlTitle:"Control del mes: semáforo y corrección",
-  planControlSub:"Lo que se revisa cada mes, con el objetivo, cómo va la semana simulada ahora y qué se corrige si se desvía. Mueve los ajustes de arriba y el semáforo responde.",
-  planControlHead:["Qué se revisa","Objetivo","Ahora (simulado)","Semáforo","Corrección si se desvía"],
-  planInd:{accuracy:"Saber bien qué productos quedan",cancel:"Pedidos cancelados porque el producto no estaba",
-    promise:"Pedidos listos a la hora prometida",wait:"Espera en recogida en el pico",
-    cover:"Semanas de producto en tienda",hours:"Horas pedidas frente a plantilla",
-    aged:"Producto parado más de 8 semanas"},
-  planFix:{accuracy:"Conteo diario de las referencias que más se venden por internet y bloqueo de la última unidad dudosa.",
-    cancel:"Dejar de prometer producto dudoso: mejor una hora honesta que una cancelación.",
-    promise:"Mover horas de inventario a recogida y repartir la campaña fuera del pico.",
-    wait:"Reforzar el mostrador de recogida antes del pico, no cuando ya hay cola.",
-    cover:"Si falta, reponer antes del pico y limitar el envío desde tienda a producto confirmado; si sobra, frenar entradas y limpiar lo parado.",
-    hours:"Refuerzo temporal o derivar pedidos al almacén antes de quemar al equipo.",
-    aged:"Precio claro para limpiar, vuelta al almacén o salida en el siguiente momento planificado."},
-  planStatus:{ok:"Bien",warn:"Vigilar",bad:"Corregir ya"},
-  planCadence:[["Cada mañana","Hora prometida, pedidos apartados y producto dudoso antes de abrir."],
-    ["Cada lunes","Conteo de lo que más se vende, horas de la semana y semanas de producto."],
-    ["Mitad de mes","Si la venta va distinta a lo previsto, se ajustan entradas y horas sin esperar al cierre."],
-    ["Cierre del mes","Precisión, cancelaciones, horas usadas y qué se aprende para el mes siguiente."]],
-  planNote:"Cifras sintéticas de la tienda demo (64 personas): sirven para practicar la planificación, no son datos de ninguna empresa. Tienda e internet comparten el mismo producto: lo que se aparta para un pedido deja de estar disponible en sala, y por eso el conteo y los mínimos de recogida se planifican juntos.",
-  footLeft:"Executive Retail Operations Dashboards · Tienda e internet, juntos",footRight:"Datos sintéticos · ES/EN · Claro/oscuro"
+  planTitle:"Plan anual de inventario, dotación horaria y control mensual",
+  planSub:"Inventario en tienda, dotación por franja horaria y revisión mensual, con protección de la venta y la recogida. La selección de un mes recalcula el panel para ese periodo del año.",
+  planKpiStock:"Inventario en tienda",planKpiStockSub:function(p){return fmtDec(p.cover)+" semanas de cobertura al ritmo previsto";},
+  planKpiOnline:"Referencias visibles en el canal digital",planKpiOnlineSub:function(units){return fmtNum(units)+" unidades reservadas en la jornada para recogida y envío desde tienda";},
+  planKpiHours:"Horas planificadas del mes",planKpiHoursSub:function(pct){return fmtPct(pct)+" de la plantilla mensual";},
+  planKpiProtected:"Horas protegidas: venta y recogida",planKpiProtectedSub:function(inv){return "Conteo de inventario: "+fmtNum(inv)+" h en el mes, exclusivamente en franjas de menor demanda";},
+  planFocus:function(y,p){return "<b>"+y[0]+" · "+y[1]+".</b> "+y[2]+" El mes se inicia con <b>"+fmtNum(p.units)+" unidades</b> en tienda ("+fmtDec(p.cover)+" semanas de cobertura), conteo de <b>"+fmtNum(p.countRefs)+" referencias/semana</b> y <b>"+fmtNum(p.invHours)+" h/semana</b> de conteo de inventario. "+y[4];},
+  planYearTitle:"Inventario por mes",
+  planYearSub:"Inventario inicial, volumen de conteo y regla de protección de venta y recogida en cada mes. Las semanas de cobertura indican el periodo durante el cual el inventario disponible atendería la demanda prevista sin nuevas entradas.",
+  planYearHead:["Mes","Periodo","Inventario en tienda","Semanas de cobertura","Conteo / semana","Conteo de inventario / semana","Regla de protección de venta y recogida"],
+  planUnits:"unidades",planRefs:"referencias",
+  planRules:["Cambios y devoluciones separados de la venta nueva; conteo reforzado tras la campaña.",
+    "Liquidar existencias residuales sin reducir la visibilidad de las tallas con venta activa.",
+    "Trabajar la nueva entrada antes de la apertura; escaparate completo el sábado.",
+    "Ajustar el surtido según las condiciones meteorológicas reales, revisadas cada mañana.",
+    "Elevar la precisión del inventario antes del verano.",
+    "Precios, tallas y dotación definidos antes del inicio de las rebajas.",
+    "Sin conteos durante el pico operativo; reposición previa a la apertura.",
+    "Regreso a clases preparado con los turnos de vacaciones definidos.",
+    "Recogida eficiente entre semana y protección de la tienda el sábado.",
+    "Entrada progresiva de la colección de frío, por fases.",
+    "Conteo reforzado antes de Black Friday; durante el pico, prioridad exclusiva a venta y entrega.",
+    "Conteo de inventario reducido al mínimo: prioridad a venta, recogida y cumplimiento del compromiso de recogida/entrega."],
+  planHoursTitle:"Dotación horaria por franja",
+  planHoursSub:function(day){return "Personas asignadas por franja el "+day+" de la semana simulada, con las horas-persona correspondientes. La selección de otro día en «Distribución semanal por día» actualiza la asignación.";},
+  planHoursHead:["Franja","Venta y probadores","Cajas tradicionales y autoservicio supervisado","Recogida y preparación de pedidos","Inventario, recepción y reposición","Total de la franja"],
+  planBands:["Previa a la apertura","Mañana","Pico de recogida","Valle de tarde","Pico de tienda y recogida","Cierre y reposición"],
+  planHoursTotal:"Total diario",
+  planHoursNote:function(dayH,monthH,invMonth){return "La jornada suma <b>"+fmtNum(dayH)+" horas-persona</b> y el mes, <b>"+fmtNum(monthH)+" h</b> planificadas. Las <b>"+fmtNum(invMonth)+" h</b> mensuales de conteo de inventario están incluidas en recepción y reposición, sin adición adicional. <b>Dotaciones mínimas protegidas:</b> al menos 2 personas en recogida durante el pico, cajas tradicionales abiertas, autoservicio supervisado de forma permanente y ausencia de conteos entre las 12:00–14:00 y las 17:00–20:00. Ante riesgo para el compromiso de recogida/entrega, las horas de conteo se reasignan a recogida en la misma jornada.";},
+  planControlTitle:"Control mensual: indicador de estado y corrección",
+  planControlSub:"Indicadores revisados mensualmente, con objetivo, situación en la semana simulada y corrección ante desviaciones. Los ajustes de variables actualizan el indicador de estado.",
+  planControlHead:["Indicador","Objetivo","Situación simulada","Estado","Corrección ante desviación"],
+  planInd:{accuracy:"Precisión del inventario disponible",cancel:"Pedidos cancelados por indisponibilidad de producto",
+    promise:"Cumplimiento del compromiso de recogida/entrega",wait:"Tiempo de espera en recogida durante el pico",
+    cover:"Semanas de cobertura del inventario en tienda",hours:"Horas requeridas frente a plantilla",
+    aged:"Inventario con antigüedad superior a 8 semanas"},
+  planFix:{accuracy:"Conteo diario de las referencias de mayor venta en el canal digital y bloqueo de la última unidad con disponibilidad no confirmada.",
+    cancel:"Limitar los compromisos a disponibilidad confirmada, con plazos realistas de recogida/entrega.",
+    promise:"Reasignar horas de conteo a recogida y redistribuir la campaña fuera del pico operativo.",
+    wait:"Reforzar el mostrador de recogida antes del pico operativo.",
+    cover:"Ante cobertura insuficiente, reponer antes del pico y limitar el envío desde tienda a disponibilidad confirmada; ante exceso, reducir entradas y liquidar inventario antiguo.",
+    hours:"Incorporar refuerzo temporal o derivar pedidos al almacén antes de superar la capacidad del equipo.",
+    aged:"Aplicar precios de liquidación, devolver al almacén o programar la salida en el siguiente periodo comercial planificado."},
+  planStatus:{ok:"Conforme",warn:"En observación",bad:"Requiere corrección"},
+  planCadence:[["Revisión diaria","Cumplimiento del compromiso de recogida/entrega, pedidos reservados y disponibilidad no confirmada, antes de la apertura."],
+    ["Revisión semanal (lunes)","Conteo de referencias de mayor venta, horas de la semana y semanas de cobertura."],
+    ["Revisión de mitad de mes","Ajuste de entradas y horas ante desviaciones de venta, sin esperar al cierre mensual."],
+    ["Cierre mensual","Precisión del inventario, cancelaciones, horas empleadas y aprendizajes para el mes siguiente."]],
+  planNote:"Cifras sintéticas de la tienda de referencia (64 personas), destinadas a la evaluación de decisiones de planificación; no corresponden a ninguna empresa. Tienda y canal digital comparten inventario: las unidades reservadas para pedidos dejan de estar disponibles en sala, por lo que el conteo y las dotaciones mínimas de recogida se planifican de forma conjunta.",
+  footLeft:"Executive Retail Operations Dashboards · Operación integrada tienda y canal digital",footRight:"Datos sintéticos · ES/EN · Claro/oscuro"
 },
 en:{
-  title:"Store and online, together",docTitle:"Store and online, together",
-  meta:"Executive Retail series · 5 · Synthetic data (demo)",
-  subtitle:"What to change this week to sell more online without hurting the store, making people wait, or overloading the team. Large store, 64 people, all the work counted.",
-  light:"Light",dark:"Dark",
-  anchor:"<b>Real context behind this simulator:</b> at IKEA, Randy's work joining store and online accompanied <b>+68% online sales</b> and <b>+46% money left</b>. This simulator uses synthetic data from a demo store; it does not reproduce that store or promise that result.",
-  modeLabel:"Week type",modeHint:"Each week type is judged differently: in sales people pay less, less money is left, and waits are longer.",
-  modes:{normal:"Normal",weekend:"Weekend peak",discount:"Sale"},
-  presetLabel:"Examples",presetHint:"One tap and everything recalculates: sales, money left, workload and promised time.",
-  presets:{base:"Base",stress:"Stress +68% orders",balanced:"Calm and well done",discount:"Sale week",accuracy:"We do not know what is left",postxmas:"After Christmas",season:"Season change",school:"Back to school",blackfriday:"Black Friday",xmas:"Christmas"},
-  changeLabel:"What you can change",
-  changes:{growth:"More online orders",cc:"Buy online, pick up in store",sfs:"Send home from the store",accuracy:"Knowing exactly what is left",staff:"People per day preparing orders",returns:"Returns of online purchases"},
+  title:"Integrated store and digital channel operations",docTitle:"Integrated store and digital channel operations",
+  meta:"Executive Retail series · 5 · Synthetic data",
+  subtitle:"Weekly decision: grow the digital channel without compromising store operations, collection or team capacity. Large format, 64 people, all tasks included.",
+  light:"Light",dark:"Dark",priorityTitle:"Priority action",
+  advTitle:"Advanced controls",advSub:"Reference scenarios and decision variables. Each adjustment recalculates the decision, indicators and priority action.",
+  anchor:"<b>IKEA reference (Randy):</b> store and digital channel integration associated with <b>+68% digital channel sales</b> and <b>+46% contribution margin</b>. Synthetic data; it neither reproduces that operation nor constitutes a forecast.",
+  modeLabel:"Week type",modeHint:"Assessment criteria vary by week type: during sale periods, average transaction value and contribution margin decline and waiting times increase.",
+  modes:{normal:"Standard week",weekend:"Weekend peak",discount:"Sale period"},
+  presetLabel:"Reference scenarios",presetHint:"Selecting a scenario recalculates net sales, contribution margin, operational workload and pickup/delivery commitment compliance.",
+  presets:{base:"Base scenario",stress:"Stress scenario: +68% orders",balanced:"Balanced operations",discount:"Sale period",accuracy:"Reduced inventory accuracy",postxmas:"Post-Christmas period",season:"Season change",school:"Back to school",blackfriday:"Black Friday",xmas:"Christmas campaign"},
+  changeLabel:"Decision variables",
+  changes:{growth:"Change in digital channel orders",cc:"Orders collected in store",sfs:"Orders shipped from store",accuracy:"Available inventory accuracy",staff:"People per day preparing orders",returns:"Digital channel return rate"},
   changeUnits:{growth:"%",cc:"% orders",sfs:"% orders",accuracy:"%",staff:"people",returns:"% orders"},
-  kpiShare:"Share of sales online",kpiMargin:"Money left after preparing and delivering",kpiPromise:"Orders ready at the promised time",kpiLoad:"Work of preparing and handing over orders",
-  shareSub:function(r){return "Target "+r.mode.targetShare+"% · net of returns";},
-  marginSub:function(r){return "Floor "+fmtPct(r.mode.marginFloor)+" · "+fmtEUR(r.contribution)+"/week";},
-  promiseSub:function(r){return "Target "+r.mode.promiseTarget+"% · pickup wait "+fmtDec(r.wait)+" min (max "+r.mode.waitTarget+")";},
-  loadSub:function(r){return fmtNum(r.omniHours)+" h/week · needs "+fmtDec(r.needed)+" people/day at 85%";},
-  verdictGreen:function(r){return "Grow online without breaking the store: share <span class='hl'>"+fmtPct(r.share)+"</span>, money left <span class='hl'>"+fmtPct(r.marginPct)+"</span>, promised time <span class='hl'>"+fmtPct(r.promise)+"</span>.";},
-  verdictAmber:function(r){return "Sales hold, but the promised time is at risk: <span class='bad'>"+fmtPct(r.promise)+" kept</span> and a "+fmtDec(r.wait)+" min wait with the store and online team at "+fmtPct(r.util*100)+".";},
-  verdictRed:function(r){return "Not like this: promised time <span class='bad'>"+fmtPct(r.promise)+"</span>, "+fmtDec(r.wait)+" min wait, load at "+fmtPct(r.util*100)+". Capacity and accuracy first; more orders after.";},
-  verdictSub:function(r,act){return "Decision now: "+act+" Check promised time, wait and cancellations first thing tomorrow ("+fmtNum(r.cancelled)+" orders/week lost to stock that was not there).";},
-  mixTitle:"Where net sales come from",mixSub:"Simulated week, net of returns. Pickup brings an extra in-store purchase with it.",
-  mix:{store:"Store",cc:"Store pickup",sfs:"Send home from the store",wh:"Ship from warehouse",attach:"Extra purchase at pickup"},
+  kpiShare:"Digital channel share of net sales",kpiMargin:"Contribution margin after order preparation and fulfilment",kpiPromise:"Pickup/delivery commitment compliance",kpiLoad:"Order preparation and fulfilment capacity utilisation",
+  shareSub:function(r){return "Target "+r.mode.targetShare+"% · net sales after returns";},
+  marginSub:function(r){return "Minimum threshold "+fmtPct(r.mode.marginFloor)+" · "+fmtEUR(r.contribution)+"/week";},
+  promiseSub:function(r){return "Target "+r.mode.promiseTarget+"% · pickup wait "+fmtDec(r.wait)+" min (maximum "+r.mode.waitTarget+")";},
+  loadSub:function(r){return fmtNum(r.omniHours)+" h/week · required staffing "+fmtDec(r.needed)+" people/day at 85% utilisation";},
+  verdictGreen:function(r){return "Digital channel growth with store operations protected: share <span class='hl'>"+fmtPct(r.share)+"</span>, contribution margin <span class='hl'>"+fmtPct(r.marginPct)+"</span> and pickup/delivery commitment compliance <span class='hl'>"+fmtPct(r.promise)+"</span>.";},
+  verdictAmber:function(r){return "Sales are maintained, with risk to the pickup/delivery commitment: compliance of <span class='bad'>"+fmtPct(r.promise)+"</span>, a "+fmtDec(r.wait)+" min wait and integrated team utilisation of "+fmtPct(r.util*100)+".";},
+  verdictRed:function(r){return "Scenario not viable under current conditions: pickup/delivery commitment compliance of <span class='bad'>"+fmtPct(r.promise)+"</span>, a "+fmtDec(r.wait)+" min wait and utilisation of "+fmtPct(r.util*100)+". Capacity and inventory accuracy require reinforcement before order volume increases.";},
+  verdictSub:function(r){return "Review at the start of the next trading day: pickup/delivery commitment compliance, waiting time and cancellations ("+fmtNum(r.cancelled)+" orders/week due to product unavailability).";},
+  mixTitle:"Net sales composition",mixSub:"Simulated week, after returns. Store collection generates additional in-store purchases.",
+  mix:{store:"Store sales",cc:"Store collection",sfs:"Ship from store",wh:"Ship from warehouse",attach:"Additional purchase associated with collection"},
   mixOrders:"orders",mixPurchases:"purchases",
-  mixTotal:"Net sales, week",
-  mixNote:function(r){return "Net online <b>"+fmtEUR(r.onlineNet)+"</b> ("+fmtPct(r.share)+") · returns <b>"+fmtEUR(r.returnsValue)+"</b> already deducted · "+fmtNum(r.cancelled)+" orders cancelled through stock accuracy.";},
-  actTitle:"What to do, in order",actSub:"Cause, action and expected result per week. Protecting the promised time first; money after.",
+  mixTotal:"Weekly net sales",
+  mixNote:function(r){return "Digital channel net sales <b>"+fmtEUR(r.onlineNet)+"</b> ("+fmtPct(r.share)+") · returns of <b>"+fmtEUR(r.returnsValue)+"</b> deducted · "+fmtNum(r.cancelled)+" orders cancelled due to product unavailability.";},
+  actTitle:"Prioritised action plan",actSub:"Cause, action and expected weekly result. Protecting pickup/delivery commitment compliance is the first priority; contribution margin is the second.",
   colCause:"Cause",colAction:"Action",colResult:"Expected result",
-  actCheck:function(r){return "<b>Check:</b> promised time and wait at tomorrow's peak, cancellations at close. If the promised time is not back to ≥"+r.mode.promiseTarget+"%, do not add orders: add capacity or accuracy.";},
+  actCheck:function(r){return "<b>Verification:</b> pickup/delivery commitment compliance and waiting time during the next trading day peak, and cancellations at close. While compliance remains below "+r.mode.promiseTarget+"%, capacity and inventory accuracy take priority over additional order volume.";},
   actions:{
-    staff:{cause:function(r){return "Order-preparation load at "+fmtPct(r.util*100)+" ("+fmtNum(r.omniHours)+" h vs "+fmtNum(r.capacity)+" h capacity).";},
-      action:function(r){return "Move to "+fmtDec(r.needed)+" people/day on store and online, reinforcing order preparation 10:00–14:00 and the pickup desk at peak.";},
-      result:function(r,v){return "Promised time <b>"+fmtPct(r.promise)+" → "+fmtPct(v.promise)+"</b>, wait "+fmtDec(r.wait)+" → "+fmtDec(v.wait)+" min. Cost "+fmtEUR(Math.abs(v.contribution-r.contribution))+"/week.";}},
-    accuracy:{cause:function(r){return "Accuracy "+fmtPct(state.accuracy)+": "+fmtNum(r.cancelled)+" cancelled orders/week.";},
-      action:function(){return "Daily cycle count of the online top 100 and block sale of the doubtful last unit.";},
-      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/week</b> and promised time "+fmtPct(r.promise)+" → "+fmtPct(v.promise)+".";}},
-    cc:{cause:function(){return "Part of orders ships from the warehouse without bringing the customer into store.";},
-      action:function(){return "Push store pickup +10 pp: a clear 2-hour promised time on lines with confirmed stock.";},
-      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/week</b> from extra purchases and lower shipping cost.";}},
-    returns:{cause:function(r){return "Returns at "+fmtPct(state.returns+r.mode.returnAdj)+": "+fmtEUR(r.returnsValue)+"/week of sales coming back.";},
-      action:function(){return "Size guides and real photos on the most-returned lines; in-store exchanges guided to a traditional till or supervised self-checkout.";},
-      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/week</b> if returns fall 3 pp, plus a shorter pickup queue.";}},
-    sfs:{cause:function(){return "Preparing orders has headroom and the store holds stock the warehouse does not.";},
-      action:function(){return "Raise ship-from-store +10 pp, only on lines with confirmed accuracy.";},
-      result:function(r,v){return "<b>"+(v.contribution>=r.contribution?"+":"")+fmtEUR(v.contribution-r.contribution)+"/week</b> and fewer online stock-outs.";}}
+    staff:{cause:function(r){return "Integrated capacity utilisation of "+fmtPct(r.util*100)+" ("+fmtNum(r.omniHours)+" h required against "+fmtNum(r.capacity)+" h available).";},
+      action:function(r){return "Adjust staffing to "+fmtDec(r.needed)+" people/day in integrated operations, reinforcing order preparation between 10:00 and 14:00 and the collection desk at peak.";},
+      result:function(r,v){return "Pickup/delivery commitment compliance <b>"+fmtPct(r.promise)+" → "+fmtPct(v.promise)+"</b>; waiting time "+fmtDec(r.wait)+" → "+fmtDec(v.wait)+" min. Contribution margin variation: "+fmtEUR(Math.abs(v.contribution-r.contribution))+"/week.";}},
+    accuracy:{cause:function(r){return "Available inventory accuracy of "+fmtPct(state.accuracy)+", with "+fmtNum(r.cancelled)+" cancelled orders per week.";},
+      action:function(){return "Conduct a daily cycle count of the 100 highest-selling digital channel lines and block sale of the final unit where availability is unconfirmed.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/week</b> in contribution margin and pickup/delivery commitment compliance of "+fmtPct(r.promise)+" → "+fmtPct(v.promise)+".";}},
+    cc:{cause:function(){return "A proportion of orders is fulfilled from the warehouse, without a customer visit to the store.";},
+      action:function(){return "Increase store collection by 10 percentage points, with a 2-hour collection commitment for lines with confirmed availability.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/week</b>, from associated additional purchases and lower shipping costs.";}},
+    returns:{cause:function(r){return "Return rate of "+fmtPct(state.returns+r.mode.returnAdj)+", equivalent to "+fmtEUR(r.returnsValue)+"/week in reversed sales.";},
+      action:function(){return "Strengthen size and measurement guides and product imagery for the highest-return lines; process exchanges at a traditional till or supervised self-checkout.";},
+      result:function(r,v){return "<b>+"+fmtEUR(v.contribution-r.contribution)+"/week</b> from a 3-percentage-point reduction, with lower pressure on the collection desk.";}},
+    sfs:{cause:function(){return "Order preparation capacity is available, together with store stock unavailable in the warehouse.";},
+      action:function(){return "Increase ship-from-store by 10 percentage points, exclusively for lines with confirmed inventory accuracy.";},
+      result:function(r,v){return "<b>"+(v.contribution>=r.contribution?"+":"")+fmtEUR(v.contribution-r.contribution)+"/week</b> and reduced digital channel unavailability.";}}
   },
-  weekTitle:"The week by day",weekSub:"Each day has its own target and load: Saturday is not judged like Tuesday. Tap a day.",
-  days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],hoursShort:"order-prep h",
+  weekTitle:"Weekly distribution by day",weekSub:"Each day has its own target and operational workload; Saturday criteria differ from weekday criteria. Selecting a day displays its detail.",
+  days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],hoursShort:"order preparation h",
   dayFocus:function(r,d,orders,hours,cap,shareT){
-    var verdict=hours>cap?"<b>Over capacity:</b> reinforce order preparation before opening or route orders to the warehouse."
-      :hours>cap*0.85?"<b>Tight:</b> pick early and reinforce pickup at peak."
-      :"<b>Headroom:</b> use the slack for cycle counts and replenishment.";
-    return "<b>"+d+":</b> ~"+fmtNum(orders)+" online orders, "+fmtDec(hours)+" h of store and online work vs "+fmtDec(cap)+" h capacity. Online-share target for the day: "+shareT+"%. "+verdict;},
-  workTitle:"Total team workload (64 people)",workSub:"Every task counts, not only selling. Hours per week vs roster available.",
+    var verdict=hours>cap?"<b>Capacity exceeded:</b> reinforce order preparation before opening or route orders to the warehouse."
+      :hours>cap*0.85?"<b>Capacity constrained:</b> advance order preparation to the start of the trading day and reinforce collection at peak."
+      :"<b>Capacity available:</b> allocate capacity margin to cycle counts and replenishment.";
+    return "<b>"+d+":</b> approximately "+fmtNum(orders)+" digital channel orders and "+fmtDec(hours)+" h of integrated operations, against "+fmtDec(cap)+" h of capacity. Daily digital channel share target: "+shareT+"%. "+verdict;},
+  workTitle:"Total team operational workload (64 people)",workSub:"All tasks are included, not selling alone. Weekly hours against available roster.",
   workHead:["Task","Hours","% roster","Note"],
-  tasks:{selling:"Selling & service",fitting:"Fitting rooms",tills:"Traditional tills",selfco:"Supervised self-checkout",
-    receiving:"Receiving, tagging & alarming",replenish:"Replenishment (floor + store and online)",visual:"Visual & windows",
-    cash:"Till opening & closing",omni:"Store and online: preparing orders, packing, pickup, returns"},
-  taskNotes:{tills:"No shortcuts: traditional till",selfco:"Always with a person supervising",omni:"The change this simulator moves"},
-  workTotal:"Total required",workRoster:"Roster available (64 × 32 h)",
+  tasks:{selling:"Selling and customer service",fitting:"Fitting rooms",tills:"Traditional tills",selfco:"Supervised self-checkout",
+    receiving:"Receiving, tagging and security tagging",replenish:"Replenishment (sales floor and integrated operations)",visual:"Visual merchandising and windows",
+    cash:"Till opening and closing",omni:"Integrated operations: preparation, packing, collection and returns"},
+  taskNotes:{tills:"Service at a traditional till",selfco:"Continuous supervision by store staff",omni:"Central variable in the simulator"},
+  workTotal:"Total required",workRoster:"Available roster (64 × 32 h)",
   workNote:function(r){return r.rosterUtil>1
-    ?"The week needs <b>"+fmtPct(r.rosterUtil*100)+"</b> of the roster: without temporary reinforcement or routing orders to the warehouse, something gives — usually the promised time or replenishment."
-    :"The week needs <b>"+fmtPct(r.rosterUtil*100)+"</b> of the roster. The buffer protects peaks, absence and the promised pickup time.";},
-  sensTitle:"Which change moves money left most",sensSub:"Effect of one step of each change on weekly money left, from where you are now.",
-  sens:{growth:"Online orders +10 pp",cc:"Store pickup +10 pp",sfs:"Send home from the store +10 pp",
-    accuracy:"Knowing exactly what is left +1 pp",returns:"Returns −3 pp",staff:"One more person/day"},
-  sensNote:"The extra person costs direct money left and buys promised time: judge it by wait and preparing and handing over, not only by euros.",
-  sysTitle:"The systems talk to each other",sysSub:"Every change recalculates sales, money left, workload and promised time instantly.",
-  flow:[["Web & app","orders and promised time"],["Order manager","assigns each order"],["One shared stock pool","store + warehouse"],["Store","order preparation and pickup"],["Traditional till & supervised self-checkout","exchanges and returns"],["Team","capacity and shifts"]],
-  sysNote:"The order is born online, the one shared stock pool decides where it ships from, the store prepares it, and pickup or exchange is resolved in store with a person in front of you. Nobody recalculates by hand: move one setting and everything else moves with it.",
-  method:"Method (synthetic demo): a store with 7,800 purchases/week and 1,650 base online orders; store purchase €56 and online €72 in a normal week; product money left 42% store / 41% online before preparing and handing over; pickup with an 18% extra purchase of €24; order preparation at 36 units/h. Invented figures for deciding, not data from any company.",
-  todayTitle:"Day to day: what to look at today",
-  todaySub:"Marketing, the in-store campaign and the discount calendar under one rule: bring in orders the store can fulfil well, without making people wait or burning out the team.",
-  socialTitle:"Social marketing: weight by orders, not likes",
+    ?"The week requires <b>"+fmtPct(r.rosterUtil*100)+"</b> of the roster. Without temporary reinforcement or order routing to the warehouse, pickup/delivery commitment compliance and replenishment deteriorate."
+    :"The week requires <b>"+fmtPct(r.rosterUtil*100)+"</b> of the roster. The capacity margin provides protection against demand peaks, absence and collection commitment variation.";},
+  sensTitle:"Contribution margin sensitivity",sensSub:"Effect of a unit change in each variable on weekly contribution margin, from the current scenario.",
+  sens:{growth:"Digital channel orders +10 percentage points",cc:"Store collection +10 percentage points",sfs:"Ship from store +10 percentage points",
+    accuracy:"Available inventory accuracy +1 percentage point",returns:"Return rate −3 percentage points",staff:"Additional staffing of one person/day"},
+  sensNote:"Additional staffing reduces direct contribution margin and improves pickup/delivery commitment compliance; assessment requires waiting time and service level in addition to financial effect.",
+  sysTitle:"Systems integration",sysSub:"Each adjustment recalculates net sales, contribution margin, operational workload and pickup/delivery commitment compliance.",
+  flow:[["Web and app","orders and delivery commitment"],["Order management","allocation of each order"],["Unified inventory","store and warehouse"],["Store","order preparation and collection"],["Traditional till and supervised self-checkout","exchanges and returns"],["Team","capacity and shift planning"]],
+  sysNote:"Orders originate in the digital channel; unified inventory determines the preparation location, the store prepares the order, and collection or exchange is completed in store with staff assistance. Each adjustment updates the full indicator set automatically.",
+  method:"Methodology (synthetic data): a store with 7,800 weekly purchases and 1,650 base digital channel orders; average transaction value of €56 in store and €72 in the digital channel in a standard week; gross margin of 42% in store and 41% in the digital channel, before order preparation and fulfilment; additional purchase associated with collection in 18% of cases, at €24; order preparation productivity of 36 units per hour. Contribution margin after order preparation and fulfilment equals gross margin less preparation, packing, collection, shipping and returns-processing costs, expressed as a proportion of net sales. Figures are synthetic and do not correspond to any company.",
+  todayTitle:"Daily management: priority indicators",
+  todaySub:"Social media marketing, the physical store campaign and the discount calendar under a common criterion: generate orders that can be fulfilled within the committed service level and team capacity.",
+  socialTitle:"Social media marketing: contribution by orders",
   socialBig:function(r,orders,share){return fmtNum(orders)+" orders/week";},
-  socialBody:function(r,orders,share,decision){return "Social channels bring in about <b>"+fmtPct(share*100)+"</b> of online orders in this simulated week. Their weight is measured in <b>orders and money left</b>, not likes. <b>Today:</b> "+decision;},
-  socialStop:"pause the campaign or spread it into off-peak hours: the store is already tight on keeping the promised time.",
-  socialHold:"keep the campaign running and push pickup in off-peak hours, not at the peak.",
-  socialPush:"you can push a little harder; there is capacity to keep what you promise.",
-  campTitle:"Physical campaign in store",
+  socialBody:function(r,orders,share,decision){return "Social media generates approximately <b>"+fmtPct(share*100)+"</b> of digital channel orders in the simulated week. Contribution is assessed by <b>orders and contribution margin</b>, not interactions. <b>Decision for the day:</b> "+decision;},
+  socialStop:"reduce campaign intensity or redistribute activity to lower-demand periods, as available capacity does not ensure pickup/delivery commitment compliance.",
+  socialHold:"maintain the campaign and direct collection towards lower-demand periods, outside the operational peak.",
+  socialPush:"increase activity moderately, as capacity is available to meet the pickup/delivery commitment.",
+  campTitle:"Physical store commercial campaign",
   campBig:function(r){return fmtNum(r.storePurchases)+" purchases/week";},
-  campBody:function(r){return "Window, clear price and promotion signage, full size ranges, and fitting rooms and tills without long queues: <b>traditional tills and supervised self-checkout</b>. If the campaign fills the store but breaks order pickup, it is not working: move people before the peak, not after it.";},
-  calTitle:"Planned discounts through the year",
-  calItems:[["After Christmas","Returns and exchanges kept separate from new sales; its own target and team."],
-            ["Sales","Winter and summer: clear prices, sizes selling out and queues; prepare before opening."],
-            ["Back to school","August-September: store and social campaign only with stock and capacity."],
-            ["Black Friday / Christmas","Order peak: campaign by the hour, an honest promised time, reinforcement before the peak."]],
-  yearTitle:"The full year: each moment is prepared differently",
-  yearSub:"Tap a moment and the whole panel recalculates with that example. Each day's target changes with the moment: a sale Tuesday is not a Black Friday Saturday.",
+  campBody:function(r){return "Window display, clear price and promotion signage, size availability and controlled waiting times at fitting rooms and tills: <b>traditional tills and supervised self-checkout</b>. A campaign that increases footfall and compromises order collection requires staff redistribution before the operational peak.";},
+  calTitle:"Annual commercial discount calendar",
+  calItems:[["Post-Christmas period","Returns and exchanges separated from new sales, with dedicated targets and staffing."],
+            ["Sale periods","Winter and summer: clear pricing, management of limited size availability and waiting-time control; preparation before opening."],
+            ["Back to school","August and September: store and social media campaign conditional on product availability and operational capacity."],
+            ["Black Friday / Christmas","Order peak: campaign distributed by time period, realistic pickup/delivery commitment and reinforcement before the peak."]],
+  yearTitle:"Annual calendar: preparation by trading period",
+  yearSub:"Selecting a period recalculates the panel using the corresponding scenario. Daily targets vary by period: a sale Tuesday and a Black Friday Saturday require different criteria.",
   yearItems:[
-    ["January","After Christmas","Returns and exchanges kept separate from new sales.","postxmas","Target by day: protect pickup and exchanges; Saturday, new sales without hiding returns."],
-    ["February","End of the winter sale","The last of it: clear prices and sizes selling out.","discount","Target by day: clear well on weekdays; short till queues at the weekend."],
-    ["March","Season change: spring","The new range arrives, winter leaves; window and full sizes.","season","Target by day: learn what sells before pushing social; Saturday belongs to the store."],
-    ["April","In-between weather and Easter","Weather rules: cold brings winter back, warmth brings light pieces.","season","Target by day: check the weather each morning and move stock and people that same day."],
-    ["May","Full spring","Steadier sales: a good moment for counts and knowing exactly what is left.","balanced","Target by day: deliver calmly and leave accuracy high for summer."],
-    ["June","Before the summer sale","Price, sizes and team prepared before the sale starts.","season","Target by day: get everything ready on weekdays; the weekend already sells."],
-    ["July","Summer sale","Clear prices, queues and sizes flying: people in place before opening.","discount","Target by day: Saturday is the store peak; online orders spread into off-peak hours."],
-    ["August","Back to school: getting ready","Families preparing for term and team on holiday: plan shifts early.","school","Target by day: fast weekday pickup; never promise what is not there."],
-    ["September","Back to school and autumn","Back-to-routine peak and season change at the same time.","school","Target by day: Monday to Friday pickup leads; Saturday, a full store that does not break it."],
-    ["October","Season change: autumn-winter","Cold-weather range arrives; in-between until the weather decides.","season","Target by day: move the window with the real weather, not the calendar."],
-    ["November","Black Friday","Order peak in a few days: campaign by the hour, honest promised time.","blackfriday","Target by day: each day has its order ceiling; reach it and the campaign pauses."],
-    ["December","Christmas","Full store and orders with a deadline: nobody wants to be late.","xmas","Target by day: in the last days, pickup before shipping; a realistic promised time."]
+    ["January","Post-Christmas period","Returns and exchanges separated from new sales.","postxmas","Daily target: protect collection and exchanges; on Saturday, prioritise new sales without displacing returns processing."],
+    ["February","Winter sale close","Clearance of residual stock, with clear pricing and limited size availability.","discount","Daily target: orderly clearance on weekdays and controlled till waiting times at the weekend."],
+    ["March","Season change: spring","Introduction of the new collection and withdrawal of winter lines; window display and full size availability.","season","Daily target: validate commercial response before increasing social media investment; Saturday prioritises the store."],
+    ["April","Mid-season and Easter","Demand depends on weather conditions: cold weather reactivates the winter collection and higher temperatures favour lighter garments.","season","Daily target: review the weather forecast each morning and adjust product and staffing within the same trading day."],
+    ["May","Established spring season","More stable sales and a suitable period for counts and inventory accuracy improvement.","balanced","Daily target: meet the pickup/delivery commitment and increase inventory accuracy before summer."],
+    ["June","Summer sale preparation","Pricing, sizes and staffing defined before the sale period begins.","season","Daily target: complete preparation on weekdays, ahead of increased weekend trading."],
+    ["July","Summer sale","Clear pricing, till queues and accelerated size turnover; reinforced staffing before opening.","discount","Daily target: Saturday store peak, with digital channel orders distributed to lower-demand periods."],
+    ["August","Back to school: preparation","Family demand ahead of term and team holidays; advance shift planning.","school","Daily target: efficient weekday collection and commitments limited to confirmed availability."],
+    ["September","Back to school and autumn","Coincidence of the return-to-routine peak with the season change.","school","Daily target: collection priority Monday to Friday and protection of store operations on Saturday."],
+    ["October","Season change: autumn-winter","Progressive introduction of the cold-weather collection, subject to weather conditions.","season","Daily target: adjust window display and assortment according to actual demand, not the calendar alone."],
+    ["November","Black Friday","Order concentration within a few days: campaign distributed by time period and a realistic pickup/delivery commitment.","blackfriday","Daily target: order limit determined by capacity; on reaching the limit, reduce campaign intensity."],
+    ["December","Christmas campaign","High store footfall and orders subject to delivery deadlines.","xmas","Daily target: in the final days, prioritise store collection over shipping, with a realistic pickup/delivery commitment."]
   ],
-  plannedTitle:"Planned: prepared in advance",
-  plannedBody:"Sales, back to school, Black Friday, Christmas and season changes are <b>known months ahead</b>: stock, price, window, social campaign and team are ready <b>before</b> the peak, with a target for each day. Improvising in a planned moment means something was prepared late.",
-  unplannedTitle:"Unplanned: answered the same day",
-  unplannedBody:"Weather turning suddenly, a campaign going viral, a breakdown, team absence, a late supplier or a local event. Response: <b>traffic light and immediate action</b> — pause or spread the campaign, move people to pickup, lengthen the promised time honestly and review at close. The unplanned does not change the month's target; it changes the day's plan.",
-  yearNote:"Rule of the year: the planned is prepared in good time and the unplanned is absorbed the same day without breaking the promised time or burning out the team. The day targets above already change with the moment you tap.",
+  plannedTitle:"Planned activity: advance preparation",
+  plannedBody:"Sale periods, back to school, Black Friday, Christmas and season changes are <b>known months in advance</b>: product, pricing, window display, social media campaign and staffing are defined <b>before</b> the peak, with specific daily targets. Improvisation during a planned period indicates insufficient preparation.",
+  unplannedTitle:"Unplanned activity: same-day response",
+  unplannedBody:"Weather changes, exceptional campaign reach, technical incidents, team absence, supplier delays or local events. Response: <b>status indicator and immediate action</b>: reduce or redistribute the campaign, reassign staff to collection, extend the pickup/delivery commitment transparently and review the outcome at close. Unplanned activity changes the daily plan, not the monthly target.",
+  yearNote:"Annual criterion: planned activity is prepared in advance and unplanned activity is managed within the trading day, protecting the pickup/delivery commitment and team capacity. Daily targets update according to the selected period.",
   goalTitle:"Targets by day",
-  goalBody:"Each day has its own order target and online share target. Saturday is not judged like Tuesday; tap a day below to see its load.",
+  goalBody:"Each day has specific order and digital channel share targets. Saturday criteria differ from weekday criteria; selecting a day in the weekly distribution displays its operational workload.",
   goalOrders:"target orders",
-  planTitle:"Annual stock, hours and monthly control",
-  planSub:"Stock in store, people by time band and the monthly review, with selling and pickup protected. Tap a month and the whole panel recalculates for that moment of the year.",
-  planKpiStock:"Stock in store",planKpiStockSub:function(p){return fmtDec(p.cover)+" weeks of stock at the planned pace";},
-  planKpiOnline:"Visible online",planKpiOnlineSub:function(units){return fmtNum(units)+" units set aside today for pickup and ship-from-store orders";},
-  planKpiHours:"Planned hours for the month",planKpiHoursSub:function(pct){return fmtPct(pct)+" of the month's roster";},
-  planKpiProtected:"Protected hours: selling and pickup",planKpiProtectedSub:function(inv){return "Stock counted: "+fmtNum(inv)+" h in the month, off-peak only";},
-  planFocus:function(y,p){return "<b>"+y[0]+" · "+y[1]+".</b> "+y[2]+" The month starts with <b>"+fmtNum(p.units)+" units</b> in store ("+fmtDec(p.cover)+" weeks), counting <b>"+fmtNum(p.countRefs)+" lines/week</b> and <b>"+fmtNum(p.invHours)+" h/week</b> of stock counting. "+y[4];},
-  planYearTitle:"Stock, month by month",
-  planYearSub:"How much stock each month starts with, how much is counted and which rule protects selling and pickup. Weeks of stock say how long what is there would last if nothing else arrived.",
-  planYearHead:["Month","Moment","Stock in store","Weeks of stock","Counting / week","Stock counting / week","Rule that protects selling and pickup"],
+  planTitle:"Annual inventory plan, hourly staffing and monthly control",
+  planSub:"Store inventory, staffing by time band and monthly review, with selling and collection protected. Selecting a month recalculates the panel for that period of the year.",
+  planKpiStock:"Store inventory",planKpiStockSub:function(p){return fmtDec(p.cover)+" weeks of cover at the planned rate";},
+  planKpiOnline:"Lines visible in the digital channel",planKpiOnlineSub:function(units){return fmtNum(units)+" units reserved today for collection and ship-from-store orders";},
+  planKpiHours:"Planned hours for the month",planKpiHoursSub:function(pct){return fmtPct(pct)+" of the monthly roster";},
+  planKpiProtected:"Protected hours: selling and collection",planKpiProtectedSub:function(inv){return "Inventory counting: "+fmtNum(inv)+" h in the month, exclusively in lower-demand periods";},
+  planFocus:function(y,p){return "<b>"+y[0]+" · "+y[1]+".</b> "+y[2]+" The month begins with <b>"+fmtNum(p.units)+" units</b> in store ("+fmtDec(p.cover)+" weeks of cover), counting of <b>"+fmtNum(p.countRefs)+" lines/week</b> and <b>"+fmtNum(p.invHours)+" h/week</b> of inventory counting. "+y[4];},
+  planYearTitle:"Inventory by month",
+  planYearSub:"Opening inventory, counting volume and the rule protecting selling and collection in each month. Weeks of cover indicate the period for which available inventory would meet forecast demand without further deliveries.",
+  planYearHead:["Month","Period","Store inventory","Weeks of cover","Counting / week","Inventory counting / week","Rule protecting selling and collection"],
   planUnits:"units",planRefs:"lines",
-  planRules:["Exchanges and returns kept separate from new sales; a strong count after the campaign.",
-    "Clear the last of it without hiding the sizes that still sell.",
-    "New stock is worked before opening; a full window on Saturday.",
-    "Move stock with the real weather, checked each morning.",
-    "Leave stock very well counted before summer.",
-    "Price, sizes and team ready before the sale starts.",
-    "No counting at peak; replenish before opening.",
-    "Back to school prepared with holiday shifts already settled.",
-    "Fast pickup on weekdays; the store protected on Saturday.",
-    "Cold-weather stock arrives in waves, not all at once.",
-    "A strong count before Black Friday; at peak, only sell and hand over.",
-    "Minimum stock counting: sell, hand over pickups and keep the promised time."],
-  planHoursTitle:"The day's hours, band by band",
-  planHoursSub:function(day){return "People in each band on "+day+" of the simulated week, with the person-hours of each band. Tap another day in “The week by day” and this split moves with it.";},
-  planHoursHead:["Band","Selling and fitting rooms","Traditional tills and supervised self-checkout","Pickup and preparing orders","Stock counting, receiving and replenishment","Band total"],
-  planBands:["Before opening","Morning","Pickup peak","Afternoon valley","Store and pickup peak","Close and replenishment"],
-  planHoursTotal:"Day total",
-  planHoursNote:function(dayH,monthH,invMonth){return "The day adds up to <b>"+fmtNum(dayH)+" person-hours</b> and the month to <b>"+fmtNum(monthH)+" h</b> planned. The month's <b>"+fmtNum(invMonth)+" h</b> of stock counting already sit inside receiving and replenishment: they are not added on top. <b>Minimums that are never touched:</b> at least 2 people on pickup at peak, traditional tills open, self-checkout always supervised, and nobody counting stock between 12:00–14:00 or 17:00–20:00. If the promised time is at risk, stock-counting hours move to pickup that same day.";},
-  planControlTitle:"Monthly control: traffic light and correction",
-  planControlSub:"What is reviewed every month, with the target, where the simulated week stands now and what is corrected if it drifts. Move the settings above and the traffic light answers.",
-  planControlHead:["What is reviewed","Target","Now (simulated)","Traffic light","Correction if it drifts"],
-  planInd:{accuracy:"Knowing exactly what is left",cancel:"Orders cancelled because the stock was not there",
-    promise:"Orders ready at the promised time",wait:"Pickup wait at peak",
-    cover:"Weeks of stock in store",hours:"Hours needed against the roster",
-    aged:"Stock sitting for more than 8 weeks"},
-  planFix:{accuracy:"Count the lines that sell most online every day and block the doubtful last unit.",
-    cancel:"Stop promising doubtful stock: an honest time beats a cancellation.",
-    promise:"Move stock-counting hours to pickup and spread the campaign away from the peak.",
-    wait:"Reinforce the pickup desk before the peak, not once the queue is there.",
-    cover:"If short, replenish before the peak and limit ship-from-store to confirmed stock; if over, slow arrivals and clear what is sitting.",
-    hours:"Temporary reinforcement or route orders to the warehouse before burning out the team.",
-    aged:"Clear pricing to clear it, return to warehouse, or exit at the next planned moment."},
-  planStatus:{ok:"Good",warn:"Watch",bad:"Correct now"},
-  planCadence:[["Every morning","Promised time, orders set aside and doubtful stock before opening."],
-    ["Every Monday","Count of what sells most, the week's hours and weeks of stock."],
-    ["Mid-month","If sales run differently from plan, arrivals and hours adjust without waiting for month end."],
-    ["Month end","Accuracy, cancellations, hours used and what is learned for next month."]],
-  planNote:"Synthetic figures for the demo store (64 people): they are for practising the planning, not data from any company. Store and online share the same stock: what is set aside for an order is no longer available on the floor, which is why counting and the pickup minimums are planned together.",
-  footLeft:"Executive Retail Operations Dashboards · Store and online, together",footRight:"Synthetic data · ES/EN · Light/dark"
+  planRules:["Exchanges and returns separated from new sales; reinforced counting after the campaign.",
+    "Clear residual stock without reducing visibility of sizes with active sales.",
+    "Process new deliveries before opening; complete window display on Saturday.",
+    "Adjust assortment according to actual weather conditions, reviewed each morning.",
+    "Increase inventory accuracy before summer.",
+    "Pricing, sizes and staffing defined before the sale period begins.",
+    "No counting during the operational peak; replenishment before opening.",
+    "Back to school prepared with holiday shifts defined.",
+    "Efficient weekday collection and store protection on Saturday.",
+    "Progressive, phased introduction of the cold-weather collection.",
+    "Reinforced counting before Black Friday; during the peak, exclusive priority to selling and fulfilment.",
+    "Inventory counting reduced to the minimum: priority to selling, collection and pickup/delivery commitment compliance."],
+  planHoursTitle:"Hourly staffing by time band",
+  planHoursSub:function(day){return "People assigned by time band on "+day+" of the simulated week, with corresponding person-hours. Selecting another day in “Weekly distribution by day” updates the allocation.";},
+  planHoursHead:["Time band","Selling and fitting rooms","Traditional tills and supervised self-checkout","Collection and order preparation","Inventory, receiving and replenishment","Band total"],
+  planBands:["Before opening","Morning","Collection peak","Afternoon trough","Store and collection peak","Close and replenishment"],
+  planHoursTotal:"Daily total",
+  planHoursNote:function(dayH,monthH,invMonth){return "The trading day totals <b>"+fmtNum(dayH)+" person-hours</b> and the month <b>"+fmtNum(monthH)+" h</b> planned. The monthly <b>"+fmtNum(invMonth)+" h</b> of inventory counting are included within receiving and replenishment, with no additional allocation. <b>Protected minimum staffing:</b> at least 2 people on collection at peak, traditional tills open, continuously supervised self-checkout and no counting between 12:00–14:00 or 17:00–20:00. Where the pickup/delivery commitment is at risk, counting hours are reassigned to collection within the same trading day.";},
+  planControlTitle:"Monthly control: status indicator and correction",
+  planControlSub:"Indicators reviewed monthly, with target, position in the simulated week and correction in the event of deviation. Variable adjustments update the status indicator.",
+  planControlHead:["Indicator","Target","Simulated position","Status","Correction in the event of deviation"],
+  planInd:{accuracy:"Available inventory accuracy",cancel:"Orders cancelled due to product unavailability",
+    promise:"Pickup/delivery commitment compliance",wait:"Collection waiting time at peak",
+    cover:"Weeks of store inventory cover",hours:"Hours required against roster",
+    aged:"Inventory aged over 8 weeks"},
+  planFix:{accuracy:"Daily counting of the highest-selling digital channel lines and blocking of the final unit where availability is unconfirmed.",
+    cancel:"Limit commitments to confirmed availability, with realistic pickup/delivery timescales.",
+    promise:"Reassign counting hours to collection and redistribute the campaign outside the operational peak.",
+    wait:"Reinforce the collection desk before the operational peak.",
+    cover:"Where cover is insufficient, replenish before the peak and limit ship-from-store to confirmed availability; where cover is excessive, reduce deliveries and clear aged inventory.",
+    hours:"Introduce temporary reinforcement or route orders to the warehouse before team capacity is exceeded.",
+    aged:"Apply clearance pricing, return to warehouse or schedule exit in the next planned trading period."},
+  planStatus:{ok:"Compliant",warn:"Under observation",bad:"Correction required"},
+  planCadence:[["Daily review","Pickup/delivery commitment compliance, reserved orders and unconfirmed availability, before opening."],
+    ["Weekly review (Monday)","Count of highest-selling lines, weekly hours and weeks of cover."],
+    ["Mid-month review","Adjustment of deliveries and hours in response to sales deviation, without awaiting month end."],
+    ["Month end","Inventory accuracy, cancellations, hours used and lessons for the following month."]],
+  planNote:"Synthetic figures for the reference store (64 people), intended for planning decision assessment; they do not correspond to any company. Store and digital channel share inventory: units reserved for orders cease to be available on the sales floor, and counting and minimum collection staffing are therefore planned jointly.",
+  footLeft:"Executive Retail Operations Dashboards · Integrated store and digital channel operations",footRight:"Synthetic data · ES/EN · Light/dark"
 }};
 function L(){return I18N[state.lang];}
 function fmtEUR(v){return new Intl.NumberFormat(state.lang==="es"?"es-ES":"en-GB",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(v);}
@@ -925,7 +947,7 @@ function renderPlan(r){
       colTotals.map(function(v){return '<td class="num">'+fmtDec(v)+' h</td>';}).join("")+
       '<td class="num">'+fmtDec(dayTotal)+' h</td></tr></tbody></table>';
   el("planHoursNote").innerHTML=l.planHoursNote(dayTotal,monthHours,invMonth);
-  /* Monthly control: target, simulated now, traffic light, correction. */
+  /* Monthly control: target, simulated position, status indicator, correction. */
   el("planControlTitle").textContent=l.planControlTitle;el("planControlSub").textContent=l.planControlSub;
   var weeklyUnits=r.storePurchases*1.8+r.fulfilled*2.6;
   var coverNow=p.units/weeklyUnits;
@@ -969,6 +991,8 @@ function render(keepControls){
   el("langEs").setAttribute("aria-pressed",state.lang==="es");
   el("langEn").setAttribute("aria-pressed",state.lang==="en");
   el("modeLabel").textContent=l.modeLabel;el("modeHint").textContent=l.modeHint;
+  el("advTitle").textContent=l.advTitle;el("advSub").textContent=l.advSub;
+  el("priorityTitle").textContent=l.priorityTitle;
   el("presetLabel").textContent=l.presetLabel;el("presetHint").textContent=l.presetHint;
   el("changeLabel").textContent=l.changeLabel;
   if(!keepControls)buildControls();
@@ -984,7 +1008,9 @@ function render(keepControls){
     :(r.promise<r.mode.promiseTarget-5||r.util>1.15||r.marginPct<r.mode.marginFloor-1)?"red":"amber";
   el("lamp").className="lamp "+(status==="green"?"green":status==="amber"?"amber":"");
   el("verdict").innerHTML=status==="green"?l.verdictGreen(r):status==="amber"?l.verdictAmber(r):l.verdictRed(r);
-  el("verdictSub").textContent=l.verdictSub(r,actions[0].action);
+  el("verdictSub").textContent=l.verdictSub(r);
+  el("priorityAction").textContent=actions[0].action;
+  el("priorityResult").innerHTML=actions[0].result;
   var kpis=[
     {lab:l.kpiShare,val:fmtPct(r.share),sub:l.shareSub(r),cls:r.share>=r.mode.targetShare?"good":""},
     {lab:l.kpiMargin,val:fmtPct(r.marginPct),sub:l.marginSub(r),cls:r.marginPct>=r.mode.marginFloor?"good":"alert"},
